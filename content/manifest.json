@@ -389,6 +389,50 @@
     {
       "id": "scratch-recette-marche",
       "file": "modules/jeux-video/scratch-recette-marche.json"
+    },
+    {
+      "id": "scratch-recette-saut",
+      "file": "modules/jeux-video/scratch-recette-saut.json"
+    },
+    {
+      "id": "scratch-recette-ramassage",
+      "file": "modules/jeux-video/scratch-recette-ramassage.json"
+    },
+    {
+      "id": "scratch-recette-score",
+      "file": "modules/jeux-video/scratch-recette-score.json"
+    },
+    {
+      "id": "scratch-recette-porte",
+      "file": "modules/jeux-video/scratch-recette-porte.json"
+    },
+    {
+      "id": "scratch-recette-patrouille",
+      "file": "modules/jeux-video/scratch-recette-patrouille.json"
+    },
+    {
+      "id": "scratch-recette-vies",
+      "file": "modules/jeux-video/scratch-recette-vies.json"
+    },
+    {
+      "id": "scratch-recette-projectiles",
+      "file": "modules/jeux-video/scratch-recette-projectiles.json"
+    },
+    {
+      "id": "scratch-recette-impact",
+      "file": "modules/jeux-video/scratch-recette-impact.json"
+    },
+    {
+      "id": "scratch-recette-compte-a-rebours",
+      "file": "modules/jeux-video/scratch-recette-compte-a-rebours.json"
+    },
+    {
+      "id": "scratch-recette-game-over",
+      "file": "modules/jeux-video/scratch-recette-game-over.json"
+    },
+    {
+      "id": "scratch-recette-rejouer",
+      "file": "modules/jeux-video/scratch-recette-rejouer.json"
     }
   ],
   "pathways": [

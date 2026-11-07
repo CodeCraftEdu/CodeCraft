@@ -35,9 +35,13 @@ test('livre Scratch : dizaines de recettes et sommaires paginés sans modifier l
   dom.navigate('#module/fixture-recette-29?parcours=scratch-recettes');
   assert.equal(dom.main.querySelector('.lesson-title').textContent, 'Recette de contrôle 29');
   const pages = [...dom.main.querySelectorAll('.recipe-book__host > section')];
-  assert.equal(pages.length, 68);
-  assert.equal(dom.main.querySelectorAll('.recipe-book__flat .recipe-book__contents a').length, 31);
-  for (let n = 5; n < pages.length - 1; n += 2) {
+  const firstRecipe = pages.findIndex((page) => page.dataset.recipe);
+  assert.equal(pages.length - firstRecipe - 1, 2 * sequence.moduleIds.length);
+  assert.equal(
+    dom.main.querySelectorAll('.recipe-book__flat .recipe-book__contents a').length,
+    sequence.moduleIds.length,
+  );
+  for (let n = firstRecipe; n < pages.length - 1; n += 2) {
     assert.equal(pages[n].dataset.recipe, pages[n + 1].dataset.recipe);
     assert.ok(pages[n + 1].querySelector('.scratch-script'));
   }

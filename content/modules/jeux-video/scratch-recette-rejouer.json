@@ -1,0 +1,342 @@
+{
+  "domainId": "jeux-video",
+  "title": "Ajouter un bouton Rejouer",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "objective": "Affiche un bouton « Rejouer » après le Game Over. Clique dessus pour relancer le jeu avec ses valeurs de départ.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.events", "scratch.messages", "scratch.variables"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "demarrer",
+      "title": "Démarrer la partie",
+      "visualScript": {
+        "caption": "Démarrer la partie",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "envoyer à tous ",
+              {
+                "choice": "Nouvelle partie"
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur la scène · Au drapeau vert"],
+      "paragraphs": [
+        "Recette 12 · Menus et interfaces · Moyen",
+        "Reprends l’écran Game Over de la recette 11. Crée un sprite `Rejouer` et place son bouton sur l’écran de fin. Dans Événements, crée les messages `Nouvelle partie` et `Afficher Rejouer`.",
+        "Le drapeau vert et le bouton envoient le même message pour lancer une partie."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "ecran-fin",
+      "title": "Afficher l’écran de fin",
+      "visualScript": {
+        "caption": "Afficher l’écran de fin",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand je reçois ",
+              {
+                "choice": "Fin de partie"
+              }
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": [
+              "aller à l’",
+              {
+                "choice": "avant"
+              },
+              " plan"
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["montrer"]
+          },
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "envoyer à tous ",
+              {
+                "choice": "Afficher Rejouer"
+              },
+              " et attendre"
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Game Over · À la fin de la partie"],
+      "paragraphs": [
+        "Sur Game Over, complète la pile de réception de Fin de partie. Le message Afficher Rejouer place le bouton devant l’écran avant l’arrêt du jeu. Remplace aussi le drapeau vert de la pile qui cache l’écran par la réception de Nouvelle partie."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "ecran-debut",
+      "title": "Cacher l’écran de fin",
+      "visualScript": {
+        "caption": "Cacher l’écran de fin",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand je reçois ",
+              {
+                "choice": "Nouvelle partie"
+              }
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["cacher"]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Game Over · Au début de la partie"]
+    },
+    {
+      "type": "lesson",
+      "id": "bouton-fin",
+      "title": "Afficher le bouton",
+      "visualScript": {
+        "caption": "Afficher le bouton",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand je reçois ",
+              {
+                "choice": "Afficher Rejouer"
+              }
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["montrer"]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": [
+              "aller à l’",
+              {
+                "choice": "avant"
+              },
+              " plan"
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Rejouer · À la fin de la partie"]
+    },
+    {
+      "type": "lesson",
+      "id": "bouton-clic",
+      "title": "Relancer au clic",
+      "visualScript": {
+        "caption": "Relancer au clic",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": ["quand ce sprite est cliqué"]
+          },
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "envoyer à tous ",
+              {
+                "choice": "Nouvelle partie"
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Rejouer · Au clic"]
+    },
+    {
+      "type": "lesson",
+      "id": "bouton-debut",
+      "title": "Cacher le bouton",
+      "visualScript": {
+        "caption": "Cacher le bouton",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand je reçois ",
+              {
+                "choice": "Nouvelle partie"
+              }
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["cacher"]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Rejouer · Au début de la partie"]
+    },
+    {
+      "type": "lesson",
+      "id": "reinitialiser",
+      "title": "Rétablir les valeurs de départ",
+      "visualScript": {
+        "caption": "Rétablir les valeurs de départ",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand je reçois ",
+              {
+                "choice": "Nouvelle partie"
+              }
+            ]
+          },
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "mettre ",
+              {
+                "choice": "score"
+              },
+              " à ",
+              {
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "mettre ",
+              {
+                "choice": "vies"
+              },
+              " à ",
+              {
+                "value": "3"
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Exemple sur la scène · Réinitialiser le score et les vies"],
+      "paragraphs": [
+        "Remplace le bloc du drapeau vert par quand je reçois Nouvelle partie dans les piles de déplacement, de patrouille, de ramassage, de vies et de chronomètre. Avant les actions de jeu, remets chaque sprite à sa position de départ avec aller à x/y, puis rétablis sa direction et sa visibilité.",
+        "Réinitialise chaque variable une seule fois par partie. L’exemple regroupe score et vies sur la scène. Si tes piles les initialisent déjà, garde ces blocs au début de leurs piles adaptées.",
+        "Teste une défaite, puis clique sur Rejouer. Vérifie que l’écran et le bouton se cachent, que les compteurs se réinitialisent et que les sprites reprennent le jeu. Adapte le bouton, son emplacement et les valeurs de départ."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "arreter",
+      "title": "Conserver le déclenchement de fin",
+      "visualScript": {
+        "caption": "Conserver le déclenchement de fin",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "envoyer à tous ",
+              {
+                "choice": "Fin de partie"
+              },
+              " et attendre"
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "stop ",
+              {
+                "choice": "tout"
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Dans le script qui détecte la défaite · Garde cette pile"]
+    },
+    {
+      "type": "lesson",
+      "id": "score",
+      "title": "Réinitialiser le score",
+      "activityLink": {
+        "moduleId": "scratch-recette-score",
+        "label": "Voir la recette 04 · Ajouter un compteur de points"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "vies",
+      "title": "Réinitialiser les vies",
+      "activityLink": {
+        "moduleId": "scratch-recette-vies",
+        "label": "Voir la recette 07 · Perdre une vie en touchant un ennemi"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "temps",
+      "title": "Relancer le compte à rebours",
+      "activityLink": {
+        "moduleId": "scratch-recette-compte-a-rebours",
+        "label": "Voir la recette 10 · Créer un compte à rebours"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "game-over",
+      "title": "Afficher l’écran Game Over",
+      "activityLink": {
+        "moduleId": "scratch-recette-game-over",
+        "label": "Voir la recette 11 · Créer un écran Game Over"
+      },
+      "externalLink": {
+        "label": "Source · Scratch It Up, University of California MESA · Start Menu and Restart (nouvel onglet)",
+        "url": "https://mesa.ucop.edu/wp-content/uploads/2019/10/Scratch-It-Up.pdf#page=15"
+      }
+    }
+  ]
+}

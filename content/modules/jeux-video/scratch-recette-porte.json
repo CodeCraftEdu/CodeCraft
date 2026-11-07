@@ -1,0 +1,116 @@
+{
+  "domainId": "jeux-video",
+  "title": "Entrer dans une porte",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "objective": "Change de salle en touchant la porte et en appuyant sur E.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.events", "scratch.conditions", "scratch.keyboard"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "passage",
+      "title": "Passage vers la salle 2",
+      "visualScript": {
+        "caption": "Passage vers la salle 2",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": [
+              "basculer sur l’arrière-plan ",
+              {
+                "choice": "Salle 1"
+              }
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["montrer"]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "attendre jusqu’à ce que ",
+              {
+                "condition": [
+                  {
+                    "condition": [
+                      "touche le ",
+                      {
+                        "choice": "Personnage"
+                      },
+                      " ?"
+                    ]
+                  },
+                  " et ",
+                  {
+                    "condition": [
+                      "touche ",
+                      {
+                        "choice": "e"
+                      },
+                      " pressée ?"
+                    ]
+                  }
+                ],
+                "operator": true
+              }
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["cacher"]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": [
+              "basculer sur l’arrière-plan ",
+              {
+                "choice": "Salle 2"
+              }
+            ]
+          }
+        ],
+        "note": "Bulle facultative. Sur Porte, démarre une deuxième pile au drapeau vert. Dans répéter indéfiniment, teste si le décor est Salle 1 et si le personnage touche la porte. Si les deux sont vrais, fais dire « Appuie sur E pour entrer ». Sinon, laisse la case du bloc dire vide pour effacer la bulle."
+      },
+      "shortSteps": ["Sur le sprite Porte"],
+      "paragraphs": [
+        "Recette 05 · Décors et niveaux · Facile",
+        "Ajoute deux arrière-plans nommés `Salle 1` et `Salle 2`. Prépare un sprite `Personnage` et place le sprite `Porte` dans la première salle.",
+        "Clique sur le drapeau vert. La porte apparaît dans la salle 1. Approche ton personnage et appuie sur E quand il touche la porte. Le bloc et exige le contact et la touche enfoncée au même moment. La porte se cache, puis le décor passe à la salle 2.",
+        "Adapte les arrière-plans, l’apparence et l’emplacement de la porte ou la touche d’interaction. Utilise la marche ou le saut pour rejoindre la porte."
+      ],
+      "activityLink": {
+        "moduleId": "scratch-recette-marche",
+        "label": "Voir la recette 01 · Animer la marche de mon personnage"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "saut",
+      "title": "Rejoindre la porte en sautant",
+      "activityLink": {
+        "moduleId": "scratch-recette-saut",
+        "label": "Voir la recette 02 · Faire sauter mon personnage"
+      }
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "domainId": "jeux-video",
+  "title": "Faire sauter mon personnage",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "objective": "Appuie sur espace pour faire monter ton personnage, puis le faire redescendre à sa hauteur de départ.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": [
+    "scratch.keyboard",
+    "scratch.loops",
+    "scratch.conditions",
+    "scratch.variables",
+    "scratch.coordinates"
+  ],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "initialisation",
+      "title": "Initialisation",
+      "visualScript": {
+        "caption": "Initialisation",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "mettre ",
+              {
+                "choice": "en_saut"
+              },
+              " à ",
+              {
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "paragraphs": [
+        "Recette 02 · Mouvement · Facile",
+        "Choisis un personnage et place-le près du centre de la scène. Dans Variables, crée `en_saut` en choisissant « Pour ce sprite uniquement ». Ajoute les deux piles à ce sprite."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "saut",
+      "title": "Saut",
+      "visualScript": {
+        "caption": "Saut",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand la touche ",
+              {
+                "choice": "espace"
+              },
+              " est pressée"
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "si ",
+              {
+                "condition": [
+                  {
+                    "reporter": "en_saut",
+                    "category": "variables"
+                  },
+                  " = ",
+                  {
+                    "value": "0"
+                  }
+                ],
+                "operator": true
+              },
+              " alors"
+            ],
+            "children": [
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "en_saut"
+                  },
+                  " à ",
+                  {
+                    "value": "1"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter ",
+                  {
+                    "value": "10"
+                  },
+                  " fois"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "10"
+                      },
+                      " à y"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter ",
+                  {
+                    "value": "10"
+                  },
+                  " fois"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "-10"
+                      },
+                      " à y"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "en_saut"
+                  },
+                  " à ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "paragraphs": [
+        "Clique sur le drapeau, puis appuie sur espace. Le saut démarre si `en_saut` vaut 0. La variable passe à 1 pendant que le personnage monte de 10 unités dix fois, puis descend d’autant. Elle repasse à 0 à l’arrivée.",
+        "Pour changer la hauteur, ajuste les deux pas verticaux avec des valeurs opposées. Pour changer la durée et la hauteur, ajuste les deux répétitions avec le même nombre. Tu peux aussi changer la touche.",
+        "La gravité et la détection des plateformes demandent d’autres blocs."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "combiner-marche",
+      "title": "Combiner avec la marche",
+      "visualScript": {
+        "caption": "Combiner avec la marche",
+        "blocks": [
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "si ",
+              {
+                "condition": [
+                  "touche ",
+                  {
+                    "choice": "flèche droite"
+                  },
+                  " pressée ?"
+                ]
+              },
+              " alors"
+            ],
+            "children": [
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "s’orienter à ",
+                  {
+                    "value": "90"
+                  }
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "avancer de ",
+                  {
+                    "value": "5"
+                  },
+                  " pas"
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "en_saut",
+                        "category": "variables"
+                      },
+                      " = ",
+                      {
+                        "value": "0"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": ["costume suivant"]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "attendre ",
+                  {
+                    "value": "0.1"
+                  },
+                  " secondes"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": [
+        "Combiner avec la marche (facultatif)",
+        "Si le même personnage utilise déjà la recette 01, place uniquement costume suivant dans la condition `en_saut = 0`. Laisse le déplacement et l’attente de 0,1 seconde en dehors de cette condition.",
+        "Reproduis l’exemple pour la flèche droite, puis adapte la flèche gauche de la même façon en gardant l’orientation à -90.",
+        "Teste espace avec chaque flèche. Le personnage se déplace pendant le saut et reprend son animation de marche à l’arrivée. Appuie de nouveau sur espace en l’air pour vérifier que les sauts ne se superposent pas."
+      ],
+      "activityLink": {
+        "moduleId": "scratch-recette-marche",
+        "label": "Voir la recette 01 · Animer la marche de mon personnage"
+      }
+    }
+  ]
+}

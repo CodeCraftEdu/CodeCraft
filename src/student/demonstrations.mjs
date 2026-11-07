@@ -286,13 +286,12 @@ export function createDemonstrations({
           renderParts(condition, part.condition);
           parent.append(condition);
         } else if (part.reporter) {
-          parent.append(
-            element(
-              'span',
-              'scratch-script__reporter scratch-script__reporter--' + part.category,
-              part.reporter,
-            ),
+          const reporter = element(
+            'span',
+            'scratch-script__reporter scratch-script__reporter--' + part.category,
           );
+          renderParts(reporter, Array.isArray(part.reporter) ? part.reporter : [part.reporter]);
+          parent.append(reporter);
         } else if (part.choice) {
           const choice = element('span', 'scratch-script__choice', part.choice);
           const caret = element('span', '', ' ▾');

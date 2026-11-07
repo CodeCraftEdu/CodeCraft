@@ -1,0 +1,67 @@
+{
+  "domainId": "jeux-video",
+  "title": "Ramasser un objet",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "objective": "Fais disparaître la pièce quand ton personnage la touche. Elle réapparaît au prochain clic sur le drapeau vert.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.events", "scratch.conditions"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "ramassage",
+      "title": "Ramassage",
+      "visualScript": {
+        "caption": "Ramassage",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["montrer"]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "attendre jusqu’à ce que ",
+              {
+                "condition": [
+                  "touche le ",
+                  {
+                    "choice": "Personnage"
+                  },
+                  " ?"
+                ]
+              }
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["cacher"]
+          }
+        ]
+      },
+      "shortSteps": ["Sur le sprite de la pièce"],
+      "paragraphs": [
+        "Recette 03 · Interactions · Facile",
+        "Prépare deux sprites, ton personnage et un objet à ramasser. Place l’objet à distance du personnage, puis sélectionne le nom du personnage dans le menu du bloc Capteurs.",
+        "Au drapeau vert, montrer rend la pièce visible. Le script attend le contact, puis cacher la fait disparaître. Elle se ramasse une fois par partie, sans variable. Éloigne le personnage avant de relancer pour voir la pièce réapparaître.",
+        "Choisis l’objet et sa place dans le décor. Tu peux le rejoindre avec la marche ou le saut des recettes précédentes."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "domainId": "jeux-video",
+  "title": "Tirer des projectiles",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "objective": "Appuie sur F pour tirer dans la direction du personnage, à gauche ou à droite.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.clones", "scratch.keyboard", "scratch.loops", "scratch.conditions"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "creer-les-tirs",
+      "title": "Créer les tirs",
+      "visualScript": {
+        "caption": "Créer les tirs",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["cacher"]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["répéter indéfiniment"],
+            "children": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      "touche ",
+                      {
+                        "choice": "f"
+                      },
+                      " pressée ?"
+                    ]
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "aller à ",
+                      {
+                        "choice": "Personnage"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "s’orienter à ",
+                      {
+                        "reporter": [
+                          {
+                            "choice": "direction"
+                          },
+                          " de ",
+                          {
+                            "choice": "Personnage"
+                          }
+                        ],
+                        "category": "sensing"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "créer un clone de ",
+                      {
+                        "choice": "moi-même"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre jusqu’à ce que ",
+                      {
+                        "condition": [
+                          "non ",
+                          {
+                            "condition": [
+                              "touche ",
+                              {
+                                "choice": "f"
+                              },
+                              " pressée ?"
+                            ]
+                          }
+                        ],
+                        "operator": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Projectile · Créer les tirs"],
+      "paragraphs": [
+        "Recette 08 · Combat · Moyen",
+        "Prépare un sprite `Personnage` et ajoute un sprite `Projectile` (boule, laser ou flèche). Garde F pour tirer et espace pour le saut.",
+        "Dans Capteurs, prends le bloc numéro de l’arrière-plan de la scène. Choisis d’abord Personnage dans le menu de droite, puis direction dans celui de gauche.",
+        "Au drapeau vert, le projectile d’origine se cache. Appuie sur F pour créer une copie à la position du personnage, orientée comme lui. Relâche F avant de tirer de nouveau."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "deplacer-les-tirs",
+      "title": "Déplacer chaque projectile",
+      "activityLink": {
+        "moduleId": "scratch-recette-marche",
+        "label": "Voir la recette 01 · Animer la marche de mon personnage"
+      },
+      "visualScript": {
+        "caption": "Déplacer chaque projectile",
+        "blocks": [
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["quand je commence comme un clone"]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["montrer"]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "répéter jusqu’à ce que ",
+              {
+                "condition": [
+                  "touche le ",
+                  {
+                    "choice": "bord"
+                  },
+                  " ?"
+                ]
+              }
+            ],
+            "children": [
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "avancer de ",
+                  {
+                    "value": "12"
+                  },
+                  " pas"
+                ]
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["supprimer ce clone"]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Projectile · Déplacer chaque projectile"],
+      "paragraphs": [
+        "Chaque copie apparaît, avance de 12 pas à la fois et disparaît au bord de la scène.",
+        "Adapte les 12 pas pour changer la vitesse, le costume pour changer l’apparence et les deux menus de touche pour remplacer F.",
+        "Avec la marche, le tir suit le dernier côté choisi. Avec le saut, tu peux aussi tirer en l’air. Ajoute un ennemi qui patrouille pour avoir une cible à viser."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "saut",
+      "title": "Tirer pendant un saut",
+      "activityLink": {
+        "moduleId": "scratch-recette-saut",
+        "label": "Voir la recette 02 · Faire sauter mon personnage"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "patrouille",
+      "title": "Viser un ennemi mobile",
+      "activityLink": {
+        "moduleId": "scratch-recette-patrouille",
+        "label": "Voir la recette 06 · Faire patrouiller un ennemi"
+      },
+      "externalLink": {
+        "label": "Source d’inspiration · Clone Wars, Raspberry Pi Foundation et Code Club (nouvel onglet)",
+        "url": "https://projects.raspberrypi.org/en/projects/clone-wars"
+      }
+    }
+  ]
+}

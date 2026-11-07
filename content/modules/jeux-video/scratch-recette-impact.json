@@ -1,0 +1,165 @@
+{
+  "domainId": "jeux-video",
+  "title": "Détruire un ennemi avec un projectile",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "objective": "Fais disparaître l’ennemi et le projectile au moment de l’impact.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.clones", "scratch.conditions", "scratch.loops", "scratch.messages"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "detecter-impact",
+      "title": "Détecter l’impact",
+      "visualScript": {
+        "caption": "Détecter l’impact",
+        "blocks": [
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["quand je commence comme un clone"]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["montrer"]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "répéter jusqu’à ce que ",
+              {
+                "condition": [
+                  {
+                    "condition": [
+                      "touche le ",
+                      {
+                        "choice": "Ennemi"
+                      },
+                      " ?"
+                    ]
+                  },
+                  " ou ",
+                  {
+                    "condition": [
+                      "touche le ",
+                      {
+                        "choice": "bord"
+                      },
+                      " ?"
+                    ]
+                  }
+                ],
+                "operator": true
+              }
+            ],
+            "children": [
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "avancer de ",
+                  {
+                    "value": "12"
+                  },
+                  " pas"
+                ]
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "si ",
+              {
+                "condition": [
+                  "touche le ",
+                  {
+                    "choice": "Ennemi"
+                  },
+                  " ?"
+                ]
+              },
+              " alors"
+            ],
+            "children": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "envoyer à tous ",
+                  {
+                    "choice": "Ennemi touché"
+                  },
+                  " et attendre"
+                ]
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["supprimer ce clone"]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Projectile · Remplace la pile du clone de la recette 08"],
+      "paragraphs": [
+        "Recette 09 · Combat · Moyen",
+        "Prépare un seul sprite `Ennemi` qui patrouille et un sprite `Projectile` qui tire des clones. Dans Événements, crée le message `Ennemi touché`.",
+        "Le projectile avance jusqu’à toucher l’ennemi ou le bord. Au contact de l’ennemi, il envoie le message et attend que l’ennemi se cache avant de se supprimer. S’il atteint seulement le bord, le clone se supprime sans envoyer de message."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "cacher-ennemi",
+      "title": "Faire disparaître l’ennemi",
+      "visualScript": {
+        "caption": "Faire disparaître l’ennemi",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand je reçois ",
+              {
+                "choice": "Ennemi touché"
+              }
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["cacher"]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Ennemi · Ajoute cette pile"],
+      "paragraphs": [
+        "Garde la pile de patrouille sur Ennemi. Ajoute montrer juste après son drapeau vert pour que l’ennemi réapparaisse au début de chaque partie.",
+        "Adapte les 12 pas pour régler la vitesse et choisis ta cible dans les deux capteurs. Pour jouer un son à l’impact, ajoute démarrer le son dans le si, avant l’envoi du message."
+      ],
+      "activityLink": {
+        "moduleId": "scratch-recette-patrouille",
+        "label": "Voir la recette 06 · Faire patrouiller un ennemi"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "projectiles",
+      "title": "Préparer les projectiles",
+      "activityLink": {
+        "moduleId": "scratch-recette-projectiles",
+        "label": "Voir la recette 08 · Tirer des projectiles"
+      },
+      "externalLink": {
+        "label": "Source d’inspiration · Discussion Scratch sur les projectiles et les collisions (nouvel onglet)",
+        "url": "https://scratch.mit.edu/discuss/post/7175789/"
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "domainId": "jeux-video",
+  "title": "Créer un compte à rebours",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "objective": "Affiche un compte à rebours de 30 secondes sur la scène et arrête le jeu quand il atteint zéro.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.events", "scratch.variables", "scratch.loops", "scratch.conditions"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "compte-a-rebours",
+      "title": "Compte à rebours",
+      "visualScript": {
+        "caption": "Compte à rebours sur la scène",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "mettre ",
+              {
+                "choice": "temps"
+              },
+              " à ",
+              {
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "répéter jusqu’à ce que ",
+              {
+                "condition": [
+                  {
+                    "reporter": "temps",
+                    "category": "variables"
+                  },
+                  " = ",
+                  {
+                    "value": "0"
+                  }
+                ],
+                "operator": true
+              }
+            ],
+            "children": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "attendre ",
+                  {
+                    "value": "1"
+                  },
+                  " secondes"
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "ajouter ",
+                  {
+                    "value": "-1"
+                  },
+                  " à ",
+                  {
+                    "choice": "temps"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "stop ",
+              {
+                "choice": "tout"
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur la scène"],
+      "paragraphs": [
+        "Recette 10 · Scores et progression · Facile",
+        "Dans Variables, crée `temps` pour tous les sprites et coche la case à côté de son nom pour l’afficher sur la scène.",
+        "Clique sur le drapeau vert. Le compteur affiche 30. À chaque tour de boucle, le script attend une seconde, puis retire 1. À zéro, la boucle se termine et le bloc stop tout arrête les scripts du jeu.",
+        "Pour jouer une minute, remplace 30 par 60. Tu peux aussi renommer `temps` en `chrono`.",
+        "Avec le compteur de points, ramasse un maximum de pièces avant la fin du temps. Avec les vies, essaie de survivre aux ennemis jusqu’à zéro seconde."
+      ],
+      "activityLink": {
+        "moduleId": "scratch-recette-score",
+        "label": "Voir la recette 04 · Ajouter un compteur de points"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "vies",
+      "title": "Survivre aux ennemis",
+      "activityLink": {
+        "moduleId": "scratch-recette-vies",
+        "label": "Voir la recette 07 · Perdre une vie en touchant un ennemi"
+      },
+      "externalLink": {
+        "label": "Source · Ghostbusters, Raspberry Pi Foundation · Add a timer (nouvel onglet)",
+        "url": "https://github.com/raspberrypilearning/ghostbusters-scratch2/blob/master/en/step_8.md#add-a-timer"
+      }
+    }
+  ]
+}

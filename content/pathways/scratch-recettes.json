@@ -4,5 +4,18 @@
   "navigationMode": "library",
   "theme": "fondations",
   "objective": "Un carnet pour enrichir ton propre jeu. Choisis une recette, vérifie ses prérequis et adapte les blocs à tes sprites.",
-  "moduleIds": ["scratch-recette-marche"]
+  "moduleIds": [
+    "scratch-recette-marche",
+    "scratch-recette-saut",
+    "scratch-recette-ramassage",
+    "scratch-recette-score",
+    "scratch-recette-porte",
+    "scratch-recette-patrouille",
+    "scratch-recette-vies",
+    "scratch-recette-projectiles",
+    "scratch-recette-impact",
+    "scratch-recette-compte-a-rebours",
+    "scratch-recette-game-over",
+    "scratch-recette-rejouer"
+  ]
 }

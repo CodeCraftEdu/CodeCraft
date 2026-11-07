@@ -1,0 +1,126 @@
+{
+  "domainId": "jeux-video",
+  "title": "Ajouter un compteur de points",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "objective": "Affiche un score qui part de zéro et augmente de 1 à chaque pièce ramassée.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.events", "scratch.conditions", "scratch.variables"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "initialisation",
+      "title": "Initialiser le score",
+      "visualScript": {
+        "caption": "Initialiser le score",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "mettre ",
+              {
+                "choice": "score"
+              },
+              " à ",
+              {
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur la scène"],
+      "paragraphs": [
+        "Recette 04 · Scores et progression · Facile",
+        "Prépare un personnage et une pièce placée à distance. Dans Variables, crée `score` en choisissant « Pour tous les sprites », puis coche-la pour afficher le compteur sur la scène."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "ramassage",
+      "title": "Gagner un point",
+      "visualScript": {
+        "caption": "Gagner un point",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["montrer"]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "attendre jusqu’à ce que ",
+              {
+                "condition": [
+                  "touche le ",
+                  {
+                    "choice": "Personnage"
+                  },
+                  " ?"
+                ]
+              }
+            ]
+          },
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "ajouter ",
+              {
+                "value": "1"
+              },
+              " à ",
+              {
+                "choice": "score"
+              }
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["cacher"]
+          }
+        ],
+        "note": "Tu as déjà fait la recette 03 ? Crée la variable, ajoute la pile d’initialisation sur la scène et insère ajouter 1 à score juste avant cacher dans ta pile de ramassage."
+      },
+      "shortSteps": [
+        "Sur le sprite de la pièce, sélectionne le nom du personnage dans le bloc Capteurs."
+      ],
+      "paragraphs": [
+        "Clique sur le drapeau vert. Le compteur affiche 0 et la pièce apparaît. Amène le personnage jusqu’à elle. Le score passe à 1 et la pièce disparaît. Éloigne le personnage et relance avec le drapeau vert pour retrouver la pièce et le score à 0.",
+        "Tu peux changer l’objet, le nom de la variable et le nombre de points gagnés. Pour placer plusieurs pièces, duplique le sprite de la pièce et répartis les exemplaires sur la scène. Chacun ajoute ses points au même compteur."
+      ],
+      "activityLink": {
+        "moduleId": "scratch-recette-ramassage",
+        "label": "Voir la recette 03 · Ramasser un objet"
+      }
+    }
+  ]
+}

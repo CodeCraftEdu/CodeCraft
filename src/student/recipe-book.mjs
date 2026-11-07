@@ -129,7 +129,8 @@ export function createRecipeBook({
   };
   const addScripts = (parent, item) => {
     item.blocks.forEach((block) => {
-      if (block.visualScript) parent.append(createBlock({ ...block, paragraphs: [] }, ''));
+      if (block.visualScript || block.activityLink)
+        parent.append(createBlock({ ...block, paragraphs: [] }, ''));
     });
   };
   sequence.moduleIds.forEach((id) => {

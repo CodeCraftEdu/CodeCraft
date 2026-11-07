@@ -1,0 +1,139 @@
+{
+  "domainId": "jeux-video",
+  "title": "Créer un écran Game Over",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "objective": "Affiche un écran « GAME OVER » à la fin de la partie, puis arrête le jeu.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.events", "scratch.messages"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "cacher-au-depart",
+      "title": "Cacher au départ",
+      "visualScript": {
+        "caption": "Cacher au départ",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["cacher"]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Game Over · Au démarrage"],
+      "paragraphs": [
+        "Recette 11 · Scores et progression · Facile",
+        "Crée un sprite `Game Over`. Dessine un rectangle opaque de 480 × 360 pixels, centré sur le repère du costume, et place « GAME OVER » au milieu. Sur la scène, règle le sprite à x = 0, y = 0 et à 100 %.",
+        "Dans Événements, crée le message `Fin de partie`."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "afficher-la-fin",
+      "title": "Afficher l’écran de fin",
+      "visualScript": {
+        "caption": "Afficher l’écran de fin",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand je reçois ",
+              {
+                "choice": "Fin de partie"
+              }
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": [
+              "aller à l’",
+              {
+                "choice": "avant"
+              },
+              " plan"
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["montrer"]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Game Over · À la réception du message"],
+      "paragraphs": [
+        "Le drapeau vert cache l’écran. À la réception du message, l’écran passe devant les autres sprites et apparaît. Envoyer à tous et attendre laisse cette pile se terminer avant l’arrêt du jeu. Clique de nouveau sur le drapeau pour recommencer."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "declencher-la-fin",
+      "title": "Déclencher la fin de partie",
+      "visualScript": {
+        "caption": "Déclencher la fin de partie",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "envoyer à tous ",
+              {
+                "choice": "Fin de partie"
+              },
+              " et attendre"
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "stop ",
+              {
+                "choice": "tout"
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Dans le script qui détecte la défaite"],
+      "paragraphs": [
+        "Recette 07 · Dans le si `vies = 0`, remplace dire « Perdu ! » et stop tout par les deux blocs de fin de partie.",
+        "Recette 10 · Après la boucle du compte à rebours, remplace le dernier stop tout par ces deux mêmes blocs.",
+        "Adapte le texte, les couleurs et la condition de fin de partie."
+      ],
+      "activityLink": {
+        "moduleId": "scratch-recette-vies",
+        "label": "Voir la recette 07 · Perdre une vie en touchant un ennemi"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "compte-a-rebours",
+      "title": "Combiner avec le compte à rebours",
+      "activityLink": {
+        "moduleId": "scratch-recette-compte-a-rebours",
+        "label": "Voir la recette 10 · Créer un compte à rebours"
+      },
+      "externalLink": {
+        "label": "Source · Getting started with Scratch, Raspberry Pi Foundation (nouvel onglet)",
+        "url": "https://projects.raspberrypi.org/en/projects/getting-started-scratch"
+      }
+    }
+  ]
+}

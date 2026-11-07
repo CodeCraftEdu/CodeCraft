@@ -1,0 +1,190 @@
+{
+  "domainId": "jeux-video",
+  "title": "Perdre une vie en touchant un ennemi",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "objective": "Commence avec 3 vies, perds-en une à chaque nouveau contact avec un ennemi et termine la partie à zéro.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.events", "scratch.loops", "scratch.conditions", "scratch.variables"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "vies",
+      "title": "Perdre une vie",
+      "activityLink": {
+        "moduleId": "scratch-recette-marche",
+        "label": "Voir la recette 01 · Animer la marche de mon personnage"
+      },
+      "visualScript": {
+        "caption": "Perdre une vie au contact",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "mettre ",
+              {
+                "choice": "vies"
+              },
+              " à ",
+              {
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["répéter indéfiniment"],
+            "children": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "attendre jusqu’à ce que ",
+                  {
+                    "condition": [
+                      "touche le ",
+                      {
+                        "choice": "Ennemi"
+                      },
+                      " ?"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "ajouter ",
+                  {
+                    "value": "-1"
+                  },
+                  " à ",
+                  {
+                    "choice": "vies"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "vies",
+                        "category": "variables"
+                      },
+                      " = ",
+                      {
+                        "value": "0"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "dire ",
+                      {
+                        "value": "Perdu !"
+                      },
+                      " pendant ",
+                      {
+                        "value": "2"
+                      },
+                      " secondes"
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "stop ",
+                      {
+                        "choice": "tout"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "attendre jusqu’à ce que ",
+                  {
+                    "condition": [
+                      "non ",
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "Ennemi"
+                          },
+                          " ?"
+                        ]
+                      }
+                    ],
+                    "operator": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur le sprite du personnage"],
+      "paragraphs": [
+        "Recette 07 · Ennemis et obstacles · Moyen",
+        "Prépare un personnage et un ennemi. Place-les à distance au départ. Dans Variables, crée `vies` en choisissant « Pour tous les sprites », puis coche-la pour afficher le compteur sur la scène.",
+        "Clique sur le drapeau vert. Le compteur affiche 3. Au premier contact, il passe à 2. Le dernier bloc attend que les sprites se séparent. Même si le contact dure, il ne coûte qu’une seule vie.",
+        "À zéro, le personnage dit « Perdu ! » pendant 2 secondes, puis stop tout arrête la partie.",
+        "Adapte le nombre de vies de départ, l’ennemi sélectionné dans les deux capteurs et le message de fin.",
+        "Combine cette pile avec la marche et le saut pour éviter un ennemi qui patrouille. Garde le déplacement dans sa propre pile pour pouvoir t’éloigner pendant que celle-ci attend la séparation."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "saut",
+      "title": "Sauter pour éviter l’ennemi",
+      "activityLink": {
+        "moduleId": "scratch-recette-saut",
+        "label": "Voir la recette 02 · Faire sauter mon personnage"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "patrouille",
+      "title": "Faire patrouiller l’ennemi",
+      "activityLink": {
+        "moduleId": "scratch-recette-patrouille",
+        "label": "Voir la recette 06 · Faire patrouiller un ennemi"
+      },
+      "externalLink": {
+        "label": "Source d’inspiration · Dodgeball, Raspberry Pi Foundation (nouvel onglet)",
+        "url": "https://projects.raspberrypi.org/en/projects/dodgeball"
+      }
+    }
+  ]
+}

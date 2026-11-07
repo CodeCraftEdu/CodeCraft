@@ -40091,6 +40091,2008 @@ window.CODECRAFT_DATA = {
           }
         }
       ]
+    },
+    "scratch-recette-saut": {
+      "domainId": "jeux-video",
+      "title": "Faire sauter mon personnage",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "objective": "Appuie sur espace pour faire monter ton personnage, puis le faire redescendre à sa hauteur de départ.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.keyboard",
+        "scratch.loops",
+        "scratch.conditions",
+        "scratch.variables",
+        "scratch.coordinates"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "initialisation",
+          "title": "Initialisation",
+          "visualScript": {
+            "caption": "Initialisation",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "en_saut"
+                  },
+                  " à ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              }
+            ]
+          },
+          "paragraphs": [
+            "Recette 02 · Mouvement · Facile",
+            "Choisis un personnage et place-le près du centre de la scène. Dans Variables, crée `en_saut` en choisissant « Pour ce sprite uniquement ». Ajoute les deux piles à ce sprite."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "saut",
+          "title": "Saut",
+          "visualScript": {
+            "caption": "Saut",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand la touche ",
+                  {
+                    "choice": "espace"
+                  },
+                  " est pressée"
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "en_saut",
+                        "category": "variables"
+                      },
+                      " = ",
+                      {
+                        "value": "0"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "en_saut"
+                      },
+                      " à ",
+                      {
+                        "value": "1"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "répéter ",
+                      {
+                        "value": "10"
+                      },
+                      " fois"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "10"
+                          },
+                          " à y"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "répéter ",
+                      {
+                        "value": "10"
+                      },
+                      " fois"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "-10"
+                          },
+                          " à y"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "en_saut"
+                      },
+                      " à ",
+                      {
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "paragraphs": [
+            "Clique sur le drapeau, puis appuie sur espace. Le saut démarre si `en_saut` vaut 0. La variable passe à 1 pendant que le personnage monte de 10 unités dix fois, puis descend d’autant. Elle repasse à 0 à l’arrivée.",
+            "Pour changer la hauteur, ajuste les deux pas verticaux avec des valeurs opposées. Pour changer la durée et la hauteur, ajuste les deux répétitions avec le même nombre. Tu peux aussi changer la touche.",
+            "La gravité et la détection des plateformes demandent d’autres blocs."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "combiner-marche",
+          "title": "Combiner avec la marche",
+          "visualScript": {
+            "caption": "Combiner avec la marche",
+            "blocks": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      "touche ",
+                      {
+                        "choice": "flèche droite"
+                      },
+                      " pressée ?"
+                    ]
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "s’orienter à ",
+                      {
+                        "value": "90"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "avancer de ",
+                      {
+                        "value": "5"
+                      },
+                      " pas"
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": "en_saut",
+                            "category": "variables"
+                          },
+                          " = ",
+                          {
+                            "value": "0"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "looks",
+                        "label": "Apparence",
+                        "parts": [
+                          "costume suivant"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre ",
+                      {
+                        "value": "0.1"
+                      },
+                      " secondes"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Combiner avec la marche (facultatif)",
+            "Si le même personnage utilise déjà la recette 01, place uniquement costume suivant dans la condition `en_saut = 0`. Laisse le déplacement et l’attente de 0,1 seconde en dehors de cette condition.",
+            "Reproduis l’exemple pour la flèche droite, puis adapte la flèche gauche de la même façon en gardant l’orientation à -90.",
+            "Teste espace avec chaque flèche. Le personnage se déplace pendant le saut et reprend son animation de marche à l’arrivée. Appuie de nouveau sur espace en l’air pour vérifier que les sauts ne se superposent pas."
+          ],
+          "activityLink": {
+            "moduleId": "scratch-recette-marche",
+            "label": "Voir la recette 01 · Animer la marche de mon personnage"
+          }
+        }
+      ]
+    },
+    "scratch-recette-ramassage": {
+      "domainId": "jeux-video",
+      "title": "Ramasser un objet",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "objective": "Fais disparaître la pièce quand ton personnage la touche. Elle réapparaît au prochain clic sur le drapeau vert.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.events",
+        "scratch.conditions"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "ramassage",
+          "title": "Ramassage",
+          "visualScript": {
+            "caption": "Ramassage",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "montrer"
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "attendre jusqu’à ce que ",
+                  {
+                    "condition": [
+                      "touche le ",
+                      {
+                        "choice": "Personnage"
+                      },
+                      " ?"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "cacher"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur le sprite de la pièce"
+          ],
+          "paragraphs": [
+            "Recette 03 · Interactions · Facile",
+            "Prépare deux sprites, ton personnage et un objet à ramasser. Place l’objet à distance du personnage, puis sélectionne le nom du personnage dans le menu du bloc Capteurs.",
+            "Au drapeau vert, montrer rend la pièce visible. Le script attend le contact, puis cacher la fait disparaître. Elle se ramasse une fois par partie, sans variable. Éloigne le personnage avant de relancer pour voir la pièce réapparaître.",
+            "Choisis l’objet et sa place dans le décor. Tu peux le rejoindre avec la marche ou le saut des recettes précédentes."
+          ]
+        }
+      ]
+    },
+    "scratch-recette-score": {
+      "domainId": "jeux-video",
+      "title": "Ajouter un compteur de points",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "objective": "Affiche un score qui part de zéro et augmente de 1 à chaque pièce ramassée.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.events",
+        "scratch.conditions",
+        "scratch.variables"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "initialisation",
+          "title": "Initialiser le score",
+          "visualScript": {
+            "caption": "Initialiser le score",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "score"
+                  },
+                  " à ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur la scène"
+          ],
+          "paragraphs": [
+            "Recette 04 · Scores et progression · Facile",
+            "Prépare un personnage et une pièce placée à distance. Dans Variables, crée `score` en choisissant « Pour tous les sprites », puis coche-la pour afficher le compteur sur la scène."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "ramassage",
+          "title": "Gagner un point",
+          "visualScript": {
+            "caption": "Gagner un point",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "montrer"
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "attendre jusqu’à ce que ",
+                  {
+                    "condition": [
+                      "touche le ",
+                      {
+                        "choice": "Personnage"
+                      },
+                      " ?"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "ajouter ",
+                  {
+                    "value": "1"
+                  },
+                  " à ",
+                  {
+                    "choice": "score"
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "cacher"
+                ]
+              }
+            ],
+            "note": "Tu as déjà fait la recette 03 ? Crée la variable, ajoute la pile d’initialisation sur la scène et insère ajouter 1 à score juste avant cacher dans ta pile de ramassage."
+          },
+          "shortSteps": [
+            "Sur le sprite de la pièce, sélectionne le nom du personnage dans le bloc Capteurs."
+          ],
+          "paragraphs": [
+            "Clique sur le drapeau vert. Le compteur affiche 0 et la pièce apparaît. Amène le personnage jusqu’à elle. Le score passe à 1 et la pièce disparaît. Éloigne le personnage et relance avec le drapeau vert pour retrouver la pièce et le score à 0.",
+            "Tu peux changer l’objet, le nom de la variable et le nombre de points gagnés. Pour placer plusieurs pièces, duplique le sprite de la pièce et répartis les exemplaires sur la scène. Chacun ajoute ses points au même compteur."
+          ],
+          "activityLink": {
+            "moduleId": "scratch-recette-ramassage",
+            "label": "Voir la recette 03 · Ramasser un objet"
+          }
+        }
+      ]
+    },
+    "scratch-recette-porte": {
+      "domainId": "jeux-video",
+      "title": "Entrer dans une porte",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "objective": "Change de salle en touchant la porte et en appuyant sur E.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.events",
+        "scratch.conditions",
+        "scratch.keyboard"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "passage",
+          "title": "Passage vers la salle 2",
+          "visualScript": {
+            "caption": "Passage vers la salle 2",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "basculer sur l’arrière-plan ",
+                  {
+                    "choice": "Salle 1"
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "montrer"
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "attendre jusqu’à ce que ",
+                  {
+                    "condition": [
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "Personnage"
+                          },
+                          " ?"
+                        ]
+                      },
+                      " et ",
+                      {
+                        "condition": [
+                          "touche ",
+                          {
+                            "choice": "e"
+                          },
+                          " pressée ?"
+                        ]
+                      }
+                    ],
+                    "operator": true
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "cacher"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "basculer sur l’arrière-plan ",
+                  {
+                    "choice": "Salle 2"
+                  }
+                ]
+              }
+            ],
+            "note": "Bulle facultative. Sur Porte, démarre une deuxième pile au drapeau vert. Dans répéter indéfiniment, teste si le décor est Salle 1 et si le personnage touche la porte. Si les deux sont vrais, fais dire « Appuie sur E pour entrer ». Sinon, laisse la case du bloc dire vide pour effacer la bulle."
+          },
+          "shortSteps": [
+            "Sur le sprite Porte"
+          ],
+          "paragraphs": [
+            "Recette 05 · Décors et niveaux · Facile",
+            "Ajoute deux arrière-plans nommés `Salle 1` et `Salle 2`. Prépare un sprite `Personnage` et place le sprite `Porte` dans la première salle.",
+            "Clique sur le drapeau vert. La porte apparaît dans la salle 1. Approche ton personnage et appuie sur E quand il touche la porte. Le bloc et exige le contact et la touche enfoncée au même moment. La porte se cache, puis le décor passe à la salle 2.",
+            "Adapte les arrière-plans, l’apparence et l’emplacement de la porte ou la touche d’interaction. Utilise la marche ou le saut pour rejoindre la porte."
+          ],
+          "activityLink": {
+            "moduleId": "scratch-recette-marche",
+            "label": "Voir la recette 01 · Animer la marche de mon personnage"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "saut",
+          "title": "Rejoindre la porte en sautant",
+          "activityLink": {
+            "moduleId": "scratch-recette-saut",
+            "label": "Voir la recette 02 · Faire sauter mon personnage"
+          }
+        }
+      ]
+    },
+    "scratch-recette-patrouille": {
+      "domainId": "jeux-video",
+      "title": "Faire patrouiller un ennemi",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "objective": "Fais patrouiller un ennemi de gauche à droite, avec un demi-tour à chaque bord de la scène.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.events",
+        "scratch.loops",
+        "scratch.coordinates"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "patrouille",
+          "title": "Patrouille de l’ennemi",
+          "visualScript": {
+            "caption": "Patrouille de l’ennemi",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "s’orienter à ",
+                  {
+                    "value": "90"
+                  }
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "fixer le sens de rotation ",
+                  {
+                    "choice": "gauche-droite"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter indéfiniment"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "avancer de ",
+                      {
+                        "value": "3"
+                      },
+                      " pas"
+                    ]
+                  },
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "rebondir si le bord est atteint"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur le sprite de l’ennemi"
+          ],
+          "paragraphs": [
+            "Recette 06 · Ennemis et obstacles · Facile",
+            "Ajoute un sprite pour ton ennemi et place-le sur la scène, à distance des bords.",
+            "Clique sur le drapeau vert. L’ennemi part vers la droite et avance sans arrêt. À chaque bord, il fait demi-tour. Le sens de rotation gauche-droite le garde à l’endroit.",
+            "Change l’apparence du sprite ou les 3 pas pour régler sa vitesse. Choisis 90 pour partir vers la droite ou -90 pour partir vers la gauche.",
+            "La patrouille utilise les bords de la scène. Pour tenir compte des murs ou des plateformes, il faut tester leur contact.",
+            "Animation facultative. Si ton ennemi a des costumes de marche, ajoute costume suivant puis attendre 0,1 seconde à la fin de la boucle."
+          ],
+          "externalLink": {
+            "label": "Raspberry Pi Foundation · Getting started with Scratch · Bounce across the Stage (nouvel onglet)",
+            "url": "https://projects.raspberrypi.org/en/projects/getting-started-scratch"
+          }
+        }
+      ]
+    },
+    "scratch-recette-vies": {
+      "domainId": "jeux-video",
+      "title": "Perdre une vie en touchant un ennemi",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "objective": "Commence avec 3 vies, perds-en une à chaque nouveau contact avec un ennemi et termine la partie à zéro.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.events",
+        "scratch.loops",
+        "scratch.conditions",
+        "scratch.variables"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "vies",
+          "title": "Perdre une vie",
+          "activityLink": {
+            "moduleId": "scratch-recette-marche",
+            "label": "Voir la recette 01 · Animer la marche de mon personnage"
+          },
+          "visualScript": {
+            "caption": "Perdre une vie au contact",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "vies"
+                  },
+                  " à ",
+                  {
+                    "value": "3"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter indéfiniment"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre jusqu’à ce que ",
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "Ennemi"
+                          },
+                          " ?"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "-1"
+                      },
+                      " à ",
+                      {
+                        "choice": "vies"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": "vies",
+                            "category": "variables"
+                          },
+                          " = ",
+                          {
+                            "value": "0"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "looks",
+                        "label": "Apparence",
+                        "parts": [
+                          "dire ",
+                          {
+                            "value": "Perdu !"
+                          },
+                          " pendant ",
+                          {
+                            "value": "2"
+                          },
+                          " secondes"
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "stop ",
+                          {
+                            "choice": "tout"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre jusqu’à ce que ",
+                      {
+                        "condition": [
+                          "non ",
+                          {
+                            "condition": [
+                              "touche le ",
+                              {
+                                "choice": "Ennemi"
+                              },
+                              " ?"
+                            ]
+                          }
+                        ],
+                        "operator": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur le sprite du personnage"
+          ],
+          "paragraphs": [
+            "Recette 07 · Ennemis et obstacles · Moyen",
+            "Prépare un personnage et un ennemi. Place-les à distance au départ. Dans Variables, crée `vies` en choisissant « Pour tous les sprites », puis coche-la pour afficher le compteur sur la scène.",
+            "Clique sur le drapeau vert. Le compteur affiche 3. Au premier contact, il passe à 2. Le dernier bloc attend que les sprites se séparent. Même si le contact dure, il ne coûte qu’une seule vie.",
+            "À zéro, le personnage dit « Perdu ! » pendant 2 secondes, puis stop tout arrête la partie.",
+            "Adapte le nombre de vies de départ, l’ennemi sélectionné dans les deux capteurs et le message de fin.",
+            "Combine cette pile avec la marche et le saut pour éviter un ennemi qui patrouille. Garde le déplacement dans sa propre pile pour pouvoir t’éloigner pendant que celle-ci attend la séparation."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "saut",
+          "title": "Sauter pour éviter l’ennemi",
+          "activityLink": {
+            "moduleId": "scratch-recette-saut",
+            "label": "Voir la recette 02 · Faire sauter mon personnage"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "patrouille",
+          "title": "Faire patrouiller l’ennemi",
+          "activityLink": {
+            "moduleId": "scratch-recette-patrouille",
+            "label": "Voir la recette 06 · Faire patrouiller un ennemi"
+          },
+          "externalLink": {
+            "label": "Source d’inspiration · Dodgeball, Raspberry Pi Foundation (nouvel onglet)",
+            "url": "https://projects.raspberrypi.org/en/projects/dodgeball"
+          }
+        }
+      ]
+    },
+    "scratch-recette-projectiles": {
+      "domainId": "jeux-video",
+      "title": "Tirer des projectiles",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "objective": "Appuie sur F pour tirer dans la direction du personnage, à gauche ou à droite.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.clones",
+        "scratch.keyboard",
+        "scratch.loops",
+        "scratch.conditions"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "creer-les-tirs",
+          "title": "Créer les tirs",
+          "visualScript": {
+            "caption": "Créer les tirs",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "cacher"
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter indéfiniment"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          "touche ",
+                          {
+                            "choice": "f"
+                          },
+                          " pressée ?"
+                        ]
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "aller à ",
+                          {
+                            "choice": "Personnage"
+                          }
+                        ]
+                      },
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "s’orienter à ",
+                          {
+                            "reporter": [
+                              {
+                                "choice": "direction"
+                              },
+                              " de ",
+                              {
+                                "choice": "Personnage"
+                              }
+                            ],
+                            "category": "sensing"
+                          }
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "créer un clone de ",
+                          {
+                            "choice": "moi-même"
+                          }
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "attendre jusqu’à ce que ",
+                          {
+                            "condition": [
+                              "non ",
+                              {
+                                "condition": [
+                                  "touche ",
+                                  {
+                                    "choice": "f"
+                                  },
+                                  " pressée ?"
+                                ]
+                              }
+                            ],
+                            "operator": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Projectile · Créer les tirs"
+          ],
+          "paragraphs": [
+            "Recette 08 · Combat · Moyen",
+            "Prépare un sprite `Personnage` et ajoute un sprite `Projectile` (boule, laser ou flèche). Garde F pour tirer et espace pour le saut.",
+            "Dans Capteurs, prends le bloc numéro de l’arrière-plan de la scène. Choisis d’abord Personnage dans le menu de droite, puis direction dans celui de gauche.",
+            "Au drapeau vert, le projectile d’origine se cache. Appuie sur F pour créer une copie à la position du personnage, orientée comme lui. Relâche F avant de tirer de nouveau."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "deplacer-les-tirs",
+          "title": "Déplacer chaque projectile",
+          "activityLink": {
+            "moduleId": "scratch-recette-marche",
+            "label": "Voir la recette 01 · Animer la marche de mon personnage"
+          },
+          "visualScript": {
+            "caption": "Déplacer chaque projectile",
+            "blocks": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "quand je commence comme un clone"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "montrer"
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter jusqu’à ce que ",
+                  {
+                    "condition": [
+                      "touche le ",
+                      {
+                        "choice": "bord"
+                      },
+                      " ?"
+                    ]
+                  }
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "avancer de ",
+                      {
+                        "value": "12"
+                      },
+                      " pas"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "supprimer ce clone"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Projectile · Déplacer chaque projectile"
+          ],
+          "paragraphs": [
+            "Chaque copie apparaît, avance de 12 pas à la fois et disparaît au bord de la scène.",
+            "Adapte les 12 pas pour changer la vitesse, le costume pour changer l’apparence et les deux menus de touche pour remplacer F.",
+            "Avec la marche, le tir suit le dernier côté choisi. Avec le saut, tu peux aussi tirer en l’air. Ajoute un ennemi qui patrouille pour avoir une cible à viser."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "saut",
+          "title": "Tirer pendant un saut",
+          "activityLink": {
+            "moduleId": "scratch-recette-saut",
+            "label": "Voir la recette 02 · Faire sauter mon personnage"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "patrouille",
+          "title": "Viser un ennemi mobile",
+          "activityLink": {
+            "moduleId": "scratch-recette-patrouille",
+            "label": "Voir la recette 06 · Faire patrouiller un ennemi"
+          },
+          "externalLink": {
+            "label": "Source d’inspiration · Clone Wars, Raspberry Pi Foundation et Code Club (nouvel onglet)",
+            "url": "https://projects.raspberrypi.org/en/projects/clone-wars"
+          }
+        }
+      ]
+    },
+    "scratch-recette-impact": {
+      "domainId": "jeux-video",
+      "title": "Détruire un ennemi avec un projectile",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "objective": "Fais disparaître l’ennemi et le projectile au moment de l’impact.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.clones",
+        "scratch.conditions",
+        "scratch.loops",
+        "scratch.messages"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "detecter-impact",
+          "title": "Détecter l’impact",
+          "visualScript": {
+            "caption": "Détecter l’impact",
+            "blocks": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "quand je commence comme un clone"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "montrer"
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter jusqu’à ce que ",
+                  {
+                    "condition": [
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "Ennemi"
+                          },
+                          " ?"
+                        ]
+                      },
+                      " ou ",
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "bord"
+                          },
+                          " ?"
+                        ]
+                      }
+                    ],
+                    "operator": true
+                  }
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "avancer de ",
+                      {
+                        "value": "12"
+                      },
+                      " pas"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      "touche le ",
+                      {
+                        "choice": "Ennemi"
+                      },
+                      " ?"
+                    ]
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "events",
+                    "label": "Événements",
+                    "parts": [
+                      "envoyer à tous ",
+                      {
+                        "choice": "Ennemi touché"
+                      },
+                      " et attendre"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "supprimer ce clone"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Projectile · Remplace la pile du clone de la recette 08"
+          ],
+          "paragraphs": [
+            "Recette 09 · Combat · Moyen",
+            "Prépare un seul sprite `Ennemi` qui patrouille et un sprite `Projectile` qui tire des clones. Dans Événements, crée le message `Ennemi touché`.",
+            "Le projectile avance jusqu’à toucher l’ennemi ou le bord. Au contact de l’ennemi, il envoie le message et attend que l’ennemi se cache avant de se supprimer. S’il atteint seulement le bord, le clone se supprime sans envoyer de message."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "cacher-ennemi",
+          "title": "Faire disparaître l’ennemi",
+          "visualScript": {
+            "caption": "Faire disparaître l’ennemi",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand je reçois ",
+                  {
+                    "choice": "Ennemi touché"
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "cacher"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Ennemi · Ajoute cette pile"
+          ],
+          "paragraphs": [
+            "Garde la pile de patrouille sur Ennemi. Ajoute montrer juste après son drapeau vert pour que l’ennemi réapparaisse au début de chaque partie.",
+            "Adapte les 12 pas pour régler la vitesse et choisis ta cible dans les deux capteurs. Pour jouer un son à l’impact, ajoute démarrer le son dans le si, avant l’envoi du message."
+          ],
+          "activityLink": {
+            "moduleId": "scratch-recette-patrouille",
+            "label": "Voir la recette 06 · Faire patrouiller un ennemi"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "projectiles",
+          "title": "Préparer les projectiles",
+          "activityLink": {
+            "moduleId": "scratch-recette-projectiles",
+            "label": "Voir la recette 08 · Tirer des projectiles"
+          },
+          "externalLink": {
+            "label": "Source d’inspiration · Discussion Scratch sur les projectiles et les collisions (nouvel onglet)",
+            "url": "https://scratch.mit.edu/discuss/post/7175789/"
+          }
+        }
+      ]
+    },
+    "scratch-recette-compte-a-rebours": {
+      "domainId": "jeux-video",
+      "title": "Créer un compte à rebours",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "objective": "Affiche un compte à rebours de 30 secondes sur la scène et arrête le jeu quand il atteint zéro.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.events",
+        "scratch.variables",
+        "scratch.loops",
+        "scratch.conditions"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "compte-a-rebours",
+          "title": "Compte à rebours",
+          "visualScript": {
+            "caption": "Compte à rebours sur la scène",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "temps"
+                  },
+                  " à ",
+                  {
+                    "value": "30"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter jusqu’à ce que ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "temps",
+                        "category": "variables"
+                      },
+                      " = ",
+                      {
+                        "value": "0"
+                      }
+                    ],
+                    "operator": true
+                  }
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre ",
+                      {
+                        "value": "1"
+                      },
+                      " secondes"
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "-1"
+                      },
+                      " à ",
+                      {
+                        "choice": "temps"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "stop ",
+                  {
+                    "choice": "tout"
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur la scène"
+          ],
+          "paragraphs": [
+            "Recette 10 · Scores et progression · Facile",
+            "Dans Variables, crée `temps` pour tous les sprites et coche la case à côté de son nom pour l’afficher sur la scène.",
+            "Clique sur le drapeau vert. Le compteur affiche 30. À chaque tour de boucle, le script attend une seconde, puis retire 1. À zéro, la boucle se termine et le bloc stop tout arrête les scripts du jeu.",
+            "Pour jouer une minute, remplace 30 par 60. Tu peux aussi renommer `temps` en `chrono`.",
+            "Avec le compteur de points, ramasse un maximum de pièces avant la fin du temps. Avec les vies, essaie de survivre aux ennemis jusqu’à zéro seconde."
+          ],
+          "activityLink": {
+            "moduleId": "scratch-recette-score",
+            "label": "Voir la recette 04 · Ajouter un compteur de points"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "vies",
+          "title": "Survivre aux ennemis",
+          "activityLink": {
+            "moduleId": "scratch-recette-vies",
+            "label": "Voir la recette 07 · Perdre une vie en touchant un ennemi"
+          },
+          "externalLink": {
+            "label": "Source · Ghostbusters, Raspberry Pi Foundation · Add a timer (nouvel onglet)",
+            "url": "https://github.com/raspberrypilearning/ghostbusters-scratch2/blob/master/en/step_8.md#add-a-timer"
+          }
+        }
+      ]
+    },
+    "scratch-recette-game-over": {
+      "domainId": "jeux-video",
+      "title": "Créer un écran Game Over",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "objective": "Affiche un écran « GAME OVER » à la fin de la partie, puis arrête le jeu.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.events",
+        "scratch.messages"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "cacher-au-depart",
+          "title": "Cacher au départ",
+          "visualScript": {
+            "caption": "Cacher au départ",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "cacher"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Game Over · Au démarrage"
+          ],
+          "paragraphs": [
+            "Recette 11 · Scores et progression · Facile",
+            "Crée un sprite `Game Over`. Dessine un rectangle opaque de 480 × 360 pixels, centré sur le repère du costume, et place « GAME OVER » au milieu. Sur la scène, règle le sprite à x = 0, y = 0 et à 100 %.",
+            "Dans Événements, crée le message `Fin de partie`."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "afficher-la-fin",
+          "title": "Afficher l’écran de fin",
+          "visualScript": {
+            "caption": "Afficher l’écran de fin",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand je reçois ",
+                  {
+                    "choice": "Fin de partie"
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "aller à l’",
+                  {
+                    "choice": "avant"
+                  },
+                  " plan"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "montrer"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Game Over · À la réception du message"
+          ],
+          "paragraphs": [
+            "Le drapeau vert cache l’écran. À la réception du message, l’écran passe devant les autres sprites et apparaît. Envoyer à tous et attendre laisse cette pile se terminer avant l’arrêt du jeu. Clique de nouveau sur le drapeau pour recommencer."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "declencher-la-fin",
+          "title": "Déclencher la fin de partie",
+          "visualScript": {
+            "caption": "Déclencher la fin de partie",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "envoyer à tous ",
+                  {
+                    "choice": "Fin de partie"
+                  },
+                  " et attendre"
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "stop ",
+                  {
+                    "choice": "tout"
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Dans le script qui détecte la défaite"
+          ],
+          "paragraphs": [
+            "Recette 07 · Dans le si `vies = 0`, remplace dire « Perdu ! » et stop tout par les deux blocs de fin de partie.",
+            "Recette 10 · Après la boucle du compte à rebours, remplace le dernier stop tout par ces deux mêmes blocs.",
+            "Adapte le texte, les couleurs et la condition de fin de partie."
+          ],
+          "activityLink": {
+            "moduleId": "scratch-recette-vies",
+            "label": "Voir la recette 07 · Perdre une vie en touchant un ennemi"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "compte-a-rebours",
+          "title": "Combiner avec le compte à rebours",
+          "activityLink": {
+            "moduleId": "scratch-recette-compte-a-rebours",
+            "label": "Voir la recette 10 · Créer un compte à rebours"
+          },
+          "externalLink": {
+            "label": "Source · Getting started with Scratch, Raspberry Pi Foundation (nouvel onglet)",
+            "url": "https://projects.raspberrypi.org/en/projects/getting-started-scratch"
+          }
+        }
+      ]
+    },
+    "scratch-recette-rejouer": {
+      "domainId": "jeux-video",
+      "title": "Ajouter un bouton Rejouer",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "objective": "Affiche un bouton « Rejouer » après le Game Over. Clique dessus pour relancer le jeu avec ses valeurs de départ.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.events",
+        "scratch.messages",
+        "scratch.variables"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "demarrer",
+          "title": "Démarrer la partie",
+          "visualScript": {
+            "caption": "Démarrer la partie",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "envoyer à tous ",
+                  {
+                    "choice": "Nouvelle partie"
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur la scène · Au drapeau vert"
+          ],
+          "paragraphs": [
+            "Recette 12 · Menus et interfaces · Moyen",
+            "Reprends l’écran Game Over de la recette 11. Crée un sprite `Rejouer` et place son bouton sur l’écran de fin. Dans Événements, crée les messages `Nouvelle partie` et `Afficher Rejouer`.",
+            "Le drapeau vert et le bouton envoient le même message pour lancer une partie."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "ecran-fin",
+          "title": "Afficher l’écran de fin",
+          "visualScript": {
+            "caption": "Afficher l’écran de fin",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand je reçois ",
+                  {
+                    "choice": "Fin de partie"
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "aller à l’",
+                  {
+                    "choice": "avant"
+                  },
+                  " plan"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "montrer"
+                ]
+              },
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "envoyer à tous ",
+                  {
+                    "choice": "Afficher Rejouer"
+                  },
+                  " et attendre"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Game Over · À la fin de la partie"
+          ],
+          "paragraphs": [
+            "Sur Game Over, complète la pile de réception de Fin de partie. Le message Afficher Rejouer place le bouton devant l’écran avant l’arrêt du jeu. Remplace aussi le drapeau vert de la pile qui cache l’écran par la réception de Nouvelle partie."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "ecran-debut",
+          "title": "Cacher l’écran de fin",
+          "visualScript": {
+            "caption": "Cacher l’écran de fin",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand je reçois ",
+                  {
+                    "choice": "Nouvelle partie"
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "cacher"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Game Over · Au début de la partie"
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bouton-fin",
+          "title": "Afficher le bouton",
+          "visualScript": {
+            "caption": "Afficher le bouton",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand je reçois ",
+                  {
+                    "choice": "Afficher Rejouer"
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "montrer"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "aller à l’",
+                  {
+                    "choice": "avant"
+                  },
+                  " plan"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Rejouer · À la fin de la partie"
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bouton-clic",
+          "title": "Relancer au clic",
+          "visualScript": {
+            "caption": "Relancer au clic",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand ce sprite est cliqué"
+                ]
+              },
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "envoyer à tous ",
+                  {
+                    "choice": "Nouvelle partie"
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Rejouer · Au clic"
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bouton-debut",
+          "title": "Cacher le bouton",
+          "visualScript": {
+            "caption": "Cacher le bouton",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand je reçois ",
+                  {
+                    "choice": "Nouvelle partie"
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "cacher"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Rejouer · Au début de la partie"
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "reinitialiser",
+          "title": "Rétablir les valeurs de départ",
+          "visualScript": {
+            "caption": "Rétablir les valeurs de départ",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand je reçois ",
+                  {
+                    "choice": "Nouvelle partie"
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "score"
+                  },
+                  " à ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "vies"
+                  },
+                  " à ",
+                  {
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Exemple sur la scène · Réinitialiser le score et les vies"
+          ],
+          "paragraphs": [
+            "Remplace le bloc du drapeau vert par quand je reçois Nouvelle partie dans les piles de déplacement, de patrouille, de ramassage, de vies et de chronomètre. Avant les actions de jeu, remets chaque sprite à sa position de départ avec aller à x/y, puis rétablis sa direction et sa visibilité.",
+            "Réinitialise chaque variable une seule fois par partie. L’exemple regroupe score et vies sur la scène. Si tes piles les initialisent déjà, garde ces blocs au début de leurs piles adaptées.",
+            "Teste une défaite, puis clique sur Rejouer. Vérifie que l’écran et le bouton se cachent, que les compteurs se réinitialisent et que les sprites reprennent le jeu. Adapte le bouton, son emplacement et les valeurs de départ."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "arreter",
+          "title": "Conserver le déclenchement de fin",
+          "visualScript": {
+            "caption": "Conserver le déclenchement de fin",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "envoyer à tous ",
+                  {
+                    "choice": "Fin de partie"
+                  },
+                  " et attendre"
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "stop ",
+                  {
+                    "choice": "tout"
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Dans le script qui détecte la défaite · Garde cette pile"
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "score",
+          "title": "Réinitialiser le score",
+          "activityLink": {
+            "moduleId": "scratch-recette-score",
+            "label": "Voir la recette 04 · Ajouter un compteur de points"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "vies",
+          "title": "Réinitialiser les vies",
+          "activityLink": {
+            "moduleId": "scratch-recette-vies",
+            "label": "Voir la recette 07 · Perdre une vie en touchant un ennemi"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "temps",
+          "title": "Relancer le compte à rebours",
+          "activityLink": {
+            "moduleId": "scratch-recette-compte-a-rebours",
+            "label": "Voir la recette 10 · Créer un compte à rebours"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "game-over",
+          "title": "Afficher l’écran Game Over",
+          "activityLink": {
+            "moduleId": "scratch-recette-game-over",
+            "label": "Voir la recette 11 · Créer un écran Game Over"
+          },
+          "externalLink": {
+            "label": "Source · Scratch It Up, University of California MESA · Start Menu and Restart (nouvel onglet)",
+            "url": "https://mesa.ucop.edu/wp-content/uploads/2019/10/Scratch-It-Up.pdf#page=15"
+          }
+        }
+      ]
     }
   },
   "pathways": {
@@ -40594,7 +42596,18 @@ window.CODECRAFT_DATA = {
       "theme": "fondations",
       "objective": "Un carnet pour enrichir ton propre jeu. Choisis une recette, vérifie ses prérequis et adapte les blocs à tes sprites.",
       "moduleIds": [
-        "scratch-recette-marche"
+        "scratch-recette-marche",
+        "scratch-recette-saut",
+        "scratch-recette-ramassage",
+        "scratch-recette-score",
+        "scratch-recette-porte",
+        "scratch-recette-patrouille",
+        "scratch-recette-vies",
+        "scratch-recette-projectiles",
+        "scratch-recette-impact",
+        "scratch-recette-compte-a-rebours",
+        "scratch-recette-game-over",
+        "scratch-recette-rejouer"
       ]
     }
   },

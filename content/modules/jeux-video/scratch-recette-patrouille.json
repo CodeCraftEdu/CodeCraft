@@ -1,0 +1,90 @@
+{
+  "domainId": "jeux-video",
+  "title": "Faire patrouiller un ennemi",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "objective": "Fais patrouiller un ennemi de gauche à droite, avec un demi-tour à chaque bord de la scène.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.events", "scratch.loops", "scratch.coordinates"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "patrouille",
+      "title": "Patrouille de l’ennemi",
+      "visualScript": {
+        "caption": "Patrouille de l’ennemi",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "motion",
+            "label": "Mouvement",
+            "parts": [
+              "s’orienter à ",
+              {
+                "value": "90"
+              }
+            ]
+          },
+          {
+            "category": "motion",
+            "label": "Mouvement",
+            "parts": [
+              "fixer le sens de rotation ",
+              {
+                "choice": "gauche-droite"
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["répéter indéfiniment"],
+            "children": [
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "avancer de ",
+                  {
+                    "value": "3"
+                  },
+                  " pas"
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": ["rebondir si le bord est atteint"]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur le sprite de l’ennemi"],
+      "paragraphs": [
+        "Recette 06 · Ennemis et obstacles · Facile",
+        "Ajoute un sprite pour ton ennemi et place-le sur la scène, à distance des bords.",
+        "Clique sur le drapeau vert. L’ennemi part vers la droite et avance sans arrêt. À chaque bord, il fait demi-tour. Le sens de rotation gauche-droite le garde à l’endroit.",
+        "Change l’apparence du sprite ou les 3 pas pour régler sa vitesse. Choisis 90 pour partir vers la droite ou -90 pour partir vers la gauche.",
+        "La patrouille utilise les bords de la scène. Pour tenir compte des murs ou des plateformes, il faut tester leur contact.",
+        "Animation facultative. Si ton ennemi a des costumes de marche, ajoute costume suivant puis attendre 0,1 seconde à la fin de la boucle."
+      ],
+      "externalLink": {
+        "label": "Raspberry Pi Foundation · Getting started with Scratch · Bounce across the Stage (nouvel onglet)",
+        "url": "https://projects.raspberrypi.org/en/projects/getting-started-scratch"
+      }
+    }
+  ]
+}
