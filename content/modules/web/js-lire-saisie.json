@@ -1,0 +1,138 @@
+{
+  "domainId": "web",
+  "title": "Lire une réponse saisie",
+  "type": "lesson",
+  "objective": "Lis un nombre dans un formulaire et vérifie la réponse sans quitter la page.",
+  "skillIds": ["js.form-input"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.conditions",
+      "expectation": "Choisir entre deux actions avec `if` et `else`."
+    },
+    {
+      "skillId": "html.forms",
+      "expectation": "Associer un libellé à un champ et envoyer un formulaire."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "page",
+      "title": "Ajoute un champ au quiz",
+      "filename": "index.html",
+      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mini-quiz</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Mini-quiz</h1>\n    <form id=\"quiz\">\n      <label for=\"reponse\">Combien de côtés a un hexagone ?</label>\n      <input id=\"reponse\" type=\"number\" step=\"1\" required>\n      <button type=\"submit\">Vérifier</button>\n    </form>\n    <p id=\"resultat\" role=\"status\"></p>\n  </body>\n</html>",
+      "paragraphs": [
+        "Crée un dossier pour cette version et enregistre les deux exemples. Cette fois, la personne qui joue saisit sa réponse dans le champ.",
+        "Le navigateur demande une valeur avec `required`. Le champ attend un nombre entier avec `type=\"number\"` et `step=\"1\"`. Le paragraphe `role=\"status\"` permet aux lecteurs d’écran d’annoncer le résultat."
+      ],
+      "activityLink": {
+        "moduleId": "html-formulaires",
+        "blockId": "exemple",
+        "label": "Revoir les formulaires HTML"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Lis la réponse quand le formulaire est envoyé",
+      "filename": "script.js",
+      "code": "const quiz = document.querySelector('#quiz');\nconst champ = document.querySelector('#reponse');\nconst resultat = document.querySelector('#resultat');\n\nfunction verifier(event) {\n  event.preventDefault();\n  const reponse = Number(champ.value);\n  if (reponse === 6) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nquiz.addEventListener('submit', verifier);",
+      "paragraphs": [
+        "Le formulaire reçoit l’événement `submit` quand tu le valides avec une saisie acceptée. Le navigateur transmet cet événement à la fonction dans `event`. `event.preventDefault()` annule l’envoi pour afficher le résultat sur la même page.",
+        "`champ.value` donne le texte du champ au moment de la vérification. Même pour un champ numérique, une saisie de 6 donne d’abord le texte `'6'`. `Number(champ.value)` le convertit en nombre, que la condition peut comparer à `6`."
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Compare les retours du navigateur et du quiz",
+      "items": [
+        {
+          "id": "invalide",
+          "text": "Clique sur « Vérifier » avec le champ vide, puis avec une valeur décimale comme 5,5. Observe ce que le navigateur te demande de corriger."
+        },
+        {
+          "id": "reponse",
+          "text": "Saisis 5 et appuie sur Entrée depuis le champ. Lis le retour du quiz. Remplace 5 par 6 et appuie de nouveau sur Entrée."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Écris ton propre mini-quiz",
+      "items": [
+        {
+          "id": "adapter",
+          "text": "Choisis une question dont la réponse est un entier. Adapte le libellé, la valeur attendue et le message de réussite."
+        },
+        {
+          "id": "tester",
+          "text": "Vérifie au clavier trois cas : champ vide, réponse incorrecte, réponse correcte. Corrige une réponse et vérifie que le message se met à jour."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Lire et convertir la valeur du champ au moment de la soumission.",
+    "Expliquer la différence entre une saisie refusée par le navigateur et une réponse incorrecte.",
+    "Adapter le quiz et vérifier les deux réponses au clavier."
+  ],
+  "teacherGuide": {
+    "objective": "Lis un nombre dans un formulaire et vérifie la réponse sans quitter la page.",
+    "entryDiagnosis": ["Choisir entre deux actions avec `if` et `else`."],
+    "preparation": ["Préparer les deux fichiers dans un dossier local."],
+    "discoverySpeech": [
+      "Distinguer la validation du champ et la vérification de la réponse. Un champ vide est bloqué par required avant submit, alors que Number('') donnerait 0."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-lire-saisie",
+        "blockId": "exemple"
+      },
+      "comments": ["Faire prévoir le résultat puis comparer avec le navigateur."]
+    },
+    "questions": [
+      {
+        "question": "Pourquoi convertir `champ.value` avant la comparaison ?",
+        "answer": "La propriété fournit un texte. La comparaison stricte attend ici un nombre."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-lire-saisie",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-lire-saisie",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le formulaire recharge la page ou 6 reste incorrect.",
+        "helps": ["Vérifier `event.preventDefault()` et la conversion avec `Number()`."]
+      }
+    ],
+    "quickConductor": [
+      "Lire le code, prévoir un résultat, essayer plusieurs valeurs et adapter la question."
+    ],
+    "references": [
+      {
+        "title": "MDN · Un premier programme JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/A_first_splash"
+      },
+      {
+        "title": "MDN · Événement submit",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event"
+      },
+      {
+        "title": "MDN · Valeur du champ",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/value"
+      },
+      {
+        "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+        "url": "https://www.raspberrypi.org/teach/pedagogy"
+      }
+    ]
+  }
+}

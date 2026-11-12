@@ -4,6 +4,7 @@
   "type": "lesson",
   "theme": "fondations",
   "presentation": "recipe",
+  "recipeDifficulty": "Facile",
   "objective": "Fais patrouiller un ennemi de gauche à droite, avec un demi-tour à chaque bord de la scène.",
   "showTool": false,
   "prerequisitesInContent": true,

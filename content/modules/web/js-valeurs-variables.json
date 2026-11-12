@@ -1,0 +1,117 @@
+{
+  "domainId": "web",
+  "title": "Garder une valeur en mémoire",
+  "type": "lesson",
+  "objective": "Utilise des textes et des nombres, puis explique comment une variable prend une nouvelle valeur.",
+  "skillIds": ["js.variables"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.script",
+      "expectation": "Relier `script.js` à la page et retrouver un message dans la console."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Donne un nom à une valeur",
+      "paragraphs": [
+        "Reprends le dossier de la leçon précédente. Remplace le contenu de `script.js` par cet exemple. Prévois les trois valeurs affichées, puis enregistre et recharge la page.",
+        "`const` donne un nom à une valeur qu’on ne réaffecte pas. Ici, `message` désigne un texte. `let` permet de donner une nouvelle valeur à un même nom. Ici, `points` commence à 2.",
+        "Dans `points = points + 1`, JavaScript lit d’abord la valeur actuelle de `points` et lui ajoute 1. Le signe `=` affecte ensuite le résultat à `points`. Les deux appels à `console.log(points)` affichent les valeurs successives, 2 puis 3."
+      ],
+      "code": "const message = 'Bienvenue !';\nconsole.log(message);\n\nlet points = 2;\nconsole.log(points);\npoints = points + 1;\nconsole.log(points);",
+      "filename": "script.js"
+    },
+    {
+      "type": "lesson",
+      "id": "texte-nombre",
+      "title": "Compare un texte et un nombre",
+      "paragraphs": [
+        "Prévois le résultat de chaque ligne. Ajoute-les à la fin du script et recharge la page.",
+        "Avec deux nombres, `+` fait une addition. Avec deux textes, `+` les met bout à bout. Les guillemets font de `'2'` et `'3'` des textes."
+      ],
+      "code": "console.log(2 + 3);\nconsole.log('2' + '3');",
+      "filename": "script.js"
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Change les points de départ",
+      "items": [
+        {
+          "id": "modifier",
+          "text": "Fais démarrer `points` à 5 et ajoute 2 au lieu de 1. Vérifie que la console affiche 5 puis 7. Recharge à nouveau et retrouve les deux mêmes valeurs."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Affiche un total",
+      "items": [
+        {
+          "id": "total",
+          "text": "Dans `script.js`, crée une variable `total` qui commence à 4. Ajoute-lui 3, puis 2. Affiche sa valeur après chaque ajout et vérifie les résultats."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Distinguer l’addition de deux nombres et l’assemblage de deux textes.",
+    "Prévoir la valeur d’une variable après une ou plusieurs affectations."
+  ],
+  "teacherGuide": {
+    "objective": "Utilise des textes et des nombres, puis explique comment une variable prend une nouvelle valeur.",
+    "entryDiagnosis": ["Relier `script.js` à la page et retrouver un message dans la console."],
+    "preparation": ["Ouvrir les deux fichiers de la leçon précédente et le navigateur."],
+    "discoverySpeech": [
+      "JavaScript évalue la partie droite de l’affectation avant de ranger le résultat dans la variable."
+    ],
+    "quickConductor": [
+      "Faire prévoir les sorties, essayer les deux usages de +, puis modifier le total."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-valeurs-variables",
+        "blockId": "exemple"
+      },
+      "comments": ["Faire prévoir le résultat avant d’exécuter l’exemple."]
+    },
+    "questions": [
+      {
+        "question": "Que calcule JavaScript dans `points = points + 1` ?",
+        "answer": "Il lit la valeur actuelle, l’augmente de 1, puis affecte le résultat à `points`."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-valeurs-variables",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-valeurs-variables",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "La console affiche 23 à la place de 5.",
+        "helps": ["Chercher si les deux valeurs portent des guillemets."]
+      }
+    ],
+    "references": [
+      {
+        "title": "MDN · const",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const"
+      },
+      {
+        "title": "MDN · let",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+      },
+      {
+        "title": "MDN · Addition",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition"
+      }
+    ]
+  }
+}

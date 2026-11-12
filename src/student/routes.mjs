@@ -3,7 +3,10 @@ export function createRouteUrls(data) {
     '#module/' +
     encodeURIComponent(id) +
     (pathwayId ? '?parcours=' + encodeURIComponent(pathwayId) : '');
-  const pathwayStartUrl = (id) => moduleUrl(data.pathways[id].moduleIds[0], id);
+  const pathwayStartUrl = (id) =>
+    data.pathways[id].books
+      ? '#parcours/' + encodeURIComponent(id)
+      : moduleUrl(data.pathways[id].moduleIds[0], id);
   const singlePathway = (domain) =>
     domain.pathwayIds.length === 1 && !(domain.diagnosticModuleIds || []).length;
   const domainEntryUrl = (id) =>

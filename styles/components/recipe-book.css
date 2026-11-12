@@ -1,11 +1,124 @@
 /* StPageFlip owns all folding, clipping and moving shadows. */
-body.student-lowpoly .site-shell--book {
-  width: min(1440px, calc(100% - 32px));
-  max-width: none;
+[data-book] {
+  --book-cover: #8d4c27;
+  --book-spine: #59311d;
 }
-body.student-lowpoly[data-lesson-layout='standard'] .site-shell--book .page-header--compact {
+[data-book='plateforme'] {
+  --book-cover: #3d6154;
+  --book-spine: #233b34;
+}
+[data-book='combat'] {
+  --book-cover: #864647;
+  --book-spine: #572e36;
+}
+[data-book='aventure'] {
+  --book-cover: #635073;
+  --book-spine: #41334d;
+}
+[data-book='arcade'] {
+  --book-cover: #a3582f;
+  --book-spine: #6c371f;
+}
+[data-book='interface'] {
+  --book-cover: #62544b;
+  --book-spine: #433831;
+}
+[data-book='bases'] {
+  --book-cover: #626744;
+  --book-spine: #414632;
+}
+.recipe-library {
+  margin: 0 auto;
+  padding: 0 clamp(4px, 2vw, 24px) 2.5rem;
+  color: #4e3427;
+}
+.recipe-library__intro {
+  margin-bottom: 2rem;
+}
+.recipe-library__intro h1 {
+  margin: 0.3rem 0 0.45rem;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 4.5vw, 3.35rem);
+}
+.recipe-library__intro p {
+  margin: 0;
+}
+.recipe-library__label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.recipe-library__shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem clamp(1rem, 3vw, 2.4rem);
+}
+.recipe-library__volume {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  row-gap: 0.7rem;
+  color: inherit;
+  text-decoration: none;
+}
+.recipe-library__cover {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.9rem 0.85rem 1rem 1.3rem;
+  border: 1px solid var(--book-spine);
+  border-radius: 3px 9px 6px 3px;
+  background: linear-gradient(90deg, var(--book-spine) 0.75rem, var(--book-cover) 0.9rem);
+  box-shadow:
+    2px 4px 0 #e4cfaf,
+    3px 5px 0 #9d7658,
+    4px 9px 16px #4e342729;
+  color: #fff3d9;
+}
+.recipe-library__volume:hover .recipe-library__cover {
+  box-shadow:
+    2px 4px 0 #e4cfaf,
+    3px 5px 0 #9d7658,
+    4px 11px 18px #4e34274d;
+}
+.recipe-library__volume:focus-visible {
+  outline: 3px solid #934913;
+  outline-offset: 5px;
+}
+.recipe-cover-art {
+  display: block;
   width: 100%;
-  margin-bottom: 20px;
+  height: auto;
+  aspect-ratio: 32 / 17;
+  object-fit: contain;
+  pointer-events: none;
+}
+.recipe-library__title {
+  font:
+    700 clamp(1.25rem, 2.4vw, 1.8rem) / 1.12 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+.recipe-library__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+}
+.recipe-library__count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #795238;
+}
+.recipe-book__toolbar a {
+  text-decoration: none;
+}
+.recipe-book__difficulty {
+  margin: 0.85rem 0 0;
+  font-size: 0.95rem;
+  color: #65452e;
 }
 .recipe-book {
   --paper: #fff7e8;
@@ -118,13 +231,19 @@ body.student-lowpoly[data-lesson-layout='standard'] .site-shell--book .page-head
   color: #84684d;
 }
 .recipe-book__cover {
-  background: #734021;
+  background: var(--book-cover);
   color: #ffedcf;
-  border: 2px solid #4e2a18;
+  border: 2px solid var(--book-spine);
 }
 .recipe-book__cover .recipe-book__paper {
   padding: 10%;
-  background: linear-gradient(100deg, #59311d, #8d4c27 7%, #8d4c27 91%, #6e391f);
+  background: linear-gradient(
+    100deg,
+    var(--book-spine),
+    var(--book-cover) 7%,
+    var(--book-cover) 91%,
+    var(--book-spine)
+  );
   box-shadow:
     inset 10px 0 14px #301d154d,
     inset -3px 0 5px #3f230e;
@@ -140,6 +259,12 @@ body.student-lowpoly[data-lesson-layout='standard'] .site-shell--book .page-head
 .recipe-book__cover .recipe-book__body h2 {
   color: #ffe9bc;
   font-size: clamp(1.8rem, 4vw, 3rem);
+}
+.recipe-book__cover .recipe-cover-art {
+  align-self: center;
+  max-width: 320px;
+  max-height: 35%;
+  flex-shrink: 0;
 }
 .recipe-book__cover .recipe-book__eyebrow {
   color: #f1c794;
@@ -216,9 +341,21 @@ body.student-lowpoly[data-lesson-layout='standard'] .recipe-book .scratch-script
 .recipe-book__flat .recipe-book__contents {
   max-width: 800px;
 }
+@media (max-width: 850px) {
+  .recipe-library__shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .recipe-library__shelf {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
 @media (max-width: 600px) {
-  body.student-lowpoly .site-shell--book {
-    width: calc(100% - 24px);
+  .recipe-library__cover {
+    padding: 0.7rem 0.55rem 0.75rem 0.8rem;
+    background: linear-gradient(90deg, var(--book-spine) 0.4rem, var(--book-cover) 0.55rem);
   }
   .recipe-book__paper {
     padding: 18px 14px 28px;

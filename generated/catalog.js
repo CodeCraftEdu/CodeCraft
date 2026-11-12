@@ -84,12 +84,14 @@ window.CODECRAFT_DATA = {
     },
     "web": {
       "title": "Web",
-      "homeDescription": "Construis tes premières pages et apprends à les mettre en forme avec HTML et CSS.",
-      "homeTag": "HTML · CSS",
+      "homeDescription": "Construis tes premières pages avec HTML et CSS, puis rends-les interactives avec JavaScript.",
+      "homeTag": "HTML · CSS · JAVASCRIPT",
       "pathwayIds": [
-        "web-fondations",
-        "web-debutants",
-        "web-avances"
+        "web-html",
+        "web-css",
+        "web-mise-en-page",
+        "web-mini-site",
+        "web-javascript"
       ],
       "diagnosticModuleIds": []
     },
@@ -295,6 +297,48 @@ window.CODECRAFT_DATA = {
     },
     "css.flexbox": {
       "title": "Organiser des éléments avec Flexbox"
+    },
+    "css.responsive": {
+      "title": "Adapter une mise en page à la largeur d’affichage"
+    },
+    "html.forms": {
+      "title": "Créer un formulaire HTML et associer ses libellés"
+    },
+    "js.script": {
+      "title": "Relier un script JavaScript et vérifier son exécution"
+    },
+    "js.variables": {
+      "title": "Nommer et modifier une valeur en JavaScript"
+    },
+    "js.dom-text": {
+      "title": "Sélectionner un élément et modifier son texte"
+    },
+    "js.click": {
+      "title": "Déclencher une modification de la page avec un bouton"
+    },
+    "js.classes": {
+      "title": "Ajouter et retirer une classe CSS avec JavaScript"
+    },
+    "js.counter": {
+      "title": "Mettre à jour un compteur et le remettre à zéro"
+    },
+    "js.conditions": {
+      "title": "Choisir une action selon une condition JavaScript"
+    },
+    "js.form-input": {
+      "title": "Lire et vérifier une réponse dans un formulaire"
+    },
+    "js.functions": {
+      "title": "Passer des arguments à une fonction et utiliser sa valeur de retour"
+    },
+    "js.arrays": {
+      "title": "Créer un tableau, lire ses éléments et connaître sa longueur"
+    },
+    "js.loops": {
+      "title": "Parcourir un tableau avec une boucle JavaScript"
+    },
+    "js.create-elements": {
+      "title": "Créer et insérer des éléments HTML à partir des données d’un tableau"
     },
     "html.document": {
       "title": "Créer la structure complète d’un document HTML"
@@ -18156,7 +18200,7 @@ window.CODECRAFT_DATA = {
             },
             {
               "id": "largeur",
-              "text": "Compare chaque page dans une fenêtre large puis plus étroite. Les textes et images doivent rester accessibles ; ne diminue pas tout le texte pour cacher un dépassement."
+              "text": "Compare les deux pages à environ 760 pixels, puis à 390 pixels avec la fenêtre ou le mode responsive de l’inspecteur. À 390 pixels, lis les textes et suis le menu jusqu’à l’autre page. Vérifie que rien ne dépasse sur les côtés. Si une image dépasse, commence par vérifier sa largeur dans la feuille CSS commune, puis refais le test sur les deux pages."
             },
             {
               "id": "transfert",
@@ -18241,7 +18285,7 @@ window.CODECRAFT_DATA = {
           "type": "callout",
           "id": "suite",
           "title": "Après ce jalon",
-          "text": "Conserve ton dossier complet : HTML, CSS et images vont ensemble. Ce projet reste local ; aucune publication n’est demandée. Une suite ou une consolidation se choisit selon les acquis, pas parce que toutes les cases sont cochées. Le multipage n’est pas un passage obligé avant Flexbox ou JavaScript ; aucun module JavaScript n’est encore proposé ici."
+          "text": "Conserve ton dossier avec les fichiers HTML, CSS et les images. Tu pourras reprendre ce mini-site pour ajouter des interactions."
         }
       ],
       "masteryCriteria": [
@@ -18416,7 +18460,7 @@ window.CODECRAFT_DATA = {
       "nextSteps": [
         {
           "moduleId": "css-flexbox",
-          "label": "Explorer Flexbox si les bases de mise en page sont comprises",
+          "label": "Reprendre Flexbox pour organiser les éléments d’une page",
           "prerequisiteSkills": [
             {
               "skillId": "html.structure",
@@ -20502,6 +20546,1964 @@ window.CODECRAFT_DATA = {
         ]
       }
     },
+    "html-formulaires": {
+      "domainId": "web",
+      "title": "Créer un formulaire HTML",
+      "type": "lesson",
+      "objective": "Associer un libellé à un champ, puis essayer le bouton d’envoi au clavier.",
+      "skillIds": [
+        "html.forms"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "html.document",
+          "expectation": "Repérer le `\u003cbody>` dans un document HTML."
+        }
+      ],
+      "prerequisitesInContent": true,
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Choisis un nom fictif",
+          "paragraphs": [
+            "Dans une copie de ta page HTML, ajoute ce formulaire dans le `\u003cbody>`. Enregistre le fichier et ouvre-le dans ton navigateur.",
+            "Le `for` du libellé reprend exactement l’`id` du champ. Clique sur « Nom du robot » pour placer le curseur dans le champ.",
+            "Le `name` donne un nom à la valeur envoyée. Ici, le formulaire rouvre la même page. Après l’envoi, regarde l’adresse du navigateur. Elle contient la valeur saisie, alors utilise un nom fictif."
+          ],
+          "code": "\u003cform method=\"get\">\n  \u003clabel for=\"nom-robot\">Nom du robot\u003c/label>\n  \u003cinput id=\"nom-robot\" name=\"robot\" type=\"text\" required>\n  \u003cbutton type=\"submit\">Envoyer\u003c/button>\n\u003c/form>"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Essaie au clavier",
+          "items": [
+            {
+              "id": "verifier-vide",
+              "text": "Place le curseur dans le champ, puis appuie sur Tab pour atteindre le bouton et sur Entrée pour l’activer. Observe ce que le navigateur indique si le champ est vide. C’est l’effet de `required`."
+            },
+            {
+              "id": "verifier-envoi",
+              "text": "Saisis « Bip », puis envoie le formulaire. Repère `robot=Bip` dans l’adresse."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Ajoute un champ",
+          "items": [
+            {
+              "id": "ajouter-couleur",
+              "text": "Ajoute un champ « Couleur du robot » avant le bouton. Choisis un nouvel `id` et un nouveau `name`. Clique sur son libellé, puis envoie deux valeurs fictives et retrouve-les dans l’adresse."
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Associer un libellé et un champ en reliant `for` et `id`.",
+        "Expliquer le rôle de `name`, de `required` et du bouton d’envoi.",
+        "Ajouter un champ et vérifier le formulaire au clavier."
+      ],
+      "teacherGuide": {
+        "objective": "Distinguer la relation libellé-champ du nom sous lequel la valeur est envoyée.",
+        "entryDiagnosis": [
+          "Faire situer le formulaire dans le corps du document."
+        ],
+        "preparation": [
+          "Ouvrir une copie locale de la page et utiliser des valeurs fictives."
+        ],
+        "discoverySpeech": [
+          "Le libellé donne son nom au champ dans la page. L’attribut name nomme la valeur lors de l’envoi."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "html-formulaires",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Montrer le lien entre for et id, puis observer la valeur dans l’adresse."
+          ]
+        },
+        "questions": [
+          {
+            "question": "À quoi doit correspondre for ?",
+            "answer": "À l’id du champ associé."
+          },
+          {
+            "question": "Où retrouve-t-on name ?",
+            "answer": "Dans l’adresse après l’envoi de ce formulaire GET."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "html-formulaires",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "html-formulaires",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "Cliquer sur le libellé ne place pas le curseur dans le champ.",
+            "helps": [
+              "Repérer for.",
+              "Repérer id.",
+              "Comparer les valeurs.",
+              "Vérifier que chaque id est unique."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Cliquer sur le libellé, essayer l’envoi à vide, envoyer une valeur fictive, puis ajouter un champ."
+        ],
+        "references": [
+          {
+            "title": "MDN · Formulaires et boutons HTML",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms"
+          }
+        ]
+      }
+    },
+    "js-premier-script": {
+      "domainId": "web",
+      "title": "Relier mon premier script",
+      "type": "lesson",
+      "objective": "Relie un fichier JavaScript à une page HTML et vérifie qu’il s’exécute dans le navigateur.",
+      "skillIds": [
+        "js.script"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "html.document",
+          "expectation": "Repérer le `\u003chead>` et le `\u003cbody>` d’un document HTML."
+        },
+        {
+          "skillId": "html.paths",
+          "expectation": "Enregistrer deux fichiers dans le même dossier et lire un chemin relatif."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "page",
+          "title": "Prépare les deux fichiers",
+          "paragraphs": [
+            "Crée un dossier pour cette activité. Dans ton éditeur, enregistre le code ci-dessous dans `index.html`. Crée un fichier `script.js` dans le même dossier. Tu reprendras ces deux fichiers dans les quatre leçons.",
+            "HTML organise la page, CSS règle son apparence et JavaScript peut lui donner un comportement. La balise `\u003cscript>` relie le fichier indiqué par `src`. Avec `defer`, le navigateur exécute ce script après avoir lu la structure HTML."
+          ],
+          "code": "\u003c!doctype html>\n\u003chtml lang=\"fr\">\n  \u003chead>\n    \u003cmeta charset=\"utf-8\">\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    \u003ctitle>Ma page interactive\u003c/title>\n    \u003cscript src=\"script.js\" defer>\u003c/script>\n  \u003c/head>\n  \u003cbody>\n    \u003ch1>Ma page interactive\u003c/h1>\n    \u003cp id=\"message\">Prêt à commencer ?\u003c/p>\n  \u003c/body>\n\u003c/html>",
+          "filename": "index.html"
+        },
+        {
+          "type": "lesson",
+          "id": "fichiers",
+          "title": "Retrouve les fichiers dans ton dossier",
+          "paragraphs": [],
+          "code": "page-interactive/\n├── index.html\n└── script.js",
+          "filename": "Arborescence"
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Fais parler la console",
+          "paragraphs": [
+            "Enregistre cette instruction dans `script.js`. Ouvre `index.html` dans ton navigateur.",
+            "Ouvre le menu du navigateur, puis les outils de développement et l’onglet Console. Tu peux aussi ouvrir les outils avec F12 sur la plupart des navigateurs Windows. Recharge la page et repère « Le script fonctionne. ».",
+            "`console.log()` affiche un message dans la console des outils de développement. Le texte entre les guillemets est le message à afficher."
+          ],
+          "code": "console.log('Le script fonctionne.');",
+          "filename": "script.js"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Vérifie ton script",
+          "items": [
+            {
+              "id": "personnaliser",
+              "text": "Remplace le texte entre les guillemets, enregistre `script.js`, puis recharge la page. Compare le message de la console et le texte du paragraphe."
+            },
+            {
+              "id": "reparer",
+              "text": "Remplace temporairement `console.log` par `console.lgo`. Enregistre et recharge. Repère la ligne signalée dans `script.js`, corrige la faute puis vérifie que ton message revient."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Ajoute un second message",
+          "items": [
+            {
+              "id": "deux-messages",
+              "text": "Ajoute une instruction qui affiche un deuxième message dans la console. Avant de recharger, prévois leur ordre d’apparition."
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "reprise-document",
+          "title": "Revoir le document HTML",
+          "paragraphs": [],
+          "activityLink": {
+            "moduleId": "html-document",
+            "blockId": "exemple",
+            "label": "Revoir la structure du document"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "reprise-chemins",
+          "title": "Revoir les chemins relatifs",
+          "paragraphs": [],
+          "activityLink": {
+            "moduleId": "html-fichiers-chemins",
+            "blockId": "exemple",
+            "label": "Revoir les fichiers et chemins"
+          }
+        }
+      ],
+      "masteryCriteria": [
+        "Relier `script.js` depuis `index.html` avec un chemin relatif.",
+        "Afficher deux messages dans l’ordre prévu et repérer la ligne d’une erreur simple dans la console."
+      ],
+      "teacherGuide": {
+        "objective": "Relie un fichier JavaScript à une page HTML et vérifie qu’il s’exécute dans le navigateur.",
+        "entryDiagnosis": [
+          "Repérer le `\u003chead>` et le `\u003cbody>` d’un document HTML."
+        ],
+        "preparation": [
+          "Prévoir un éditeur de texte et un navigateur avec sa console accessible."
+        ],
+        "discoverySpeech": [
+          "Le navigateur ouvre le fichier HTML, puis exécute le fichier désigné par src."
+        ],
+        "quickConductor": [
+          "Relier les fichiers, lire la console, corriger la faute, puis afficher deux messages."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-premier-script",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Faire prévoir le résultat avant d’exécuter l’exemple."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Où vois-tu le texte de `console.log()` ?",
+            "answer": "Dans la console du navigateur. Le paragraphe garde son texte HTML."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-premier-script",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-premier-script",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le message n’apparaît pas.",
+            "helps": [
+              "Vérifier le nom et l’extension de `script.js`, la valeur de `src`, puis la console après rechargement."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "MDN · L’élément script",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script"
+          },
+          {
+            "title": "MDN · console.log()",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/log_static"
+          }
+        ]
+      }
+    },
+    "js-valeurs-variables": {
+      "domainId": "web",
+      "title": "Garder une valeur en mémoire",
+      "type": "lesson",
+      "objective": "Utilise des textes et des nombres, puis explique comment une variable prend une nouvelle valeur.",
+      "skillIds": [
+        "js.variables"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.script",
+          "expectation": "Relier `script.js` à la page et retrouver un message dans la console."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Donne un nom à une valeur",
+          "paragraphs": [
+            "Reprends le dossier de la leçon précédente. Remplace le contenu de `script.js` par cet exemple. Prévois les trois valeurs affichées, puis enregistre et recharge la page.",
+            "`const` donne un nom à une valeur qu’on ne réaffecte pas. Ici, `message` désigne un texte. `let` permet de donner une nouvelle valeur à un même nom. Ici, `points` commence à 2.",
+            "Dans `points = points + 1`, JavaScript lit d’abord la valeur actuelle de `points` et lui ajoute 1. Le signe `=` affecte ensuite le résultat à `points`. Les deux appels à `console.log(points)` affichent les valeurs successives, 2 puis 3."
+          ],
+          "code": "const message = 'Bienvenue !';\nconsole.log(message);\n\nlet points = 2;\nconsole.log(points);\npoints = points + 1;\nconsole.log(points);",
+          "filename": "script.js"
+        },
+        {
+          "type": "lesson",
+          "id": "texte-nombre",
+          "title": "Compare un texte et un nombre",
+          "paragraphs": [
+            "Prévois le résultat de chaque ligne. Ajoute-les à la fin du script et recharge la page.",
+            "Avec deux nombres, `+` fait une addition. Avec deux textes, `+` les met bout à bout. Les guillemets font de `'2'` et `'3'` des textes."
+          ],
+          "code": "console.log(2 + 3);\nconsole.log('2' + '3');",
+          "filename": "script.js"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Change les points de départ",
+          "items": [
+            {
+              "id": "modifier",
+              "text": "Fais démarrer `points` à 5 et ajoute 2 au lieu de 1. Vérifie que la console affiche 5 puis 7. Recharge à nouveau et retrouve les deux mêmes valeurs."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Affiche un total",
+          "items": [
+            {
+              "id": "total",
+              "text": "Dans `script.js`, crée une variable `total` qui commence à 4. Ajoute-lui 3, puis 2. Affiche sa valeur après chaque ajout et vérifie les résultats."
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Distinguer l’addition de deux nombres et l’assemblage de deux textes.",
+        "Prévoir la valeur d’une variable après une ou plusieurs affectations."
+      ],
+      "teacherGuide": {
+        "objective": "Utilise des textes et des nombres, puis explique comment une variable prend une nouvelle valeur.",
+        "entryDiagnosis": [
+          "Relier `script.js` à la page et retrouver un message dans la console."
+        ],
+        "preparation": [
+          "Ouvrir les deux fichiers de la leçon précédente et le navigateur."
+        ],
+        "discoverySpeech": [
+          "JavaScript évalue la partie droite de l’affectation avant de ranger le résultat dans la variable."
+        ],
+        "quickConductor": [
+          "Faire prévoir les sorties, essayer les deux usages de +, puis modifier le total."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-valeurs-variables",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Faire prévoir le résultat avant d’exécuter l’exemple."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Que calcule JavaScript dans `points = points + 1` ?",
+            "answer": "Il lit la valeur actuelle, l’augmente de 1, puis affecte le résultat à `points`."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-valeurs-variables",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-valeurs-variables",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "La console affiche 23 à la place de 5.",
+            "helps": [
+              "Chercher si les deux valeurs portent des guillemets."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "MDN · const",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const"
+          },
+          {
+            "title": "MDN · let",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+          },
+          {
+            "title": "MDN · Addition",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition"
+          }
+        ]
+      }
+    },
+    "js-modifier-texte": {
+      "domainId": "web",
+      "title": "Modifier un texte dans la page",
+      "type": "lesson",
+      "objective": "Retrouve un paragraphe grâce à son identifiant et change le texte affiché par le navigateur.",
+      "skillIds": [
+        "js.dom-text"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.variables",
+          "expectation": "Savoir donner un nom à une valeur avec `const`."
+        },
+        {
+          "skillId": "html.document",
+          "expectation": "Repérer un paragraphe dans le `\u003cbody>`."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "page",
+          "title": "Repère le paragraphe",
+          "paragraphs": [
+            "Dans ton fichier `index.html`, retrouve ce paragraphe. L’attribut `id` donne à l’élément un identifiant unique dans la page.",
+            "Le navigateur représente les éléments de la page sous forme d’arbre, appelé DOM. JavaScript peut retrouver un élément dans cet arbre puis le modifier."
+          ],
+          "code": "\u003cp id=\"message\">Prêt à commencer ?\u003c/p>",
+          "filename": "index.html",
+          "activityLink": {
+            "moduleId": "html-parent-enfants",
+            "blockId": "exemple",
+            "label": "Revoir les éléments parents et enfants"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Sélectionne puis remplace le texte",
+          "paragraphs": [
+            "Remplace le contenu de `script.js` par ces deux lignes. Prévois le texte du paragraphe après le chargement, puis enregistre et recharge.",
+            "`document.querySelector('#message')` cherche le premier élément correspondant au sélecteur. Comme en CSS, `#message` cible l’identifiant `message`. `const message` garde une référence au paragraphe trouvé.",
+            "Le point donne accès à une propriété ou à une méthode. `message.textContent` est une propriété qui contient le texte du paragraphe. `document.querySelector()` est une méthode, une fonction qu’on appelle avec des parenthèses.",
+            "En affectant un nouveau texte à `message.textContent`, tu modifies le paragraphe affiché. Le nom `message` désigne toujours le même paragraphe. Rouvre `index.html` dans ton éditeur et retrouve le texte de départ."
+          ],
+          "code": "const message = document.querySelector('#message');\nmessage.textContent = 'Bienvenue dans mon site !';",
+          "filename": "script.js"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Vérifie le sélecteur",
+          "items": [
+            {
+              "id": "corriger",
+              "text": "Essaie `'#messages'` dans `querySelector`. Recharge et repère l’erreur dans la console. Ici, `querySelector` renvoie `null` parce qu’il ne trouve aucun élément. Rétablis le bon identifiant dans le sélecteur et vérifie que le texte change à nouveau."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Change la cible",
+          "items": [
+            {
+              "id": "autre-paragraphe",
+              "text": "Ajoute un second paragraphe avec un autre `id`. Adapte le sélecteur et le nouveau texte dans `script.js`. Recharge et vérifie que seul le deuxième paragraphe change."
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "reprise-elements",
+          "title": "Revoir les éléments et les sélecteurs",
+          "paragraphs": [],
+          "activityLink": {
+            "moduleId": "css-classes-couleurs",
+            "blockId": "selecteur-css",
+            "label": "Revoir les classes CSS"
+          }
+        }
+      ],
+      "masteryCriteria": [
+        "Faire correspondre un sélecteur `#...` et l’`id` d’un élément.",
+        "Changer le texte d’un paragraphe avec `textContent` et expliquer ce qui change dans la page affichée."
+      ],
+      "teacherGuide": {
+        "objective": "Retrouve un paragraphe grâce à son identifiant et change le texte affiché par le navigateur.",
+        "entryDiagnosis": [
+          "Savoir donner un nom à une valeur avec `const`."
+        ],
+        "preparation": [
+          "Ouvrir les deux fichiers de la leçon précédente et le navigateur."
+        ],
+        "discoverySpeech": [
+          "Le sélecteur désigne le paragraphe. L’affectation à textContent change le texte visible dans le navigateur."
+        ],
+        "quickConductor": [
+          "Comparer le fichier HTML et la page affichée, réparer le sélecteur, puis changer de cible."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-modifier-texte",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Faire prévoir le résultat avant d’exécuter l’exemple."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Quel texte le fichier HTML contient-il après l’exécution ?",
+            "answer": "Le texte initial. Le navigateur a modifié l’élément dans le DOM."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-modifier-texte",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-modifier-texte",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le paragraphe garde le texte de départ.",
+            "helps": [
+              "Comparer la valeur de `id` et le sélecteur, vérifier le `#`, puis lire la console."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "MDN · Introduction au DOM",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+          },
+          {
+            "title": "MDN · querySelector()",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector"
+          },
+          {
+            "title": "MDN · textContent",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent"
+          }
+        ]
+      }
+    },
+    "js-reagir-clic": {
+      "domainId": "web",
+      "title": "Faire réagir un bouton",
+      "type": "lesson",
+      "objective": "Relie un bouton à une fonction et réutilise la même technique pour rétablir un texte.",
+      "skillIds": [
+        "js.click"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.dom-text",
+          "expectation": "Cibler un élément avec `querySelector()` et modifier son `textContent`."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "page",
+          "title": "Place le bouton sous le message",
+          "paragraphs": [
+            "Dans le `\u003cbody>` de ton fichier `index.html`, remplace le paragraphe qui porte l’identifiant `message` par les deux lignes ci-dessous.",
+            "`type=\"button\"` indique un bouton d’action qui ne soumet pas de formulaire. `role=\"status\"` permet à un lecteur d’écran d’annoncer le changement du message."
+          ],
+          "code": "\u003cp id=\"message\" role=\"status\">Prêt à commencer ?\u003c/p>\n\u003cbutton id=\"demarrer\" type=\"button\">Commencer\u003c/button>",
+          "filename": "index.html"
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Associe le bouton à une action",
+          "paragraphs": [
+            "Remplace le contenu de `script.js`. Repère les deux éléments sélectionnés et la ligne qui change le texte. Prévois à quel moment cette ligne s’exécute.",
+            "`function afficherBienvenue()` déclare la fonction. Son action est écrite entre les accolades. Un appel `afficherBienvenue()` exécuterait cette action tout de suite.",
+            "Dans `addEventListener('click', afficherBienvenue)`, on donne la fonction au navigateur sans l’appeler. Il l’exécute lorsque le bouton reçoit l’événement `click`."
+          ],
+          "code": "const message = document.querySelector('#message');\nconst bouton = document.querySelector('#demarrer');\n\nfunction afficherBienvenue() {\n  message.textContent = 'Bienvenue dans mon site !';\n}\n\nbouton.addEventListener('click', afficherBienvenue);",
+          "filename": "script.js"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Essaie la souris et le clavier",
+          "items": [
+            {
+              "id": "clic",
+              "text": "Enregistre les deux fichiers et recharge la page. Vérifie que le texte de départ s’affiche, puis clique sur « Commencer » et observe le nouveau texte."
+            },
+            {
+              "id": "clavier",
+              "text": "Recharge la page. Atteins le bouton avec Tab. Repère le focus visible, puis active le bouton avec Entrée ou Espace et observe le même changement."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Ajoute un bouton Recommencer",
+          "items": [
+            {
+              "id": "retablir",
+              "text": "Ajoute un bouton « Recommencer » avec son propre `id`. Sélectionne-le dans `script.js`. Crée une fonction qui remet le texte initial et associe-la au clic du nouveau bouton."
+            },
+            {
+              "id": "transferer",
+              "text": "Vérifie que les deux boutons permettent d’aller et venir entre les deux textes. Reproduis ensuite une interaction de ce type dans une autre page en changeant l’identifiant ciblé et le message."
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Identifier le bouton, l’événement et la fonction appelée.",
+        "Créer un second bouton qui restaure le texte initial, à la souris et au clavier.",
+        "Reproduire l’interaction sur un autre paragraphe ou une autre page."
+      ],
+      "teacherGuide": {
+        "objective": "Relie un bouton à une fonction et réutilise la même technique pour rétablir un texte.",
+        "entryDiagnosis": [
+          "Cibler un élément avec `querySelector()` et modifier son `textContent`."
+        ],
+        "preparation": [
+          "Ouvrir les deux fichiers de la leçon précédente et le navigateur."
+        ],
+        "discoverySpeech": [
+          "Repérer dans le script la cible, l’événement et l’action. La fonction sera appelée à l’activation du bouton."
+        ],
+        "quickConductor": [
+          "Faire prévoir le moment du changement, essayer les deux modes d’activation, puis ajouter Recommencer."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-reagir-clic",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Faire prévoir le résultat avant d’exécuter l’exemple."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Pourquoi la dernière ligne utilise-t-elle `afficherBienvenue` sans parenthèses ?",
+            "answer": "Elle fournit la fonction à appeler lors du clic. Des parenthèses appelleraient la fonction pendant le chargement."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-reagir-clic",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-reagir-clic",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le message change dès le chargement.",
+            "helps": [
+              "Vérifier que la modification est dans la fonction et que son nom est passé sans parenthèses à `addEventListener()`."
+            ]
+          }
+        ],
+        "references": [
+          {
+            "title": "MDN · Introduction aux événements",
+            "url": "https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Scripting/Events"
+          },
+          {
+            "title": "MDN · L’élément button",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button"
+          },
+          {
+            "title": "MDN · Rôle status",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role"
+          }
+        ]
+      }
+    },
+    "js-changer-classe": {
+      "domainId": "web",
+      "title": "Changer l’apparence d’une carte",
+      "type": "lesson",
+      "objective": "Fais ressortir une carte en ajoutant une classe CSS au clic, puis retrouve son style de départ.",
+      "skillIds": [
+        "js.classes"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.click",
+          "expectation": "Associer une fonction au clic d’un bouton."
+        },
+        {
+          "skillId": "css.stylesheets",
+          "expectation": "Relier une feuille CSS à une page HTML."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "page",
+          "title": "Prépare la carte",
+          "paragraphs": [
+            "Crée un dossier avec `index.html`, `style.css` et `script.js`. Enregistre chaque exemple dans le fichier indiqué. Puis ouvre `index.html` dans ton navigateur.",
+            "La carte porte déjà la classe `carte`. Son identifiant `carte` permet au script de la retrouver."
+          ],
+          "filename": "index.html",
+          "code": "\u003c!doctype html>\n\u003chtml lang=\"fr\">\n  \u003chead>\n    \u003cmeta charset=\"utf-8\">\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    \u003ctitle>Carte interactive\u003c/title>\n    \u003clink rel=\"stylesheet\" href=\"style.css\">\n    \u003cscript src=\"script.js\" defer>\u003c/script>\n  \u003c/head>\n  \u003cbody>\n    \u003carticle id=\"carte\" class=\"carte\">\n      \u003ch1>Le phare\u003c/h1>\n      \u003cp>Un repère pour les bateaux.\u003c/p>\n    \u003c/article>\n    \u003cbutton id=\"activer\" type=\"button\">Mettre en avant\u003c/button>\n  \u003c/body>\n\u003c/html>"
+        },
+        {
+          "type": "lesson",
+          "id": "style",
+          "title": "Prépare les deux styles",
+          "paragraphs": [
+            "La règle `.carte` s’applique dès l’ouverture. La règle `.mise-en-avant` s’appliquera quand la carte aura cette deuxième classe. Le contour ne change pas la place occupée par la carte."
+          ],
+          "filename": "style.css",
+          "code": ".carte {\n  max-width: 22rem;\n  margin: 1rem 0;\n  padding: 1rem;\n  background-color: #f6efe3;\n}\n\n.mise-en-avant {\n  background-color: #f9dc91;\n  outline: 3px solid #80511b;\n}"
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Ajoute une classe au clic",
+          "paragraphs": [
+            "Avant de cliquer, lis la fonction et prévois ce qui changera. Enregistre, recharge la page et vérifie ta prévision.",
+            "`classList` représente les classes de l’élément. `add('mise-en-avant')` ajoute ce nom à la liste. Le point de `.mise-en-avant` fait partie du sélecteur CSS. Dans `add()`, écris seulement le nom de la classe."
+          ],
+          "filename": "script.js",
+          "code": "const carte = document.querySelector('#carte');\nconst activer = document.querySelector('#activer');\n\nfunction mettreEnAvant() {\n  carte.classList.add('mise-en-avant');\n}\n\nactiver.addEventListener('click', mettreEnAvant);"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Observe la carte dans l’inspecteur",
+          "items": [
+            {
+              "id": "inspecter",
+              "text": "Recharge la page. Fais un clic droit sur le titre de la carte et choisis « Inspecter ». Repère la balise `\u003carticle>` et lis son attribut `class` avant et après le clic sur « Mettre en avant »."
+            },
+            {
+              "id": "personnaliser",
+              "text": "Change la couleur du fond dans `.mise-en-avant`. Recharge puis clique de nouveau. Vérifie que la même fonction applique ton nouveau style."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Rétablis le style de départ",
+          "items": [
+            {
+              "id": "retirer",
+              "text": "Ajoute un bouton « Retirer la mise en avant » avec son propre `id`. Associe-le à une fonction qui retire la classe avec `carte.classList.remove('mise-en-avant')`."
+            },
+            {
+              "id": "verifier",
+              "text": "Alterne entre les deux boutons, puis essaie avec Tab et Entrée. Vérifie dans l’inspecteur que la classe `carte` reste présente."
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Ajouter et retirer une classe avec `classList`.",
+        "Vérifier le changement de classe dans l’inspecteur et modifier le style dans `style.css`."
+      ],
+      "teacherGuide": {
+        "objective": "Fais ressortir une carte en ajoutant une classe CSS au clic, puis retrouve son style de départ.",
+        "entryDiagnosis": [
+          "Associer une fonction au clic d’un bouton."
+        ],
+        "preparation": [
+          "Préparer les fichiers de l’exemple dans un même dossier."
+        ],
+        "discoverySpeech": [
+          "Faire lire le nom de classe dans le script et le sélecteur dans la feuille CSS."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-changer-classe",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Demander une prévision avant le premier clic."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Que contient l’attribut `class` après le premier clic ?",
+            "answer": "Il contient les classes `carte` et `mise-en-avant`."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-changer-classe",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-changer-classe",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "La carte garde la même apparence.",
+            "helps": [
+              "Vérifier dans l’inspecteur si la classe apparaît, puis comparer son nom au sélecteur dans `style.css`."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Prévoir le résultat, lancer l’exemple, expliquer le changement puis réaliser le défi."
+        ],
+        "references": [
+          {
+            "title": "MDN · classList",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/classList"
+          },
+          {
+            "title": "The Odin Project · Modifier les classes et gérer les événements",
+            "url": "https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events"
+          },
+          {
+            "title": "Raspberry Pi Foundation · Prévoir, essayer et modifier",
+            "url": "https://www.raspberrypi.org/blog/primm-talk-in-programming-lessons-research-seminar/"
+          }
+        ]
+      }
+    },
+    "js-compteur": {
+      "domainId": "web",
+      "title": "Compter les clics et remettre à zéro",
+      "type": "lesson",
+      "objective": "Compte les clics, affiche le total et fais repartir le compteur de zéro.",
+      "skillIds": [
+        "js.counter"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.variables",
+          "expectation": "Modifier la valeur d’une variable déclarée avec `let`."
+        },
+        {
+          "skillId": "js.dom-text",
+          "expectation": "Mettre à jour le texte d’un élément avec `textContent`."
+        },
+        {
+          "skillId": "js.click",
+          "expectation": "Associer une fonction au clic d’un bouton."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "page",
+          "title": "Prépare le compteur",
+          "paragraphs": [
+            "Crée un dossier avec `index.html` et `script.js`. Enregistre les deux exemples et ouvre `index.html`.",
+            "Le nombre affiché est dans un `\u003cspan>` pour que le script puisse remplacer seulement cette partie du message. Le rôle `status` permet aux lecteurs d’écran d’annoncer la mise à jour."
+          ],
+          "filename": "index.html",
+          "code": "\u003c!doctype html>\n\u003chtml lang=\"fr\">\n  \u003chead>\n    \u003cmeta charset=\"utf-8\">\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    \u003ctitle>Compteur de points\u003c/title>\n    \u003cscript src=\"script.js\" defer>\u003c/script>\n  \u003c/head>\n  \u003cbody>\n    \u003ch1>Compteur de points\u003c/h1>\n    \u003cp role=\"status\">Points : \u003cspan id=\"total\">0\u003c/span>\u003c/p>\n    \u003cbutton id=\"ajouter\" type=\"button\">Ajouter un point\u003c/button>\n  \u003c/body>\n\u003c/html>"
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Suis les points à chaque clic",
+          "paragraphs": [
+            "Lis le script. Prévois le nombre affiché au départ et après chacun des trois premiers clics. Essaie dans le navigateur et compare.",
+            "`let points = 0` initialise le total au chargement. La variable est déclarée en dehors de la fonction, donc chaque clic retrouve la valeur laissée par le clic précédent.",
+            "Dans la fonction, `points = points + 1` change la valeur. Ensuite, `total.textContent = points` affiche la nouvelle valeur."
+          ],
+          "filename": "script.js",
+          "code": "let points = 0;\nconst total = document.querySelector('#total');\nconst ajouter = document.querySelector('#ajouter');\n\nfunction ajouterPoint() {\n  points = points + 1;\n  total.textContent = points;\n}\n\najouter.addEventListener('click', ajouterPoint);"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Modifie le nombre de points",
+          "items": [
+            {
+              "id": "increment",
+              "text": "Ajoute 2 au lieu de 1. Recharge et vérifie que deux clics donnent 4. Remets ensuite l’ajout à 1."
+            },
+            {
+              "id": "recharger",
+              "text": "Après plusieurs clics, recharge la page. Repère la ligne qui fait repartir la variable de zéro."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Ajoute le bouton Remettre à zéro",
+          "items": [
+            {
+              "id": "bouton",
+              "text": "Ajoute un bouton « Remettre à zéro » avec un nouvel `id`. Relie-le à une fonction qui affecte 0 à `points`, puis affiche cette valeur."
+            },
+            {
+              "id": "tester",
+              "text": "Ajoute deux points, remets à zéro, puis ajoute un point. Tu dois voir successivement 0, 1, 2, 0, 1. Recommence avec Tab et Espace."
+            },
+            {
+              "id": "diagnostic",
+              "text": "Si le nombre passe de 0 à 3 après la remise à zéro, cherche quelle ligne met à jour la variable et quelle ligne change le texte affiché."
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Prévoir la valeur de `points` après plusieurs clics.",
+        "Remettre à zéro la variable et l’affichage puis vérifier que le prochain clic donne 1."
+      ],
+      "teacherGuide": {
+        "objective": "Compte les clics, affiche le total et fais repartir le compteur de zéro.",
+        "entryDiagnosis": [
+          "Modifier la valeur d’une variable déclarée avec `let`."
+        ],
+        "preparation": [
+          "Préparer les fichiers de l’exemple dans un même dossier."
+        ],
+        "discoverySpeech": [
+          "Distinguer la valeur mémorisée du nombre affiché."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-compteur",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Demander une prévision avant le premier clic."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Que se passe-t-il si le bouton de remise à zéro change seulement le texte ?",
+            "answer": "La variable garde son total. Le clic suivant repart de ce total."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-compteur",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-compteur",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le compteur affiche toujours 1.",
+            "helps": [
+              "Repérer si la déclaration de `points` est à l’intérieur de la fonction de clic."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Prévoir le résultat, lancer l’exemple, expliquer le changement puis réaliser le défi."
+        ],
+        "references": [
+          {
+            "title": "MDN · let",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+          },
+          {
+            "title": "MDN · textContent",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent"
+          },
+          {
+            "title": "Raspberry Pi Foundation · Prévoir, essayer et modifier",
+            "url": "https://www.raspberrypi.org/blog/primm-talk-in-programming-lessons-research-seminar/"
+          }
+        ]
+      }
+    },
+    "js-conditions": {
+      "domainId": "web",
+      "title": "Prendre une décision",
+      "type": "lesson",
+      "objective": "Utilise une condition pour afficher le résultat d’un mini-quiz.",
+      "skillIds": [
+        "js.conditions"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.variables",
+          "expectation": "Reconnaître un texte et un nombre dans un script."
+        },
+        {
+          "skillId": "js.click",
+          "expectation": "Associer une fonction au clic d’un bouton."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "page",
+          "title": "Prépare le mini-quiz",
+          "filename": "index.html",
+          "code": "\u003c!doctype html>\n\u003chtml lang=\"fr\">\n  \u003chead>\n    \u003cmeta charset=\"utf-8\">\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    \u003ctitle>Mini-quiz\u003c/title>\n    \u003cscript src=\"script.js\" defer>\u003c/script>\n  \u003c/head>\n  \u003cbody>\n    \u003ch1>Mini-quiz\u003c/h1>\n    \u003cp>Combien de côtés a un hexagone ?\u003c/p>\n    \u003cbutton type=\"button\" id=\"verifier\">Vérifier\u003c/button>\n    \u003cp id=\"resultat\" role=\"status\">\u003c/p>\n  \u003c/body>\n\u003c/html>",
+          "paragraphs": [
+            "Crée un dossier et enregistre les deux exemples dans `index.html` et `script.js`. La réponse à vérifier est écrite dans le script. Le bouton lance la vérification."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Choisis entre deux résultats",
+          "filename": "script.js",
+          "code": "const resultat = document.querySelector('#resultat');\nconst bouton = document.querySelector('#verifier');\n\nfunction verifier() {\n  const reponse = 5;\n  if (reponse === 6) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nbouton.addEventListener('click', verifier);",
+          "paragraphs": [
+            "Lis le script et prévois le message que le bouton affichera. Ouvre `index.html` et vérifie ta prévision.",
+            "Dans `const reponse = 5`, le signe `=` donne la valeur 5 à `reponse`. La comparaison `reponse === 6` donne un booléen, `true` si la réponse est égale à 6, `false` sinon.",
+            "`if` exécute son bloc quand la condition est vraie. `else` exécute l’autre bloc quand la condition est fausse. Avec `===`, le type compte aussi. Le texte `'6'` et le nombre `6` sont différents."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Essaie les deux branches",
+          "items": [
+            {
+              "id": "nombres",
+              "text": "Remplace 5 par 6, puis par 7. À chaque essai, prévois le message, enregistre, recharge et clique sur « Vérifier »."
+            },
+            {
+              "id": "texte",
+              "text": "Écris `'6'` avec les guillemets à la place de `6`. Prévois le résultat puis teste. Explique ce que les guillemets changent."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Crée une autre question",
+          "items": [
+            {
+              "id": "adapter",
+              "text": "Écris une question de calcul dans `index.html`. Dans `script.js`, adapte la réponse attendue et les deux messages. Vérifie que chaque message correspond à ta question en essayant une réponse correcte et une réponse incorrecte."
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Distinguer l’affectation `=` de la comparaison `===`.",
+        "Prévoir la branche exécutée pour un nombre ou un texte."
+      ],
+      "teacherGuide": {
+        "objective": "Utilise une condition pour afficher le résultat d’un mini-quiz.",
+        "entryDiagnosis": [
+          "Reconnaître un texte et un nombre dans un script."
+        ],
+        "preparation": [
+          "Préparer les deux fichiers dans un dossier local."
+        ],
+        "discoverySpeech": [
+          "Faire verbaliser la comparaison avant le clic."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-conditions",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Faire prévoir le résultat puis comparer avec le navigateur."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Pourquoi `'6' === 6` donne-t-il `false` ?",
+            "answer": "À gauche, la valeur est un texte. À droite, c’est un nombre."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-conditions",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-conditions",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le résultat reste incorrect après avoir écrit 6.",
+            "helps": [
+              "Vérifier les guillemets autour de la réponse, la valeur attendue, puis le rechargement de la page."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Lire le code, prévoir un résultat, essayer plusieurs valeurs et adapter la question."
+        ],
+        "references": [
+          {
+            "title": "MDN · Égalité stricte",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality"
+          },
+          {
+            "title": "MDN · Un premier programme JavaScript",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/A_first_splash"
+          },
+          {
+            "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+            "url": "https://www.raspberrypi.org/teach/pedagogy"
+          }
+        ]
+      }
+    },
+    "js-lire-saisie": {
+      "domainId": "web",
+      "title": "Lire une réponse saisie",
+      "type": "lesson",
+      "objective": "Lis un nombre dans un formulaire et vérifie la réponse sans quitter la page.",
+      "skillIds": [
+        "js.form-input"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.conditions",
+          "expectation": "Choisir entre deux actions avec `if` et `else`."
+        },
+        {
+          "skillId": "html.forms",
+          "expectation": "Associer un libellé à un champ et envoyer un formulaire."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "page",
+          "title": "Ajoute un champ au quiz",
+          "filename": "index.html",
+          "code": "\u003c!doctype html>\n\u003chtml lang=\"fr\">\n  \u003chead>\n    \u003cmeta charset=\"utf-8\">\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    \u003ctitle>Mini-quiz\u003c/title>\n    \u003cscript src=\"script.js\" defer>\u003c/script>\n  \u003c/head>\n  \u003cbody>\n    \u003ch1>Mini-quiz\u003c/h1>\n    \u003cform id=\"quiz\">\n      \u003clabel for=\"reponse\">Combien de côtés a un hexagone ?\u003c/label>\n      \u003cinput id=\"reponse\" type=\"number\" step=\"1\" required>\n      \u003cbutton type=\"submit\">Vérifier\u003c/button>\n    \u003c/form>\n    \u003cp id=\"resultat\" role=\"status\">\u003c/p>\n  \u003c/body>\n\u003c/html>",
+          "paragraphs": [
+            "Crée un dossier pour cette version et enregistre les deux exemples. Cette fois, la personne qui joue saisit sa réponse dans le champ.",
+            "Le navigateur demande une valeur avec `required`. Le champ attend un nombre entier avec `type=\"number\"` et `step=\"1\"`. Le paragraphe `role=\"status\"` permet aux lecteurs d’écran d’annoncer le résultat."
+          ],
+          "activityLink": {
+            "moduleId": "html-formulaires",
+            "blockId": "exemple",
+            "label": "Revoir les formulaires HTML"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Lis la réponse quand le formulaire est envoyé",
+          "filename": "script.js",
+          "code": "const quiz = document.querySelector('#quiz');\nconst champ = document.querySelector('#reponse');\nconst resultat = document.querySelector('#resultat');\n\nfunction verifier(event) {\n  event.preventDefault();\n  const reponse = Number(champ.value);\n  if (reponse === 6) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nquiz.addEventListener('submit', verifier);",
+          "paragraphs": [
+            "Le formulaire reçoit l’événement `submit` quand tu le valides avec une saisie acceptée. Le navigateur transmet cet événement à la fonction dans `event`. `event.preventDefault()` annule l’envoi pour afficher le résultat sur la même page.",
+            "`champ.value` donne le texte du champ au moment de la vérification. Même pour un champ numérique, une saisie de 6 donne d’abord le texte `'6'`. `Number(champ.value)` le convertit en nombre, que la condition peut comparer à `6`."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Compare les retours du navigateur et du quiz",
+          "items": [
+            {
+              "id": "invalide",
+              "text": "Clique sur « Vérifier » avec le champ vide, puis avec une valeur décimale comme 5,5. Observe ce que le navigateur te demande de corriger."
+            },
+            {
+              "id": "reponse",
+              "text": "Saisis 5 et appuie sur Entrée depuis le champ. Lis le retour du quiz. Remplace 5 par 6 et appuie de nouveau sur Entrée."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Écris ton propre mini-quiz",
+          "items": [
+            {
+              "id": "adapter",
+              "text": "Choisis une question dont la réponse est un entier. Adapte le libellé, la valeur attendue et le message de réussite."
+            },
+            {
+              "id": "tester",
+              "text": "Vérifie au clavier trois cas : champ vide, réponse incorrecte, réponse correcte. Corrige une réponse et vérifie que le message se met à jour."
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Lire et convertir la valeur du champ au moment de la soumission.",
+        "Expliquer la différence entre une saisie refusée par le navigateur et une réponse incorrecte.",
+        "Adapter le quiz et vérifier les deux réponses au clavier."
+      ],
+      "teacherGuide": {
+        "objective": "Lis un nombre dans un formulaire et vérifie la réponse sans quitter la page.",
+        "entryDiagnosis": [
+          "Choisir entre deux actions avec `if` et `else`."
+        ],
+        "preparation": [
+          "Préparer les deux fichiers dans un dossier local."
+        ],
+        "discoverySpeech": [
+          "Distinguer la validation du champ et la vérification de la réponse. Un champ vide est bloqué par required avant submit, alors que Number('') donnerait 0."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-lire-saisie",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Faire prévoir le résultat puis comparer avec le navigateur."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Pourquoi convertir `champ.value` avant la comparaison ?",
+            "answer": "La propriété fournit un texte. La comparaison stricte attend ici un nombre."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-lire-saisie",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-lire-saisie",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le formulaire recharge la page ou 6 reste incorrect.",
+            "helps": [
+              "Vérifier `event.preventDefault()` et la conversion avec `Number()`."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Lire le code, prévoir un résultat, essayer plusieurs valeurs et adapter la question."
+        ],
+        "references": [
+          {
+            "title": "MDN · Un premier programme JavaScript",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/A_first_splash"
+          },
+          {
+            "title": "MDN · Événement submit",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event"
+          },
+          {
+            "title": "MDN · Valeur du champ",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/value"
+          },
+          {
+            "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+            "url": "https://www.raspberrypi.org/teach/pedagogy"
+          }
+        ]
+      }
+    },
+    "js-fonctions": {
+      "domainId": "web",
+      "title": "Organiser ses fonctions",
+      "type": "lesson",
+      "objective": "Donne deux valeurs à une fonction, récupère le résultat et utilise-le dans ton quiz.",
+      "skillIds": [
+        "js.functions"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.conditions",
+          "expectation": "Lire une comparaison stricte dans une condition."
+        },
+        {
+          "skillId": "js.form-input",
+          "expectation": "Lire et vérifier une réponse saisie dans un formulaire."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "page",
+          "title": "Prépare les fichiers du quiz",
+          "filename": "index.html",
+          "code": "\u003c!doctype html>\n\u003chtml lang=\"fr\">\n  \u003chead>\n    \u003cmeta charset=\"utf-8\">\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    \u003ctitle>Mini-quiz\u003c/title>\n    \u003cscript src=\"script.js\" defer>\u003c/script>\n  \u003c/head>\n  \u003cbody>\n    \u003ch1>Mini-quiz\u003c/h1>\n    \u003cform id=\"quiz\">\n      \u003clabel for=\"reponse\">Combien de côtés a un hexagone ?\u003c/label>\n      \u003cinput id=\"reponse\" type=\"number\" step=\"1\" required>\n      \u003cbutton type=\"submit\">Vérifier\u003c/button>\n    \u003c/form>\n    \u003cp id=\"resultat\" role=\"status\">\u003c/p>\n  \u003c/body>\n\u003c/html>",
+          "paragraphs": [
+            "Crée un dossier avec `index.html` et `script.js`. Enregistre la page ci-dessous, ou reprends une copie du fichier HTML de J8. Tu vas essayer une fonction dans la console avant de la relier au formulaire."
+          ],
+          "activityLink": {
+            "moduleId": "js-lire-saisie",
+            "blockId": "exemple",
+            "label": "Revoir la vérification de la saisie"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "console",
+          "title": "Prévois ce que la fonction renvoie",
+          "filename": "script.js",
+          "code": "function estCorrecte(reponse, attendue) {\n  return reponse === attendue;\n}\n\nconsole.log(estCorrecte(5, 6));\nconsole.log(estCorrecte(6, 6));\nconsole.log(estCorrecte(4, 4));",
+          "paragraphs": [
+            "Lis les trois appels et prévois les résultats. Enregistre ce code dans `script.js`, ouvre la page et compare avec les valeurs affichées dans la console.",
+            "Dans la définition, `reponse` et `attendue` sont les paramètres. Dans l’appel `estCorrecte(5, 6)`, 5 et 6 sont les arguments. Ils sont donnés aux paramètres dans le même ordre.",
+            "La comparaison produit un booléen. `return` termine l’appel et donne cette valeur au code qui a appelé la fonction. Ici, c’est `console.log()` qui l’affiche."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Utilise le résultat dans le quiz",
+          "filename": "script.js",
+          "code": "const quiz = document.querySelector('#quiz');\nconst champ = document.querySelector('#reponse');\nconst resultat = document.querySelector('#resultat');\n\nfunction estCorrecte(reponse, attendue) {\n  return reponse === attendue;\n}\n\nfunction verifier(event) {\n  event.preventDefault();\n  const reponse = Number(champ.value);\n  const correcte = estCorrecte(reponse, 6);\n  if (correcte) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nquiz.addEventListener('submit', verifier);",
+          "paragraphs": [
+            "Remplace le contenu de `script.js` par cette version. Retrouve la fonction `estCorrecte()` et l’endroit où `verifier()` l’appelle.",
+            "`Number(champ.value)` convertit la saisie en nombre. `estCorrecte(reponse, 6)` compare les deux nombres et renvoie un booléen. Le script le garde dans `correcte`. Le `if` lit ce résultat pour choisir le message à afficher.",
+            "Repère la ligne qui compare les nombres et celles qui modifient la page. La fonction `estCorrecte()` peut servir à une autre question avec d’autres arguments."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Vérifie les deux réponses",
+          "items": [
+            {
+              "id": "essayer",
+              "text": "Recharge la page. Saisis 5, valide avec Entrée et lis le message. Remplace 5 par 6, puis valide à nouveau."
+            },
+            {
+              "id": "portee",
+              "text": "Repère `correcte`, déclarée dans `verifier()`, et `resultat`, déclarée en dehors. Dans la console du navigateur, essaie `resultat`, puis `correcte`. La console retrouve `resultat`. Elle signale que `correcte` n’est pas définie à cet endroit, car cette variable est locale à `verifier()`."
+            },
+            {
+              "id": "suivre",
+              "text": "Pour la réponse 6, retrouve les deux arguments de l’appel, le booléen renvoyé et le bloc du `if` qui s’exécute."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Réutilise la fonction pour une autre question",
+          "items": [
+            {
+              "id": "adapter",
+              "text": "Demande combien de côtés a un carré. Adapte le libellé dans `index.html`, le deuxième argument de l’appel dans `verifier()` et le message de réussite. Garde la définition de `estCorrecte()` telle quelle."
+            },
+            {
+              "id": "verifier",
+              "text": "Vérifie que 4 donne le message de réussite et que 6 invite à réessayer."
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Distinguer les paramètres d’une fonction des arguments d’un appel.",
+        "Utiliser une valeur renvoyée avec `return` dans une condition.",
+        "Adapter le quiz à une autre question en réutilisant la même fonction."
+      ],
+      "teacherGuide": {
+        "objective": "Séparer la comparaison de la gestion du formulaire et de l’affichage.",
+        "entryDiagnosis": [
+          "Faire expliquer la comparaison stricte et la valeur renvoyée par `Number()`."
+        ],
+        "preparation": [
+          "Préparer les deux fichiers dans un dossier local et ouvrir la console."
+        ],
+        "discoverySpeech": [
+          "Faire suivre les arguments jusqu’aux paramètres, puis la valeur de retour jusqu’à la condition."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-fonctions",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Comparer la ligne qui appelle la fonction et celle qui affiche le résultat."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Que reçoit la variable correcte pour estCorrecte(5, 6) ?",
+            "answer": "La valeur false, renvoyée par la comparaison."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-fonctions",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-fonctions",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le résultat apparaît dans la console, mais le quiz choisit toujours le même message.",
+            "helps": [
+              "Vérifier que la fonction utilise `return` pour transmettre le booléen."
+            ]
+          },
+          {
+            "symptom": "Le quiz affiche toujours le message de réussite.",
+            "helps": [
+              "Vérifier que la condition lit le résultat d’un appel. Le nom seul désigne la fonction."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Prévoir les résultats de la console, suivre un appel dans le quiz, puis adapter la question."
+        ],
+        "references": [
+          {
+            "title": "MDN · Fonctions et paramètres",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions"
+          },
+          {
+            "title": "MDN · Valeurs de retour",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Return_values"
+          },
+          {
+            "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+            "url": "https://www.raspberrypi.org/teach/pedagogy"
+          }
+        ]
+      }
+    },
+    "js-tableaux": {
+      "domainId": "web",
+      "title": "Stocker une liste de données",
+      "type": "lesson",
+      "objective": "Regroupe les titres de tes cartes dans un tableau et retrouve chaque titre grâce à son indice.",
+      "skillIds": [
+        "js.arrays"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.script",
+          "expectation": "Relier un script à une page et lire un résultat dans la console."
+        },
+        {
+          "skillId": "js.variables",
+          "expectation": "Nommer une valeur et reconnaître un texte entre guillemets."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "page",
+          "title": "Prépare une liste pour tes cartes",
+          "filename": "index.html",
+          "code": "\u003c!doctype html>\n\u003chtml lang=\"fr\">\n  \u003chead>\n    \u003cmeta charset=\"utf-8\">\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    \u003ctitle>Ma collection de cartes\u003c/title>\n    \u003cscript src=\"script.js\" defer>\u003c/script>\n  \u003c/head>\n  \u003cbody>\n    \u003ch1>Ma collection de cartes\u003c/h1>\n  \u003c/body>\n\u003c/html>",
+          "paragraphs": [
+            "Crée un dossier avec les fichiers `index.html` et `script.js`. Enregistre le code de la page, puis passe au script. Tu vas préparer les titres d’une collection et les retrouver dans la console."
+          ],
+          "activityLink": {
+            "moduleId": "web-collection-cartes",
+            "blockId": "projet",
+            "label": "Revoir la collection de cartes"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Retrouve un titre par son indice",
+          "filename": "script.js",
+          "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nconsole.log(titres[0]);\nconsole.log(titres[1]);\nconsole.log(titres.length);",
+          "paragraphs": [
+            "Les crochets de la première ligne regroupent trois textes séparés par des virgules. Cette liste s’appelle un tableau. Chaque titre est un élément du tableau.",
+            "Prévois ce que les trois appels vont afficher. Enregistre le code dans `script.js`, ouvre `index.html` dans ton navigateur et vérifie dans la console.",
+            "Dans `titres[0]`, les crochets servent à lire un élément. Le nombre entre crochets est son indice. Le premier indice est 0, donc `titres[0]` donne « Phare » et `titres[1]` donne « Pont ». `titres.length` donne le nombre de titres, ici 3."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "dernier",
+          "title": "Trouve le dernier titre",
+          "filename": "script.js",
+          "code": "console.log(titres[2]);\nconsole.log(titres[3]);\nconsole.log(titres[titres.length - 1]);",
+          "paragraphs": [
+            "Ajoute ces lignes à la fin du script. Prévois les deux premiers résultats, puis enregistre et recharge.",
+            "Le dernier titre est « Refuge », à l’indice 2. À l’indice 3, cette liste n’a aucun élément. JavaScript renvoie `undefined`.",
+            "Dans la dernière ligne, JavaScript calcule d’abord `titres.length - 1`. Ici, 3 moins 1 donne 2. Le script lit donc l’élément à l’indice 2. Essaie maintenant de changer la longueur du tableau."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Modifie la liste",
+          "items": [
+            {
+              "id": "remplacer",
+              "text": "Remplace « Pont » par « Cascade » dans la déclaration de `titres`. Prévois ce qui change dans la console, puis enregistre et recharge."
+            },
+            {
+              "id": "ajouter",
+              "text": "Ajoute « Grotte » après « Refuge », entre les crochets et séparé par une virgule. Recharge et vérifie la longueur, le titre à l’indice 3 et le résultat de `titres[titres.length - 1]`."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Prépare ta propre collection",
+          "items": [
+            {
+              "id": "collection",
+              "text": "Remplace la liste par au moins trois titres de ton choix. Garde trois affichages dans la console : le deuxième titre, le dernier titre et le nombre de titres."
+            },
+            {
+              "id": "tester",
+              "text": "Ajoute un titre à la fin du tableau. Vérifie que le dernier titre et la longueur se mettent à jour sans changer les expressions d’affichage. Garde ces fichiers pour la suite."
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Créer un tableau de textes et lire un élément avec son indice.",
+        "Distinguer la longueur du tableau de l’indice du dernier élément.",
+        "Retrouver le dernier titre après un changement de longueur."
+      ],
+      "teacherGuide": {
+        "objective": "Faire distinguer le nombre d’éléments de l’indice utilisé pour accéder à un élément.",
+        "entryDiagnosis": [
+          "Faire retrouver un message dans la console et repérer les textes de la déclaration."
+        ],
+        "preparation": [
+          "Préparer les deux fichiers dans un dossier local et ouvrir la console."
+        ],
+        "discoverySpeech": [
+          "Faire pointer le premier titre puis son indice 0 avant de demander le dernier indice."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-tableaux",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Demander une prévision pour chaque sortie avant de lancer le script."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Pourquoi l’indice 3 renvoie-t-il undefined dans le premier tableau ?",
+            "answer": "Le tableau contient trois éléments aux indices 0, 1 et 2."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-tableaux",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-tableaux",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le premier titre affiché est « Pont ».",
+            "helps": [
+              "Repérer que l’indice 0 désigne le premier titre."
+            ]
+          },
+          {
+            "symptom": "Le dernier titre vaut undefined.",
+            "helps": [
+              "Comparer la longueur et le dernier indice, puis essayer `titres.length - 1`."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Prévoir les sorties, lire le premier et le dernier titre, agrandir le tableau puis choisir une collection personnelle."
+        ],
+        "references": [
+          {
+            "title": "MDN · Tableaux JavaScript",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Arrays"
+          },
+          {
+            "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+            "url": "https://www.raspberrypi.org/teach/pedagogy"
+          }
+        ]
+      }
+    },
+    "js-boucles": {
+      "domainId": "web",
+      "title": "Parcourir une liste",
+      "type": "lesson",
+      "objective": "Utilise une boucle pour afficher chaque titre de ta collection dans l’ordre.",
+      "skillIds": [
+        "js.loops"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.functions",
+          "expectation": "Appeler une fonction en lui donnant un argument."
+        },
+        {
+          "skillId": "js.arrays",
+          "expectation": "Créer un tableau de titres et retrouver sa longueur."
+        },
+        {
+          "skillId": "js.script",
+          "expectation": "Relier un script à une page et lire la console du navigateur."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "page",
+          "title": "Reprends ta collection",
+          "filename": "index.html",
+          "code": "\u003c!doctype html>\n\u003chtml lang=\"fr\">\n  \u003chead>\n    \u003cmeta charset=\"utf-8\">\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    \u003ctitle>Ma collection de cartes\u003c/title>\n    \u003cscript src=\"script.js\" defer>\u003c/script>\n  \u003c/head>\n  \u003cbody>\n    \u003ch1>Ma collection de cartes\u003c/h1>\n  \u003c/body>\n\u003c/html>",
+          "paragraphs": [
+            "Reprends le dossier de J10 ou crée un dossier avec `index.html` et `script.js`. Si tu crées le dossier, enregistre le code de la page ci-dessous. Tu vas afficher tous les titres en une fois dans la console."
+          ],
+          "activityLink": {
+            "moduleId": "js-tableaux",
+            "blockId": "exemple",
+            "label": "Revoir les tableaux"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Affiche un titre à chaque passage",
+          "filename": "script.js",
+          "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nfor (const titre of titres) {\n  console.log(titre);\n}",
+          "paragraphs": [
+            "Lis le script et prévois le nombre de lignes affichées et leur ordre. Remplace le contenu de `script.js`, enregistre et ouvre la page. Compare ta prévision avec la console.",
+            "`for...of` parcourt les éléments du tableau `titres` dans l’ordre. À chaque passage, `titre` désigne l’élément courant. Il vaut d’abord « Phare », puis « Pont », puis « Refuge ».",
+            "À chaque passage, la boucle crée une nouvelle variable `titre` avec `const`. Elle lui donne le titre courant et exécute le bloc entre les accolades. La boucle s’arrête à la fin du tableau."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Change le nombre de passages",
+          "items": [
+            {
+              "id": "agrandir",
+              "text": "Ajoute « Grotte » après « Refuge » dans le tableau. Prévois combien de fois le bloc s’exécutera. Enregistre et recharge la page, puis vérifie la nouvelle sortie sans changer la boucle."
+            },
+            {
+              "id": "fin",
+              "text": "Après l’accolade qui ferme la boucle, ajoute `console.log('Fin de la liste');`. Vérifie combien de fois ce message s’affiche."
+            },
+            {
+              "id": "vide",
+              "text": "Remplace le tableau par `[]` et recharge la page. Observe que seul le message de fin s’affiche, puis remets tes titres."
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "fonction",
+          "title": "Prépare un affichage pour une carte",
+          "filename": "script.js",
+          "code": "function afficherCarte(titre) {\n  console.log('Carte : ' + titre);\n}",
+          "paragraphs": [
+            "Ajoute cette fonction à ton script avant la boucle. Quand tu l’appelles avec un titre, elle affiche ce titre précédé de « Carte : »."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Affiche ta propre liste de cartes",
+          "items": [
+            {
+              "id": "appeler",
+              "text": "Utilise les titres de ta collection de J10 ou choisis-en de nouveaux. Remplace `console.log(titre)` par `afficherCarte(titre)` dans la boucle."
+            },
+            {
+              "id": "verifier",
+              "text": "Vérifie que chaque titre s’affiche dans l’ordre, précédé de « Carte : », et que le message de fin apparaît une seule fois. Garde les deux fichiers pour la prochaine leçon."
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Prévoir l’ordre et le nombre de passages d’une boucle `for...of`.",
+        "Distinguer le titre courant du tableau de titres.",
+        "Appeler une fonction une fois par élément et placer le message de fin après la boucle."
+      ],
+      "teacherGuide": {
+        "objective": "Faire distinguer une action répétée d’une action exécutée après la boucle.",
+        "entryDiagnosis": [
+          "Faire retrouver le nombre d’éléments dans un tableau de titres."
+        ],
+        "preparation": [
+          "Préparer un dossier avec index.html et script.js, puis ouvrir la console."
+        ],
+        "discoverySpeech": [
+          "Faire suivre la valeur de titre sur chacun des trois passages."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-boucles",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Demander le nombre et l’ordre des lignes avant de lancer le script."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Que reste-t-il dans la console avec un tableau vide et un message après la boucle ?",
+            "answer": "Le bloc n’a aucun élément à traiter. Seul le message de fin s’affiche."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-boucles",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-boucles",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "La console affiche le tableau entier à chaque passage.",
+            "helps": [
+              "Comparer `titre`, la valeur courante, et `titres`, le tableau."
+            ]
+          },
+          {
+            "symptom": "Le message de fin apparaît plusieurs fois.",
+            "helps": [
+              "Vérifier qu’il se trouve après l’accolade de fermeture."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Prévoir les sorties, ajouter un titre, essayer un tableau vide, puis appeler la fonction dans la boucle."
+        ],
+        "references": [
+          {
+            "title": "MDN · Parcourir une collection",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Loops#looping_through_a_collection"
+          },
+          {
+            "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+            "url": "https://www.raspberrypi.org/teach/pedagogy"
+          }
+        ]
+      }
+    },
+    "js-generer-cartes": {
+      "domainId": "web",
+      "title": "Créer une collection de cartes",
+      "type": "project",
+      "objective": "Génère une carte dans la page pour chaque titre de ta liste.",
+      "skillIds": [
+        "js.create-elements"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.dom-text",
+          "expectation": "Sélectionner un élément et remplir son texte."
+        },
+        {
+          "skillId": "js.functions",
+          "expectation": "Appeler une fonction avec un argument et utiliser le résultat."
+        },
+        {
+          "skillId": "js.loops",
+          "expectation": "Parcourir un tableau de titres avec une boucle."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "page",
+          "title": "Prépare la page qui recevra les cartes",
+          "filename": "index.html",
+          "code": "\u003c!doctype html>\n\u003chtml lang=\"fr\">\n  \u003chead>\n    \u003cmeta charset=\"utf-8\">\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    \u003ctitle>Ma collection de cartes\u003c/title>\n    \u003clink rel=\"stylesheet\" href=\"style.css\">\n    \u003cscript src=\"script.js\" defer>\u003c/script>\n  \u003c/head>\n  \u003cbody>\n    \u003ch1>Ma collection de cartes\u003c/h1>\n    \u003cdiv id=\"cartes\" class=\"cartes\">\u003c/div>\n  \u003c/body>\n\u003c/html>",
+          "paragraphs": [
+            "Reprends le dossier de J11 ou crée un dossier avec `index.html`, `style.css` et `script.js`. Enregistre chaque exemple dans le fichier indiqué.",
+            "Dans le HTML, repère le conteneur `\u003cdiv>` vide. Le script y ajoutera les cartes. Son identifiant `cartes` permet de le sélectionner et sa classe `cartes` applique la mise en page."
+          ],
+          "activityLink": {
+            "moduleId": "js-boucles",
+            "blockId": "exemple",
+            "label": "Revoir la boucle sur les titres"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "style",
+          "title": "Retrouve la mise en page de la collection",
+          "filename": "style.css",
+          "code": "body {\n  margin: 16px;\n  font: 1rem/1.5 system-ui, sans-serif;\n}\n\n.cartes {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.carte {\n  box-sizing: border-box;\n  width: 156px;\n  max-width: 100%;\n  padding: 12px;\n  border: 1px solid #7653a5;\n  background-color: #f7f1e6;\n}\n\n@media (max-width: 520px) {\n  .cartes {\n    flex-direction: column;\n  }\n\n  .carte {\n    width: 100%;\n  }\n}",
+          "paragraphs": [
+            "Enregistre cette feuille CSS. La classe `cartes` organise les articles et les laisse revenir à la ligne. Chaque article recevra la classe `carte`. Sur un écran de 520 px ou moins, les cartes s’affichent en colonne."
+          ],
+          "activityLink": {
+            "moduleId": "css-adaptation-ecrans",
+            "blockId": "seuil",
+            "label": "Revoir la mise en page sur un petit écran"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Crée et ajoute une première carte",
+          "filename": "script.js",
+          "code": "const conteneur = document.querySelector('#cartes');\n\nfunction creerCarte(titre) {\n  const carte = document.createElement('article');\n  carte.classList.add('carte');\n\n  const nom = document.createElement('h2');\n  nom.textContent = titre;\n  carte.appendChild(nom);\n\n  return carte;\n}\n\nconst carte = creerCarte('Phare');\nconteneur.appendChild(carte);",
+          "paragraphs": [
+            "Remplace le contenu de `script.js` par ce code. Avant d’ouvrir la page, prévois le titre de la carte et l’endroit où elle apparaîtra.",
+            "`createElement()` crée un élément. La fonction crée un `\u003carticle>` et un `\u003ch2>`, puis remplit le titre. `carte.appendChild(nom)` ajoute le titre dans l’article.",
+            "La variable `carte` dans `creerCarte()` est locale à la fonction. `return carte` renvoie l’article. La déclaration `const carte = creerCarte('Phare')` range ce résultat dans une autre variable, utilisée à la dernière ligne pour ajouter l’article à la page.",
+            "Ouvre l’inspecteur et retrouve le `\u003cdiv>`, l’`\u003carticle>` et son `\u003ch2>`."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "boucle",
+          "title": "Crée une carte pour chaque titre",
+          "filename": "script.js",
+          "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nfor (const titre of titres) {\n  const carte = creerCarte(titre);\n  conteneur.appendChild(carte);\n}",
+          "paragraphs": [
+            "Dans `script.js`, garde la sélection du conteneur et la définition de `creerCarte()`. Remplace les deux dernières lignes, celles qui créent et ajoutent « Phare », par le code ci-dessous.",
+            "Prévois combien de cartes seront visibles et dans quel ordre. Enregistre et recharge pour vérifier. À chaque passage, la fonction crée une nouvelle carte et la boucle l’ajoute au conteneur."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Vérifie le lien entre la liste et les cartes",
+          "items": [
+            {
+              "id": "ajouter",
+              "text": "Ajoute « Grotte » à la fin du tableau. Recharge et vérifie qu’une quatrième carte apparaît."
+            },
+            {
+              "id": "vide",
+              "text": "Essaie avec un tableau vide. Recharge et observe la page, puis rétablis la liste. Explique pourquoi le titre de la page reste visible quand aucune carte n’est créée."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Crée ta propre collection",
+          "items": [
+            {
+              "id": "titres",
+              "text": "Reprends les titres de J11 ou choisis-en de nouveaux. Inverse deux titres dans le tableau. Recharge et vérifie que les deux cartes changent de place."
+            },
+            {
+              "id": "style",
+              "text": "Change une règle de la classe `.carte`, par exemple la couleur de fond ou l’espacement intérieur. Vérifie que le changement s’applique à toute la collection."
+            },
+            {
+              "id": "mettre-en-avant",
+              "text": "Ajoute un bouton « Mettre en avant ». Active-le au clavier avec Tab et Entrée et vérifie qu’un contour apparaît autour de la collection. Les cartes doivent rester visibles dans le même ordre.",
+              "hints": [
+                "Reprends la leçon « Faire réagir un bouton » pour relier le clic à une fonction.",
+                "Crée une classe CSS qui ajoute un `outline`. Dans la fonction, ajoute cette classe au conteneur de la collection."
+              ]
+            },
+            {
+              "id": "ecrans",
+              "text": "Essaie la collection dans une fenêtre large, puis à 390 px avec le mode responsive du navigateur. Vérifie que tous les titres restent lisibles et que la page ne déborde pas sur le côté."
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Créer un article et un titre, puis les ajouter dans la page.",
+        "Utiliser la boucle pour obtenir une carte par titre dans le même ordre.",
+        "Personnaliser la liste et le style, puis vérifier la disposition à deux largeurs.",
+        "Relier un bouton à une fonction qui change l’apparence de la collection."
+      ],
+      "teacherGuide": {
+        "objective": "Relier les données du tableau aux éléments effectivement ajoutés à la page.",
+        "entryDiagnosis": [
+          "Faire expliquer ce que vaut `titre` à chaque passage de la boucle."
+        ],
+        "preparation": [
+          "Préparer les trois fichiers locaux dans le même dossier et ouvrir les outils de développement."
+        ],
+        "discoverySpeech": [
+          "Faire pointer la ligne qui crée la carte, la ligne qui la renvoie et celle qui l’insère dans le conteneur."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-generer-cartes",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Faire retrouver dans l’inspecteur l’article et le titre ajoutés par le script."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Pourquoi obtient-on une carte de plus quand on ajoute un titre ?",
+            "answer": "La boucle fait un passage de plus et crée une nouvelle carte à ce passage."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-generer-cartes",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-generer-cartes",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "Aucune carte ne s’affiche.",
+            "helps": [
+              "Vérifier le chemin du script, le sélecteur du conteneur et l’appel à `appendChild()`."
+            ]
+          },
+          {
+            "symptom": "Seule la dernière carte est visible.",
+            "helps": [
+              "Vérifier que chaque passage appelle la fonction, qui crée un nouvel article, puis ajoute cet article dans la boucle."
+            ]
+          },
+          {
+            "symptom": "La carte « Phare » apparaît deux fois.",
+            "helps": [
+              "Vérifier que les deux lignes de l’essai sur une carte ont été remplacées par la boucle."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Créer une carte, l’inspecter, générer la collection, modifier les données puis essayer deux largeurs."
+        ],
+        "references": [
+          {
+            "title": "MDN · Créer et insérer des éléments",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting#creating_and_placing_new_nodes"
+          },
+          {
+            "title": "The Odin Project · Manipuler le DOM",
+            "url": "https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events"
+          },
+          {
+            "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+            "url": "https://www.raspberrypi.org/teach/pedagogy"
+          }
+        ]
+      }
+    },
     "css-textes-lisibles": {
       "domainId": "web",
       "title": "Rendre les textes lisibles",
@@ -21797,7 +23799,7 @@ window.CODECRAFT_DATA = {
     },
     "html-mini-page-fondations": {
       "domainId": "web",
-      "title": "Mini-page des fondations",
+      "title": "Ma première mini-page",
       "type": "challenge",
       "objective": "Réutiliser seul les premières bases du HTML.",
       "skillIds": [
@@ -23455,6 +25457,27 @@ window.CODECRAFT_DATA = {
             "text": "Découvrir le CSS",
             "moduleId": "css-decouverte"
           }
+        },
+        {
+          "type": "lesson",
+          "id": "inspecteur-css",
+          "title": "Trouve la règle appliquée",
+          "paragraphs": [
+            "Dans ta page, donne la classe `titre` à un `\u003ch1>` et colle ces deux règles. Avant d’ouvrir la page, prévois sa couleur.",
+            "Fais un clic droit sur le titre, puis choisis « Inspecter ». Dans le panneau Styles, repère `color: purple` et la déclaration barrée. Décoche la déclaration violette pour voir la bleue prendre le relais.",
+            "Les deux sélecteurs ont le même poids. Dans cet exemple, la dernière règle l’emporte. Pour garder une correction, reporte-la dans ton code."
+          ],
+          "code": ".titre {\n  color: blue;\n}\n\n.titre {\n  color: purple;\n}"
+        },
+        {
+          "type": "lesson",
+          "id": "focus-clavier",
+          "title": "Rends le focus visible",
+          "paragraphs": [
+            "Choisis un lien de ta page et donne-lui la classe `lien-menu`. Ajoute cette règle CSS, puis appuie sur Tab jusqu’à ce que le lien reçoive le focus.",
+            "Le contour indique quel lien s’ouvrira si tu appuies sur Entrée. Appuie de nouveau sur Tab pour voir le focus se déplacer. Garde un contour qui se détache du fond."
+          ],
+          "code": ".lien-menu:focus-visible {\n  outline: 3px solid #1f4b99;\n  outline-offset: 3px;\n}"
         }
       ],
       "prerequisiteSkills": [
@@ -24849,9 +26872,9 @@ window.CODECRAFT_DATA = {
           "id": "suite",
           "title": "Et ensuite ?",
           "paragraphs": [
-            "Si tu sais réaliser et expliquer les changements avec peu ou pas d’aide, tu peux continuer dans Débutants à partir du premier besoin restant. Tu n’as pas à refaire les compétences déjà comprises.",
+            "Tu peux réaliser cette affiche pour t’entraîner avec tes premiers styles, puis continuer avec une feuille CSS séparée.",
             "Présente ton affiche et explique tes choix de classes et de couleurs. Reprends la leçon correspondante pour les réglages qui te posent encore problème.",
-            "Si tu n’as pas encore réalisé la mini-page HTML complète, retrouve-la dans le parcours depuis le fil d’Ariane lorsque titres, listes, liens et images sont compris. Pour poursuivre dans Débutants sans tout refaire, choisis Structure d’un document HTML si tu sais déjà expliquer ton HTML, tes classes et tes couleurs."
+            "Pour reprendre les bases, retrouve « Mini-page HTML complète » et « Structure d’un document HTML » dans « Construire avec HTML »."
           ]
         }
       ],
@@ -26896,7 +28919,7 @@ window.CODECRAFT_DATA = {
           "id": "transition",
           "title": "Et ensuite ?",
           "paragraphs": [
-            "Si tu peux expliquer le parent direct et ses enfants, tu peux organiser une page en zones selon leur rôle. Si tu comprends aussi les classes CSS, tu peux explorer comment Flexbox organise les enfants d’un parent. Dans Débutants, la suite est Organiser une page en zones ; dans Avancés, c’est Flexbox. Utilise la navigation de ton parcours et reprends seulement la notion qui bloque."
+            "Tu peux maintenant organiser une page en zones selon leur rôle. Si tu sais aussi cibler des éléments par leur classe CSS, reprends cette structure avec Flexbox."
           ]
         }
       ],
@@ -27483,7 +29506,7 @@ window.CODECRAFT_DATA = {
             "text": "Préparer un projet de cartes",
             "moduleId": "web-projet-cartes"
           },
-          "text": "Pour suivre ce module, prépare un conteneur .cartes contenant au moins trois éléments .carte. Si tu ne disposes pas encore de cette structure, commence par le module « Préparer un projet de cartes », accessible depuis l’accueil dans le parcours Avancés. Reviens ensuite ici avec ta base prête."
+          "text": "Prépare un conteneur `.cartes` avec au moins trois éléments `.carte`. Si tu pars de zéro, suis le lien vers « Préparer un projet de cartes »."
         },
         {
           "type": "lesson",
@@ -28182,6 +30205,233 @@ window.CODECRAFT_DATA = {
           {
             "title": "MDN : Apprendre Flexbox",
             "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+          }
+        ]
+      }
+    },
+    "css-adaptation-ecrans": {
+      "domainId": "web",
+      "title": "Adapter ma collection de cartes à un petit écran",
+      "type": "lesson",
+      "objective": "Comparer le retour à la ligne de Flexbox et une règle CSS qui adapte les cartes à la largeur de la page.",
+      "skillIds": [
+        "css.responsive"
+      ],
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "prerequisiteSkills": [
+        {
+          "skillId": "css.flexbox",
+          "expectation": "Retrouver le conteneur Flexbox et expliquer le rôle de flex-wrap."
+        },
+        {
+          "skillId": "css.stylesheets",
+          "expectation": "Relier une feuille CSS à une page HTML."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "id": "preparation",
+          "title": "Prépare deux fichiers",
+          "text": "Fais l’essai guidé dans un dossier à part. Place les deux fichiers de l’exemple dans ce dossier, puis ouvre `index.html` dans ton navigateur. Garde ta collection pour le défi.",
+          "moduleLink": {
+            "moduleId": "web-collection-cartes",
+            "text": "Retrouver ma collection de cartes"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "html",
+          "title": "La page de départ",
+          "paragraphs": [
+            "Le viewport est la zone du navigateur où la page s’affiche. Sur un téléphone, la balise `\u003cmeta name=\"viewport\">` dans le `\u003chead>` demande au navigateur d’utiliser la largeur de l’appareil pour afficher la page."
+          ],
+          "code": "\u003c!doctype html>\n\u003chtml lang=\"fr\">\n\u003chead>\n  \u003cmeta charset=\"utf-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  \u003ctitle>Ma collection de cartes\u003c/title>\n  \u003clink rel=\"stylesheet\" href=\"style.css\">\n\u003c/head>\n\u003cbody>\n  \u003cmain>\n    \u003ch1>Mes lieux à explorer\u003c/h1>\n    \u003cdiv class=\"cartes\">\n      \u003carticle class=\"carte\">\u003ch2>Forêt\u003c/h2>\u003cp>Un sentier sous les arbres.\u003c/p>\u003c/article>\n      \u003carticle class=\"carte\">\u003ch2>Grotte\u003c/h2>\u003cp>Une entrée cachée.\u003c/p>\u003c/article>\n      \u003carticle class=\"carte\">\u003ch2>Jardin\u003c/h2>\u003cp>Des fleurs près du mur.\u003c/p>\u003c/article>\n      \u003carticle class=\"carte\">\u003ch2>Port\u003c/h2>\u003cp>Des bateaux au repos.\u003c/p>\u003c/article>\n    \u003c/div>\n  \u003c/main>\n\u003c/body>\n\u003c/html>"
+        },
+        {
+          "type": "lesson",
+          "id": "css",
+          "title": "Observe le retour à la ligne",
+          "paragraphs": [
+            "Copie ce code dans `style.css`. Ouvre la page avec une zone d’affichage d’environ 760 pixels de large, puis réduis-la à environ 420 pixels. Tu peux redimensionner la fenêtre ou régler la largeur dans le mode responsive de l’inspecteur.",
+            "À 760 pixels, les quatre cartes tiennent sur une ligne. À 420 pixels, elles se répartissent sur deux lignes. Avec `flex-wrap: wrap`, une carte passe sur la ligne suivante quand elle manque de place."
+          ],
+          "code": "body {\n  margin: 16px;\n  font: 1rem/1.5 system-ui, sans-serif;\n}\n\n.cartes {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.carte {\n  box-sizing: border-box;\n  width: 156px;\n  max-width: 100%;\n  padding: 12px;\n  border: 1px solid #7653a5;\n  background-color: #f7f1e6;\n}"
+        },
+        {
+          "type": "lesson",
+          "id": "seuil",
+          "title": "Choisis quand empiler les cartes",
+          "paragraphs": [
+            "Ajoute ce bloc à la fin de `style.css`. Le navigateur applique les règles à l’intérieur de `@media (max-width: 520px)` quand la zone d’affichage mesure 520 pixels de large ou moins.",
+            "La direction `column` empile les cartes de haut en bas. Avec `width: 100%`, chaque carte occupe la largeur de son parent. Au-dessus du seuil, les règles de départ s’appliquent."
+          ],
+          "code": "@media (max-width: 520px) {\n  .cartes {\n    flex-direction: column;\n  }\n\n  .carte {\n    width: 100%;\n  }\n}"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Compare les deux mises en page",
+          "items": [
+            {
+              "id": "comparer-a-420",
+              "text": "Actualise la page à 420 pixels. Compare le nombre de cartes sur la première ligne avant et après l’ajout du bloc `@media`."
+            },
+            {
+              "id": "revenir-au-large",
+              "text": "Repasse à 760 pixels. Vérifie que les cartes reprennent leur largeur de départ et se retrouvent sur la même ligne."
+            },
+            {
+              "id": "tester-le-seuil",
+              "text": "Dans le mode responsive, compare 520 et 521 pixels. Explique quelle disposition est active à chaque largeur.",
+              "hints": [
+                "Dans `max-width: 520px`, la largeur de 520 pixels fait partie des valeurs qui activent le bloc."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Adapte ta propre collection",
+          "intro": "Travaille sur une copie de ta collection ou continue avec la page de l’exemple.",
+          "items": [
+            {
+              "id": "ajouter-une-carte",
+              "text": "Ajoute une carte avec un titre et un texte un peu plus long. Réutilise la classe commune des cartes."
+            },
+            {
+              "id": "modifier-le-seuil",
+              "text": "Fais démarrer la colonne à 600 pixels au lieu de 520. Prévois ce que tu verras à 560 et à 760 pixels, puis teste ces deux largeurs.",
+              "hints": [
+                "Cherche la largeur écrite dans la condition `@media`.",
+                "Si tu reprends ta collection, ajoute les règles de l’exemple à la fin de ta feuille CSS et utilise les noms de classe de ton projet."
+              ]
+            },
+            {
+              "id": "controler-la-lecture",
+              "text": "À 420 pixels, lis le texte de la nouvelle carte et vérifie que la page tient sans défilement horizontal. Explique ce qui fait passer les cartes à la ligne et ce qui les force à s’empiler.",
+              "hints": [
+                "Si une carte dépasse, vérifie ses largeurs fixes, ses marges latérales et `box-sizing: border-box`."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Expliquer le retour à la ligne des cartes avec Flexbox.",
+        "Lire une condition de largeur dans un bloc `@media` et prévoir son effet.",
+        "Modifier le seuil et vérifier le résultat à deux largeurs.",
+        "Ajouter une carte lisible sans défilement horizontal sur l’affichage étroit."
+      ],
+      "consolidation": [
+        {
+          "moduleId": "css-flexbox",
+          "blockId": "retour-ligne",
+          "label": "Revoir le retour à la ligne"
+        },
+        {
+          "moduleId": "css-feuille-style",
+          "label": "Revoir comment relier la feuille CSS"
+        }
+      ],
+      "teacherGuide": {
+        "objective": "Faire distinguer une disposition souple qui réagit à l’espace disponible et un changement de règles déclenché par la largeur du viewport.",
+        "entryDiagnosis": [
+          "Faire retrouver les classes du parent et des cartes et prévoir l’effet de flex-wrap.",
+          "Vérifier que la feuille CSS est chargée avant d’interpréter les résultats."
+        ],
+        "preparation": [
+          "Préparer un dossier avec les deux fichiers de l’exemple et repérer la commande de redimensionnement dans l’inspecteur.",
+          "Utiliser 760 et 420 pixels pour le premier contraste. Tester ensuite 520 et 521 pixels pour isoler le seuil."
+        ],
+        "discoverySpeech": [
+          "Les cartes utilisent déjà l’espace disponible et passent à la ligne. Le bloc @media ajoute un choix de disposition pour une largeur donnée.",
+          "Le seuil de 520 pixels correspond au choix de cette activité. On peut le déplacer en regardant quand la disposition devient utile."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "css-adaptation-ecrans",
+            "blockId": "seuil",
+            "label": "Choisir quand empiler les cartes"
+          },
+          "comments": [
+            "Montrer le changement sur la même page à 420 pixels avant et après l’ajout du bloc. Au-dessus du seuil, les cartes gardent leur largeur de 156 pixels."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Pourquoi voit-on deux cartes par ligne à 420 pixels au départ ?",
+            "answer": "Deux cartes et leur écart tiennent côte à côte. Flexbox place les autres sur la ligne suivante."
+          },
+          {
+            "question": "Que se passe-t-il à 520 pixels ?",
+            "answer": "Le bloc @media s’applique, car max-width inclut la largeur du seuil."
+          },
+          {
+            "question": "Quelle règle fait occuper toute la largeur à une carte ?",
+            "answer": "La règle width: 100% sur .carte. La direction column organise les cartes de haut en bas."
+          },
+          {
+            "question": "Que change le passage du seuil à 600 pixels ?",
+            "answer": "Le bloc s’applique aussi entre 521 et 600 pixels. À 560 pixels, les cartes passent donc en colonne."
+          },
+          {
+            "question": "Quel rôle joue la balise meta viewport ?",
+            "answer": "Elle indique au navigateur mobile d’adapter la largeur de mise en page à celle de l’appareil."
+          },
+          {
+            "question": "Comment vérifier le résultat après l’ajout d’une carte ?",
+            "answer": "Comparer la disposition à deux largeurs, puis vérifier que le texte reste lisible et que la page ne défile pas horizontalement."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "css-adaptation-ecrans",
+          "blockId": "guide",
+          "label": "Comparer les dispositions"
+        },
+        "independentActivity": {
+          "moduleId": "css-adaptation-ecrans",
+          "blockId": "defi",
+          "label": "Adapter une collection"
+        },
+        "commonErrors": [
+          {
+            "symptom": "La disposition reste identique aux deux largeurs.",
+            "helps": [
+              "Faire mesurer la largeur dans l’inspecteur.",
+              "Tester de chaque côté du seuil.",
+              "Vérifier la condition et ses accolades.",
+              "Vérifier le nom de la classe et placer le bloc après les règles de départ."
+            ]
+          },
+          {
+            "symptom": "Une carte dépasse sur petit écran.",
+            "helps": [
+              "Faire repérer le bord droit de la carte.",
+              "Inspecter la largeur et les marges de cette carte.",
+              "Vérifier que la bordure et le padding sont compris dans la largeur avec border-box.",
+              "Repérer une largeur minimale ou une image plus large que la place disponible dans la collection personnelle."
+            ]
+          }
+        ],
+        "notes": [
+          "Observer la prédiction et l’explication après un transfert autonome. Une différence de rendu entre deux largeurs peut aussi venir du seul retour à la ligne."
+        ],
+        "quickConductor": [
+          "Comparer 760 et 420 pixels avec Flexbox seul.",
+          "Ajouter le bloc @media et tester autour du seuil.",
+          "Faire ajouter une carte, déplacer le seuil et justifier le résultat."
+        ],
+        "references": [
+          {
+            "title": "MDN, comprendre les media queries",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Media_queries"
+          },
+          {
+            "title": "MDN, la balise meta viewport",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport"
           }
         ]
       }
@@ -39921,6 +42171,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Facile",
       "objective": "Déplacer et animer le personnage avec les flèches dans une même pile.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -40098,6 +42349,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Facile",
       "objective": "Appuie sur espace pour faire monter ton personnage, puis le faire redescendre à sa hauteur de départ.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -40382,6 +42634,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Facile",
       "objective": "Fais disparaître la pièce quand ton personnage la touche. Elle réapparaît au prochain clic sur le drapeau vert.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -40458,6 +42711,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Facile",
       "objective": "Affiche un score qui part de zéro et augmente de 1 à chaque pièce ramassée.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -40594,6 +42848,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Facile",
       "objective": "Change de salle en touchant la porte et en appuyant sur E.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -40720,6 +42975,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Facile",
       "objective": "Fais patrouiller un ennemi de gauche à droite, avec un demi-tour à chaque bord de la scène.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -40820,6 +43076,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Moyen",
       "objective": "Commence avec 3 vies, perds-en une à chaque nouveau contact avec un ennemi et termine la partie à zéro.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -41019,6 +43276,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Moyen",
       "objective": "Appuie sur F pour tirer dans la direction du personnage, à gauche ou à droite.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -41257,6 +43515,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Moyen",
       "objective": "Fais disparaître l’ennemi et le projectile au moment de l’impact.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -41439,6 +43698,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Facile",
       "objective": "Affiche un compte à rebours de 30 secondes sur la scène et arrête le jeu quand il atteint zéro.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -41576,6 +43836,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Facile",
       "objective": "Affiche un écran « GAME OVER » à la fin de la partie, puis arrête le jeu.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -41728,6 +43989,7 @@ window.CODECRAFT_DATA = {
       "type": "lesson",
       "theme": "fondations",
       "presentation": "recipe",
+      "recipeDifficulty": "Moyen",
       "objective": "Affiche un bouton « Rejouer » après le Game Over. Clique dessus pour relancer le jeu avec ses valeurs de départ.",
       "showTool": false,
       "prerequisitesInContent": true,
@@ -42090,6 +44352,2035 @@ window.CODECRAFT_DATA = {
           "externalLink": {
             "label": "Source · Scratch It Up, University of California MESA · Start Menu and Restart (nouvel onglet)",
             "url": "https://mesa.ucop.edu/wp-content/uploads/2019/10/Scratch-It-Up.pdf#page=15"
+          }
+        }
+      ]
+    },
+    "scratch-recette-teleporteur": {
+      "domainId": "jeux-video",
+      "title": "Créer un téléporteur",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "recipeDifficulty": "Facile",
+      "objective": "Appuie sur E au contact d’un portail pour rejoindre instantanément l’autre.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.events",
+        "scratch.keyboard",
+        "scratch.conditions",
+        "scratch.loops",
+        "scratch.coordinates"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "teleportation",
+          "title": "Voyager entre les deux portails",
+          "activityLink": {
+            "moduleId": "scratch-recette-marche",
+            "label": "Voir la recette 01 · Animer la marche de mon personnage"
+          },
+          "visualScript": {
+            "caption": "Téléportation sur le personnage",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter indéfiniment"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre jusqu’à ce que ",
+                      {
+                        "condition": [
+                          "touche ",
+                          {
+                            "choice": "e"
+                          },
+                          " pressée ?"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "Portail A"
+                          },
+                          " ?"
+                        ]
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "aller à ",
+                          {
+                            "choice": "Portail B"
+                          }
+                        ]
+                      }
+                    ],
+                    "elseChildren": [
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              "touche le ",
+                              {
+                                "choice": "Portail B"
+                              },
+                              " ?"
+                            ]
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "motion",
+                            "label": "Mouvement",
+                            "parts": [
+                              "aller à ",
+                              {
+                                "choice": "Portail A"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre jusqu’à ce que ",
+                      {
+                        "condition": [
+                          "non ",
+                          {
+                            "condition": [
+                              "touche ",
+                              {
+                                "choice": "e"
+                              },
+                              " pressée ?"
+                            ]
+                          }
+                        ],
+                        "operator": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur le sprite Personnage"
+          ],
+          "paragraphs": [
+            "Recette 13 · Déplacements et interactions · Facile",
+            "Prépare un sprite `Personnage` et ajoute deux sprites nommés `Portail A` et `Portail B`. Place-les à deux endroits différents de la scène.",
+            "Approche le personnage du portail A et appuie sur E. Le bloc aller à le place sur le portail B. Relâche E, puis appuie à nouveau pour revenir. Tant que tu gardes E enfoncée, la pile attend avant de permettre un nouveau trajet.",
+            "Adapte l’apparence et l’emplacement des portails. Pour changer la touche, modifie les deux menus.",
+            "Utilise la marche ou le saut pour atteindre un portail. Si tu utilises aussi des portes avec E, place-les à distance des portails pour déclencher une seule interaction à la fois."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "saut",
+          "title": "Atteindre un portail en hauteur",
+          "activityLink": {
+            "moduleId": "scratch-recette-saut",
+            "label": "Voir la recette 02 · Faire sauter mon personnage"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "porte",
+          "title": "Combiner avec une porte",
+          "activityLink": {
+            "moduleId": "scratch-recette-porte",
+            "label": "Voir la recette 05 · Entrer dans une porte"
+          },
+          "externalLink": {
+            "label": "Source · Scratch, bloc Go to (nouvel onglet)",
+            "url": "https://scratch.mit.edu/help/studio/tips/blocks/go-to/"
+          }
+        }
+      ]
+    },
+    "scratch-recette-plateforme-mobile": {
+      "domainId": "jeux-video",
+      "title": "Créer une plateforme mobile",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "recipeDifficulty": "Avancé",
+      "objective": "Fais monter et descendre une plateforme en boucle pour transporter un personnage posé dessus.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.coordinates",
+        "scratch.conditions",
+        "scratch.loops",
+        "scratch.messages"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "plateforme",
+          "title": "Déplacer la plateforme",
+          "visualScript": {
+            "caption": "Déplacer la plateforme",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "aller à x: ",
+                  {
+                    "value": "0"
+                  },
+                  " y: ",
+                  {
+                    "value": "-100"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter indéfiniment"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "répéter ",
+                      {
+                        "value": "80"
+                      },
+                      " fois"
+                    ],
+                    "children": [
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              {
+                                "condition": [
+                                  "touche le ",
+                                  {
+                                    "choice": "Personnage"
+                                  },
+                                  " ?"
+                                ]
+                              },
+                              " et ",
+                              {
+                                "condition": [
+                                  {
+                                    "reporter": [
+                                      {
+                                        "choice": "ordonnée y"
+                                      },
+                                      " de ",
+                                      {
+                                        "choice": "Personnage"
+                                      }
+                                    ],
+                                    "category": "sensing"
+                                  },
+                                  " > ",
+                                  {
+                                    "reporter": "ordonnée y",
+                                    "category": "motion"
+                                  }
+                                ],
+                                "operator": true
+                              }
+                            ],
+                            "operator": true
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "events",
+                            "label": "Événements",
+                            "parts": [
+                              "envoyer à tous ",
+                              {
+                                "choice": "Plateforme monte"
+                              },
+                              " et attendre"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "1"
+                          },
+                          " à y"
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "attendre ",
+                          {
+                            "value": "0.03"
+                          },
+                          " secondes"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "répéter ",
+                      {
+                        "value": "80"
+                      },
+                      " fois"
+                    ],
+                    "children": [
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              {
+                                "condition": [
+                                  "touche le ",
+                                  {
+                                    "choice": "Personnage"
+                                  },
+                                  " ?"
+                                ]
+                              },
+                              " et ",
+                              {
+                                "condition": [
+                                  {
+                                    "reporter": [
+                                      {
+                                        "choice": "ordonnée y"
+                                      },
+                                      " de ",
+                                      {
+                                        "choice": "Personnage"
+                                      }
+                                    ],
+                                    "category": "sensing"
+                                  },
+                                  " > ",
+                                  {
+                                    "reporter": "ordonnée y",
+                                    "category": "motion"
+                                  }
+                                ],
+                                "operator": true
+                              }
+                            ],
+                            "operator": true
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "events",
+                            "label": "Événements",
+                            "parts": [
+                              "envoyer à tous ",
+                              {
+                                "choice": "Plateforme descend"
+                              },
+                              " et attendre"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "-1"
+                          },
+                          " à y"
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "attendre ",
+                          {
+                            "value": "0.03"
+                          },
+                          " secondes"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Plateforme · Monter et descendre"
+          ],
+          "paragraphs": [
+            "Recette 14 · Plateformes et déplacements · Avancé",
+            "Dessine un rectangle horizontal pour le sprite `Plateforme`. Place-le en x = 0, y = -100. Pose les pieds du sprite `Personnage` légèrement au contact du dessus de la plateforme.",
+            "Dans Événements, crée les messages `Plateforme monte` et `Plateforme descend`. Dans Capteurs, choisis Personnage à droite du bloc de propriété, puis ordonnée y à gauche.",
+            "La plateforme monte de 80 unités, puis redescend. Avant chaque pas, elle vérifie si le personnage la touche et si le centre du personnage est plus haut que le sien.",
+            "Si les deux tests sont vrais, le personnage se décale d’un pas à la réception du message, puis la plateforme se décale du même pas. Éloigne le personnage pour interrompre le transport."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "monter",
+          "title": "Transporter en montée",
+          "visualScript": {
+            "caption": "Transporter en montée",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand je reçois ",
+                  {
+                    "choice": "Plateforme monte"
+                  }
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "ajouter ",
+                  {
+                    "value": "1"
+                  },
+                  " à y"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Personnage · Suivre la montée"
+          ],
+          "paragraphs": [
+            "Modifie les deux nombres de répétitions de la même façon pour changer la hauteur. Règle la vitesse avec les deux attentes, puis adapte la position de départ et l’apparence du sprite."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "descendre",
+          "title": "Transporter en descente",
+          "visualScript": {
+            "caption": "Transporter en descente",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand je reçois ",
+                  {
+                    "choice": "Plateforme descend"
+                  }
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "ajouter ",
+                  {
+                    "value": "-1"
+                  },
+                  " à y"
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Personnage · Suivre la descente"
+          ],
+          "paragraphs": [
+            "Utilise la marche pour te déplacer sur la plateforme et le saut pour la quitter. Cet ascenseur transporte un personnage déjà posé dessus. La gravité, les atterrissages et les collisions latérales demandent une gestion séparée."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "marche",
+          "title": "Se déplacer sur la plateforme",
+          "activityLink": {
+            "moduleId": "scratch-recette-marche",
+            "label": "Voir la recette 01 · Animer la marche de mon personnage"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "saut",
+          "title": "Sauter depuis la plateforme",
+          "activityLink": {
+            "moduleId": "scratch-recette-saut",
+            "label": "Voir la recette 02 · Faire sauter mon personnage"
+          },
+          "externalLink": {
+            "label": "Source d’inspiration · CoderDojo, Moving Platforms (nouvel onglet)",
+            "url": "https://coderdojo.gitbooks.io/advanced-scratch-sushi/content/en/07-moving-platforms.html"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "video",
+          "title": "Explorer les plateformes mobiles",
+          "externalLink": {
+            "label": "Source d’inspiration · Griffpatch, épisode 8 (nouvel onglet)",
+            "url": "https://www.youtube.com/watch?v=Vu_PO5YMDVQ"
+          }
+        }
+      ]
+    },
+    "scratch-recette-gravite-sol-plat": {
+      "domainId": "jeux-video",
+      "title": "Saut avec gravité (sol plat)",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "recipeDifficulty": "Moyen",
+      "objective": "Fais monter, puis redescendre ton personnage avec une gravité simulée sur un sol à hauteur fixe.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.keyboard",
+        "scratch.conditions",
+        "scratch.loops",
+        "scratch.variables",
+        "scratch.coordinates"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "saut",
+          "title": "Saut sur sol plat",
+          "visualScript": {
+            "caption": "Saut sur sol plat",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "aller à x: ",
+                  {
+                    "value": "-150"
+                  },
+                  " y: ",
+                  {
+                    "value": "-100"
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "vitesseY"
+                  },
+                  " à ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter indéfiniment"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "condition": [
+                              "touche ",
+                              {
+                                "choice": "espace"
+                              },
+                              " pressée ?"
+                            ]
+                          },
+                          " et ",
+                          {
+                            "condition": [
+                              {
+                                "reporter": "ordonnée y",
+                                "category": "motion"
+                              },
+                              " = ",
+                              {
+                                "value": "-100"
+                              }
+                            ],
+                            "operator": true
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "mettre ",
+                          {
+                            "choice": "vitesseY"
+                          },
+                          " à ",
+                          {
+                            "value": "15"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "reporter": "vitesseY",
+                        "category": "variables"
+                      },
+                      " à y"
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "-1"
+                      },
+                      " à ",
+                      {
+                        "choice": "vitesseY"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": "ordonnée y",
+                            "category": "motion"
+                          },
+                          " \u003c ",
+                          {
+                            "value": "-100"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "mettre y à ",
+                          {
+                            "value": "-100"
+                          }
+                        ]
+                      },
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "mettre ",
+                          {
+                            "choice": "vitesseY"
+                          },
+                          " à ",
+                          {
+                            "value": "0"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur le sprite Personnage"
+          ],
+          "paragraphs": [
+            "Recette 15 · Mouvement · Moyen",
+            "Prépare un sprite `Personnage` et un décor avec un sol à y = -100. Crée `vitesseY` pour ce sprite uniquement. Aligne le repère du costume avec les pieds pour que le personnage se pose sur le sol dessiné.",
+            "La vitesse positive fait monter le personnage. La gravité retire 1 à la vitesse à chaque tour. Une fois la vitesse négative, le personnage redescend. Le dernier test le replace sur le sol s’il passe sous y = -100.",
+            "Pour ajuster le saut, modifie 15. Pour changer la gravité, modifie -1. Pour déplacer le sol, remplace -100 aux quatre endroits de la pile, y compris la position de départ.",
+            "Maintiens espace pour sauter de nouveau dès l’atterrissage. Garde le déplacement horizontal de la recette 01 et remplace le saut simple de la recette 02.",
+            "Pour suspendre l’animation de marche en l’air, place costume suivant dans un si qui vérifie `ordonnée y = -100`."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "marche",
+          "title": "Se déplacer pendant le saut",
+          "activityLink": {
+            "moduleId": "scratch-recette-marche",
+            "label": "Voir la recette 01 · Animer la marche de mon personnage"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "saut-simple",
+          "title": "Remplacer le saut simple",
+          "activityLink": {
+            "moduleId": "scratch-recette-saut",
+            "label": "Voir la recette 02 · Faire sauter mon personnage"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "collisions",
+          "title": "Gérer les collisions",
+          "activityLink": {
+            "moduleId": "scratch-recette-gravite-collisions",
+            "label": "Passer au niveau avancé"
+          }
+        }
+      ]
+    },
+    "scratch-recette-gravite-collisions": {
+      "domainId": "jeux-video",
+      "title": "Saut avec gravité et collisions",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "recipeDifficulty": "Avancé",
+      "objective": "Déplace ton personnage et fais-le sauter dans un terrain avec sols, trous, murs et plafonds.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.keyboard",
+        "scratch.conditions",
+        "scratch.loops",
+        "scratch.variables",
+        "scratch.coordinates",
+        "scratch.custom-blocks"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "boucle-de-jeu",
+          "title": "Déplacement et gravité",
+          "visualScript": {
+            "caption": "Déplacement et gravité",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "fixer le sens de rotation ",
+                  {
+                    "choice": "gauche-droite"
+                  }
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "aller à x: ",
+                  {
+                    "value": "-150"
+                  },
+                  " y: ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "vitesseY"
+                  },
+                  " à ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "au_sol"
+                  },
+                  " à ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter indéfiniment"
+                ],
+                "children": [
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "au_sol"
+                      },
+                      " à ",
+                      {
+                        "value": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "-1"
+                      },
+                      " à ",
+                      {
+                        "choice": "vitesseY"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": "vitesseY",
+                            "category": "variables"
+                          },
+                          " \u003c ",
+                          {
+                            "value": "-12"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "mettre ",
+                          {
+                            "choice": "vitesseY"
+                          },
+                          " à ",
+                          {
+                            "value": "-12"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "custom",
+                    "label": "Mes blocs",
+                    "parts": [
+                      "déplacer verticalement ",
+                      {
+                        "reporter": "vitesseY",
+                        "category": "variables"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "condition": [
+                              "touche ",
+                              {
+                                "choice": "espace"
+                              },
+                              " pressée ?"
+                            ]
+                          },
+                          " et ",
+                          {
+                            "condition": [
+                              {
+                                "reporter": "au_sol",
+                                "category": "variables"
+                              },
+                              " = ",
+                              {
+                                "value": "1"
+                              }
+                            ],
+                            "operator": true
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "mettre ",
+                          {
+                            "choice": "vitesseY"
+                          },
+                          " à ",
+                          {
+                            "value": "13"
+                          }
+                        ]
+                      },
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "mettre ",
+                          {
+                            "choice": "au_sol"
+                          },
+                          " à ",
+                          {
+                            "value": "0"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          "touche ",
+                          {
+                            "choice": "flèche droite"
+                          },
+                          " pressée ?"
+                        ]
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "s’orienter à ",
+                          {
+                            "value": "90"
+                          }
+                        ]
+                      },
+                      {
+                        "category": "custom",
+                        "label": "Mes blocs",
+                        "parts": [
+                          "déplacer horizontalement ",
+                          {
+                            "value": "5"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          "touche ",
+                          {
+                            "choice": "flèche gauche"
+                          },
+                          " pressée ?"
+                        ]
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "s’orienter à ",
+                          {
+                            "value": "-90"
+                          }
+                        ]
+                      },
+                      {
+                        "category": "custom",
+                        "label": "Mes blocs",
+                        "parts": [
+                          "déplacer horizontalement ",
+                          {
+                            "value": "-5"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Personnage · Déplacement et gravité"
+          ],
+          "paragraphs": [
+            "Recette 16 · Mouvement · Avancé",
+            "Prépare un sprite `Personnage` et un sprite fixe `Terrain`. Dessine le sol, les murs et les plateformes dans le costume de Terrain. Laisse libre le point de départ du personnage (x = -150, y = 0).",
+            "Sur Personnage, crée `vitesseY` et `au_sol` pour ce sprite uniquement. Dans Mes blocs, crée déplacer horizontalement avec une entrée nombre ou texte nommée `dx`, puis déplacer verticalement avec `dy`. Coche « Exécuter sans rafraîchissement d’écran » pour les deux blocs.",
+            "La boucle applique la gravité et limite la vitesse de chute à -12. Elle déplace le personnage sur chaque axe en petits pas. Au contact de Terrain, le dernier pas est annulé."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "horizontal",
+          "title": "Déplacer horizontalement",
+          "visualScript": {
+            "caption": "Déplacer horizontalement",
+            "blocks": [
+              {
+                "category": "custom",
+                "label": "Mes blocs",
+                "parts": [
+                  "définir déplacer horizontalement ",
+                  {
+                    "reporter": "dx",
+                    "category": "custom"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter ",
+                  {
+                    "reporter": [
+                      {
+                        "choice": "abs"
+                      },
+                      " de ",
+                      {
+                        "reporter": "dx",
+                        "category": "custom"
+                      }
+                    ],
+                    "category": "operators"
+                  },
+                  " fois"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": "dx",
+                            "category": "custom"
+                          },
+                          " > ",
+                          {
+                            "value": "0"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "1"
+                          },
+                          " à x"
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              "touche le ",
+                              {
+                                "choice": "Terrain"
+                              },
+                              " ?"
+                            ]
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "motion",
+                            "label": "Mouvement",
+                            "parts": [
+                              "ajouter ",
+                              {
+                                "value": "-1"
+                              },
+                              " à x"
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "elseChildren": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "-1"
+                          },
+                          " à x"
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              "touche le ",
+                              {
+                                "choice": "Terrain"
+                              },
+                              " ?"
+                            ]
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "motion",
+                            "label": "Mouvement",
+                            "parts": [
+                              "ajouter ",
+                              {
+                                "value": "1"
+                              },
+                              " à x"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Personnage · Mes blocs · déplacer horizontalement (dx)"
+          ],
+          "paragraphs": [
+            "Le bloc abs donne le nombre de pas. Le signe de dx choisit la direction. Un mur bloque les pas horizontaux."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "vertical",
+          "title": "Déplacer verticalement",
+          "visualScript": {
+            "caption": "Déplacer verticalement",
+            "blocks": [
+              {
+                "category": "custom",
+                "label": "Mes blocs",
+                "parts": [
+                  "définir déplacer verticalement ",
+                  {
+                    "reporter": "dy",
+                    "category": "custom"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter ",
+                  {
+                    "reporter": [
+                      {
+                        "choice": "abs"
+                      },
+                      " de ",
+                      {
+                        "reporter": "dy",
+                        "category": "custom"
+                      }
+                    ],
+                    "category": "operators"
+                  },
+                  " fois"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": "dy",
+                            "category": "custom"
+                          },
+                          " > ",
+                          {
+                            "value": "0"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "1"
+                          },
+                          " à y"
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              "touche le ",
+                              {
+                                "choice": "Terrain"
+                              },
+                              " ?"
+                            ]
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "motion",
+                            "label": "Mouvement",
+                            "parts": [
+                              "ajouter ",
+                              {
+                                "value": "-1"
+                              },
+                              " à y"
+                            ]
+                          },
+                          {
+                            "category": "variables",
+                            "label": "Variables",
+                            "parts": [
+                              "mettre ",
+                              {
+                                "choice": "vitesseY"
+                              },
+                              " à ",
+                              {
+                                "value": "0"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "elseChildren": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "-1"
+                          },
+                          " à y"
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              "touche le ",
+                              {
+                                "choice": "Terrain"
+                              },
+                              " ?"
+                            ]
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "motion",
+                            "label": "Mouvement",
+                            "parts": [
+                              "ajouter ",
+                              {
+                                "value": "1"
+                              },
+                              " à y"
+                            ]
+                          },
+                          {
+                            "category": "variables",
+                            "label": "Variables",
+                            "parts": [
+                              "mettre ",
+                              {
+                                "choice": "vitesseY"
+                              },
+                              " à ",
+                              {
+                                "value": "0"
+                              }
+                            ]
+                          },
+                          {
+                            "category": "variables",
+                            "label": "Variables",
+                            "parts": [
+                              "mettre ",
+                              {
+                                "choice": "au_sol"
+                              },
+                              " à ",
+                              {
+                                "value": "1"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Personnage · Mes blocs · déplacer verticalement (dy)"
+          ],
+          "paragraphs": [
+            "Un contact en montant arrête la montée. En descendant, il arrête la chute et met `au_sol` à 1, ce qui permet de sauter. Maintiens espace pour sauter de nouveau à l’atterrissage.",
+            "Adapte 13 pour le saut, -1 pour la gravité, -12 pour la vitesse maximale de chute et 5 et -5 pour la vitesse horizontale. Modifie le costume de Terrain pour placer les surfaces.",
+            "Utilise ce déplacement et ce saut à la place de ceux des recettes 01 et 02. Pour reprendre l’animation de marche, change de costume dans une pile séparée quand `au_sol = 1` et qu’une flèche est pressée.",
+            "Ce terrain utilise des surfaces fixes. Les pentes et les plateformes mobiles de la recette 14 demandent une adaptation des collisions."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "marche",
+          "title": "Reprendre l’animation de marche",
+          "activityLink": {
+            "moduleId": "scratch-recette-marche",
+            "label": "Voir la recette 01 · Animer la marche de mon personnage"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "saut-simple",
+          "title": "Remplacer le saut simple",
+          "activityLink": {
+            "moduleId": "scratch-recette-saut",
+            "label": "Voir la recette 02 · Faire sauter mon personnage"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "plateforme",
+          "title": "Explorer les plateformes mobiles",
+          "activityLink": {
+            "moduleId": "scratch-recette-plateforme-mobile",
+            "label": "Voir la recette 14 · Créer une plateforme mobile"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "source-plateformes",
+          "title": "Source pour la gravité",
+          "externalLink": {
+            "label": "Source d’inspiration · Griffpatch, Code a Platformer Game 1 (nouvel onglet)",
+            "url": "https://www.youtube.com/watch?v=D16hTnDGweo"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "source-collisions",
+          "title": "Source pour les collisions",
+          "externalLink": {
+            "label": "Source d’inspiration · Griffpatch, Geometry Dash 2 (nouvel onglet)",
+            "url": "https://www.youtube.com/watch?v=Zjt01j90crc"
+          }
+        }
+      ]
+    },
+    "scratch-recette-checkpoint": {
+      "domainId": "jeux-video",
+      "title": "Ajouter un checkpoint",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "recipeDifficulty": "Moyen",
+      "objective": "Enregistre la position du personnage au drapeau pour y revenir après une chute.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.conditions",
+        "scratch.variables",
+        "scratch.coordinates"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "initialiser",
+          "title": "Initialiser le checkpoint",
+          "visualScript": {
+            "caption": "Initialiser le checkpoint",
+            "blocks": [
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "checkpointX"
+                  },
+                  " à ",
+                  {
+                    "value": "-150"
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "checkpointY"
+                  },
+                  " à ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Personnage · Après le placement de départ et avant la boucle"
+          ],
+          "paragraphs": [
+            "Recette 17 · Scores et progression · Moyen",
+            "Reprends le terrain et le personnage de la recette 16. Place le sprite `Checkpoint` sur une plateforme stable, de façon à le toucher en marchant dessus. Crée `checkpointX` et `checkpointY` pour le sprite Personnage uniquement.",
+            "Au démarrage, les deux variables reprennent la position de départ de la recette 16. Si tu déplaces le point de départ, reporte ses nouvelles coordonnées dans ces blocs."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "enregistrer",
+          "title": "Enregistrer le checkpoint",
+          "visualScript": {
+            "caption": "Enregistrer le checkpoint",
+            "blocks": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "Checkpoint"
+                          },
+                          " ?"
+                        ]
+                      },
+                      " et ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": "au_sol",
+                            "category": "variables"
+                          },
+                          " = ",
+                          {
+                            "value": "1"
+                          }
+                        ],
+                        "operator": true
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "checkpointX"
+                      },
+                      " à ",
+                      {
+                        "reporter": "abscisse x",
+                        "category": "motion"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "checkpointY"
+                      },
+                      " à ",
+                      {
+                        "reporter": "ordonnée y",
+                        "category": "motion"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Dans la boucle · Juste après déplacer verticalement"
+          ],
+          "paragraphs": [
+            "Dans la boucle de la recette 16, insère les deux tests juste après déplacer verticalement, avant le test du saut. À cet endroit, `au_sol` vient d’être mis à jour. Le drapeau enregistre la position actuelle du personnage lorsqu’il le touche au sol.",
+            "Repère visuel facultatif. Crée les costumes Inactif et Activé sur le drapeau. Sur Personnage, envoie le message Checkpoint atteint après avoir enregistré la position. Sur Checkpoint, bascule sur Activé à la réception du message et sur Inactif au drapeau vert."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "reapparaitre",
+          "title": "Réapparaître après une chute",
+          "visualScript": {
+            "caption": "Réapparaître après une chute",
+            "blocks": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "ordonnée y",
+                        "category": "motion"
+                      },
+                      " \u003c ",
+                      {
+                        "value": "-170"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "aller à x: ",
+                      {
+                        "reporter": "checkpointX",
+                        "category": "variables"
+                      },
+                      " y: ",
+                      {
+                        "reporter": "checkpointY",
+                        "category": "variables"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "vitesseY"
+                      },
+                      " à ",
+                      {
+                        "value": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "au_sol"
+                      },
+                      " à ",
+                      {
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Dans la boucle · À la suite du test du drapeau"
+          ],
+          "paragraphs": [
+            "Sous y = -170, le personnage revient à la dernière position enregistrée. Sa vitesse verticale revient à zéro et la boucle reprend la détection du sol.",
+            "Teste un trou avant, puis après avoir touché le drapeau. Adapte l’apparence et la position du drapeau ou la limite de chute. La recette 07 pourra servir à déclencher plus tard le retour au checkpoint après un choc."
+          ],
+          "activityLink": {
+            "moduleId": "scratch-recette-gravite-collisions",
+            "label": "Voir la recette 16 · Saut avec gravité et collisions"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "ennemis",
+          "title": "Réapparaître après un choc",
+          "activityLink": {
+            "moduleId": "scratch-recette-vies",
+            "label": "Voir la recette 07 · Perdre une vie en touchant un ennemi"
+          },
+          "externalLink": {
+            "label": "Source d’inspiration · How to make checkpoints, forum Scratch (nouvel onglet)",
+            "url": "https://scratch.mit.edu/discuss/topic/459071/"
+          }
+        }
+      ]
+    },
+    "scratch-recette-poursuite": {
+      "domainId": "jeux-video",
+      "title": "Créer un ennemi qui poursuit le joueur",
+      "type": "lesson",
+      "theme": "fondations",
+      "presentation": "recipe",
+      "recipeDifficulty": "Moyen",
+      "objective": "Fais avancer un ennemi vers le joueur quand il s’approche, vers la gauche ou la droite.",
+      "showTool": false,
+      "prerequisitesInContent": true,
+      "skillIds": [
+        "scratch.conditions",
+        "scratch.loops",
+        "scratch.coordinates"
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "poursuivre",
+          "title": "Poursuivre le joueur",
+          "visualScript": {
+            "caption": "Poursuite horizontale sur Ennemi",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "aller à x: ",
+                  {
+                    "value": "140"
+                  },
+                  " y: ",
+                  {
+                    "value": "-100"
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "montrer"
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "fixer le sens de rotation ",
+                  {
+                    "choice": "gauche-droite"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter indéfiniment"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": [
+                              "distance de ",
+                              {
+                                "choice": "Personnage"
+                              }
+                            ],
+                            "category": "sensing"
+                          },
+                          " \u003c ",
+                          {
+                            "value": "150"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              {
+                                "reporter": [
+                                  {
+                                    "choice": "abscisse x"
+                                  },
+                                  " de ",
+                                  {
+                                    "choice": "Personnage"
+                                  }
+                                ],
+                                "category": "sensing"
+                              },
+                              " > ",
+                              {
+                                "reporter": "abscisse x",
+                                "category": "motion"
+                              }
+                            ],
+                            "operator": true
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "motion",
+                            "label": "Mouvement",
+                            "parts": [
+                              "s’orienter à ",
+                              {
+                                "value": "90"
+                              }
+                            ]
+                          }
+                        ],
+                        "elseChildren": [
+                          {
+                            "category": "motion",
+                            "label": "Mouvement",
+                            "parts": [
+                              "s’orienter à ",
+                              {
+                                "value": "-90"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              "non ",
+                              {
+                                "condition": [
+                                  "touche le ",
+                                  {
+                                    "choice": "Personnage"
+                                  },
+                                  " ?"
+                                ]
+                              }
+                            ],
+                            "operator": true
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "motion",
+                            "label": "Mouvement",
+                            "parts": [
+                              "avancer de ",
+                              {
+                                "value": "2"
+                              },
+                              " pas"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre ",
+                      {
+                        "value": "0.03"
+                      },
+                      " secondes"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur le sprite Ennemi"
+          ],
+          "paragraphs": [
+            "Recette 18 · Ennemis et obstacles · Moyen",
+            "Prépare les sprites `Personnage` et `Ennemi` sur un terrain plat. Au drapeau vert, Ennemi apparaît en x = 140, y = -100. Adapte ce point de départ à ton décor.",
+            "À moins de 150 pas, l’ennemi compare les abscisses pour choisir de quel côté se tourner. Il avance de 2 pas tant que le joueur est à portée et qu’il ne le touche pas. Il s’arrête au contact ou si le joueur s’éloigne.",
+            "Pour le bloc d’abscisse dans Capteurs, choisis Personnage à droite, puis abscisse x à gauche. Compare cette valeur à l’abscisse d’Ennemi, prise dans Mouvement.",
+            "Adapte la portée avec 150, la vitesse avec 2, puis choisis l’apparence de l’ennemi. La poursuite se fait sur l’axe horizontal du terrain plat. Les murs et les différences de hauteur demandent une gestion des collisions.",
+            "Remplace la pile de patrouille de la recette 06. Les recettes 07 et 09 permettent d’ajouter la perte d’une vie au contact et d’éliminer cet ennemi avec un projectile."
+          ],
+          "activityLink": {
+            "moduleId": "scratch-recette-patrouille",
+            "label": "Voir la recette 06 · Faire patrouiller un ennemi"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "vies",
+          "title": "Perdre une vie au contact",
+          "activityLink": {
+            "moduleId": "scratch-recette-vies",
+            "label": "Voir la recette 07 · Perdre une vie en touchant un ennemi"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "impact",
+          "title": "Éliminer l’ennemi avec un projectile",
+          "activityLink": {
+            "moduleId": "scratch-recette-impact",
+            "label": "Voir la recette 09 · Détruire un ennemi avec un projectile"
+          },
+          "externalLink": {
+            "label": "Source d’inspiration · Scratch Foundation, Chase Game (nouvel onglet)",
+            "url": "https://scratchfoundation.org/learn/learning-library/chase-game"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "source-communaute",
+          "title": "Explorer un jeu de poursuite",
+          "externalLink": {
+            "label": "Source d’inspiration · Chasing Game, forum Scratch (nouvel onglet)",
+            "url": "https://scratch.mit.edu/discuss/topic/498938/"
           }
         }
       ]
@@ -42470,12 +46761,91 @@ window.CODECRAFT_DATA = {
       "domainId": "web",
       "title": "Avancés",
       "theme": "avances",
-      "objective": "Comprendre la structure parent/enfants, utiliser Flexbox puis créer et tester une collection personnelle de cartes.",
+      "objective": "Comprendre la structure parent/enfants, organiser une collection de cartes avec Flexbox et l’adapter aux petits écrans.",
       "moduleIds": [
         "web-projet-cartes",
         "html-parent-enfants",
         "css-flexbox",
-        "web-collection-cartes"
+        "web-collection-cartes",
+        "css-adaptation-ecrans"
+      ]
+    },
+    "web-html": {
+      "domainId": "web",
+      "title": "Construire avec HTML",
+      "theme": "fondations",
+      "objective": "Écris une mini-page, puis organise un document HTML complet.",
+      "moduleIds": [
+        "html-titres-paragraphes",
+        "html-listes",
+        "html-mini-page-fondations",
+        "html-liens",
+        "html-revision",
+        "html-images",
+        "html-mini-page",
+        "html-document",
+        "html-fichiers-chemins",
+        "html-parent-enfants",
+        "html-zones",
+        "html-formulaires"
+      ]
+    },
+    "web-css": {
+      "domainId": "web",
+      "title": "Mettre en forme avec CSS",
+      "theme": "debutants",
+      "objective": "Applique tes premiers styles et crée une carte personnelle.",
+      "moduleIds": [
+        "css-decouverte",
+        "css-classes-couleurs",
+        "web-affiche-numerique",
+        "css-feuille-style",
+        "css-textes-lisibles",
+        "css-boites-espacements",
+        "css-dimensions-images",
+        "web-carte-personnelle"
+      ]
+    },
+    "web-mise-en-page": {
+      "domainId": "web",
+      "title": "Organiser la page et l’adapter aux écrans",
+      "theme": "avances",
+      "objective": "Organise une collection de cartes avec Flexbox et adapte-la aux petits écrans.",
+      "moduleIds": [
+        "web-projet-cartes",
+        "css-flexbox",
+        "web-collection-cartes",
+        "css-adaptation-ecrans"
+      ]
+    },
+    "web-mini-site": {
+      "domainId": "web",
+      "title": "Créer un mini-site",
+      "theme": "debutants",
+      "objective": "Relie deux pages et donne-leur un style commun.",
+      "moduleIds": [
+        "html-multipage",
+        "web-mini-site"
+      ]
+    },
+    "web-javascript": {
+      "domainId": "web",
+      "title": "Rendre une page interactive avec JavaScript",
+      "theme": "debutants",
+      "objective": "Fais réagir une page à un clic, vérifie un quiz et génère une collection de cartes.",
+      "moduleIds": [
+        "js-premier-script",
+        "js-valeurs-variables",
+        "js-modifier-texte",
+        "js-reagir-clic",
+        "js-changer-classe",
+        "js-compteur",
+        "js-conditions",
+        "js-lire-saisie",
+        "js-fonctions",
+        "js-tableaux",
+        "js-boucles",
+        "js-generer-cartes"
       ]
     },
     "scratch-avances": {
@@ -42594,7 +46964,76 @@ window.CODECRAFT_DATA = {
       "title": "Recettes Scratch",
       "navigationMode": "library",
       "theme": "fondations",
-      "objective": "Un carnet pour enrichir ton propre jeu. Choisis une recette, vérifie ses prérequis et adapte les blocs à tes sprites.",
+      "objective": "Choisis un livre selon le jeu que tu veux créer. Tu peux essayer chaque recette dans ton propre projet Scratch.",
+      "books": [
+        {
+          "id": "plateforme",
+          "title": "Jeux de plateforme",
+          "description": "Saute entre les plateformes et place des points de retour.",
+          "moduleIds": [
+            "scratch-recette-saut",
+            "scratch-recette-patrouille",
+            "scratch-recette-plateforme-mobile",
+            "scratch-recette-gravite-sol-plat",
+            "scratch-recette-gravite-collisions",
+            "scratch-recette-checkpoint"
+          ],
+          "relatedModuleIds": [
+            "scratch-recette-marche",
+            "scratch-recette-vies"
+          ]
+        },
+        {
+          "id": "combat",
+          "title": "Jeux de tir et de combat",
+          "description": "Crée des tirs, des adversaires et des règles de combat.",
+          "moduleIds": [
+            "scratch-recette-vies",
+            "scratch-recette-projectiles",
+            "scratch-recette-impact",
+            "scratch-recette-poursuite"
+          ],
+          "relatedModuleIds": [
+            "scratch-recette-score"
+          ]
+        },
+        {
+          "id": "aventure",
+          "title": "Jeux d’exploration et d’aventure",
+          "description": "Relie tes salles avec des portes et des portails.",
+          "moduleIds": [
+            "scratch-recette-porte",
+            "scratch-recette-teleporteur"
+          ]
+        },
+        {
+          "id": "arcade",
+          "title": "Jeux d’arcade et de collecte",
+          "description": "Ramasse des objets et bats ton score avant la fin du temps.",
+          "moduleIds": [
+            "scratch-recette-ramassage",
+            "scratch-recette-score",
+            "scratch-recette-compte-a-rebours"
+          ]
+        },
+        {
+          "id": "interface",
+          "title": "Menus et interfaces",
+          "description": "Affiche la fin de partie et propose de rejouer.",
+          "moduleIds": [
+            "scratch-recette-game-over",
+            "scratch-recette-rejouer"
+          ]
+        },
+        {
+          "id": "bases",
+          "title": "Bases communes",
+          "description": "Fais avancer ton personnage et anime sa marche.",
+          "moduleIds": [
+            "scratch-recette-marche"
+          ]
+        }
+      ],
       "moduleIds": [
         "scratch-recette-marche",
         "scratch-recette-saut",
@@ -42607,7 +47046,13 @@ window.CODECRAFT_DATA = {
         "scratch-recette-impact",
         "scratch-recette-compte-a-rebours",
         "scratch-recette-game-over",
-        "scratch-recette-rejouer"
+        "scratch-recette-rejouer",
+        "scratch-recette-teleporteur",
+        "scratch-recette-plateforme-mobile",
+        "scratch-recette-gravite-sol-plat",
+        "scratch-recette-gravite-collisions",
+        "scratch-recette-checkpoint",
+        "scratch-recette-poursuite"
       ]
     }
   },

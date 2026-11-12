@@ -97,7 +97,7 @@ test('petit écran : ouvrir/fermer, changement de largeur et nettoyage du listen
     'python-debutants',
     'python-affichage',
   );
-  const [toggle, contents] = sidebar.children;
+  const [, toggle, contents] = sidebar.children;
   assert.equal(contents.hidden, true);
   assert.equal(toggle.attributes['aria-expanded'], 'false');
   toggle.events.click();
@@ -152,8 +152,8 @@ test('Python : quatre parties de cinq modules, sans transformer les repères en 
   );
   const { sidebar } = render(sequence, 'python-debutants', 'python-thonny', true);
   const titles = nodes(sidebar)
-    .filter((node) => node.className === 'course-sidebar__group-title')
-    .map((node) => node.text);
+    .filter((node) => node.className === 'course-sidebar__chapter')
+    .map((node) => node.children.map((child) => child.text).join(' · '));
   assert.deepEqual(
     titles,
     Array.from(
@@ -184,7 +184,7 @@ test('parcours longs : parties complètes et ordonnées, modules partagés conse
     );
     const { sidebar } = render(sequence, id, sequence.moduleIds[0], true);
     assert.equal(
-      nodes(sidebar).filter((node) => node.className === 'course-sidebar__group-title').length,
+      nodes(sidebar).filter((node) => node.className === 'course-sidebar__chapter').length,
       count,
     );
   }
@@ -198,8 +198,8 @@ test('étapes existantes conservées, sortie du cours et aucun parcours choisi a
   const sequence = data.pathways[id];
   const { sidebar } = render(sequence, id, sequence.moduleIds[0], true);
   const titles = nodes(sidebar)
-    .filter((node) => node.className === 'course-sidebar__group-title')
-    .map((node) => node.text);
+    .filter((node) => node.className === 'course-sidebar__chapter')
+    .map((node) => node.children[0].text);
   assert.deepEqual(
     titles,
     Array.from(sequence.stages, (stage) => stage.title),
@@ -209,5 +209,4 @@ test('étapes existantes conservées, sortie du cours et aucun parcours choisi a
   );
   assert.match(css, /position: sticky; top: 20px/);
   assert.match(css, /course-sidebar__contents\[hidden\] \{ display: none/);
-  assert.match(css, /@media print \{\s*body.student-lowpoly .course-sidebar \{ display: none/);
 });

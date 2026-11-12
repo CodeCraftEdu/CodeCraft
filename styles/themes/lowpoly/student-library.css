@@ -1,0 +1,694 @@
+body.student-lowpoly .site-shell--student-library {
+  --library-ink: #281b3b;
+  --library-mint: #a2dbbf;
+  display: grid;
+  grid-template-columns: clamp(12rem, 16vw, 16rem) minmax(0, 1fr);
+  width: 100%;
+  min-height: 100vh;
+  padding: 0;
+  color: var(--library-ink);
+  background: linear-gradient(150deg, #fbfaf6, #eaece4);
+}
+
+.student-library__rail {
+  padding: 26px 14px 32px;
+  color: #fcf7ff;
+  background:
+    linear-gradient(138deg, #694779 0 46px, transparent 47px) top left / 100% 105px no-repeat,
+    linear-gradient(145deg, transparent 64%, #50345e 64% 84%, #68447a 84%) bottom right / 100% 225px
+      no-repeat,
+    linear-gradient(155deg, #342540, #281d36);
+}
+
+body.student-lowpoly .student-library__rail .page-header {
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+body.student-lowpoly .student-library__rail .brand {
+  display: inline-grid;
+  justify-items: center;
+  gap: 5px;
+  color: inherit;
+  font-size: clamp(1.65rem, 2.4vw, 2.2rem);
+  text-shadow: none;
+}
+
+.student-library__rail .brand img {
+  width: 58px;
+  height: 42px;
+  filter: brightness(0) saturate(100%) invert(84%) sepia(35%) saturate(490%) hue-rotate(89deg);
+}
+
+.student-library__menu {
+  display: grid;
+  gap: 5px;
+}
+
+.student-library__nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 16px;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.student-library__nav-link:hover {
+  background: #fff2;
+}
+
+.student-library__nav-link[aria-current] {
+  background: linear-gradient(110deg, #306359, #487f6f);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+}
+
+.student-library__nav-link:focus-visible,
+body.student-lowpoly .student-library__rail .brand:focus-visible {
+  outline: 2px solid var(--library-mint);
+  outline-offset: -2px;
+}
+
+.student-library__nav-link[aria-current]:focus-visible {
+  clip-path: none;
+}
+
+.student-library__icon {
+  flex: none;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.student-library__icon--home::before,
+.student-library__icon--home::after,
+.student-library__icon--screen::before,
+.student-library__icon--screen::after {
+  content: '';
+  position: absolute;
+}
+
+.student-library__icon--home::before {
+  inset: 5px 5px auto;
+  height: 14px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  transform: rotate(45deg);
+}
+
+.student-library__icon--home::after {
+  inset: 11px 5px 2px;
+  border: 2px solid;
+  border-top: 0;
+}
+
+.student-library__icon--screen::before {
+  inset: 3px 3px 6px;
+  border: 2px solid;
+  border-radius: 3px;
+}
+
+.student-library__icon--screen::after {
+  inset: auto 0 3px;
+  border-bottom: 2px solid;
+  border-radius: 2px;
+}
+
+.student-library__content {
+  width: min(100%, 1500px);
+  margin-inline: auto;
+  padding: clamp(16px, 2vw, 32px) clamp(16px, 2.3vw, 38px) 36px;
+  min-width: 0;
+}
+
+.student-library__content--course > .lesson-page {
+  width: min(960px, 100%);
+  font-size: clamp(1.125rem, 1.25vw, 1.3125rem);
+  line-height: 1.65;
+}
+
+body.student-lowpoly[data-lesson-layout='standard']
+  .student-library__content--course
+  .lesson-intro
+  .lesson-title {
+  font-size: clamp(1.875rem, 3vw, 2.625rem);
+}
+
+body.student-lowpoly[data-lesson-layout='standard']
+  .student-library__content--course
+  .lesson-intro
+  .objective {
+  font-size: inherit;
+}
+
+.student-library__content--course .lesson-page .section-title {
+  font-size: clamp(1.55rem, 2.35vw, 2rem);
+}
+
+body.student-lowpoly[data-lesson-layout='standard']
+  .student-library__content--course
+  .lesson-preparation
+  .section-title {
+  font-size: 1.18rem;
+}
+
+.student-library__content--course .task-text {
+  font-size: inherit;
+}
+
+body.student-lowpoly[data-lesson-layout='standard']
+  :is(.student-library__content--course, .student-library__content--book)
+  .lesson-breadcrumbs {
+  margin-bottom: 12px;
+}
+
+@media (min-width: 961px) {
+  body.student-lowpoly
+    .site-shell--student-library:has(> .student-library__rail > .course-sidebar) {
+    grid-template-columns: clamp(19rem, 24vw, 29rem) minmax(0, 1fr);
+  }
+
+  .student-library__rail:has(> .course-sidebar) {
+    padding-inline: clamp(16px, 1.4vw, 26px);
+  }
+
+  body.student-lowpoly .student-library__rail:has(> .course-sidebar) .page-header {
+    margin: 0 0 14px;
+    text-align: left;
+  }
+
+  body.student-lowpoly .student-library__rail:has(> .course-sidebar) .brand {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .student-library__rail:has(> .course-sidebar) .student-library__menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-library__rail:has(> .course-sidebar) .student-library__nav-link {
+    gap: 8px;
+    padding-inline: 9px 15px;
+    font-size: 1.0625rem;
+  }
+
+  body.student-lowpoly .student-library__rail .course-sidebar {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 20px;
+    max-height: calc(100dvh - 55px);
+    margin-top: 16px;
+  }
+
+  .course-sidebar .course-sidebar__heading {
+    display: block;
+    margin: 3px 0 12px;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  body.student-lowpoly .course-sidebar .course-sidebar__toggle {
+    display: none;
+  }
+
+  body.student-lowpoly .course-sidebar .course-sidebar__contents {
+    min-height: 0;
+    max-height: none;
+  }
+
+  .course-sidebar .course-sidebar__chapter {
+    padding-block: 14px;
+    font-size: 1.3125rem;
+  }
+
+  .course-sidebar .course-sidebar__part {
+    font-size: 0.9375rem;
+  }
+
+  body.student-lowpoly .course-sidebar .course-sidebar__link {
+    min-height: 54px;
+    font-size: 1.3125rem;
+  }
+}
+
+@media print {
+  body.student-lowpoly
+    .site-shell--student-library:has(
+      > :is(.student-library__content--course, .student-library__content--book)
+    ) {
+    display: block;
+    background: white;
+
+    > .student-library__rail {
+      display: none;
+    }
+  }
+}
+
+.student-library__banner {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+  min-height: 88px;
+  padding: 15px clamp(18px, 2.2vw, 36px);
+  border-radius: 16px;
+  color: #fffaf4;
+  background-color: var(--route-dark);
+  background-image:
+    var(--library-banner-shade, linear-gradient(90deg, #203453f0, #203453a8 70%, #20345359)),
+    var(--library-banner-scene, url('../../../images/banner-python.svg'));
+  background-size: cover;
+  background-position: center bottom;
+}
+
+[data-domain='web'] .site-shell--student-library {
+  --library-banner-scene: url('../../../images/banner-web.svg');
+  --library-banner-shade: linear-gradient(90deg, #133e43f0, #154a4ad6 46%, #225f5b5e);
+}
+
+[data-domain='jeux-video'] .site-shell--student-library {
+  --library-banner-scene: url('../../../images/banner-game.svg');
+  --library-banner-shade: linear-gradient(90deg, #543047f2, #613f55cc 57%, #613f5559);
+}
+
+[data-domain='robotique'] .site-shell--student-library {
+  --library-banner-scene: url('../../../images/banner-robotique.svg');
+}
+
+[data-domain='ia'] .site-shell--student-library {
+  --library-banner-scene: url('../../../images/home-ia.svg');
+  --library-banner-shade: linear-gradient(90deg, #332248f2, #332248b8 67%, #33224859);
+}
+
+.student-library__banner h1 {
+  flex-shrink: 0;
+  max-width: 46%;
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.student-library__banner p {
+  margin: 0;
+  padding-left: clamp(16px, 2vw, 32px);
+  border-left: 1px solid #fff5;
+  font-size: clamp(0.92rem, 1.3vw, 1.12rem);
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.student-library__heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 13px 0 10px;
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  letter-spacing: -0.03em;
+}
+
+.student-library__book {
+  position: relative;
+  width: 1em;
+  height: 0.8em;
+  border: 2px solid;
+  border-radius: 4px;
+  background: linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+
+.student-library__book::after {
+  position: absolute;
+  inset: 22% 12% auto;
+  height: 34%;
+  content: '';
+  background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 4px);
+  clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.student-library__list {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.student-library__group + .student-library__group {
+  margin-top: 18px;
+}
+
+.student-library__group-heading {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--route-dark);
+}
+
+.student-library__item {
+  filter: drop-shadow(0 1px 1px #30243d35);
+}
+
+body.student-lowpoly .student-library__card {
+  --part-tint: #d9e8fa;
+  --part-ink: #244e79;
+  --part-edge: #75a6d7;
+  --part-paper: #fffcf7;
+  display: grid;
+  grid-template-columns: clamp(90px, 11vw, 172px) minmax(0, 1fr) clamp(108px, 10vw, 156px) 42px;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  min-height: 106px;
+  padding: 12px clamp(16px, 2vw, 32px);
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    var(--part-edge) 0 27px,
+    var(--part-paper) 27px calc(100% - 27px),
+    var(--part-edge) calc(100% - 27px)
+  );
+  clip-path: polygon(
+    15px 0,
+    100% 0,
+    100% calc(100% - 15px),
+    calc(100% - 15px) 100%,
+    0 100%,
+    0 15px
+  );
+  transition: box-shadow 160ms ease;
+}
+
+body.student-lowpoly
+  .student-library__card:is(.student-library__card--css, .student-library__card--js) {
+  --part-tint: #d8eddb;
+  --part-ink: #225744;
+  --part-edge: #81b991;
+}
+
+body.student-lowpoly
+  .student-library__card:is(.student-library__card--layout, .student-library__card--site) {
+  --part-tint: #e7def4;
+  --part-ink: #503771;
+  --part-edge: #ac90cd;
+}
+
+body.student-lowpoly[data-domain='jeux-video'] .student-library__card {
+  --part-tint: #f4e1d1;
+  --part-ink: #764722;
+  --part-edge: #d3a180;
+}
+
+body.student-lowpoly .student-library__card:hover {
+  --part-paper: #fff;
+  box-shadow: inset 0 0 0 2px var(--part-edge);
+}
+
+body.student-lowpoly .student-library__card:focus-visible {
+  box-shadow: inset 0 0 0 3px #5d3c84;
+}
+
+body.student-lowpoly .student-library__card::after {
+  display: none;
+}
+
+.student-library__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(64px, 7vw, 87px);
+  overflow: hidden;
+  border-radius: 8px;
+  color: #fffaf4;
+  background: linear-gradient(135deg, var(--part-tint), var(--part-edge));
+}
+
+.student-library__art::before {
+  position: absolute;
+  inset: 32% 0 0;
+  content: '';
+  background: var(--part-ink);
+  opacity: 0.22;
+  clip-path: polygon(0 48%, 25% 71%, 55% 31%, 77% 49%, 100% 13%, 100% 100%, 0 100%);
+}
+
+.student-library__illustration {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.student-library__drawing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(73%, 108px);
+  height: 76%;
+  padding-top: 8px;
+  border-radius: 6px;
+  background: linear-gradient(145deg, var(--part-ink), var(--library-ink));
+  box-shadow: 0 4px 7px #24163135;
+  font: 800 clamp(1rem, 2.7vw, 2.4rem) / 1 monospace;
+  transform: rotate(-4deg);
+}
+
+.student-library__drawing::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  content: '';
+  border-radius: 6px 6px 0 0;
+  background:
+    radial-gradient(circle at 6px 50%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 12px 50%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 18px 50%, #fff 1px, transparent 2px), #ffffff45;
+}
+
+.student-library__card--css .student-library__drawing::after {
+  content: '';
+  width: 56%;
+  height: 75%;
+  background: #fffaf4;
+  clip-path: polygon(
+    82% 0,
+    100% 8%,
+    65% 58%,
+    53% 59%,
+    42% 84%,
+    23% 96%,
+    2% 98%,
+    17% 81%,
+    24% 61%,
+    43% 56%,
+    44% 44%
+  );
+}
+
+.student-library__card--layout .student-library__drawing {
+  width: 62%;
+  height: 59%;
+  border: 3px solid;
+  box-shadow: 0 6px 0 -3px #fffaf4;
+  transform: none;
+}
+
+.student-library__card--layout .student-library__drawing::before {
+  display: none;
+}
+
+.student-library__card--layout .student-library__drawing::after {
+  position: absolute;
+  inset: 27% -14% -15% auto;
+  width: 28%;
+  content: '';
+  border: 3px solid;
+  border-radius: 5px;
+  background: var(--part-ink);
+}
+
+.student-library__card--site .student-library__drawing::after {
+  position: absolute;
+  inset: 29% 10% 15%;
+  content: '';
+  background:
+    linear-gradient(140deg, #ded2f1 52%, #9b83bd 53%) left center / 46% 100% no-repeat,
+    repeating-linear-gradient(#fffaf4 0 2px, transparent 2px 7px) right center / 42% 85% no-repeat;
+}
+
+.student-library__copy,
+.student-library__meta {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+}
+
+.student-library__copy {
+  gap: 3px;
+  padding-left: clamp(10px, 1.4vw, 22px);
+  border-left: 1px solid #ddd7e2;
+}
+
+.student-library__part {
+  color: var(--part-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+body.student-lowpoly .student-library__list .student-library__card .route-card-title {
+  padding: 0;
+  color: var(--library-ink);
+  font-size: clamp(1.18rem, 2vw, 1.85rem);
+  font-weight: 800;
+}
+
+.student-library__card .route-card-description {
+  margin: 2px 0 0;
+  color: #44394e;
+  font-size: clamp(0.87rem, 1.15vw, 1.04rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.student-library__meta {
+  gap: 6px;
+  padding-left: clamp(10px, 1.4vw, 22px);
+  border-left: 1px solid #ddd7e2;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.student-library__count {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.student-library__count::before {
+  content: '';
+  width: 11px;
+  height: 14px;
+  border: 1.5px solid;
+  border-radius: 2px;
+  background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 3px) center / 5px 6px
+    no-repeat;
+}
+
+.student-library__tech {
+  padding: 2px 10px;
+  border-radius: 7px;
+  background: var(--part-tint);
+  color: var(--part-ink);
+}
+
+.student-library__arrow {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: #eee6f3;
+}
+
+.student-library__arrow::after {
+  content: '';
+  width: 0.53em;
+  height: 0.53em;
+  border-top: 2.5px solid;
+  border-right: 2.5px solid;
+  transform: translateX(-2px) rotate(45deg);
+}
+
+@media (max-width: 960px) {
+  body.student-lowpoly .site-shell--student-library {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .student-library__rail {
+    padding: 12px 16px;
+  }
+
+  body.student-lowpoly .student-library__rail .page-header {
+    margin: 0 0 7px;
+    text-align: left;
+  }
+
+  body.student-lowpoly .student-library__rail .brand {
+    grid-auto-flow: column;
+    align-items: center;
+  }
+
+  .student-library__rail .brand img {
+    width: 32px;
+    height: 28px;
+  }
+
+  .student-library__menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .student-library__nav-link {
+    min-height: 44px;
+    gap: 7px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .student-library__banner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .student-library__banner p {
+    padding: 0;
+    border: 0;
+  }
+
+  .student-library__banner h1 {
+    max-width: 100%;
+  }
+
+  body.student-lowpoly .student-library__list .student-library__card {
+    grid-template-columns: 54px minmax(0, 1fr) 28px;
+    gap: 7px 10px;
+    padding: 14px;
+  }
+
+  .student-library__art {
+    height: 47px;
+  }
+
+  .student-library__copy,
+  .student-library__meta {
+    padding: 0;
+    border: 0;
+  }
+
+  .student-library__meta {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.student-lowpoly .student-library__card {
+    transition: none;
+  }
+}

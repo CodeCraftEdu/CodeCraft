@@ -1,0 +1,140 @@
+{
+  "domainId": "web",
+  "title": "Modifier un texte dans la page",
+  "type": "lesson",
+  "objective": "Retrouve un paragraphe grâce à son identifiant et change le texte affiché par le navigateur.",
+  "skillIds": ["js.dom-text"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.variables",
+      "expectation": "Savoir donner un nom à une valeur avec `const`."
+    },
+    {
+      "skillId": "html.document",
+      "expectation": "Repérer un paragraphe dans le `<body>`."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "page",
+      "title": "Repère le paragraphe",
+      "paragraphs": [
+        "Dans ton fichier `index.html`, retrouve ce paragraphe. L’attribut `id` donne à l’élément un identifiant unique dans la page.",
+        "Le navigateur représente les éléments de la page sous forme d’arbre, appelé DOM. JavaScript peut retrouver un élément dans cet arbre puis le modifier."
+      ],
+      "code": "<p id=\"message\">Prêt à commencer ?</p>",
+      "filename": "index.html",
+      "activityLink": {
+        "moduleId": "html-parent-enfants",
+        "blockId": "exemple",
+        "label": "Revoir les éléments parents et enfants"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Sélectionne puis remplace le texte",
+      "paragraphs": [
+        "Remplace le contenu de `script.js` par ces deux lignes. Prévois le texte du paragraphe après le chargement, puis enregistre et recharge.",
+        "`document.querySelector('#message')` cherche le premier élément correspondant au sélecteur. Comme en CSS, `#message` cible l’identifiant `message`. `const message` garde une référence au paragraphe trouvé.",
+        "Le point donne accès à une propriété ou à une méthode. `message.textContent` est une propriété qui contient le texte du paragraphe. `document.querySelector()` est une méthode, une fonction qu’on appelle avec des parenthèses.",
+        "En affectant un nouveau texte à `message.textContent`, tu modifies le paragraphe affiché. Le nom `message` désigne toujours le même paragraphe. Rouvre `index.html` dans ton éditeur et retrouve le texte de départ."
+      ],
+      "code": "const message = document.querySelector('#message');\nmessage.textContent = 'Bienvenue dans mon site !';",
+      "filename": "script.js"
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Vérifie le sélecteur",
+      "items": [
+        {
+          "id": "corriger",
+          "text": "Essaie `'#messages'` dans `querySelector`. Recharge et repère l’erreur dans la console. Ici, `querySelector` renvoie `null` parce qu’il ne trouve aucun élément. Rétablis le bon identifiant dans le sélecteur et vérifie que le texte change à nouveau."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Change la cible",
+      "items": [
+        {
+          "id": "autre-paragraphe",
+          "text": "Ajoute un second paragraphe avec un autre `id`. Adapte le sélecteur et le nouveau texte dans `script.js`. Recharge et vérifie que seul le deuxième paragraphe change."
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "reprise-elements",
+      "title": "Revoir les éléments et les sélecteurs",
+      "paragraphs": [],
+      "activityLink": {
+        "moduleId": "css-classes-couleurs",
+        "blockId": "selecteur-css",
+        "label": "Revoir les classes CSS"
+      }
+    }
+  ],
+  "masteryCriteria": [
+    "Faire correspondre un sélecteur `#...` et l’`id` d’un élément.",
+    "Changer le texte d’un paragraphe avec `textContent` et expliquer ce qui change dans la page affichée."
+  ],
+  "teacherGuide": {
+    "objective": "Retrouve un paragraphe grâce à son identifiant et change le texte affiché par le navigateur.",
+    "entryDiagnosis": ["Savoir donner un nom à une valeur avec `const`."],
+    "preparation": ["Ouvrir les deux fichiers de la leçon précédente et le navigateur."],
+    "discoverySpeech": [
+      "Le sélecteur désigne le paragraphe. L’affectation à textContent change le texte visible dans le navigateur."
+    ],
+    "quickConductor": [
+      "Comparer le fichier HTML et la page affichée, réparer le sélecteur, puis changer de cible."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-modifier-texte",
+        "blockId": "exemple"
+      },
+      "comments": ["Faire prévoir le résultat avant d’exécuter l’exemple."]
+    },
+    "questions": [
+      {
+        "question": "Quel texte le fichier HTML contient-il après l’exécution ?",
+        "answer": "Le texte initial. Le navigateur a modifié l’élément dans le DOM."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-modifier-texte",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-modifier-texte",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le paragraphe garde le texte de départ.",
+        "helps": [
+          "Comparer la valeur de `id` et le sélecteur, vérifier le `#`, puis lire la console."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "MDN · Introduction au DOM",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction"
+      },
+      {
+        "title": "MDN · querySelector()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector"
+      },
+      {
+        "title": "MDN · textContent",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent"
+      }
+    ]
+  }
+}

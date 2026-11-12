@@ -4,6 +4,7 @@
   "type": "lesson",
   "theme": "fondations",
   "presentation": "recipe",
+  "recipeDifficulty": "Moyen",
   "objective": "Affiche un bouton « Rejouer » après le Game Over. Clique dessus pour relancer le jeu avec ses valeurs de départ.",
   "showTool": false,
   "prerequisitesInContent": true,

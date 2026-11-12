@@ -1,0 +1,20 @@
+{
+  "domainId": "web",
+  "title": "Rendre une page interactive avec JavaScript",
+  "theme": "debutants",
+  "objective": "Fais réagir une page à un clic, vérifie un quiz et génère une collection de cartes.",
+  "moduleIds": [
+    "js-premier-script",
+    "js-valeurs-variables",
+    "js-modifier-texte",
+    "js-reagir-clic",
+    "js-changer-classe",
+    "js-compteur",
+    "js-conditions",
+    "js-lire-saisie",
+    "js-fonctions",
+    "js-tableaux",
+    "js-boucles",
+    "js-generer-cartes"
+  ]
+}

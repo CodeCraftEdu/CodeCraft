@@ -1,0 +1,180 @@
+{
+  "domainId": "jeux-video",
+  "title": "Créer un téléporteur",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "recipeDifficulty": "Facile",
+  "objective": "Appuie sur E au contact d’un portail pour rejoindre instantanément l’autre.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": [
+    "scratch.events",
+    "scratch.keyboard",
+    "scratch.conditions",
+    "scratch.loops",
+    "scratch.coordinates"
+  ],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "teleportation",
+      "title": "Voyager entre les deux portails",
+      "activityLink": {
+        "moduleId": "scratch-recette-marche",
+        "label": "Voir la recette 01 · Animer la marche de mon personnage"
+      },
+      "visualScript": {
+        "caption": "Téléportation sur le personnage",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["répéter indéfiniment"],
+            "children": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "attendre jusqu’à ce que ",
+                  {
+                    "condition": [
+                      "touche ",
+                      {
+                        "choice": "e"
+                      },
+                      " pressée ?"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      "touche le ",
+                      {
+                        "choice": "Portail A"
+                      },
+                      " ?"
+                    ]
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "aller à ",
+                      {
+                        "choice": "Portail B"
+                      }
+                    ]
+                  }
+                ],
+                "elseChildren": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "Portail B"
+                          },
+                          " ?"
+                        ]
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "aller à ",
+                          {
+                            "choice": "Portail A"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "attendre jusqu’à ce que ",
+                  {
+                    "condition": [
+                      "non ",
+                      {
+                        "condition": [
+                          "touche ",
+                          {
+                            "choice": "e"
+                          },
+                          " pressée ?"
+                        ]
+                      }
+                    ],
+                    "operator": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur le sprite Personnage"],
+      "paragraphs": [
+        "Recette 13 · Déplacements et interactions · Facile",
+        "Prépare un sprite `Personnage` et ajoute deux sprites nommés `Portail A` et `Portail B`. Place-les à deux endroits différents de la scène.",
+        "Approche le personnage du portail A et appuie sur E. Le bloc aller à le place sur le portail B. Relâche E, puis appuie à nouveau pour revenir. Tant que tu gardes E enfoncée, la pile attend avant de permettre un nouveau trajet.",
+        "Adapte l’apparence et l’emplacement des portails. Pour changer la touche, modifie les deux menus.",
+        "Utilise la marche ou le saut pour atteindre un portail. Si tu utilises aussi des portes avec E, place-les à distance des portails pour déclencher une seule interaction à la fois."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "saut",
+      "title": "Atteindre un portail en hauteur",
+      "activityLink": {
+        "moduleId": "scratch-recette-saut",
+        "label": "Voir la recette 02 · Faire sauter mon personnage"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "porte",
+      "title": "Combiner avec une porte",
+      "activityLink": {
+        "moduleId": "scratch-recette-porte",
+        "label": "Voir la recette 05 · Entrer dans une porte"
+      },
+      "externalLink": {
+        "label": "Source · Scratch, bloc Go to (nouvel onglet)",
+        "url": "https://scratch.mit.edu/help/studio/tips/blocks/go-to/"
+      }
+    }
+  ]
+}

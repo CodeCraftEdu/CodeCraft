@@ -4,6 +4,7 @@
   "type": "lesson",
   "theme": "fondations",
   "presentation": "recipe",
+  "recipeDifficulty": "Facile",
   "objective": "Affiche un score qui part de zéro et augmente de 1 à chaque pièce ramassée.",
   "showTool": false,
   "prerequisitesInContent": true,

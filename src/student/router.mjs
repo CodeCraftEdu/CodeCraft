@@ -1,7 +1,9 @@
-import { createCourseNavigation } from './course-navigation.mjs';
+import { createCourseNavigation, createCourseOverview } from './course-navigation.mjs';
 import { createSupportPanel } from './support.mjs';
 import { createAiSources } from './ai-support.mjs';
 import { createRecipeBook } from './recipe-book.mjs';
+import { bookRecipeIds, createRecipeLibrary } from './recipe-library.mjs';
+import { createDomainLibrary, createLibrarySidebar } from './student-library.mjs';
 
 export function createRouter({
   data,
@@ -24,7 +26,7 @@ export function createRouter({
     while (demoCleanups.length) demoCleanups.pop()();
     if (disposeCourseNavigation) disposeCourseNavigation();
     disposeCourseNavigation = null;
-    main.classList.remove('site-shell--course', 'site-shell--book');
+    main.classList.remove('site-shell--student-library');
     delete document.body.dataset.lessonLayout;
     document.title = title + ' : ' + data.site.name;
     if (theme) document.body.dataset.route = theme;
@@ -41,11 +43,12 @@ export function createRouter({
       header.classList.add('home-header');
       const copy = element('div', 'home-header__copy');
       const heading = element('h1', 'home-title');
-      heading.append(brand);
+      heading.append(element('span', 'brand', data.site.name));
       copy.append(heading, element('p', 'home-intro', data.site.homeIntro));
       header.append(copy);
     }
     main.append(header);
+    return header;
   }
 
   function card(title, description, href, theme) {
@@ -55,37 +58,35 @@ export function createRouter({
     return node;
   }
 
+  function mountLibrary(content, active = null, courseMenu = null, current = 'page') {
+    main.classList.add('site-shell--student-library');
+    const sidebar = createLibrarySidebar({
+      data,
+      active,
+      element,
+      link,
+      routes,
+      current,
+    });
+    if (courseMenu) sidebar.append(courseMenu);
+    main.replaceChildren(sidebar, content);
+  }
+
   function renderDomain(id, home = false) {
     const domain = data.domains[id];
     if (!home && singlePathway(domain)) return renderPathway(domain.pathwayIds[0]);
-    start(home ? data.site.subtitle : domain.title, null, home ? false : true, home ? null : id);
-    if (!home) main.append(element('h1', 'library-heading domain-banner', domain.title));
-    const navigation = element('nav', 'route-grid');
-    navigation.setAttribute('aria-label', 'Choisir un parcours');
-    domain.pathwayIds.forEach((pathwayId) => {
-      const pathway = data.pathways[pathwayId];
-      navigation.append(
-        card(
-          pathway.title,
-          pathway.objective,
-          pathwayStartUrl(pathwayId) +
-            (pathwayId === 'scratch-recettes' ? '&livre=couverture' : ''),
-          pathway.theme,
-        ),
-      );
-    });
-    (domain.diagnosticModuleIds || []).forEach((moduleId) => {
-      const item = data.modules[moduleId];
-      navigation.append(card(item.title, item.objective, moduleUrl(moduleId), item.theme));
-    });
-    main.append(navigation);
+    const header = start(home ? data.site.subtitle : domain.title, null, !home, home ? null : id);
+    const content = createDomainLibrary({ data, domainId: id, home, element, card, routes });
+    if (home) content.prepend(header);
+    mountLibrary(content, home ? null : id);
   }
 
   function renderHome() {
     const domains = Object.keys(data.domains);
     if (domains.length === 1) return renderDomain(domains[0], true);
-    start(data.site.subtitle, null, false);
-    main.append(element('h2', 'home-choice', data.site.homeChoiceLabel));
+    const header = start(data.site.subtitle, null, false);
+    const content = element('div', 'student-library__content');
+    content.append(header, element('h2', 'home-choice', data.site.homeChoiceLabel));
     const navigation = element('nav', 'route-grid home-domains');
     navigation.setAttribute('aria-label', 'Choisir un domaine');
     const homeVisuals = {
@@ -131,7 +132,8 @@ export function createRouter({
       );
       navigation.append(entry);
     });
-    main.append(navigation);
+    content.append(navigation);
+    mountLibrary(content);
   }
 
   function intro(title, objective, codepen = false, tool = null) {
@@ -152,30 +154,60 @@ export function createRouter({
     return header;
   }
 
-  function renderPathway(id) {
+  function renderPathway(id, bookId, query) {
     const pathway = data.pathways[id];
+    if (pathway.books) {
+      const book = pathway.books.find((item) => item.id === bookId);
+      if (book) return renderModule(book.moduleIds[0], id, bookId, true);
+      start(pathway.title, pathway.theme, true, pathway.domainId);
+      const libraryUrl = pathwayStartUrl(id);
+      const content = element('div', 'student-library__content');
+      content.append(
+        createRecipeLibrary({ pathway, url: (id) => libraryUrl + '?livre=' + id, element, link }),
+      );
+      mountLibrary(content, pathway.domainId, null, 'location');
+      return;
+    }
     // Compatibilité des anciens liens : remplacer la route sans ajouter un écran à l'historique.
-    history.replaceState(null, '', pathwayStartUrl(id));
-    renderModule(pathway.moduleIds[0], id, id === 'scratch-recettes');
+    const target = new URLSearchParams();
+    for (const key of ['activite', 'tache']) {
+      if (query?.has(key)) target.set(key, query.get(key));
+    }
+    history.replaceState(null, '', pathwayStartUrl(id) + (target.size ? '&' + target : ''));
+    renderModule(pathway.moduleIds[0], id);
   }
 
-  function renderModule(id, requestedPathway, openCover = false) {
+  function renderModule(id, requestedPathway, bookId, openCover = false) {
     const item = data.modules[id];
     const candidate = own(data.pathways, requestedPathway);
     // Une URL partagée peut contenir un contexte périmé : ne conserver que celui
     // qui appartient réellement au module pour le fil d'Ariane et la navigation.
-    const pathway =
+    const explicitPathway =
       candidate && candidate.domainId === item.domainId && candidate.moduleIds.includes(id)
-        ? candidate
+        ? requestedPathway
         : null;
-    const containing = Object.values(data.pathways).filter(
-      (value) => value.domainId === item.domainId && value.moduleIds.includes(id),
+    const webPartIds = item.domainId === 'web' ? data.domains.web.pathwayIds : [];
+    const contextId =
+      explicitPathway || webPartIds.find((partId) => data.pathways[partId].moduleIds.includes(id));
+    const pathway = own(data.pathways, contextId);
+    const containing = Object.entries(data.pathways).filter(
+      ([, value]) => value.domainId === item.domainId && value.moduleIds.includes(id),
     );
     // Une entrée directe peut retrouver son étape, mais pas choisir arbitrairement
     // entre plusieurs parcours contenant la même leçon.
-    const sequence = pathway || (containing.length === 1 ? containing[0] : null);
+    const sequenceId = pathway ? contextId : containing.length === 1 ? containing[0][0] : null;
+    const sequence = sequenceId ? data.pathways[sequenceId] : null;
+    const book =
+      sequence?.books?.find((book) => book.id === bookId && bookRecipeIds(book).includes(id)) ||
+      sequence?.books?.find((book) => book.moduleIds.includes(id));
     const stagePosition = pedagogy.pathwayStage(id, sequence);
-    start(item.title, pathway ? pathway.theme : item.theme, true, item.domainId);
+    const showCover = book && (openCover || bookId === 'couverture');
+    start(
+      showCover ? book.title : item.title,
+      pathway ? pathway.theme : item.theme,
+      true,
+      item.domainId,
+    );
     document.body.dataset.lessonLayout = 'standard';
     const article = element('article', 'lesson-page');
     const aiChapter = item.blocks.some(
@@ -195,39 +227,43 @@ export function createRouter({
         link(data.domains[item.domainId].title, domainUrl(item.domainId), 'lesson-text-link'),
       );
       trail.append(domain);
-      if (pathway) {
+      if (pathway || book) {
         const parent = element('li');
-        parent.append(link(pathway.title, pathwayStartUrl(requestedPathway), 'lesson-text-link'));
+        parent.append(link(sequence.title, pathwayStartUrl(sequenceId), 'lesson-text-link'));
         trail.append(parent);
       }
-      const current = element('li', 'lesson-breadcrumbs__current', item.title);
+      const current = element(
+        'li',
+        'lesson-breadcrumbs__current',
+        showCover ? book.title : item.title,
+      );
       current.setAttribute('aria-current', 'page');
       trail.append(current);
       back.append(trail);
     }
-    main.querySelector('.page-header--compact').append(back);
-    if (sequence === data.pathways['scratch-recettes']) {
-      main.classList.add('site-shell--book');
-      const book = createRecipeBook({
-        sequence,
+    if (book) {
+      const view = createRecipeBook({
+        book,
         currentId: id,
-        openCover:
-          openCover ||
-          new URLSearchParams(location.hash.split('?')[1]).get('livre') === 'couverture',
+        openCover: showCover,
+        libraryUrl: pathwayStartUrl(sequenceId),
         data,
         element,
         link,
         createBlock,
-        moduleUrl,
+        recipeUrl: (id) => moduleUrl(id, sequenceId) + '&livre=' + book.id,
         onRecipeChange: (selectedId) => {
           main.querySelector('.lesson-breadcrumbs__current').textContent =
             data.modules[selectedId].title;
         },
       });
-      demoCleanups.push(book.dispose);
-      main.append(book.node);
+      demoCleanups.push(view.dispose);
+      const content = element('div', 'student-library__content student-library__content--book');
+      content.append(back, view.node);
+      mountLibrary(content, item.domainId, null, 'location');
       return;
     }
+    article.append(back);
     if (stagePosition) {
       const { stage, number, position, total } = stagePosition;
       article.append(
@@ -245,6 +281,7 @@ export function createRouter({
     if (item.presentation === 'recipe') {
       article.append(element('h1', 'lesson-title', item.title));
     } else article.append(intro(item.title, item.objective));
+    if (sequence) article.append(createCourseOverview(sequence, element));
     // Le téléchargement de Thonny n'est utile qu'à l'installation. Scratch et
     // CodePen restent accessibles là où ils constituent l'environnement de travail.
     const showTool =
@@ -352,14 +389,18 @@ export function createRouter({
     navigation.setAttribute('aria-label', 'Navigation entre modules');
     if (sequence && sequence.navigationMode !== 'library') {
       const position = sequence.moduleIds.indexOf(id);
-      const previous = sequence.moduleIds[position - 1];
-      const next = sequence.moduleIds[position + 1];
-      const context = pathway ? requestedPathway : null;
+      const partIndex = webPartIds.indexOf(sequenceId);
+      const previousPart = partIndex > 0 ? webPartIds[partIndex - 1] : null;
+      const nextPart = partIndex >= 0 ? webPartIds[partIndex + 1] : null;
+      const previousInPart = sequence.moduleIds[position - 1];
+      const nextInPart = sequence.moduleIds[position + 1];
+      const previous = previousInPart || data.pathways[previousPart]?.moduleIds.at(-1);
+      const next = nextInPart || data.pathways[nextPart]?.moduleIds[0];
       if (previous)
         navigation.append(
           link(
             '←\u00a0' + data.modules[previous].title,
-            moduleUrl(previous, context),
+            moduleUrl(previous, previousInPart ? contextId : previousPart),
             'button button--secondary module-navigation__previous',
           ),
         );
@@ -367,7 +408,7 @@ export function createRouter({
         navigation.append(
           link(
             'Cours suivant : ' + data.modules[next].title + '\u00a0→',
-            moduleUrl(next, context),
+            moduleUrl(next, nextInPart ? contextId : nextPart),
             'button button--primary module-navigation__next',
           ),
         );
@@ -375,16 +416,14 @@ export function createRouter({
         navigation.append(
           link(
             item.finalPathwayAction,
-            '#parcours/' + encodeURIComponent(requestedPathway),
+            '#parcours/' + encodeURIComponent(contextId),
             'button button--primary module-navigation__next',
           ),
         );
     }
     if (navigation.childElementCount) article.append(navigation);
+    let courseMenu = null;
     if (sequence) {
-      const sequenceId = Object.keys(data.pathways).find((key) => data.pathways[key] === sequence);
-      main.classList.add('site-shell--course');
-      const layout = element('div', 'course-layout');
       const navigation = createCourseNavigation(sequence, sequenceId, id, {
         data,
         element,
@@ -393,9 +432,11 @@ export function createRouter({
         studentTitle,
       });
       disposeCourseNavigation = navigation.dispose;
-      layout.append(navigation.node, article);
-      main.append(layout);
-    } else main.append(article);
+      courseMenu = navigation.node;
+    }
+    const content = element('div', 'student-library__content student-library__content--course');
+    content.append(article);
+    mountLibrary(content, item.domainId, courseMenu, 'location');
   }
 
   function notFound() {
@@ -409,7 +450,7 @@ export function createRouter({
       let hash = location.hash.slice(1);
       const aliasRoute = hash.split('?')[0];
       if (own(data.aliases, aliasRoute)) {
-        hash = data.aliases[aliasRoute];
+        hash = data.aliases[aliasRoute] + hash.slice(aliasRoute.length);
         history.replaceState(null, '', '#' + hash);
       }
       const separator = hash.indexOf('?');
@@ -420,8 +461,10 @@ export function createRouter({
       if (!route) renderHome();
       else if (segments.length !== 2) notFound();
       else if (kind === 'domaine' && own(data.domains, id)) renderDomain(id);
-      else if (kind === 'parcours' && own(data.pathways, id)) renderPathway(id);
-      else if (kind === 'module' && own(data.modules, id)) renderModule(id, query.get('parcours'));
+      else if (kind === 'parcours' && own(data.pathways, id))
+        renderPathway(id, query.get('livre'), query);
+      else if (kind === 'module' && own(data.modules, id))
+        renderModule(id, query.get('parcours'), query.get('livre'));
       else notFound();
     } catch (error) {
       console.error('Impossible d’afficher ce contenu.', error);

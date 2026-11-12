@@ -1,0 +1,244 @@
+{
+  "domainId": "jeux-video",
+  "title": "Créer un ennemi qui poursuit le joueur",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "recipeDifficulty": "Moyen",
+  "objective": "Fais avancer un ennemi vers le joueur quand il s’approche, vers la gauche ou la droite.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.conditions", "scratch.loops", "scratch.coordinates"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "poursuivre",
+      "title": "Poursuivre le joueur",
+      "visualScript": {
+        "caption": "Poursuite horizontale sur Ennemi",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "motion",
+            "label": "Mouvement",
+            "parts": [
+              "aller à x: ",
+              {
+                "value": "140"
+              },
+              " y: ",
+              {
+                "value": "-100"
+              }
+            ]
+          },
+          {
+            "category": "looks",
+            "label": "Apparence",
+            "parts": ["montrer"]
+          },
+          {
+            "category": "motion",
+            "label": "Mouvement",
+            "parts": [
+              "fixer le sens de rotation ",
+              {
+                "choice": "gauche-droite"
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["répéter indéfiniment"],
+            "children": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": [
+                          "distance de ",
+                          {
+                            "choice": "Personnage"
+                          }
+                        ],
+                        "category": "sensing"
+                      },
+                      " < ",
+                      {
+                        "value": "150"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": [
+                              {
+                                "choice": "abscisse x"
+                              },
+                              " de ",
+                              {
+                                "choice": "Personnage"
+                              }
+                            ],
+                            "category": "sensing"
+                          },
+                          " > ",
+                          {
+                            "reporter": "abscisse x",
+                            "category": "motion"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "s’orienter à ",
+                          {
+                            "value": "90"
+                          }
+                        ]
+                      }
+                    ],
+                    "elseChildren": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "s’orienter à ",
+                          {
+                            "value": "-90"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          "non ",
+                          {
+                            "condition": [
+                              "touche le ",
+                              {
+                                "choice": "Personnage"
+                              },
+                              " ?"
+                            ]
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "avancer de ",
+                          {
+                            "value": "2"
+                          },
+                          " pas"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "attendre ",
+                  {
+                    "value": "0.03"
+                  },
+                  " secondes"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur le sprite Ennemi"],
+      "paragraphs": [
+        "Recette 18 · Ennemis et obstacles · Moyen",
+        "Prépare les sprites `Personnage` et `Ennemi` sur un terrain plat. Au drapeau vert, Ennemi apparaît en x = 140, y = -100. Adapte ce point de départ à ton décor.",
+        "À moins de 150 pas, l’ennemi compare les abscisses pour choisir de quel côté se tourner. Il avance de 2 pas tant que le joueur est à portée et qu’il ne le touche pas. Il s’arrête au contact ou si le joueur s’éloigne.",
+        "Pour le bloc d’abscisse dans Capteurs, choisis Personnage à droite, puis abscisse x à gauche. Compare cette valeur à l’abscisse d’Ennemi, prise dans Mouvement.",
+        "Adapte la portée avec 150, la vitesse avec 2, puis choisis l’apparence de l’ennemi. La poursuite se fait sur l’axe horizontal du terrain plat. Les murs et les différences de hauteur demandent une gestion des collisions.",
+        "Remplace la pile de patrouille de la recette 06. Les recettes 07 et 09 permettent d’ajouter la perte d’une vie au contact et d’éliminer cet ennemi avec un projectile."
+      ],
+      "activityLink": {
+        "moduleId": "scratch-recette-patrouille",
+        "label": "Voir la recette 06 · Faire patrouiller un ennemi"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "vies",
+      "title": "Perdre une vie au contact",
+      "activityLink": {
+        "moduleId": "scratch-recette-vies",
+        "label": "Voir la recette 07 · Perdre une vie en touchant un ennemi"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "impact",
+      "title": "Éliminer l’ennemi avec un projectile",
+      "activityLink": {
+        "moduleId": "scratch-recette-impact",
+        "label": "Voir la recette 09 · Détruire un ennemi avec un projectile"
+      },
+      "externalLink": {
+        "label": "Source d’inspiration · Scratch Foundation, Chase Game (nouvel onglet)",
+        "url": "https://scratchfoundation.org/learn/learning-library/chase-game"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "source-communaute",
+      "title": "Explorer un jeu de poursuite",
+      "externalLink": {
+        "label": "Source d’inspiration · Chasing Game, forum Scratch (nouvel onglet)",
+        "url": "https://scratch.mit.edu/discuss/topic/498938/"
+      }
+    }
+  ]
+}

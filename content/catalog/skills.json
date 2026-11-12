@@ -182,6 +182,48 @@
   "css.flexbox": {
     "title": "Organiser des éléments avec Flexbox"
   },
+  "css.responsive": {
+    "title": "Adapter une mise en page à la largeur d’affichage"
+  },
+  "html.forms": {
+    "title": "Créer un formulaire HTML et associer ses libellés"
+  },
+  "js.script": {
+    "title": "Relier un script JavaScript et vérifier son exécution"
+  },
+  "js.variables": {
+    "title": "Nommer et modifier une valeur en JavaScript"
+  },
+  "js.dom-text": {
+    "title": "Sélectionner un élément et modifier son texte"
+  },
+  "js.click": {
+    "title": "Déclencher une modification de la page avec un bouton"
+  },
+  "js.classes": {
+    "title": "Ajouter et retirer une classe CSS avec JavaScript"
+  },
+  "js.counter": {
+    "title": "Mettre à jour un compteur et le remettre à zéro"
+  },
+  "js.conditions": {
+    "title": "Choisir une action selon une condition JavaScript"
+  },
+  "js.form-input": {
+    "title": "Lire et vérifier une réponse dans un formulaire"
+  },
+  "js.functions": {
+    "title": "Passer des arguments à une fonction et utiliser sa valeur de retour"
+  },
+  "js.arrays": {
+    "title": "Créer un tableau, lire ses éléments et connaître sa longueur"
+  },
+  "js.loops": {
+    "title": "Parcourir un tableau avec une boucle JavaScript"
+  },
+  "js.create-elements": {
+    "title": "Créer et insérer des éléments HTML à partir des données d’un tableau"
+  },
   "html.document": {
     "title": "Créer la structure complète d’un document HTML"
   },

@@ -1,5 +1,7 @@
 # Roadmap pédagogique de CodeCraft
 
+Le [cadrage de reprise du parcours Web](roadmap-web.md) regroupe la cible en cinq parties et fixe l’ordre proposé des prochains lots. Les sections Web de ce document conservent le détail des repères HTML, CSS et JavaScript ainsi que l’historique de leur mise en œuvre.
+
 ## Recadrage Scratch avancé : 15 octobre 2026
 
 La [roadmap Scratch avancé](roadmap-scratch-avance.md) fixe la cible : un parcours autonome autour d'un jeu fil conducteur, dont les explications restent consultables ponctuellement pendant un stage. Les trois aides déjà publiées sont conservées. Le cadrage propose sept étapes cumulatives dans une nouvelle entrée Scratch avancé, sans imposer les 17 modules existants comme prérequis ni modifier leur parcours pour l'instant. Les quatre corrections de la [revue pédagogique](revue-roadmap-scratch-avance.md) sont appliquées au cadrage : réglages de reprise, transformations des piles, mécanismes des premiers chapitres et consultation des aides dans un autre onglet. Le [prototype des transitions](recette-scratch-mission-balises.md) passe les contrôles du moteur ; le [premier segment Commandes → Balises → Vies](integration-scratch-mission-segment-1.md) est intégré avec ses fichiers, guides et reprises. Les deux corrections de sa [revue](revue-scratch-mission-segment-1.md) sont appliquées. Le [chapitre Clones](integration-scratch-mission-clones.md) est intégré ; sa [revue](revue-scratch-mission-clones.md) est corrigée. Le [chapitre Messages](integration-scratch-mission-messages.md) est intégré ; sa revue est terminée et le dépannage élève et professeur est corrigé. Le [chapitre États](integration-scratch-mission-etats.md) est intégré ; les deux corrections de diagnostic issues de sa revue sont appliquées. Le [chapitre Tests personnels](integration-scratch-mission-tests.md) est intégré, revu et corrigé. Les sept chapitres sont rédigés ; le [contrôle final des raccords](controle-raccords-scratch-mission.md) a vérifié les six passages, les reprises et la navigation réelle sans anomalie identifiée. Il clôt ce contrôle ciblé, sans déclarer une reconstruction manuelle intégrale ni une observation avec un élève. Cette décision ne relance pas les autres domaines.
@@ -391,7 +393,7 @@ C7–C9 restent un seul module, avec ses identifiants d’activités actuels. Ne
 
 ### JavaScript, jalons et autres contenus
 
-- J1 à J12 : **à créer**, aucun module ni compétence JavaScript dans le catalogue actuel. Le tableau de la section 9 est une spécification pédagogique, pas du contenu déjà rédigé.
+- J1 à J12 : **intégrés** dans le [parcours JavaScript](../content/pathways/web-javascript.json).
 - Mini-page des fondations : `html-mini-page-fondations`, type `challenge`, déjà implémenté avant Liens et Images.
 - Ma page HTML complète : `html-mini-page`, titre conservé « Mini-page HTML complète », type `challenge`. Partagé par Fondations et Débutants, avec exigences initiales inchangées, vérification de transfert, métadonnées et teacherGuide. Pas de solution complète fournie au défi.
 - Mon affiche numérique : `web-affiche-numerique`, type `project`, implémenté avec cahier des charges, exemple court, réalisation autonome, vérification/transfert, consolidation, bonus et teacherGuide. Fin de l’extension Fondations et branche facultative Débutants.
@@ -402,7 +404,7 @@ C7–C9 restent un seul module, avec ses identifiants d’activités actuels. Ne
 - `web-projet-cartes` : « Préparer un projet de cartes », type `practice`, base de travail et checklist, pas un projet final.
 - `html-revision` : pratique autonome sur titres, paragraphes, listes et liens ; exercices propres au module, sans dépendance aux blocs des cours. Pas d’images exigées avant leur découverte.
 - `diagnostic-web` : retiré le 7 octobre 2026 sur décision utilisateur ; anciennes adresses redirigées vers le domaine Web.
-- Les quatre jalons JavaScript de la section 9 : **à créer**.
+- Les quatre jalons JavaScript de la section 9 sont intégrés aux leçons J5, J6, J8 et J12.
 - Ombres, arrondis, transitions, Grid et extensions JavaScript : envisagés, contenus à préciser. La présence d’arrondis dans du code fourni ne signifie pas que leur cours existe.
 
 ### Compétences et infrastructure réellement disponibles

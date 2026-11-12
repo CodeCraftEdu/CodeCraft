@@ -62,23 +62,35 @@ test('anciennes routes de parcours : premier cours, contexte conservé et histor
       dom.navigate('#parcours/' + id);
       assert.equal(dom.window.location.hash, routes.pathwayStartUrl(id));
       assert.equal(
+        dom.main.querySelector('.student-library__menu [aria-current="location"]').textContent,
+        data.domains[pathway.domainId].title,
+      );
+      if (pathway.books) {
+        assert.equal(dom.main.querySelector('.lesson-title').textContent, pathway.title);
+        assert.equal(
+          dom.main.querySelectorAll('.recipe-library__volume').length,
+          pathway.books.length,
+        );
+        assert.equal(dom.mediaListeners.size, 0);
+        continue;
+      }
+      assert.equal(
         dom.main.querySelector('.lesson-title').textContent,
         data.modules[pathway.moduleIds[0]].title,
       );
       const parent = dom.main.querySelectorAll('.lesson-breadcrumbs a')[1];
       assert.equal(parent.hash, routes.pathwayStartUrl(id));
       assert.equal(dom.window.history.length, before);
-      if (id === 'scratch-recettes') assert.ok(dom.main.querySelector('.recipe-book'));
-      else
-        assert.equal(
-          dom.main.querySelector('.course-sidebar__overview summary').textContent,
-          pathway.navigationMode === 'library' ? 'Utiliser le carnet' : 'Objectif du parcours',
-        );
+      assert.ok(dom.main.querySelector('.student-library__rail .course-sidebar'));
+      assert.equal(
+        dom.main.querySelector('.lesson-page .course-overview summary').textContent,
+        pathway.navigationMode === 'library' ? 'Utiliser le carnet' : 'Objectif du parcours',
+      );
       assert.equal(dom.mediaListeners.size, 1);
     }
     dom.navigate('');
     assert.equal(dom.mediaListeners.size, 0);
-    assert.equal(dom.main.classList.contains('site-shell--course'), false);
+    assert.equal(dom.main.querySelector('.course-sidebar'), null);
     assert.equal(dom.window.document.body.dataset.domain, undefined);
     assert.equal(dom.window.document.body.dataset.route, undefined);
   } finally {
@@ -86,13 +98,46 @@ test('anciennes routes de parcours : premier cours, contexte conservé et histor
   }
 });
 
-test('contexte invalide ou ambigu : aucun parcours choisi arbitrairement', () => {
+test('Web : partie principale en entrée directe et compatibilité des anciens parcours', () => {
+  assert.deepEqual(
+    data.domains.web.pathwayIds.flatMap((id) => data.pathways[id].moduleIds).sort(),
+    Object.keys(data.modules)
+      .filter((id) => data.modules[id].domainId === 'web')
+      .sort(),
+  );
   const dom = studentDom(data);
+  dom.window.HTMLElement.prototype.scrollIntoView = () => {};
   try {
     dom.navigate('#module/html-titres-paragraphes?parcours=python-debutants');
-    assert.equal(dom.main.querySelectorAll('.lesson-breadcrumbs a').length, 1);
-    assert.equal(dom.main.querySelector('.course-sidebar'), null);
+    assert.equal(
+      dom.main.querySelectorAll('.lesson-breadcrumbs a')[1].hash,
+      routes.pathwayStartUrl('web-html'),
+    );
+    assert(dom.main.querySelector('.course-sidebar'));
     assert.equal(dom.window.document.body.dataset.domain, 'web');
+    dom.navigate('#module/html-parent-enfants?parcours=web-avances&activite=defi');
+    assert.equal(
+      dom.main.querySelectorAll('.lesson-breadcrumbs a')[1].hash,
+      routes.pathwayStartUrl('web-avances'),
+    );
+    assert.equal(dom.window.document.activeElement.dataset.activityId, 'defi');
+    dom.navigate('#fondations?activite=exemple');
+    assert.equal(
+      dom.window.location.hash,
+      routes.pathwayStartUrl('web-fondations') + '&activite=exemple',
+    );
+    for (const [last, next] of data.domains.web.pathwayIds
+      .slice(0, -1)
+      .map((id, index) => [
+        data.pathways[id].moduleIds.at(-1),
+        data.domains.web.pathwayIds[index + 1],
+      ])) {
+      dom.navigate('#module/' + last);
+      assert.equal(
+        dom.main.querySelector('.module-navigation__next').hash,
+        routes.pathwayStartUrl(next),
+      );
+    }
     dom.navigate('#module/python-affichage');
     assert(dom.main.querySelector('.course-sidebar'));
     dom.navigate('#module/inconnu');

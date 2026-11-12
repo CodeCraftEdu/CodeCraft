@@ -688,6 +688,9 @@
         "presentation": {
           "type": "string"
         },
+        "recipeDifficulty": {
+          "enum": ["Facile", "Moyen", "Avancé"]
+        },
         "scratchProjectId": {
           "type": "string",
           "minLength": 1
@@ -784,6 +787,31 @@
       "properties": {
         "navigationMode": {
           "enum": ["sequence", "library"]
+        },
+        "books": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "description", "moduleIds"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z-]*$" },
+              "title": { "type": "string", "minLength": 1 },
+              "description": { "type": "string", "minLength": 1 },
+              "moduleIds": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "relatedModuleIds": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
         },
         "domainId": {
           "type": "string",
@@ -1080,7 +1108,7 @@
               ]
             },
             "category": {
-              "enum": ["motion", "looks", "variables", "sensing", "operators"]
+              "enum": ["motion", "looks", "variables", "sensing", "operators", "custom"]
             }
           },
           "required": ["reporter", "category"],

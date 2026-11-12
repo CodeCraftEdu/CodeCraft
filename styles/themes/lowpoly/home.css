@@ -81,48 +81,6 @@ body.student-lowpoly .page-header--compact .brand:focus-visible {
   outline: 2px solid var(--route);
   outline-offset: 5px;
 }
-body.student-lowpoly .domain-banner {
-  display: flex;
-  align-items: center;
-  min-height: 140px;
-  padding: 24px 30px;
-  color: #fff7e6;
-  font-size: clamp(1.9rem, 4vw, 2.5rem);
-  text-shadow: 0 2px 0 #302d354d;
-  background-image:
-    linear-gradient(90deg, #203453b3, #20345330 38%, transparent 72%),
-    url('../../../images/banner-python.svg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: var(--route-dark);
-  border-bottom: 4px solid var(--route-dark);
-  clip-path: polygon(
-    12px 0,
-    calc(100% - 12px) 0,
-    100% 12px,
-    100% calc(100% - 12px),
-    calc(100% - 12px) 100%,
-    12px 100%,
-    0 calc(100% - 12px),
-    0 12px
-  );
-}
-body.student-lowpoly[data-domain='jeux-video'] .domain-banner {
-  background-image:
-    linear-gradient(90deg, #613f55b3, #613f5530 38%, transparent 72%),
-    url('../../../images/banner-game.svg');
-}
-body.student-lowpoly[data-domain='web'] .domain-banner {
-  background-image:
-    linear-gradient(90deg, #284e49b3, #284e4930 38%, transparent 72%),
-    url('../../../images/banner-web.svg');
-}
-body.student-lowpoly[data-domain='robotique'] .domain-banner {
-  background-image:
-    linear-gradient(90deg, #1b394fb8, #1b394f30 42%, transparent 72%),
-    url('../../../images/banner-robotique.svg');
-}
 body.student-lowpoly .home-domain--game {
   --card-accent: #a55d27;
 }
@@ -134,4 +92,7 @@ body.student-lowpoly .home-domain--python {
 }
 body.student-lowpoly .home-domain--robotique {
   --card-accent: #467e81;
+}
+body.student-lowpoly .home-domain--ia {
+  --card-accent: #72508d;
 }

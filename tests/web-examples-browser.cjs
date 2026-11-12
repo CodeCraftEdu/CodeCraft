@@ -408,8 +408,557 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
   await call('Page.reload', { ignoreCache: true });
   await wait('getComputedStyle(document.querySelector("h1")).color === "rgb(0, 128, 0)"');
   await screenshot('local-stylesheet');
+
+  const responsive = 'css-adaptation-ecrans';
+  const responsiveHTML = block(responsive, 'html').code;
+  const baseCSS = block(responsive, 'css').code;
+  const mediaCSS = block(responsive, 'seuil').code;
+  const cssFile = path.join(files, 'style.css');
+  const setWidth = (width) =>
+    call('Emulation.setDeviceMetricsOverride', {
+      width,
+      height: 950,
+      deviceScaleFactor: 1,
+      mobile: width < 500,
+    });
+  const collection = () =>
+    evaluate(`(() => {
+      const parent = document.querySelector('.cartes');
+      const cards = Array.from(parent.children, (card) => card.getBoundingClientRect());
+      return {
+        direction: getComputedStyle(parent).flexDirection,
+        rows: new Set(cards.map((card) => card.top)).size,
+        fillsWidth: cards.every((card) => card.width === parent.clientWidth),
+        overflows: document.documentElement.scrollWidth > innerWidth,
+      };
+    })()`);
+  fs.writeFileSync(htmlFile, responsiveHTML);
+  fs.writeFileSync(cssFile, baseCSS);
+  await setWidth(420);
+  await openFile();
+  await wait('document.title === "Ma collection de cartes" && innerWidth === 420');
+  assert.deepEqual(await collection(), {
+    direction: 'row',
+    rows: 2,
+    fillsWidth: false,
+    overflows: false,
+  });
+
+  const expectedColumn = (rows) => ({
+    direction: 'column',
+    rows,
+    fillsWidth: true,
+    overflows: false,
+  });
+  const reloadExample = () => call('Page.reload', { ignoreCache: true });
+  fs.writeFileSync(cssFile, baseCSS + '\n' + mediaCSS);
+  await reloadExample();
+  await wait('getComputedStyle(document.querySelector(".cartes")).flexDirection === "column"');
+  assert.deepEqual(await collection(), expectedColumn(4));
+  await setWidth(520);
+  assert.deepEqual(await collection(), expectedColumn(4));
+  await setWidth(521);
+  assert.equal((await collection()).direction, 'row');
+  await setWidth(760);
+  assert.deepEqual(await collection(), {
+    direction: 'row',
+    rows: 1,
+    fillsWidth: false,
+    overflows: false,
+  });
+
+  const fifthCard =
+    '<article class="carte"><h2>Pont</h2><p>Un passage étroit entre deux rives.</p></article>';
+  fs.writeFileSync(htmlFile, responsiveHTML.replace('</div>', fifthCard + '</div>'));
+  fs.writeFileSync(cssFile, baseCSS + '\n' + mediaCSS.replace('520px', '600px'));
+  await setWidth(560);
+  await reloadExample();
+  await wait(
+    'document.readyState === "complete" && document.querySelectorAll(".carte").length === 5',
+  );
+  assert.deepEqual(await collection(), expectedColumn(5));
+  await setWidth(420);
+  assert.deepEqual(await collection(), expectedColumn(5));
+  await setWidth(760);
+  assert.equal((await collection()).direction, 'row');
+
+  await setWidth(390);
+  await navigate(
+    'index.html',
+    '#module/' + responsive + '?parcours=web-avances&activite=seuil',
+    data.modules[responsive].title,
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await screenshot('web-adaptation-ecrans-390');
+
+  const formLesson = 'html-formulaires';
+  const classes = 'css-classes-couleurs';
+  fs.writeFileSync(
+    htmlFile,
+    '<!doctype html><html lang="fr"><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<link rel="stylesheet" href="style.css"><h1 class="titre">Un robot</h1>' +
+      block(formLesson, 'exemple').code +
+      '<a class="lien-menu" href="#suite">Continuer</a></html>',
+  );
+  fs.writeFileSync(
+    cssFile,
+    block(classes, 'inspecteur-css').code + '\n' + block(classes, 'focus-clavier').code,
+  );
+  await openFile();
+  await wait('!!document.querySelector("form")');
+  assert.equal(
+    await evaluate('getComputedStyle(document.querySelector("h1")).color'),
+    'rgb(128, 0, 128)',
+  );
+  assert.equal(await evaluate('document.querySelector("form").checkValidity()'), false);
+  await evaluate('document.querySelector("label").click()');
+  assert.equal(await evaluate('document.activeElement.id'), 'nom-robot');
+  for (const tag of ['BUTTON', 'A']) {
+    await call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', windowsVirtualKeyCode: 9 });
+    await call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', windowsVirtualKeyCode: 9 });
+    assert.equal(await evaluate('document.activeElement.tagName'), tag);
+  }
+  assert.equal(await evaluate('getComputedStyle(document.activeElement).outlineWidth'), '3px');
+  await evaluate(
+    'document.querySelector("input").value = "Bip"; document.querySelector("form").requestSubmit()',
+  );
+  await wait('new URLSearchParams(location.search).get("robot") === "Bip"');
+  await navigate(
+    'index.html',
+    '#module/' + formLesson + '?parcours=web-html',
+    data.modules[formLesson].title,
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await screenshot('web-formulaires-390');
+
+  // Exécuter les extraits JavaScript du cours dans les deux vrais fichiers locaux.
+  const jsPage = block('js-premier-script', 'page').code;
+  const jsFile = path.join(files, 'script.js');
+  const captureLog = await call('Page.addScriptToEvaluateOnNewDocument', {
+    source: `window.lessonLogs = [];
+      const log = console.log.bind(console);
+      console.log = (...values) => { window.lessonLogs.push(...values); log(...values); };`,
+  });
+  fs.writeFileSync(htmlFile, jsPage);
+  fs.writeFileSync(jsFile, block('js-premier-script', 'exemple').code);
+  await openFile();
+  assert.deepEqual(await evaluate('window.lessonLogs'), ['Le script fonctionne.']);
+  const variables = 'js-valeurs-variables';
+  fs.writeFileSync(
+    jsFile,
+    block(variables, 'exemple').code + '\n' + block(variables, 'texte-nombre').code,
+  );
+  await openFile();
+  assert.deepEqual(await evaluate('window.lessonLogs'), ['Bienvenue !', 2, 3, 5, '23']);
+  await call('Page.removeScriptToEvaluateOnNewDocument', captureLog);
+
+  const message = () => evaluate('document.querySelector("#message").textContent');
+  const initial = 'Prêt à commencer ?';
+  const welcome = 'Bienvenue dans mon site !';
+  fs.writeFileSync(jsFile, block('js-modifier-texte', 'exemple').code);
+  await openFile();
+  assert.equal(await message(), welcome);
+
+  const clickLesson = 'js-reagir-clic';
+  const clickScript = block(clickLesson, 'exemple').code;
+  const clickPage = jsPage.replace(
+    block('js-modifier-texte', 'page').code,
+    block(clickLesson, 'page').code,
+  );
+  fs.writeFileSync(htmlFile, clickPage);
+  fs.writeFileSync(jsFile, clickScript);
+  await openFile();
+  assert.equal(await message(), initial);
+  const clickAt = async (id) => {
+    const { x, y } = await evaluate(`(() => {
+      const box = document.getElementById(${JSON.stringify(id)}).getBoundingClientRect();
+      return {x: box.x + box.width / 2, y: box.y + box.height / 2};
+    })()`);
+    for (const type of ['mousePressed', 'mouseReleased'])
+      await call('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+  };
+  const press = async (key, code, windowsVirtualKeyCode, text) => {
+    for (const type of ['keyDown', 'keyUp'])
+      await call('Input.dispatchKeyEvent', {
+        type,
+        key,
+        code,
+        windowsVirtualKeyCode,
+        text: type === 'keyDown' ? text : undefined,
+      });
+  };
+  await clickAt('demarrer');
+  assert.equal(await message(), welcome);
+  await reloadExample();
+  await wait(`document.readyState === "complete" &&
+    document.querySelector("#message")?.textContent === ${JSON.stringify(initial)}`);
+  await press('Tab', 'Tab', 9);
+  assert.equal(await evaluate('document.activeElement.id'), 'demarrer');
+  assert.ok(await evaluate('document.activeElement.matches(":focus-visible")'));
+  await press('Enter', 'Enter', 13, '\r');
+  assert.equal(await message(), welcome);
+
+  // Réaliser le défi avec les mêmes blocs, puis vérifier le retour au texte initial.
+  fs.writeFileSync(
+    htmlFile,
+    clickPage.replace(
+      '</body>',
+      '<button id="recommencer" type="button">Recommencer</button></body>',
+    ),
+  );
+  fs.writeFileSync(
+    jsFile,
+    clickScript +
+      `
+const recommencer = document.querySelector('#recommencer');
+function restaurerMessage() {
+  message.textContent = 'Prêt à commencer ?';
+}
+recommencer.addEventListener('click', restaurerMessage);`,
+  );
+  await openFile();
+  await clickAt('demarrer');
+  assert.equal(await message(), welcome);
+  await press('Tab', 'Tab', 9);
+  assert.equal(await evaluate('document.activeElement.id'), 'recommencer');
+  await press(' ', 'Space', 32, ' ');
+  assert.equal(await message(), initial);
+
+  await navigate(
+    'index.html',
+    '#module/' + clickLesson + '?parcours=web-javascript&activite=exemple',
+    data.modules[clickLesson].title,
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  assert.equal(
+    await evaluate(
+      'document.querySelector(\'[data-activity-id="exemple"] .editor-code\').textContent',
+    ),
+    clickScript,
+  );
+  await evaluate(
+    'document.querySelector(\'[data-activity-id="exemple"] .code-editor\').scrollIntoView({ block: "center", behavior: "instant" })',
+  );
+  await screenshot('web-javascript-bouton-390');
+
+  const openLessonExample = async (lesson, button, handler) => {
+    fs.writeFileSync(htmlFile, block(lesson, 'page').code.replace('</body>', button + '</body>'));
+    fs.writeFileSync(jsFile, block(lesson, 'exemple').code + '\n' + handler);
+    await openFile();
+  };
+  const cardLesson = 'js-changer-classe';
+  fs.writeFileSync(cssFile, block(cardLesson, 'style').code);
+  await openLessonExample(
+    cardLesson,
+    '<button type="button" id="retirer">Retirer la mise en avant</button>',
+    `document.querySelector('#retirer').addEventListener('click', retirerMiseEnAvant);
+function retirerMiseEnAvant() {
+  carte.classList.remove('mise-en-avant');
+}`,
+  );
+  const cardState = () =>
+    evaluate(`(() => {
+      const card = document.querySelector('#carte');
+      return [card.className, getComputedStyle(card).backgroundColor];
+    })()`);
+  const normal = await cardState();
+  assert.equal(normal[0], 'carte');
+  await clickAt('activer');
+  const highlighted = await cardState();
+  assert.equal(highlighted[0], 'carte mise-en-avant');
+  assert.notEqual(highlighted[1], normal[1]);
+  await press('Tab', 'Tab', 9);
+  assert.equal(await evaluate('document.activeElement.id'), 'retirer');
+  await press('Enter', 'Enter', 13, '\r');
+  assert.deepEqual(await cardState(), normal);
+
+  const counterLesson = 'js-compteur';
+  await openLessonExample(
+    counterLesson,
+    '<button type="button" id="zero">Remettre à zéro</button>',
+    `document.querySelector('#zero').addEventListener('click', remettreAZero);
+function remettreAZero() {
+  points = 0;
+  total.textContent = points;
+}`,
+  );
+  const score = () => evaluate('document.querySelector("#total").textContent');
+  assert.equal(await score(), '0');
+  for (const value of ['1', '2']) {
+    await clickAt('ajouter');
+    assert.equal(await score(), value);
+  }
+  await press('Tab', 'Tab', 9);
+  assert.equal(await evaluate('document.activeElement.id'), 'zero');
+  await press(' ', 'Space', 32, ' ');
+  assert.equal(await score(), '0');
+  await clickAt('ajouter');
+  assert.equal(await score(), '1');
+  await reloadExample();
+  await wait(
+    'document.readyState === "complete" && document.querySelector("#total")?.textContent === "0"',
+  );
+
+  await navigate(
+    'index.html',
+    '#module/' + counterLesson + '?parcours=web-javascript&activite=exemple',
+    data.modules[counterLesson].title,
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate(
+    'document.querySelector(\'[data-activity-id="exemple"] .code-editor\').scrollIntoView({ block: "center", behavior: "instant" })',
+  );
+  await screenshot('web-javascript-compteur-390');
+
+  const conditions = 'js-conditions';
+  const conditionScript = block(conditions, 'exemple').code;
+  const result = () => evaluate('document.querySelector("#resultat").textContent');
+  const success = 'Bien joué, un hexagone a six côtés.';
+  const retry = 'Essaie encore. Compte les côtés.';
+  fs.writeFileSync(htmlFile, block(conditions, 'page').code);
+  for (const [answer, expected] of [
+    ['5', retry],
+    ['6', success],
+    ["'6'", retry],
+  ]) {
+    fs.writeFileSync(
+      jsFile,
+      conditionScript.replace('const reponse = 5;', 'const reponse = ' + answer + ';'),
+    );
+    await openFile();
+    await clickAt('verifier');
+    assert.equal(await result(), expected);
+  }
+
+  const quiz = 'js-lire-saisie';
+  await openLessonExample(quiz, '', '');
+  const fill = (value) =>
+    evaluate('document.querySelector("#reponse").value = ' + JSON.stringify(value));
+  await evaluate(`document.querySelector('form').addEventListener('submit', () => {
+    document.body.dataset.attempts = Number(document.body.dataset.attempts || 0) + 1;
+  });`);
+  const attempts = () => evaluate('Number(document.body.dataset.attempts || 0)');
+  await evaluate('document.querySelector("label").click()');
+  assert.equal(await evaluate('document.activeElement.id'), 'reponse');
+  for (const value of ['', '5.5']) {
+    await fill(value);
+    await press('Enter', 'Enter', 13, '\r');
+    assert.equal(await result(), '');
+    assert.equal(await attempts(), 0);
+  }
+  await fill('5');
+  await press('Enter', 'Enter', 13, '\r');
+  assert.equal(await result(), retry);
+  await fill('6');
+  assert.equal(await evaluate('document.querySelector("#reponse").value'), '6');
+  await press('Tab', 'Tab', 9);
+  assert.equal(await evaluate('document.activeElement.type'), 'submit');
+  await press('Enter', 'Enter', 13, '\r');
+  assert.equal(await result(), success);
+  assert.equal(await attempts(), 2);
+  assert.equal(await evaluate('location.href'), pathToFileURL(htmlFile).href);
+
+  await navigate(
+    'index.html',
+    '#module/' + quiz + '?parcours=web-javascript&activite=exemple',
+    data.modules[quiz].title,
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate(
+    'document.querySelector(\'[data-activity-id="exemple"] .code-editor\').scrollIntoView({ block: "center", behavior: "instant" })',
+  );
+  await screenshot('web-javascript-quiz-390');
+
+  const functions = 'js-fonctions';
+  const functionsPage = block(functions, 'page').code;
+  const functionsScript = block(functions, 'exemple').code;
+  const functionLogs = await call('Page.addScriptToEvaluateOnNewDocument', {
+    source: 'window.lessonLogs = []; console.log = (value) => window.lessonLogs.push(value);',
+  });
+  fs.writeFileSync(htmlFile, functionsPage);
+  fs.writeFileSync(jsFile, block(functions, 'console').code);
+  await openFile();
+  assert.deepEqual(await evaluate('window.lessonLogs'), [false, true, true]);
+  await call('Page.removeScriptToEvaluateOnNewDocument', functionLogs);
+
+  await openLessonExample(functions, '', '');
+  await evaluate('document.querySelector("#reponse").focus()');
+  for (const [value, expected] of [
+    ['5', retry],
+    ['6', success],
+  ]) {
+    await fill(value);
+    await press('Enter', 'Enter', 13, '\r');
+    assert.equal(await result(), expected);
+  }
+
+  const squareSuccess = 'Bien joué, un carré a quatre côtés.';
+  fs.writeFileSync(htmlFile, functionsPage.replace('un hexagone ?', 'un carré ?'));
+  fs.writeFileSync(
+    jsFile,
+    functionsScript
+      .replace('estCorrecte(reponse, 6)', 'estCorrecte(reponse, 4)')
+      .replace(success, squareSuccess),
+  );
+  await openFile();
+  await evaluate('document.querySelector("#reponse").focus()');
+  for (const [value, expected] of [
+    ['4', squareSuccess],
+    ['6', retry],
+  ]) {
+    await fill(value);
+    await press('Enter', 'Enter', 13, '\r');
+    assert.equal(await result(), expected);
+  }
+
+  await navigate(
+    'index.html',
+    '#module/' + functions + '?parcours=web-javascript&activite=exemple',
+    data.modules[functions].title,
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate(
+    'document.querySelector(\'[data-activity-id="exemple"] .code-editor\').scrollIntoView({ block: "center", behavior: "instant" })',
+  );
+  await screenshot('web-javascript-fonctions-390');
+
+  const arrays = 'js-tableaux';
+  const arrayScript = block(arrays, 'exemple').code + '\n' + block(arrays, 'dernier').code;
+  const arrayLogs = await call('Page.addScriptToEvaluateOnNewDocument', {
+    source: 'window.lessonLogs = []; console.log = (value) => window.lessonLogs.push(value);',
+  });
+  fs.writeFileSync(htmlFile, block(arrays, 'page').code);
+  fs.writeFileSync(jsFile, arrayScript);
+  await openFile();
+  assert.deepEqual(await evaluate('window.lessonLogs.slice(0, 4)'), ['Phare', 'Pont', 3, 'Refuge']);
+  assert.ok(await evaluate('window.lessonLogs.length === 6 && window.lessonLogs[4] === undefined'));
+  assert.equal(await evaluate('window.lessonLogs[5]'), 'Refuge');
+  fs.writeFileSync(
+    jsFile,
+    arrayScript.replace("'Pont', 'Refuge'", "'Cascade', 'Refuge', 'Grotte'"),
+  );
+  await openFile();
+  assert.deepEqual(await evaluate('window.lessonLogs'), [
+    'Phare',
+    'Cascade',
+    4,
+    'Refuge',
+    'Grotte',
+    'Grotte',
+  ]);
+  await call('Page.removeScriptToEvaluateOnNewDocument', arrayLogs);
+
+  await navigate(
+    'index.html',
+    '#module/' + arrays + '?parcours=web-javascript&activite=exemple',
+    data.modules[arrays].title,
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate(
+    'document.querySelector(\'[data-activity-id="exemple"] .code-editor\').scrollIntoView({ block: "center", behavior: "instant" })',
+  );
+  await screenshot('web-javascript-tableaux-390');
+
+  const loops = 'js-boucles';
+  const loopScript = block(loops, 'exemple').code;
+  const withEnd = (code) => code + "\nconsole.log('Fin de la liste');";
+  const expanded = loopScript.replace("'Refuge'", "'Refuge', 'Grotte'");
+  const empty = loopScript.replace("['Phare', 'Pont', 'Refuge']", '[]');
+  const ownCollection =
+    block(loops, 'fonction').code +
+    '\n' +
+    loopScript
+      .replace("['Phare', 'Pont', 'Refuge']", "['Dune', 'Île']")
+      .replace('console.log(titre)', 'afficherCarte(titre)');
+  const loopLogs = await call('Page.addScriptToEvaluateOnNewDocument', {
+    source: 'window.lessonLogs = []; console.log = (value) => window.lessonLogs.push(value);',
+  });
+  fs.writeFileSync(htmlFile, block(loops, 'page').code);
+  for (const [script, expected] of [
+    [loopScript, ['Phare', 'Pont', 'Refuge']],
+    [withEnd(expanded), ['Phare', 'Pont', 'Refuge', 'Grotte', 'Fin de la liste']],
+    [withEnd(empty), ['Fin de la liste']],
+    [withEnd(ownCollection), ['Carte : Dune', 'Carte : Île', 'Fin de la liste']],
+  ]) {
+    fs.writeFileSync(jsFile, script);
+    await openFile();
+    assert.deepEqual(await evaluate('window.lessonLogs'), expected);
+  }
+  await call('Page.removeScriptToEvaluateOnNewDocument', loopLogs);
+
+  await navigate(
+    'index.html',
+    '#module/' + loops + '?parcours=web-javascript&activite=exemple',
+    data.modules[loops].title,
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate(
+    'document.querySelector(\'[data-activity-id="exemple"] .code-editor\').scrollIntoView({ block: "center", behavior: "instant" })',
+  );
+  await screenshot('web-javascript-boucles-390');
+
+  const cards = 'js-generer-cartes';
+  const singleCard = block(cards, 'exemple').code;
+  const cardLoop = block(cards, 'boucle').code;
+  const generator = singleCard.slice(
+    0,
+    singleCard.lastIndexOf("\nconst carte = creerCarte('Phare');"),
+  );
+  const cardTitles = () =>
+    evaluate(`Array.from(
+      document.querySelectorAll('#cartes > article.carte > h2'),
+      heading => heading.textContent
+    )`);
+  fs.writeFileSync(htmlFile, block(cards, 'page').code);
+  fs.writeFileSync(cssFile, block(cards, 'style').code);
+  await setWidth(560);
+  fs.writeFileSync(jsFile, singleCard);
+  await openFile();
+  assert.deepEqual(await cardTitles(), ['Phare']);
+  const checkCollection = async (titles, expected) => {
+    const code = cardLoop.replace("['Phare', 'Pont', 'Refuge']", titles);
+    fs.writeFileSync(jsFile, generator + '\n' + code);
+    await openFile();
+    assert.deepEqual(await cardTitles(), expected);
+    assert.equal(
+      await evaluate('document.querySelector("#cartes").children.length'),
+      expected.length,
+    );
+  };
+  await checkCollection("['Phare', 'Pont', 'Refuge']", ['Phare', 'Pont', 'Refuge']);
+  await checkCollection('[]', []);
+  assert.equal(
+    await evaluate('document.querySelector("h1").textContent'),
+    'Ma collection de cartes',
+  );
+  const extended = ['Refuge', 'Pont', 'Phare', 'Grotte'];
+  await checkCollection(JSON.stringify(extended), extended);
+  assert.deepEqual(await collection(), {
+    direction: 'row',
+    rows: 2,
+    fillsWidth: false,
+    overflows: false,
+  });
+  await setWidth(390);
+  await wait(
+    'innerWidth === 390 && getComputedStyle(document.querySelector("#cartes")).flexDirection === "column"',
+  );
+  assert.deepEqual(await collection(), expectedColumn(4));
+  assert.deepEqual(await cardTitles(), extended);
+
+  await navigate(
+    'index.html',
+    '#module/' + cards + '?parcours=web-javascript&activite=boucle',
+    data.modules[cards].title,
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate(
+    'document.querySelector(\'[data-activity-id="boucle"] .code-editor\').scrollIntoView({ block: "center", behavior: "instant" })',
+  );
+  await screenshot('web-javascript-collection-390');
   console.log(
-    'Web examples passed: real catalogue snippets, image proportions, sizing, selectors, boxes and local CSS.',
+    'Web examples passed: local HTML, CSS and JavaScript files, responsive layout and keyboard activation.',
   );
 }).catch((error) => {
   console.error(error);

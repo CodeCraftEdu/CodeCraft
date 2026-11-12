@@ -1,0 +1,225 @@
+{
+  "domainId": "web",
+  "title": "Adapter ma collection de cartes à un petit écran",
+  "type": "lesson",
+  "objective": "Comparer le retour à la ligne de Flexbox et une règle CSS qui adapte les cartes à la largeur de la page.",
+  "skillIds": ["css.responsive"],
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "prerequisiteSkills": [
+    {
+      "skillId": "css.flexbox",
+      "expectation": "Retrouver le conteneur Flexbox et expliquer le rôle de flex-wrap."
+    },
+    {
+      "skillId": "css.stylesheets",
+      "expectation": "Relier une feuille CSS à une page HTML."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "id": "preparation",
+      "title": "Prépare deux fichiers",
+      "text": "Fais l’essai guidé dans un dossier à part. Place les deux fichiers de l’exemple dans ce dossier, puis ouvre `index.html` dans ton navigateur. Garde ta collection pour le défi.",
+      "moduleLink": {
+        "moduleId": "web-collection-cartes",
+        "text": "Retrouver ma collection de cartes"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "html",
+      "title": "La page de départ",
+      "paragraphs": [
+        "Le viewport est la zone du navigateur où la page s’affiche. Sur un téléphone, la balise `<meta name=\"viewport\">` dans le `<head>` demande au navigateur d’utiliser la largeur de l’appareil pour afficher la page."
+      ],
+      "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Ma collection de cartes</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <main>\n    <h1>Mes lieux à explorer</h1>\n    <div class=\"cartes\">\n      <article class=\"carte\"><h2>Forêt</h2><p>Un sentier sous les arbres.</p></article>\n      <article class=\"carte\"><h2>Grotte</h2><p>Une entrée cachée.</p></article>\n      <article class=\"carte\"><h2>Jardin</h2><p>Des fleurs près du mur.</p></article>\n      <article class=\"carte\"><h2>Port</h2><p>Des bateaux au repos.</p></article>\n    </div>\n  </main>\n</body>\n</html>"
+    },
+    {
+      "type": "lesson",
+      "id": "css",
+      "title": "Observe le retour à la ligne",
+      "paragraphs": [
+        "Copie ce code dans `style.css`. Ouvre la page avec une zone d’affichage d’environ 760 pixels de large, puis réduis-la à environ 420 pixels. Tu peux redimensionner la fenêtre ou régler la largeur dans le mode responsive de l’inspecteur.",
+        "À 760 pixels, les quatre cartes tiennent sur une ligne. À 420 pixels, elles se répartissent sur deux lignes. Avec `flex-wrap: wrap`, une carte passe sur la ligne suivante quand elle manque de place."
+      ],
+      "code": "body {\n  margin: 16px;\n  font: 1rem/1.5 system-ui, sans-serif;\n}\n\n.cartes {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.carte {\n  box-sizing: border-box;\n  width: 156px;\n  max-width: 100%;\n  padding: 12px;\n  border: 1px solid #7653a5;\n  background-color: #f7f1e6;\n}"
+    },
+    {
+      "type": "lesson",
+      "id": "seuil",
+      "title": "Choisis quand empiler les cartes",
+      "paragraphs": [
+        "Ajoute ce bloc à la fin de `style.css`. Le navigateur applique les règles à l’intérieur de `@media (max-width: 520px)` quand la zone d’affichage mesure 520 pixels de large ou moins.",
+        "La direction `column` empile les cartes de haut en bas. Avec `width: 100%`, chaque carte occupe la largeur de son parent. Au-dessus du seuil, les règles de départ s’appliquent."
+      ],
+      "code": "@media (max-width: 520px) {\n  .cartes {\n    flex-direction: column;\n  }\n\n  .carte {\n    width: 100%;\n  }\n}"
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Compare les deux mises en page",
+      "items": [
+        {
+          "id": "comparer-a-420",
+          "text": "Actualise la page à 420 pixels. Compare le nombre de cartes sur la première ligne avant et après l’ajout du bloc `@media`."
+        },
+        {
+          "id": "revenir-au-large",
+          "text": "Repasse à 760 pixels. Vérifie que les cartes reprennent leur largeur de départ et se retrouvent sur la même ligne."
+        },
+        {
+          "id": "tester-le-seuil",
+          "text": "Dans le mode responsive, compare 520 et 521 pixels. Explique quelle disposition est active à chaque largeur.",
+          "hints": [
+            "Dans `max-width: 520px`, la largeur de 520 pixels fait partie des valeurs qui activent le bloc."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Adapte ta propre collection",
+      "intro": "Travaille sur une copie de ta collection ou continue avec la page de l’exemple.",
+      "items": [
+        {
+          "id": "ajouter-une-carte",
+          "text": "Ajoute une carte avec un titre et un texte un peu plus long. Réutilise la classe commune des cartes."
+        },
+        {
+          "id": "modifier-le-seuil",
+          "text": "Fais démarrer la colonne à 600 pixels au lieu de 520. Prévois ce que tu verras à 560 et à 760 pixels, puis teste ces deux largeurs.",
+          "hints": [
+            "Cherche la largeur écrite dans la condition `@media`.",
+            "Si tu reprends ta collection, ajoute les règles de l’exemple à la fin de ta feuille CSS et utilise les noms de classe de ton projet."
+          ]
+        },
+        {
+          "id": "controler-la-lecture",
+          "text": "À 420 pixels, lis le texte de la nouvelle carte et vérifie que la page tient sans défilement horizontal. Explique ce qui fait passer les cartes à la ligne et ce qui les force à s’empiler.",
+          "hints": [
+            "Si une carte dépasse, vérifie ses largeurs fixes, ses marges latérales et `box-sizing: border-box`."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Expliquer le retour à la ligne des cartes avec Flexbox.",
+    "Lire une condition de largeur dans un bloc `@media` et prévoir son effet.",
+    "Modifier le seuil et vérifier le résultat à deux largeurs.",
+    "Ajouter une carte lisible sans défilement horizontal sur l’affichage étroit."
+  ],
+  "consolidation": [
+    {
+      "moduleId": "css-flexbox",
+      "blockId": "retour-ligne",
+      "label": "Revoir le retour à la ligne"
+    },
+    {
+      "moduleId": "css-feuille-style",
+      "label": "Revoir comment relier la feuille CSS"
+    }
+  ],
+  "teacherGuide": {
+    "objective": "Faire distinguer une disposition souple qui réagit à l’espace disponible et un changement de règles déclenché par la largeur du viewport.",
+    "entryDiagnosis": [
+      "Faire retrouver les classes du parent et des cartes et prévoir l’effet de flex-wrap.",
+      "Vérifier que la feuille CSS est chargée avant d’interpréter les résultats."
+    ],
+    "preparation": [
+      "Préparer un dossier avec les deux fichiers de l’exemple et repérer la commande de redimensionnement dans l’inspecteur.",
+      "Utiliser 760 et 420 pixels pour le premier contraste. Tester ensuite 520 et 521 pixels pour isoler le seuil."
+    ],
+    "discoverySpeech": [
+      "Les cartes utilisent déjà l’espace disponible et passent à la ligne. Le bloc @media ajoute un choix de disposition pour une largeur donnée.",
+      "Le seuil de 520 pixels correspond au choix de cette activité. On peut le déplacer en regardant quand la disposition devient utile."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "css-adaptation-ecrans",
+        "blockId": "seuil",
+        "label": "Choisir quand empiler les cartes"
+      },
+      "comments": [
+        "Montrer le changement sur la même page à 420 pixels avant et après l’ajout du bloc. Au-dessus du seuil, les cartes gardent leur largeur de 156 pixels."
+      ]
+    },
+    "questions": [
+      {
+        "question": "Pourquoi voit-on deux cartes par ligne à 420 pixels au départ ?",
+        "answer": "Deux cartes et leur écart tiennent côte à côte. Flexbox place les autres sur la ligne suivante."
+      },
+      {
+        "question": "Que se passe-t-il à 520 pixels ?",
+        "answer": "Le bloc @media s’applique, car max-width inclut la largeur du seuil."
+      },
+      {
+        "question": "Quelle règle fait occuper toute la largeur à une carte ?",
+        "answer": "La règle width: 100% sur .carte. La direction column organise les cartes de haut en bas."
+      },
+      {
+        "question": "Que change le passage du seuil à 600 pixels ?",
+        "answer": "Le bloc s’applique aussi entre 521 et 600 pixels. À 560 pixels, les cartes passent donc en colonne."
+      },
+      {
+        "question": "Quel rôle joue la balise meta viewport ?",
+        "answer": "Elle indique au navigateur mobile d’adapter la largeur de mise en page à celle de l’appareil."
+      },
+      {
+        "question": "Comment vérifier le résultat après l’ajout d’une carte ?",
+        "answer": "Comparer la disposition à deux largeurs, puis vérifier que le texte reste lisible et que la page ne défile pas horizontalement."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "css-adaptation-ecrans",
+      "blockId": "guide",
+      "label": "Comparer les dispositions"
+    },
+    "independentActivity": {
+      "moduleId": "css-adaptation-ecrans",
+      "blockId": "defi",
+      "label": "Adapter une collection"
+    },
+    "commonErrors": [
+      {
+        "symptom": "La disposition reste identique aux deux largeurs.",
+        "helps": [
+          "Faire mesurer la largeur dans l’inspecteur.",
+          "Tester de chaque côté du seuil.",
+          "Vérifier la condition et ses accolades.",
+          "Vérifier le nom de la classe et placer le bloc après les règles de départ."
+        ]
+      },
+      {
+        "symptom": "Une carte dépasse sur petit écran.",
+        "helps": [
+          "Faire repérer le bord droit de la carte.",
+          "Inspecter la largeur et les marges de cette carte.",
+          "Vérifier que la bordure et le padding sont compris dans la largeur avec border-box.",
+          "Repérer une largeur minimale ou une image plus large que la place disponible dans la collection personnelle."
+        ]
+      }
+    ],
+    "notes": [
+      "Observer la prédiction et l’explication après un transfert autonome. Une différence de rendu entre deux largeurs peut aussi venir du seul retour à la ligne."
+    ],
+    "quickConductor": [
+      "Comparer 760 et 420 pixels avec Flexbox seul.",
+      "Ajouter le bloc @media et tester autour du seuil.",
+      "Faire ajouter une carte, déplacer le seuil et justifier le résultat."
+    ],
+    "references": [
+      {
+        "title": "MDN, comprendre les media queries",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Media_queries"
+      },
+      {
+        "title": "MDN, la balise meta viewport",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport"
+      }
+    ]
+  }
+}

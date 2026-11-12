@@ -1,0 +1,140 @@
+{
+  "domainId": "web",
+  "title": "Changer l’apparence d’une carte",
+  "type": "lesson",
+  "objective": "Fais ressortir une carte en ajoutant une classe CSS au clic, puis retrouve son style de départ.",
+  "skillIds": ["js.classes"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.click",
+      "expectation": "Associer une fonction au clic d’un bouton."
+    },
+    {
+      "skillId": "css.stylesheets",
+      "expectation": "Relier une feuille CSS à une page HTML."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "page",
+      "title": "Prépare la carte",
+      "paragraphs": [
+        "Crée un dossier avec `index.html`, `style.css` et `script.js`. Enregistre chaque exemple dans le fichier indiqué. Puis ouvre `index.html` dans ton navigateur.",
+        "La carte porte déjà la classe `carte`. Son identifiant `carte` permet au script de la retrouver."
+      ],
+      "filename": "index.html",
+      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Carte interactive</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <article id=\"carte\" class=\"carte\">\n      <h1>Le phare</h1>\n      <p>Un repère pour les bateaux.</p>\n    </article>\n    <button id=\"activer\" type=\"button\">Mettre en avant</button>\n  </body>\n</html>"
+    },
+    {
+      "type": "lesson",
+      "id": "style",
+      "title": "Prépare les deux styles",
+      "paragraphs": [
+        "La règle `.carte` s’applique dès l’ouverture. La règle `.mise-en-avant` s’appliquera quand la carte aura cette deuxième classe. Le contour ne change pas la place occupée par la carte."
+      ],
+      "filename": "style.css",
+      "code": ".carte {\n  max-width: 22rem;\n  margin: 1rem 0;\n  padding: 1rem;\n  background-color: #f6efe3;\n}\n\n.mise-en-avant {\n  background-color: #f9dc91;\n  outline: 3px solid #80511b;\n}"
+    },
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Ajoute une classe au clic",
+      "paragraphs": [
+        "Avant de cliquer, lis la fonction et prévois ce qui changera. Enregistre, recharge la page et vérifie ta prévision.",
+        "`classList` représente les classes de l’élément. `add('mise-en-avant')` ajoute ce nom à la liste. Le point de `.mise-en-avant` fait partie du sélecteur CSS. Dans `add()`, écris seulement le nom de la classe."
+      ],
+      "filename": "script.js",
+      "code": "const carte = document.querySelector('#carte');\nconst activer = document.querySelector('#activer');\n\nfunction mettreEnAvant() {\n  carte.classList.add('mise-en-avant');\n}\n\nactiver.addEventListener('click', mettreEnAvant);"
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Observe la carte dans l’inspecteur",
+      "items": [
+        {
+          "id": "inspecter",
+          "text": "Recharge la page. Fais un clic droit sur le titre de la carte et choisis « Inspecter ». Repère la balise `<article>` et lis son attribut `class` avant et après le clic sur « Mettre en avant »."
+        },
+        {
+          "id": "personnaliser",
+          "text": "Change la couleur du fond dans `.mise-en-avant`. Recharge puis clique de nouveau. Vérifie que la même fonction applique ton nouveau style."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Rétablis le style de départ",
+      "items": [
+        {
+          "id": "retirer",
+          "text": "Ajoute un bouton « Retirer la mise en avant » avec son propre `id`. Associe-le à une fonction qui retire la classe avec `carte.classList.remove('mise-en-avant')`."
+        },
+        {
+          "id": "verifier",
+          "text": "Alterne entre les deux boutons, puis essaie avec Tab et Entrée. Vérifie dans l’inspecteur que la classe `carte` reste présente."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Ajouter et retirer une classe avec `classList`.",
+    "Vérifier le changement de classe dans l’inspecteur et modifier le style dans `style.css`."
+  ],
+  "teacherGuide": {
+    "objective": "Fais ressortir une carte en ajoutant une classe CSS au clic, puis retrouve son style de départ.",
+    "entryDiagnosis": ["Associer une fonction au clic d’un bouton."],
+    "preparation": ["Préparer les fichiers de l’exemple dans un même dossier."],
+    "discoverySpeech": [
+      "Faire lire le nom de classe dans le script et le sélecteur dans la feuille CSS."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-changer-classe",
+        "blockId": "exemple"
+      },
+      "comments": ["Demander une prévision avant le premier clic."]
+    },
+    "questions": [
+      {
+        "question": "Que contient l’attribut `class` après le premier clic ?",
+        "answer": "Il contient les classes `carte` et `mise-en-avant`."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-changer-classe",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-changer-classe",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "La carte garde la même apparence.",
+        "helps": [
+          "Vérifier dans l’inspecteur si la classe apparaît, puis comparer son nom au sélecteur dans `style.css`."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Prévoir le résultat, lancer l’exemple, expliquer le changement puis réaliser le défi."
+    ],
+    "references": [
+      {
+        "title": "MDN · classList",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/classList"
+      },
+      {
+        "title": "The Odin Project · Modifier les classes et gérer les événements",
+        "url": "https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events"
+      },
+      {
+        "title": "Raspberry Pi Foundation · Prévoir, essayer et modifier",
+        "url": "https://www.raspberrypi.org/blog/primm-talk-in-programming-lessons-research-seminar/"
+      }
+    ]
+  }
+}

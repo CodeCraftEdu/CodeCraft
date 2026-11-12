@@ -4,6 +4,7 @@
   "type": "lesson",
   "theme": "fondations",
   "presentation": "recipe",
+  "recipeDifficulty": "Facile",
   "objective": "Fais disparaître la pièce quand ton personnage la touche. Elle réapparaît au prochain clic sur le drapeau vert.",
   "showTool": false,
   "prerequisitesInContent": true,

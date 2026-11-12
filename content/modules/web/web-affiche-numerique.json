@@ -266,9 +266,9 @@
       "id": "suite",
       "title": "Et ensuite ?",
       "paragraphs": [
-        "Si tu sais réaliser et expliquer les changements avec peu ou pas d’aide, tu peux continuer dans Débutants à partir du premier besoin restant. Tu n’as pas à refaire les compétences déjà comprises.",
+        "Tu peux réaliser cette affiche pour t’entraîner avec tes premiers styles, puis continuer avec une feuille CSS séparée.",
         "Présente ton affiche et explique tes choix de classes et de couleurs. Reprends la leçon correspondante pour les réglages qui te posent encore problème.",
-        "Si tu n’as pas encore réalisé la mini-page HTML complète, retrouve-la dans le parcours depuis le fil d’Ariane lorsque titres, listes, liens et images sont compris. Pour poursuivre dans Débutants sans tout refaire, choisis Structure d’un document HTML si tu sais déjà expliquer ton HTML, tes classes et tes couleurs."
+        "Pour reprendre les bases, retrouve « Mini-page HTML complète » et « Structure d’un document HTML » dans « Construire avec HTML »."
       ]
     }
   ],

@@ -1,0 +1,16 @@
+{
+  "domainId": "web",
+  "title": "Mettre en forme avec CSS",
+  "theme": "debutants",
+  "objective": "Applique tes premiers styles et crée une carte personnelle.",
+  "moduleIds": [
+    "css-decouverte",
+    "css-classes-couleurs",
+    "web-affiche-numerique",
+    "css-feuille-style",
+    "css-textes-lisibles",
+    "css-boites-espacements",
+    "css-dimensions-images",
+    "web-carte-personnelle"
+  ]
+}

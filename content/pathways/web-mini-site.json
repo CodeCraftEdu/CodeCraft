@@ -1,0 +1,7 @@
+{
+  "domainId": "web",
+  "title": "Créer un mini-site",
+  "theme": "debutants",
+  "objective": "Relie deux pages et donne-leur un style commun.",
+  "moduleIds": ["html-multipage", "web-mini-site"]
+}

@@ -3,7 +3,63 @@
   "title": "Recettes Scratch",
   "navigationMode": "library",
   "theme": "fondations",
-  "objective": "Un carnet pour enrichir ton propre jeu. Choisis une recette, vérifie ses prérequis et adapte les blocs à tes sprites.",
+  "objective": "Choisis un livre selon le jeu que tu veux créer. Tu peux essayer chaque recette dans ton propre projet Scratch.",
+  "books": [
+    {
+      "id": "plateforme",
+      "title": "Jeux de plateforme",
+      "description": "Saute entre les plateformes et place des points de retour.",
+      "moduleIds": [
+        "scratch-recette-saut",
+        "scratch-recette-patrouille",
+        "scratch-recette-plateforme-mobile",
+        "scratch-recette-gravite-sol-plat",
+        "scratch-recette-gravite-collisions",
+        "scratch-recette-checkpoint"
+      ],
+      "relatedModuleIds": ["scratch-recette-marche", "scratch-recette-vies"]
+    },
+    {
+      "id": "combat",
+      "title": "Jeux de tir et de combat",
+      "description": "Crée des tirs, des adversaires et des règles de combat.",
+      "moduleIds": [
+        "scratch-recette-vies",
+        "scratch-recette-projectiles",
+        "scratch-recette-impact",
+        "scratch-recette-poursuite"
+      ],
+      "relatedModuleIds": ["scratch-recette-score"]
+    },
+    {
+      "id": "aventure",
+      "title": "Jeux d’exploration et d’aventure",
+      "description": "Relie tes salles avec des portes et des portails.",
+      "moduleIds": ["scratch-recette-porte", "scratch-recette-teleporteur"]
+    },
+    {
+      "id": "arcade",
+      "title": "Jeux d’arcade et de collecte",
+      "description": "Ramasse des objets et bats ton score avant la fin du temps.",
+      "moduleIds": [
+        "scratch-recette-ramassage",
+        "scratch-recette-score",
+        "scratch-recette-compte-a-rebours"
+      ]
+    },
+    {
+      "id": "interface",
+      "title": "Menus et interfaces",
+      "description": "Affiche la fin de partie et propose de rejouer.",
+      "moduleIds": ["scratch-recette-game-over", "scratch-recette-rejouer"]
+    },
+    {
+      "id": "bases",
+      "title": "Bases communes",
+      "description": "Fais avancer ton personnage et anime sa marche.",
+      "moduleIds": ["scratch-recette-marche"]
+    }
+  ],
   "moduleIds": [
     "scratch-recette-marche",
     "scratch-recette-saut",
@@ -16,6 +72,12 @@
     "scratch-recette-impact",
     "scratch-recette-compte-a-rebours",
     "scratch-recette-game-over",
-    "scratch-recette-rejouer"
+    "scratch-recette-rejouer",
+    "scratch-recette-teleporteur",
+    "scratch-recette-plateforme-mobile",
+    "scratch-recette-gravite-sol-plat",
+    "scratch-recette-gravite-collisions",
+    "scratch-recette-checkpoint",
+    "scratch-recette-poursuite"
   ]
 }

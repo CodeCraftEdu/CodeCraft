@@ -9,7 +9,7 @@ const id = 'web-collection-cartes',
   project = data.modules[id];
 const block = (name) => ui.blocks(project.blocks).find((b) => b.id === name);
 
-test('collection : dernier projet Avancés, sans modification des autres parcours', () => {
+test('collection : projet Avancés suivi de la leçon sur les petits écrans', () => {
   assert.equal(project.type, 'project');
   assert.equal(project.theme, 'avances');
   assert.deepEqual(Array.from(data.pathways['web-avances'].moduleIds), [
@@ -17,6 +17,7 @@ test('collection : dernier projet Avancés, sans modification des autres parcour
     'html-parent-enfants',
     'css-flexbox',
     id,
+    'css-adaptation-ecrans',
   ]);
   for (const name of ['web-fondations', 'web-debutants'])
     assert(!data.pathways[name].moduleIds.includes(id));

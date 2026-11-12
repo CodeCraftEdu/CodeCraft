@@ -1,0 +1,240 @@
+{
+  "domainId": "jeux-video",
+  "title": "Ajouter un checkpoint",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "recipeDifficulty": "Moyen",
+  "objective": "Enregistre la position du personnage au drapeau pour y revenir après une chute.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.conditions", "scratch.variables", "scratch.coordinates"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "initialiser",
+      "title": "Initialiser le checkpoint",
+      "visualScript": {
+        "caption": "Initialiser le checkpoint",
+        "blocks": [
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "mettre ",
+              {
+                "choice": "checkpointX"
+              },
+              " à ",
+              {
+                "value": "-150"
+              }
+            ]
+          },
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "mettre ",
+              {
+                "choice": "checkpointY"
+              },
+              " à ",
+              {
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Personnage · Après le placement de départ et avant la boucle"],
+      "paragraphs": [
+        "Recette 17 · Scores et progression · Moyen",
+        "Reprends le terrain et le personnage de la recette 16. Place le sprite `Checkpoint` sur une plateforme stable, de façon à le toucher en marchant dessus. Crée `checkpointX` et `checkpointY` pour le sprite Personnage uniquement.",
+        "Au démarrage, les deux variables reprennent la position de départ de la recette 16. Si tu déplaces le point de départ, reporte ses nouvelles coordonnées dans ces blocs."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "enregistrer",
+      "title": "Enregistrer le checkpoint",
+      "visualScript": {
+        "caption": "Enregistrer le checkpoint",
+        "blocks": [
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "si ",
+              {
+                "condition": [
+                  {
+                    "condition": [
+                      "touche le ",
+                      {
+                        "choice": "Checkpoint"
+                      },
+                      " ?"
+                    ]
+                  },
+                  " et ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "au_sol",
+                        "category": "variables"
+                      },
+                      " = ",
+                      {
+                        "value": "1"
+                      }
+                    ],
+                    "operator": true
+                  }
+                ],
+                "operator": true
+              },
+              " alors"
+            ],
+            "children": [
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "checkpointX"
+                  },
+                  " à ",
+                  {
+                    "reporter": "abscisse x",
+                    "category": "motion"
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "checkpointY"
+                  },
+                  " à ",
+                  {
+                    "reporter": "ordonnée y",
+                    "category": "motion"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Dans la boucle · Juste après déplacer verticalement"],
+      "paragraphs": [
+        "Dans la boucle de la recette 16, insère les deux tests juste après déplacer verticalement, avant le test du saut. À cet endroit, `au_sol` vient d’être mis à jour. Le drapeau enregistre la position actuelle du personnage lorsqu’il le touche au sol.",
+        "Repère visuel facultatif. Crée les costumes Inactif et Activé sur le drapeau. Sur Personnage, envoie le message Checkpoint atteint après avoir enregistré la position. Sur Checkpoint, bascule sur Activé à la réception du message et sur Inactif au drapeau vert."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "reapparaitre",
+      "title": "Réapparaître après une chute",
+      "visualScript": {
+        "caption": "Réapparaître après une chute",
+        "blocks": [
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "si ",
+              {
+                "condition": [
+                  {
+                    "reporter": "ordonnée y",
+                    "category": "motion"
+                  },
+                  " < ",
+                  {
+                    "value": "-170"
+                  }
+                ],
+                "operator": true
+              },
+              " alors"
+            ],
+            "children": [
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "aller à x: ",
+                  {
+                    "reporter": "checkpointX",
+                    "category": "variables"
+                  },
+                  " y: ",
+                  {
+                    "reporter": "checkpointY",
+                    "category": "variables"
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "vitesseY"
+                  },
+                  " à ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "au_sol"
+                  },
+                  " à ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Dans la boucle · À la suite du test du drapeau"],
+      "paragraphs": [
+        "Sous y = -170, le personnage revient à la dernière position enregistrée. Sa vitesse verticale revient à zéro et la boucle reprend la détection du sol.",
+        "Teste un trou avant, puis après avoir touché le drapeau. Adapte l’apparence et la position du drapeau ou la limite de chute. La recette 07 pourra servir à déclencher plus tard le retour au checkpoint après un choc."
+      ],
+      "activityLink": {
+        "moduleId": "scratch-recette-gravite-collisions",
+        "label": "Voir la recette 16 · Saut avec gravité et collisions"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "ennemis",
+      "title": "Réapparaître après un choc",
+      "activityLink": {
+        "moduleId": "scratch-recette-vies",
+        "label": "Voir la recette 07 · Perdre une vie en touchant un ennemi"
+      },
+      "externalLink": {
+        "label": "Source d’inspiration · How to make checkpoints, forum Scratch (nouvel onglet)",
+        "url": "https://scratch.mit.edu/discuss/topic/459071/"
+      }
+    }
+  ]
+}

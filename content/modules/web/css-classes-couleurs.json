@@ -243,6 +243,27 @@
         "text": "Découvrir le CSS",
         "moduleId": "css-decouverte"
       }
+    },
+    {
+      "type": "lesson",
+      "id": "inspecteur-css",
+      "title": "Trouve la règle appliquée",
+      "paragraphs": [
+        "Dans ta page, donne la classe `titre` à un `<h1>` et colle ces deux règles. Avant d’ouvrir la page, prévois sa couleur.",
+        "Fais un clic droit sur le titre, puis choisis « Inspecter ». Dans le panneau Styles, repère `color: purple` et la déclaration barrée. Décoche la déclaration violette pour voir la bleue prendre le relais.",
+        "Les deux sélecteurs ont le même poids. Dans cet exemple, la dernière règle l’emporte. Pour garder une correction, reporte-la dans ton code."
+      ],
+      "code": ".titre {\n  color: blue;\n}\n\n.titre {\n  color: purple;\n}"
+    },
+    {
+      "type": "lesson",
+      "id": "focus-clavier",
+      "title": "Rends le focus visible",
+      "paragraphs": [
+        "Choisis un lien de ta page et donne-lui la classe `lien-menu`. Ajoute cette règle CSS, puis appuie sur Tab jusqu’à ce que le lien reçoive le focus.",
+        "Le contour indique quel lien s’ouvrira si tu appuies sur Entrée. Appuie de nouveau sur Tab pour voir le focus se déplacer. Garde un contour qui se détache du fond."
+      ],
+      "code": ".lien-menu:focus-visible {\n  outline: 3px solid #1f4b99;\n  outline-offset: 3px;\n}"
     }
   ],
   "prerequisiteSkills": [

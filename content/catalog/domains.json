@@ -21,9 +21,9 @@
   },
   "web": {
     "title": "Web",
-    "homeDescription": "Construis tes premières pages et apprends à les mettre en forme avec HTML et CSS.",
-    "homeTag": "HTML · CSS",
-    "pathwayIds": ["web-fondations", "web-debutants", "web-avances"],
+    "homeDescription": "Construis tes premières pages avec HTML et CSS, puis rends-les interactives avec JavaScript.",
+    "homeTag": "HTML · CSS · JAVASCRIPT",
+    "pathwayIds": ["web-html", "web-css", "web-mise-en-page", "web-mini-site", "web-javascript"],
     "diagnosticModuleIds": []
   },
   "robotique": {

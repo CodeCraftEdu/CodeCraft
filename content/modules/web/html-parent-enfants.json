@@ -201,7 +201,7 @@
       "id": "transition",
       "title": "Et ensuite ?",
       "paragraphs": [
-        "Si tu peux expliquer le parent direct et ses enfants, tu peux organiser une page en zones selon leur rôle. Si tu comprends aussi les classes CSS, tu peux explorer comment Flexbox organise les enfants d’un parent. Dans Débutants, la suite est Organiser une page en zones ; dans Avancés, c’est Flexbox. Utilise la navigation de ton parcours et reprends seulement la notion qui bloque."
+        "Tu peux maintenant organiser une page en zones selon leur rôle. Si tu sais aussi cibler des éléments par leur classe CSS, reprends cette structure avec Flexbox."
       ]
     }
   ],

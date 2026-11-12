@@ -1,17 +1,26 @@
+import { orderedRecipes, recipeCoverArt } from './recipe-library.mjs';
+
 // HTML pages use the existing Scratch renderer; StPageFlip alone animates the book.
 export function createRecipeBook({
-  sequence,
+  book,
   currentId,
   openCover,
+  libraryUrl,
   data,
   element,
   link,
   createBlock,
-  moduleUrl,
+  recipeUrl,
   onRecipeChange = () => {},
 }) {
   const root = element('article', 'recipe-book');
-  const heading = element('h1', 'lesson-title', data.modules[currentId].title);
+  root.dataset.book = book.id;
+  const ids = orderedRecipes(book, data.modules);
+  const heading = element(
+    'h1',
+    'lesson-title',
+    openCover ? book.title : data.modules[currentId].title,
+  );
   const toolbar = element('nav', 'recipe-book__toolbar');
   toolbar.setAttribute('aria-label', 'Navigation du livre');
   const button = (label, action) => {
@@ -44,14 +53,20 @@ export function createRecipeBook({
     if (!linear) flip.turnToPage(recipePages.get(id));
   });
   mode.setAttribute('aria-pressed', 'true');
-  toolbar.append(buttonPrev, buttonToc, buttonNext, mode);
+  toolbar.append(
+    buttonPrev,
+    buttonToc,
+    buttonNext,
+    mode,
+    link('Bibliothèque Scratch', libraryUrl, 'recipe-book__button'),
+  );
 
   function markRecipe(id) {
     selectedId = id;
     heading.textContent = data.modules[id].title;
     document.title = heading.textContent + ' : ' + data.site.name;
     onRecipeChange(id);
-    history.replaceState(null, '', moduleUrl(id, 'scratch-recettes'));
+    history.replaceState(null, '', recipeUrl(id));
   }
   function choose(id) {
     markRecipe(id);
@@ -63,11 +78,18 @@ export function createRecipeBook({
   }
   function contents(ids, className = '') {
     const nav = element('nav', 'recipe-book__contents ' + className);
-    nav.setAttribute('aria-label', 'Carnet de recettes');
-    const list = element('ol');
+    nav.setAttribute('aria-label', 'Sommaire des recettes');
+    let difficulty;
+    let list;
     ids.forEach((id) => {
+      const recipe = data.modules[id];
+      if (recipe.recipeDifficulty !== difficulty) {
+        difficulty = recipe.recipeDifficulty;
+        list = element('ol');
+        nav.append(element('h3', 'recipe-book__difficulty', difficulty), list);
+      }
       const row = element('li');
-      const anchor = link(data.modules[id].title, moduleUrl(id, 'scratch-recettes'), '');
+      const anchor = link(recipe.title, recipeUrl(id), '');
       anchor.addEventListener('click', (event) => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
@@ -76,7 +98,6 @@ export function createRecipeBook({
       row.append(anchor);
       list.append(row);
     });
-    nav.append(list);
     return nav;
   }
   function page(title, kind = '') {
@@ -99,13 +120,13 @@ export function createRecipeBook({
   cover.node.dataset.density = 'hard';
   cover.body.append(
     element('p', 'recipe-book__eyebrow', 'CodeCraft · Scratch'),
-    element('h2', '', 'Le carnet de recettes Scratch'),
-    element('p', '', 'Des idées à construire, bloc par bloc.'),
+    recipeCoverArt(element, book),
+    element('h2', '', book.title),
   );
   const open = button('Ouvrir le carnet →', () => flip?.flipNext());
   cover.body.append(open);
-  // Two contents pages keep every recipe on a left/right spread, even with dozens of entries.
-  const tocSheets = Math.max(2, Math.ceil(sequence.moduleIds.length / 12));
+  // An even number of contents pages keeps each recipe on a left/right spread.
+  const tocSheets = Math.max(2, Math.ceil(ids.length / 12));
   const tocCount = tocSheets + (tocSheets % 2);
   for (let index = 0; index < tocCount; index++) {
     const sheet = page('Sommaire');
@@ -113,9 +134,9 @@ export function createRecipeBook({
       element('p', 'recipe-book__eyebrow', 'Le carnet'),
       element('h2', '', index ? 'À ton rythme' : 'Sommaire'),
     );
-    const ids = sequence.moduleIds.slice(index * 12, (index + 1) * 12);
-    if (ids.length) sheet.body.append(contents(ids));
-    else sheet.body.append(element('p', '', sequence.objective));
+    const sheetIds = ids.slice(index * 12, (index + 1) * 12);
+    if (sheetIds.length) sheet.body.append(contents(sheetIds));
+    else sheet.body.append(element('p', '', book.description));
   }
   const addInformation = (parent, item) => {
     parent.append(
@@ -129,11 +150,11 @@ export function createRecipeBook({
   };
   const addScripts = (parent, item) => {
     item.blocks.forEach((block) => {
-      if (block.visualScript || block.activityLink)
+      if (block.visualScript || block.activityLink || block.externalLink)
         parent.append(createBlock({ ...block, paragraphs: [] }, ''));
     });
   };
-  sequence.moduleIds.forEach((id) => {
+  ids.forEach((id) => {
     const item = data.modules[id];
     recipePages.set(id, pages.length);
     const left = page(item.title);
@@ -158,8 +179,8 @@ export function createRecipeBook({
   );
   host.append(...pages);
   stage.append(host);
-  flat.append(contents(sequence.moduleIds));
-  sequence.moduleIds.forEach((id) => {
+  flat.append(contents(ids));
+  ids.forEach((id) => {
     const section = element('section', 'recipe-book__linear-recipe');
     section.dataset.recipe = id;
     section.tabIndex = -1;
@@ -190,7 +211,7 @@ export function createRecipeBook({
       node.setAttribute('aria-hidden', String(!visible));
     });
     const id = pages[index]?.dataset.recipe;
-    if (id && id !== selectedId) markRecipe(id);
+    if (id && (id !== selectedId || heading.textContent === book.title)) markRecipe(id);
   }
   function setMode(value) {
     linear = value || !flip || reduced.matches;

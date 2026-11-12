@@ -4,6 +4,7 @@
   "type": "lesson",
   "theme": "fondations",
   "presentation": "recipe",
+  "recipeDifficulty": "Moyen",
   "objective": "Commence avec 3 vies, perds-en une à chaque nouveau contact avec un ennemi et termine la partie à zéro.",
   "showTool": false,
   "prerequisitesInContent": true,

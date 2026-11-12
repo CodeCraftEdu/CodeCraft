@@ -4,6 +4,7 @@
   "type": "lesson",
   "theme": "fondations",
   "presentation": "recipe",
+  "recipeDifficulty": "Moyen",
   "objective": "Fais disparaître l’ennemi et le projectile au moment de l’impact.",
   "showTool": false,
   "prerequisitesInContent": true,

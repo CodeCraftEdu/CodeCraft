@@ -235,6 +235,58 @@
       "file": "modules/web/html-zones.json"
     },
     {
+      "id": "html-formulaires",
+      "file": "modules/web/html-formulaires.json"
+    },
+    {
+      "id": "js-premier-script",
+      "file": "modules/web/js-premier-script.json"
+    },
+    {
+      "id": "js-valeurs-variables",
+      "file": "modules/web/js-valeurs-variables.json"
+    },
+    {
+      "id": "js-modifier-texte",
+      "file": "modules/web/js-modifier-texte.json"
+    },
+    {
+      "id": "js-reagir-clic",
+      "file": "modules/web/js-reagir-clic.json"
+    },
+    {
+      "id": "js-changer-classe",
+      "file": "modules/web/js-changer-classe.json"
+    },
+    {
+      "id": "js-compteur",
+      "file": "modules/web/js-compteur.json"
+    },
+    {
+      "id": "js-conditions",
+      "file": "modules/web/js-conditions.json"
+    },
+    {
+      "id": "js-lire-saisie",
+      "file": "modules/web/js-lire-saisie.json"
+    },
+    {
+      "id": "js-fonctions",
+      "file": "modules/web/js-fonctions.json"
+    },
+    {
+      "id": "js-tableaux",
+      "file": "modules/web/js-tableaux.json"
+    },
+    {
+      "id": "js-boucles",
+      "file": "modules/web/js-boucles.json"
+    },
+    {
+      "id": "js-generer-cartes",
+      "file": "modules/web/js-generer-cartes.json"
+    },
+    {
       "id": "css-textes-lisibles",
       "file": "modules/web/css-textes-lisibles.json"
     },
@@ -309,6 +361,10 @@
     {
       "id": "css-flexbox",
       "file": "modules/web/css-flexbox.json"
+    },
+    {
+      "id": "css-adaptation-ecrans",
+      "file": "modules/web/css-adaptation-ecrans.json"
     },
     {
       "id": "scratch-mission-commandes",
@@ -433,6 +489,30 @@
     {
       "id": "scratch-recette-rejouer",
       "file": "modules/jeux-video/scratch-recette-rejouer.json"
+    },
+    {
+      "id": "scratch-recette-teleporteur",
+      "file": "modules/jeux-video/scratch-recette-teleporteur.json"
+    },
+    {
+      "id": "scratch-recette-plateforme-mobile",
+      "file": "modules/jeux-video/scratch-recette-plateforme-mobile.json"
+    },
+    {
+      "id": "scratch-recette-gravite-sol-plat",
+      "file": "modules/jeux-video/scratch-recette-gravite-sol-plat.json"
+    },
+    {
+      "id": "scratch-recette-gravite-collisions",
+      "file": "modules/jeux-video/scratch-recette-gravite-collisions.json"
+    },
+    {
+      "id": "scratch-recette-checkpoint",
+      "file": "modules/jeux-video/scratch-recette-checkpoint.json"
+    },
+    {
+      "id": "scratch-recette-poursuite",
+      "file": "modules/jeux-video/scratch-recette-poursuite.json"
     }
   ],
   "pathways": [
@@ -463,6 +543,26 @@
     {
       "id": "web-avances",
       "file": "pathways/web-avances.json"
+    },
+    {
+      "id": "web-html",
+      "file": "pathways/web-html.json"
+    },
+    {
+      "id": "web-css",
+      "file": "pathways/web-css.json"
+    },
+    {
+      "id": "web-mise-en-page",
+      "file": "pathways/web-mise-en-page.json"
+    },
+    {
+      "id": "web-mini-site",
+      "file": "pathways/web-mini-site.json"
+    },
+    {
+      "id": "web-javascript",
+      "file": "pathways/web-javascript.json"
     },
     {
       "id": "scratch-avances",

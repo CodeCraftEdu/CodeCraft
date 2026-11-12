@@ -4,6 +4,7 @@
   "type": "lesson",
   "theme": "fondations",
   "presentation": "recipe",
+  "recipeDifficulty": "Moyen",
   "objective": "Appuie sur F pour tirer dans la direction du personnage, à gauche ou à droite.",
   "showTool": false,
   "prerequisitesInContent": true,

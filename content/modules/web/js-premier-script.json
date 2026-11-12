@@ -1,0 +1,153 @@
+{
+  "domainId": "web",
+  "title": "Relier mon premier script",
+  "type": "lesson",
+  "objective": "Relie un fichier JavaScript à une page HTML et vérifie qu’il s’exécute dans le navigateur.",
+  "skillIds": ["js.script"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "html.document",
+      "expectation": "Repérer le `<head>` et le `<body>` d’un document HTML."
+    },
+    {
+      "skillId": "html.paths",
+      "expectation": "Enregistrer deux fichiers dans le même dossier et lire un chemin relatif."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "page",
+      "title": "Prépare les deux fichiers",
+      "paragraphs": [
+        "Crée un dossier pour cette activité. Dans ton éditeur, enregistre le code ci-dessous dans `index.html`. Crée un fichier `script.js` dans le même dossier. Tu reprendras ces deux fichiers dans les quatre leçons.",
+        "HTML organise la page, CSS règle son apparence et JavaScript peut lui donner un comportement. La balise `<script>` relie le fichier indiqué par `src`. Avec `defer`, le navigateur exécute ce script après avoir lu la structure HTML."
+      ],
+      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma page interactive</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma page interactive</h1>\n    <p id=\"message\">Prêt à commencer ?</p>\n  </body>\n</html>",
+      "filename": "index.html"
+    },
+    {
+      "type": "lesson",
+      "id": "fichiers",
+      "title": "Retrouve les fichiers dans ton dossier",
+      "paragraphs": [],
+      "code": "page-interactive/\n├── index.html\n└── script.js",
+      "filename": "Arborescence"
+    },
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Fais parler la console",
+      "paragraphs": [
+        "Enregistre cette instruction dans `script.js`. Ouvre `index.html` dans ton navigateur.",
+        "Ouvre le menu du navigateur, puis les outils de développement et l’onglet Console. Tu peux aussi ouvrir les outils avec F12 sur la plupart des navigateurs Windows. Recharge la page et repère « Le script fonctionne. ».",
+        "`console.log()` affiche un message dans la console des outils de développement. Le texte entre les guillemets est le message à afficher."
+      ],
+      "code": "console.log('Le script fonctionne.');",
+      "filename": "script.js"
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Vérifie ton script",
+      "items": [
+        {
+          "id": "personnaliser",
+          "text": "Remplace le texte entre les guillemets, enregistre `script.js`, puis recharge la page. Compare le message de la console et le texte du paragraphe."
+        },
+        {
+          "id": "reparer",
+          "text": "Remplace temporairement `console.log` par `console.lgo`. Enregistre et recharge. Repère la ligne signalée dans `script.js`, corrige la faute puis vérifie que ton message revient."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Ajoute un second message",
+      "items": [
+        {
+          "id": "deux-messages",
+          "text": "Ajoute une instruction qui affiche un deuxième message dans la console. Avant de recharger, prévois leur ordre d’apparition."
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "reprise-document",
+      "title": "Revoir le document HTML",
+      "paragraphs": [],
+      "activityLink": {
+        "moduleId": "html-document",
+        "blockId": "exemple",
+        "label": "Revoir la structure du document"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "reprise-chemins",
+      "title": "Revoir les chemins relatifs",
+      "paragraphs": [],
+      "activityLink": {
+        "moduleId": "html-fichiers-chemins",
+        "blockId": "exemple",
+        "label": "Revoir les fichiers et chemins"
+      }
+    }
+  ],
+  "masteryCriteria": [
+    "Relier `script.js` depuis `index.html` avec un chemin relatif.",
+    "Afficher deux messages dans l’ordre prévu et repérer la ligne d’une erreur simple dans la console."
+  ],
+  "teacherGuide": {
+    "objective": "Relie un fichier JavaScript à une page HTML et vérifie qu’il s’exécute dans le navigateur.",
+    "entryDiagnosis": ["Repérer le `<head>` et le `<body>` d’un document HTML."],
+    "preparation": ["Prévoir un éditeur de texte et un navigateur avec sa console accessible."],
+    "discoverySpeech": [
+      "Le navigateur ouvre le fichier HTML, puis exécute le fichier désigné par src."
+    ],
+    "quickConductor": [
+      "Relier les fichiers, lire la console, corriger la faute, puis afficher deux messages."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-premier-script",
+        "blockId": "exemple"
+      },
+      "comments": ["Faire prévoir le résultat avant d’exécuter l’exemple."]
+    },
+    "questions": [
+      {
+        "question": "Où vois-tu le texte de `console.log()` ?",
+        "answer": "Dans la console du navigateur. Le paragraphe garde son texte HTML."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-premier-script",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-premier-script",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le message n’apparaît pas.",
+        "helps": [
+          "Vérifier le nom et l’extension de `script.js`, la valeur de `src`, puis la console après rechargement."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "MDN · L’élément script",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script"
+      },
+      {
+        "title": "MDN · console.log()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/log_static"
+      }
+    ]
+  }
+}

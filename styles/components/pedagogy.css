@@ -256,6 +256,10 @@
   border-color: #3c7023;
   color: #254419;
 }
+.scratch-script__reporter--custom {
+  background: var(--scratch-custom);
+  border-color: #712035;
+}
 .scratch-script__flag {
   color: #22682e;
   font-size: 1.5em;

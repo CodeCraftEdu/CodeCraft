@@ -1,0 +1,148 @@
+{
+  "domainId": "web",
+  "title": "Stocker une liste de données",
+  "type": "lesson",
+  "objective": "Regroupe les titres de tes cartes dans un tableau et retrouve chaque titre grâce à son indice.",
+  "skillIds": ["js.arrays"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.script",
+      "expectation": "Relier un script à une page et lire un résultat dans la console."
+    },
+    {
+      "skillId": "js.variables",
+      "expectation": "Nommer une valeur et reconnaître un texte entre guillemets."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "page",
+      "title": "Prépare une liste pour tes cartes",
+      "filename": "index.html",
+      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma collection de cartes</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma collection de cartes</h1>\n  </body>\n</html>",
+      "paragraphs": [
+        "Crée un dossier avec les fichiers `index.html` et `script.js`. Enregistre le code de la page, puis passe au script. Tu vas préparer les titres d’une collection et les retrouver dans la console."
+      ],
+      "activityLink": {
+        "moduleId": "web-collection-cartes",
+        "blockId": "projet",
+        "label": "Revoir la collection de cartes"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Retrouve un titre par son indice",
+      "filename": "script.js",
+      "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nconsole.log(titres[0]);\nconsole.log(titres[1]);\nconsole.log(titres.length);",
+      "paragraphs": [
+        "Les crochets de la première ligne regroupent trois textes séparés par des virgules. Cette liste s’appelle un tableau. Chaque titre est un élément du tableau.",
+        "Prévois ce que les trois appels vont afficher. Enregistre le code dans `script.js`, ouvre `index.html` dans ton navigateur et vérifie dans la console.",
+        "Dans `titres[0]`, les crochets servent à lire un élément. Le nombre entre crochets est son indice. Le premier indice est 0, donc `titres[0]` donne « Phare » et `titres[1]` donne « Pont ». `titres.length` donne le nombre de titres, ici 3."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "dernier",
+      "title": "Trouve le dernier titre",
+      "filename": "script.js",
+      "code": "console.log(titres[2]);\nconsole.log(titres[3]);\nconsole.log(titres[titres.length - 1]);",
+      "paragraphs": [
+        "Ajoute ces lignes à la fin du script. Prévois les deux premiers résultats, puis enregistre et recharge.",
+        "Le dernier titre est « Refuge », à l’indice 2. À l’indice 3, cette liste n’a aucun élément. JavaScript renvoie `undefined`.",
+        "Dans la dernière ligne, JavaScript calcule d’abord `titres.length - 1`. Ici, 3 moins 1 donne 2. Le script lit donc l’élément à l’indice 2. Essaie maintenant de changer la longueur du tableau."
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Modifie la liste",
+      "items": [
+        {
+          "id": "remplacer",
+          "text": "Remplace « Pont » par « Cascade » dans la déclaration de `titres`. Prévois ce qui change dans la console, puis enregistre et recharge."
+        },
+        {
+          "id": "ajouter",
+          "text": "Ajoute « Grotte » après « Refuge », entre les crochets et séparé par une virgule. Recharge et vérifie la longueur, le titre à l’indice 3 et le résultat de `titres[titres.length - 1]`."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Prépare ta propre collection",
+      "items": [
+        {
+          "id": "collection",
+          "text": "Remplace la liste par au moins trois titres de ton choix. Garde trois affichages dans la console : le deuxième titre, le dernier titre et le nombre de titres."
+        },
+        {
+          "id": "tester",
+          "text": "Ajoute un titre à la fin du tableau. Vérifie que le dernier titre et la longueur se mettent à jour sans changer les expressions d’affichage. Garde ces fichiers pour la suite."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Créer un tableau de textes et lire un élément avec son indice.",
+    "Distinguer la longueur du tableau de l’indice du dernier élément.",
+    "Retrouver le dernier titre après un changement de longueur."
+  ],
+  "teacherGuide": {
+    "objective": "Faire distinguer le nombre d’éléments de l’indice utilisé pour accéder à un élément.",
+    "entryDiagnosis": [
+      "Faire retrouver un message dans la console et repérer les textes de la déclaration."
+    ],
+    "preparation": ["Préparer les deux fichiers dans un dossier local et ouvrir la console."],
+    "discoverySpeech": [
+      "Faire pointer le premier titre puis son indice 0 avant de demander le dernier indice."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-tableaux",
+        "blockId": "exemple"
+      },
+      "comments": ["Demander une prévision pour chaque sortie avant de lancer le script."]
+    },
+    "questions": [
+      {
+        "question": "Pourquoi l’indice 3 renvoie-t-il undefined dans le premier tableau ?",
+        "answer": "Le tableau contient trois éléments aux indices 0, 1 et 2."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-tableaux",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-tableaux",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le premier titre affiché est « Pont ».",
+        "helps": ["Repérer que l’indice 0 désigne le premier titre."]
+      },
+      {
+        "symptom": "Le dernier titre vaut undefined.",
+        "helps": ["Comparer la longueur et le dernier indice, puis essayer `titres.length - 1`."]
+      }
+    ],
+    "quickConductor": [
+      "Prévoir les sorties, lire le premier et le dernier titre, agrandir le tableau puis choisir une collection personnelle."
+    ],
+    "references": [
+      {
+        "title": "MDN · Tableaux JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Arrays"
+      },
+      {
+        "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+        "url": "https://www.raspberrypi.org/teach/pedagogy"
+      }
+    ]
+  }
+}

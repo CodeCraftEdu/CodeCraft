@@ -18,8 +18,8 @@ test('catalogue : fichiers sources et sortie navigateur strictement identiques, 
   const sandbox = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'generated/catalog.js'), 'utf8'), sandbox);
   assert.deepStrictEqual(JSON.parse(JSON.stringify(sandbox.window.CODECRAFT_DATA)), data);
-  assert.equal(Object.keys(data.modules).length, 106);
-  assert.equal(Object.keys(data.pathways).length, 11);
+  assert.equal(Object.keys(data.modules).length, 126);
+  assert.equal(Object.keys(data.pathways).length, 16);
   buildCatalog({ check: true });
 });
 
@@ -81,6 +81,20 @@ test('validation : références de parcours, compétences, activités et ressour
     mutate(data);
     assert.throws(() => validateCatalog(data), /unknown|different domain/);
   }
+});
+
+test('validation : chaque recette a un seul livre principal et peut être partagée', () => {
+  const data = loadCatalog();
+  const { books } = data.pathways['scratch-recettes'];
+  const [platform, combat] = books;
+  platform.moduleIds.push(combat.moduleIds[1]);
+  assert.throws(() => validateCatalog(data), /duplicate primary recipe/);
+  platform.moduleIds.pop();
+  const recipeId = platform.moduleIds.shift();
+  assert.throws(() => validateCatalog(data), /recipe missing from its primary book/);
+  platform.moduleIds.unshift(recipeId);
+  platform.relatedModuleIds.push('html-images');
+  assert.throws(() => validateCatalog(data), /book references a module outside this pathway/);
 });
 
 test('validation : identifiants d’activités et tâches dupliqués refusés', () => {

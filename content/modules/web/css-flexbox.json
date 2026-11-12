@@ -14,7 +14,7 @@
         "text": "Préparer un projet de cartes",
         "moduleId": "web-projet-cartes"
       },
-      "text": "Pour suivre ce module, prépare un conteneur .cartes contenant au moins trois éléments .carte. Si tu ne disposes pas encore de cette structure, commence par le module « Préparer un projet de cartes », accessible depuis l’accueil dans le parcours Avancés. Reviens ensuite ici avec ta base prête."
+      "text": "Prépare un conteneur `.cartes` avec au moins trois éléments `.carte`. Si tu pars de zéro, suis le lien vers « Préparer un projet de cartes »."
     },
     {
       "type": "lesson",

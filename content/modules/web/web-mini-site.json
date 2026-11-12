@@ -300,7 +300,7 @@
         },
         {
           "id": "largeur",
-          "text": "Compare chaque page dans une fenêtre large puis plus étroite. Les textes et images doivent rester accessibles ; ne diminue pas tout le texte pour cacher un dépassement."
+          "text": "Compare les deux pages à environ 760 pixels, puis à 390 pixels avec la fenêtre ou le mode responsive de l’inspecteur. À 390 pixels, lis les textes et suis le menu jusqu’à l’autre page. Vérifie que rien ne dépasse sur les côtés. Si une image dépasse, commence par vérifier sa largeur dans la feuille CSS commune, puis refais le test sur les deux pages."
         },
         {
           "id": "transfert",
@@ -385,7 +385,7 @@
       "type": "callout",
       "id": "suite",
       "title": "Après ce jalon",
-      "text": "Conserve ton dossier complet : HTML, CSS et images vont ensemble. Ce projet reste local ; aucune publication n’est demandée. Une suite ou une consolidation se choisit selon les acquis, pas parce que toutes les cases sont cochées. Le multipage n’est pas un passage obligé avant Flexbox ou JavaScript ; aucun module JavaScript n’est encore proposé ici."
+      "text": "Conserve ton dossier avec les fichiers HTML, CSS et les images. Tu pourras reprendre ce mini-site pour ajouter des interactions."
     }
   ],
   "masteryCriteria": [
@@ -560,7 +560,7 @@
   "nextSteps": [
     {
       "moduleId": "css-flexbox",
-      "label": "Explorer Flexbox si les bases de mise en page sont comprises",
+      "label": "Reprendre Flexbox pour organiser les éléments d’une page",
       "prerequisiteSkills": [
         {
           "skillId": "html.structure",

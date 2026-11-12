@@ -4,6 +4,7 @@
   "type": "lesson",
   "theme": "fondations",
   "presentation": "recipe",
+  "recipeDifficulty": "Facile",
   "objective": "Appuie sur espace pour faire monter ton personnage, puis le faire redescendre à sa hauteur de départ.",
   "showTool": false,
   "prerequisitesInContent": true,

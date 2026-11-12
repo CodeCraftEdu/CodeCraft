@@ -29,6 +29,14 @@ Ces documents distinguent les lots réalisés, les propositions et les recettes 
 - [cadrage-ia-entrainement.md](cadrage-ia-entrainement.md)
 - [recette-ia-entrainement.md](recette-ia-entrainement.md)
 - [cadrage-recettes-scratch.md](cadrage-recettes-scratch.md)
+- [cadrage-web-cinq-parties.md](cadrage-web-cinq-parties.md)
+- [cadrage-web-javascript-lot-1.md](cadrage-web-javascript-lot-1.md)
+- [cadrage-web-javascript-lot-2.md](cadrage-web-javascript-lot-2.md)
+- [cadrage-web-javascript-lot-3.md](cadrage-web-javascript-lot-3.md)
+- [cadrage-web-javascript-j9.md](cadrage-web-javascript-j9.md)
+- [cadrage-web-javascript-j10.md](cadrage-web-javascript-j10.md)
+- [cadrage-web-javascript-j11.md](cadrage-web-javascript-j11.md)
+- [cadrage-web-javascript-j12.md](cadrage-web-javascript-j12.md)
 
 - [audit-scratch-minecraft.md](audit-scratch-minecraft.md)
 - [cartographie-python.md](cartographie-python.md)
@@ -37,6 +45,7 @@ Ces documents distinguent les lots réalisés, les propositions et les recettes 
 - [roadmap-python.md](roadmap-python.md)
 - [roadmap-robotique-kidnkod.md](roadmap-robotique-kidnkod.md)
 - [roadmap-scratch-avance.md](roadmap-scratch-avance.md)
+- [roadmap-web.md](roadmap-web.md)
 
 ## Historique des lots et recettes
 

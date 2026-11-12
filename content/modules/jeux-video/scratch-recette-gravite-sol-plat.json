@@ -1,0 +1,237 @@
+{
+  "domainId": "jeux-video",
+  "title": "Saut avec gravité (sol plat)",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "recipeDifficulty": "Moyen",
+  "objective": "Fais monter, puis redescendre ton personnage avec une gravité simulée sur un sol à hauteur fixe.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": [
+    "scratch.keyboard",
+    "scratch.conditions",
+    "scratch.loops",
+    "scratch.variables",
+    "scratch.coordinates"
+  ],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "saut",
+      "title": "Saut sur sol plat",
+      "visualScript": {
+        "caption": "Saut sur sol plat",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "motion",
+            "label": "Mouvement",
+            "parts": [
+              "aller à x: ",
+              {
+                "value": "-150"
+              },
+              " y: ",
+              {
+                "value": "-100"
+              }
+            ]
+          },
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "mettre ",
+              {
+                "choice": "vitesseY"
+              },
+              " à ",
+              {
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["répéter indéfiniment"],
+            "children": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "condition": [
+                          "touche ",
+                          {
+                            "choice": "espace"
+                          },
+                          " pressée ?"
+                        ]
+                      },
+                      " et ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": "ordonnée y",
+                            "category": "motion"
+                          },
+                          " = ",
+                          {
+                            "value": "-100"
+                          }
+                        ],
+                        "operator": true
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "vitesseY"
+                      },
+                      " à ",
+                      {
+                        "value": "15"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "ajouter ",
+                  {
+                    "reporter": "vitesseY",
+                    "category": "variables"
+                  },
+                  " à y"
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "ajouter ",
+                  {
+                    "value": "-1"
+                  },
+                  " à ",
+                  {
+                    "choice": "vitesseY"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "ordonnée y",
+                        "category": "motion"
+                      },
+                      " < ",
+                      {
+                        "value": "-100"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "mettre y à ",
+                      {
+                        "value": "-100"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "vitesseY"
+                      },
+                      " à ",
+                      {
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur le sprite Personnage"],
+      "paragraphs": [
+        "Recette 15 · Mouvement · Moyen",
+        "Prépare un sprite `Personnage` et un décor avec un sol à y = -100. Crée `vitesseY` pour ce sprite uniquement. Aligne le repère du costume avec les pieds pour que le personnage se pose sur le sol dessiné.",
+        "La vitesse positive fait monter le personnage. La gravité retire 1 à la vitesse à chaque tour. Une fois la vitesse négative, le personnage redescend. Le dernier test le replace sur le sol s’il passe sous y = -100.",
+        "Pour ajuster le saut, modifie 15. Pour changer la gravité, modifie -1. Pour déplacer le sol, remplace -100 aux quatre endroits de la pile, y compris la position de départ.",
+        "Maintiens espace pour sauter de nouveau dès l’atterrissage. Garde le déplacement horizontal de la recette 01 et remplace le saut simple de la recette 02.",
+        "Pour suspendre l’animation de marche en l’air, place costume suivant dans un si qui vérifie `ordonnée y = -100`."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "marche",
+      "title": "Se déplacer pendant le saut",
+      "activityLink": {
+        "moduleId": "scratch-recette-marche",
+        "label": "Voir la recette 01 · Animer la marche de mon personnage"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "saut-simple",
+      "title": "Remplacer le saut simple",
+      "activityLink": {
+        "moduleId": "scratch-recette-saut",
+        "label": "Voir la recette 02 · Faire sauter mon personnage"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "collisions",
+      "title": "Gérer les collisions",
+      "activityLink": {
+        "moduleId": "scratch-recette-gravite-collisions",
+        "label": "Passer au niveau avancé"
+      }
+    }
+  ]
+}

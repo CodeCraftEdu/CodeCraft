@@ -1,0 +1,135 @@
+{
+  "domainId": "web",
+  "title": "Compter les clics et remettre à zéro",
+  "type": "lesson",
+  "objective": "Compte les clics, affiche le total et fais repartir le compteur de zéro.",
+  "skillIds": ["js.counter"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.variables",
+      "expectation": "Modifier la valeur d’une variable déclarée avec `let`."
+    },
+    {
+      "skillId": "js.dom-text",
+      "expectation": "Mettre à jour le texte d’un élément avec `textContent`."
+    },
+    {
+      "skillId": "js.click",
+      "expectation": "Associer une fonction au clic d’un bouton."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "page",
+      "title": "Prépare le compteur",
+      "paragraphs": [
+        "Crée un dossier avec `index.html` et `script.js`. Enregistre les deux exemples et ouvre `index.html`.",
+        "Le nombre affiché est dans un `<span>` pour que le script puisse remplacer seulement cette partie du message. Le rôle `status` permet aux lecteurs d’écran d’annoncer la mise à jour."
+      ],
+      "filename": "index.html",
+      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Compteur de points</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Compteur de points</h1>\n    <p role=\"status\">Points : <span id=\"total\">0</span></p>\n    <button id=\"ajouter\" type=\"button\">Ajouter un point</button>\n  </body>\n</html>"
+    },
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Suis les points à chaque clic",
+      "paragraphs": [
+        "Lis le script. Prévois le nombre affiché au départ et après chacun des trois premiers clics. Essaie dans le navigateur et compare.",
+        "`let points = 0` initialise le total au chargement. La variable est déclarée en dehors de la fonction, donc chaque clic retrouve la valeur laissée par le clic précédent.",
+        "Dans la fonction, `points = points + 1` change la valeur. Ensuite, `total.textContent = points` affiche la nouvelle valeur."
+      ],
+      "filename": "script.js",
+      "code": "let points = 0;\nconst total = document.querySelector('#total');\nconst ajouter = document.querySelector('#ajouter');\n\nfunction ajouterPoint() {\n  points = points + 1;\n  total.textContent = points;\n}\n\najouter.addEventListener('click', ajouterPoint);"
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Modifie le nombre de points",
+      "items": [
+        {
+          "id": "increment",
+          "text": "Ajoute 2 au lieu de 1. Recharge et vérifie que deux clics donnent 4. Remets ensuite l’ajout à 1."
+        },
+        {
+          "id": "recharger",
+          "text": "Après plusieurs clics, recharge la page. Repère la ligne qui fait repartir la variable de zéro."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Ajoute le bouton Remettre à zéro",
+      "items": [
+        {
+          "id": "bouton",
+          "text": "Ajoute un bouton « Remettre à zéro » avec un nouvel `id`. Relie-le à une fonction qui affecte 0 à `points`, puis affiche cette valeur."
+        },
+        {
+          "id": "tester",
+          "text": "Ajoute deux points, remets à zéro, puis ajoute un point. Tu dois voir successivement 0, 1, 2, 0, 1. Recommence avec Tab et Espace."
+        },
+        {
+          "id": "diagnostic",
+          "text": "Si le nombre passe de 0 à 3 après la remise à zéro, cherche quelle ligne met à jour la variable et quelle ligne change le texte affiché."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Prévoir la valeur de `points` après plusieurs clics.",
+    "Remettre à zéro la variable et l’affichage puis vérifier que le prochain clic donne 1."
+  ],
+  "teacherGuide": {
+    "objective": "Compte les clics, affiche le total et fais repartir le compteur de zéro.",
+    "entryDiagnosis": ["Modifier la valeur d’une variable déclarée avec `let`."],
+    "preparation": ["Préparer les fichiers de l’exemple dans un même dossier."],
+    "discoverySpeech": ["Distinguer la valeur mémorisée du nombre affiché."],
+    "example": {
+      "target": {
+        "moduleId": "js-compteur",
+        "blockId": "exemple"
+      },
+      "comments": ["Demander une prévision avant le premier clic."]
+    },
+    "questions": [
+      {
+        "question": "Que se passe-t-il si le bouton de remise à zéro change seulement le texte ?",
+        "answer": "La variable garde son total. Le clic suivant repart de ce total."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-compteur",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-compteur",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le compteur affiche toujours 1.",
+        "helps": ["Repérer si la déclaration de `points` est à l’intérieur de la fonction de clic."]
+      }
+    ],
+    "quickConductor": [
+      "Prévoir le résultat, lancer l’exemple, expliquer le changement puis réaliser le défi."
+    ],
+    "references": [
+      {
+        "title": "MDN · let",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+      },
+      {
+        "title": "MDN · textContent",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent"
+      },
+      {
+        "title": "Raspberry Pi Foundation · Prévoir, essayer et modifier",
+        "url": "https://www.raspberrypi.org/blog/primm-talk-in-programming-lessons-research-seminar/"
+      }
+    ]
+  }
+}

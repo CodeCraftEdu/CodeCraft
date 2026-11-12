@@ -1,0 +1,351 @@
+{
+  "domainId": "jeux-video",
+  "title": "Créer une plateforme mobile",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "recipeDifficulty": "Avancé",
+  "objective": "Fais monter et descendre une plateforme en boucle pour transporter un personnage posé dessus.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": ["scratch.coordinates", "scratch.conditions", "scratch.loops", "scratch.messages"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "plateforme",
+      "title": "Déplacer la plateforme",
+      "visualScript": {
+        "caption": "Déplacer la plateforme",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "motion",
+            "label": "Mouvement",
+            "parts": [
+              "aller à x: ",
+              {
+                "value": "0"
+              },
+              " y: ",
+              {
+                "value": "-100"
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["répéter indéfiniment"],
+            "children": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter ",
+                  {
+                    "value": "80"
+                  },
+                  " fois"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "condition": [
+                              "touche le ",
+                              {
+                                "choice": "Personnage"
+                              },
+                              " ?"
+                            ]
+                          },
+                          " et ",
+                          {
+                            "condition": [
+                              {
+                                "reporter": [
+                                  {
+                                    "choice": "ordonnée y"
+                                  },
+                                  " de ",
+                                  {
+                                    "choice": "Personnage"
+                                  }
+                                ],
+                                "category": "sensing"
+                              },
+                              " > ",
+                              {
+                                "reporter": "ordonnée y",
+                                "category": "motion"
+                              }
+                            ],
+                            "operator": true
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "events",
+                        "label": "Événements",
+                        "parts": [
+                          "envoyer à tous ",
+                          {
+                            "choice": "Plateforme monte"
+                          },
+                          " et attendre"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "1"
+                      },
+                      " à y"
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre ",
+                      {
+                        "value": "0.03"
+                      },
+                      " secondes"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter ",
+                  {
+                    "value": "80"
+                  },
+                  " fois"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "condition": [
+                              "touche le ",
+                              {
+                                "choice": "Personnage"
+                              },
+                              " ?"
+                            ]
+                          },
+                          " et ",
+                          {
+                            "condition": [
+                              {
+                                "reporter": [
+                                  {
+                                    "choice": "ordonnée y"
+                                  },
+                                  " de ",
+                                  {
+                                    "choice": "Personnage"
+                                  }
+                                ],
+                                "category": "sensing"
+                              },
+                              " > ",
+                              {
+                                "reporter": "ordonnée y",
+                                "category": "motion"
+                              }
+                            ],
+                            "operator": true
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "events",
+                        "label": "Événements",
+                        "parts": [
+                          "envoyer à tous ",
+                          {
+                            "choice": "Plateforme descend"
+                          },
+                          " et attendre"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "-1"
+                      },
+                      " à y"
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre ",
+                      {
+                        "value": "0.03"
+                      },
+                      " secondes"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Plateforme · Monter et descendre"],
+      "paragraphs": [
+        "Recette 14 · Plateformes et déplacements · Avancé",
+        "Dessine un rectangle horizontal pour le sprite `Plateforme`. Place-le en x = 0, y = -100. Pose les pieds du sprite `Personnage` légèrement au contact du dessus de la plateforme.",
+        "Dans Événements, crée les messages `Plateforme monte` et `Plateforme descend`. Dans Capteurs, choisis Personnage à droite du bloc de propriété, puis ordonnée y à gauche.",
+        "La plateforme monte de 80 unités, puis redescend. Avant chaque pas, elle vérifie si le personnage la touche et si le centre du personnage est plus haut que le sien.",
+        "Si les deux tests sont vrais, le personnage se décale d’un pas à la réception du message, puis la plateforme se décale du même pas. Éloigne le personnage pour interrompre le transport."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "monter",
+      "title": "Transporter en montée",
+      "visualScript": {
+        "caption": "Transporter en montée",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand je reçois ",
+              {
+                "choice": "Plateforme monte"
+              }
+            ]
+          },
+          {
+            "category": "motion",
+            "label": "Mouvement",
+            "parts": [
+              "ajouter ",
+              {
+                "value": "1"
+              },
+              " à y"
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Personnage · Suivre la montée"],
+      "paragraphs": [
+        "Modifie les deux nombres de répétitions de la même façon pour changer la hauteur. Règle la vitesse avec les deux attentes, puis adapte la position de départ et l’apparence du sprite."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "descendre",
+      "title": "Transporter en descente",
+      "visualScript": {
+        "caption": "Transporter en descente",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand je reçois ",
+              {
+                "choice": "Plateforme descend"
+              }
+            ]
+          },
+          {
+            "category": "motion",
+            "label": "Mouvement",
+            "parts": [
+              "ajouter ",
+              {
+                "value": "-1"
+              },
+              " à y"
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Personnage · Suivre la descente"],
+      "paragraphs": [
+        "Utilise la marche pour te déplacer sur la plateforme et le saut pour la quitter. Cet ascenseur transporte un personnage déjà posé dessus. La gravité, les atterrissages et les collisions latérales demandent une gestion séparée."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "marche",
+      "title": "Se déplacer sur la plateforme",
+      "activityLink": {
+        "moduleId": "scratch-recette-marche",
+        "label": "Voir la recette 01 · Animer la marche de mon personnage"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "saut",
+      "title": "Sauter depuis la plateforme",
+      "activityLink": {
+        "moduleId": "scratch-recette-saut",
+        "label": "Voir la recette 02 · Faire sauter mon personnage"
+      },
+      "externalLink": {
+        "label": "Source d’inspiration · CoderDojo, Moving Platforms (nouvel onglet)",
+        "url": "https://coderdojo.gitbooks.io/advanced-scratch-sushi/content/en/07-moving-platforms.html"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "video",
+      "title": "Explorer les plateformes mobiles",
+      "externalLink": {
+        "label": "Source d’inspiration · Griffpatch, épisode 8 (nouvel onglet)",
+        "url": "https://www.youtube.com/watch?v=Vu_PO5YMDVQ"
+      }
+    }
+  ]
+}

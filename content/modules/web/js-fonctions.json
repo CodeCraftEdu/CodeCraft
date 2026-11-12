@@ -1,0 +1,158 @@
+{
+  "domainId": "web",
+  "title": "Organiser ses fonctions",
+  "type": "lesson",
+  "objective": "Donne deux valeurs à une fonction, récupère le résultat et utilise-le dans ton quiz.",
+  "skillIds": ["js.functions"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.conditions",
+      "expectation": "Lire une comparaison stricte dans une condition."
+    },
+    {
+      "skillId": "js.form-input",
+      "expectation": "Lire et vérifier une réponse saisie dans un formulaire."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "page",
+      "title": "Prépare les fichiers du quiz",
+      "filename": "index.html",
+      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mini-quiz</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Mini-quiz</h1>\n    <form id=\"quiz\">\n      <label for=\"reponse\">Combien de côtés a un hexagone ?</label>\n      <input id=\"reponse\" type=\"number\" step=\"1\" required>\n      <button type=\"submit\">Vérifier</button>\n    </form>\n    <p id=\"resultat\" role=\"status\"></p>\n  </body>\n</html>",
+      "paragraphs": [
+        "Crée un dossier avec `index.html` et `script.js`. Enregistre la page ci-dessous, ou reprends une copie du fichier HTML de J8. Tu vas essayer une fonction dans la console avant de la relier au formulaire."
+      ],
+      "activityLink": {
+        "moduleId": "js-lire-saisie",
+        "blockId": "exemple",
+        "label": "Revoir la vérification de la saisie"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "console",
+      "title": "Prévois ce que la fonction renvoie",
+      "filename": "script.js",
+      "code": "function estCorrecte(reponse, attendue) {\n  return reponse === attendue;\n}\n\nconsole.log(estCorrecte(5, 6));\nconsole.log(estCorrecte(6, 6));\nconsole.log(estCorrecte(4, 4));",
+      "paragraphs": [
+        "Lis les trois appels et prévois les résultats. Enregistre ce code dans `script.js`, ouvre la page et compare avec les valeurs affichées dans la console.",
+        "Dans la définition, `reponse` et `attendue` sont les paramètres. Dans l’appel `estCorrecte(5, 6)`, 5 et 6 sont les arguments. Ils sont donnés aux paramètres dans le même ordre.",
+        "La comparaison produit un booléen. `return` termine l’appel et donne cette valeur au code qui a appelé la fonction. Ici, c’est `console.log()` qui l’affiche."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Utilise le résultat dans le quiz",
+      "filename": "script.js",
+      "code": "const quiz = document.querySelector('#quiz');\nconst champ = document.querySelector('#reponse');\nconst resultat = document.querySelector('#resultat');\n\nfunction estCorrecte(reponse, attendue) {\n  return reponse === attendue;\n}\n\nfunction verifier(event) {\n  event.preventDefault();\n  const reponse = Number(champ.value);\n  const correcte = estCorrecte(reponse, 6);\n  if (correcte) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nquiz.addEventListener('submit', verifier);",
+      "paragraphs": [
+        "Remplace le contenu de `script.js` par cette version. Retrouve la fonction `estCorrecte()` et l’endroit où `verifier()` l’appelle.",
+        "`Number(champ.value)` convertit la saisie en nombre. `estCorrecte(reponse, 6)` compare les deux nombres et renvoie un booléen. Le script le garde dans `correcte`. Le `if` lit ce résultat pour choisir le message à afficher.",
+        "Repère la ligne qui compare les nombres et celles qui modifient la page. La fonction `estCorrecte()` peut servir à une autre question avec d’autres arguments."
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Vérifie les deux réponses",
+      "items": [
+        {
+          "id": "essayer",
+          "text": "Recharge la page. Saisis 5, valide avec Entrée et lis le message. Remplace 5 par 6, puis valide à nouveau."
+        },
+        {
+          "id": "portee",
+          "text": "Repère `correcte`, déclarée dans `verifier()`, et `resultat`, déclarée en dehors. Dans la console du navigateur, essaie `resultat`, puis `correcte`. La console retrouve `resultat`. Elle signale que `correcte` n’est pas définie à cet endroit, car cette variable est locale à `verifier()`."
+        },
+        {
+          "id": "suivre",
+          "text": "Pour la réponse 6, retrouve les deux arguments de l’appel, le booléen renvoyé et le bloc du `if` qui s’exécute."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Réutilise la fonction pour une autre question",
+      "items": [
+        {
+          "id": "adapter",
+          "text": "Demande combien de côtés a un carré. Adapte le libellé dans `index.html`, le deuxième argument de l’appel dans `verifier()` et le message de réussite. Garde la définition de `estCorrecte()` telle quelle."
+        },
+        {
+          "id": "verifier",
+          "text": "Vérifie que 4 donne le message de réussite et que 6 invite à réessayer."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Distinguer les paramètres d’une fonction des arguments d’un appel.",
+    "Utiliser une valeur renvoyée avec `return` dans une condition.",
+    "Adapter le quiz à une autre question en réutilisant la même fonction."
+  ],
+  "teacherGuide": {
+    "objective": "Séparer la comparaison de la gestion du formulaire et de l’affichage.",
+    "entryDiagnosis": [
+      "Faire expliquer la comparaison stricte et la valeur renvoyée par `Number()`."
+    ],
+    "preparation": ["Préparer les deux fichiers dans un dossier local et ouvrir la console."],
+    "discoverySpeech": [
+      "Faire suivre les arguments jusqu’aux paramètres, puis la valeur de retour jusqu’à la condition."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-fonctions",
+        "blockId": "exemple"
+      },
+      "comments": ["Comparer la ligne qui appelle la fonction et celle qui affiche le résultat."]
+    },
+    "questions": [
+      {
+        "question": "Que reçoit la variable correcte pour estCorrecte(5, 6) ?",
+        "answer": "La valeur false, renvoyée par la comparaison."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-fonctions",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-fonctions",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le résultat apparaît dans la console, mais le quiz choisit toujours le même message.",
+        "helps": ["Vérifier que la fonction utilise `return` pour transmettre le booléen."]
+      },
+      {
+        "symptom": "Le quiz affiche toujours le message de réussite.",
+        "helps": [
+          "Vérifier que la condition lit le résultat d’un appel. Le nom seul désigne la fonction."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Prévoir les résultats de la console, suivre un appel dans le quiz, puis adapter la question."
+    ],
+    "references": [
+      {
+        "title": "MDN · Fonctions et paramètres",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions"
+      },
+      {
+        "title": "MDN · Valeurs de retour",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Return_values"
+      },
+      {
+        "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+        "url": "https://www.raspberrypi.org/teach/pedagogy"
+      }
+    ]
+  }
+}

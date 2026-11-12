@@ -1,0 +1,12 @@
+{
+  "domainId": "web",
+  "title": "Organiser la page et l’adapter aux écrans",
+  "theme": "avances",
+  "objective": "Organise une collection de cartes avec Flexbox et adapte-la aux petits écrans.",
+  "moduleIds": [
+    "web-projet-cartes",
+    "css-flexbox",
+    "web-collection-cartes",
+    "css-adaptation-ecrans"
+  ]
+}

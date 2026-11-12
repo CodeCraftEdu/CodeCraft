@@ -1,0 +1,124 @@
+{
+  "domainId": "web",
+  "title": "Prendre une décision",
+  "type": "lesson",
+  "objective": "Utilise une condition pour afficher le résultat d’un mini-quiz.",
+  "skillIds": ["js.conditions"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.variables",
+      "expectation": "Reconnaître un texte et un nombre dans un script."
+    },
+    {
+      "skillId": "js.click",
+      "expectation": "Associer une fonction au clic d’un bouton."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "page",
+      "title": "Prépare le mini-quiz",
+      "filename": "index.html",
+      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mini-quiz</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Mini-quiz</h1>\n    <p>Combien de côtés a un hexagone ?</p>\n    <button type=\"button\" id=\"verifier\">Vérifier</button>\n    <p id=\"resultat\" role=\"status\"></p>\n  </body>\n</html>",
+      "paragraphs": [
+        "Crée un dossier et enregistre les deux exemples dans `index.html` et `script.js`. La réponse à vérifier est écrite dans le script. Le bouton lance la vérification."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Choisis entre deux résultats",
+      "filename": "script.js",
+      "code": "const resultat = document.querySelector('#resultat');\nconst bouton = document.querySelector('#verifier');\n\nfunction verifier() {\n  const reponse = 5;\n  if (reponse === 6) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nbouton.addEventListener('click', verifier);",
+      "paragraphs": [
+        "Lis le script et prévois le message que le bouton affichera. Ouvre `index.html` et vérifie ta prévision.",
+        "Dans `const reponse = 5`, le signe `=` donne la valeur 5 à `reponse`. La comparaison `reponse === 6` donne un booléen, `true` si la réponse est égale à 6, `false` sinon.",
+        "`if` exécute son bloc quand la condition est vraie. `else` exécute l’autre bloc quand la condition est fausse. Avec `===`, le type compte aussi. Le texte `'6'` et le nombre `6` sont différents."
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Essaie les deux branches",
+      "items": [
+        {
+          "id": "nombres",
+          "text": "Remplace 5 par 6, puis par 7. À chaque essai, prévois le message, enregistre, recharge et clique sur « Vérifier »."
+        },
+        {
+          "id": "texte",
+          "text": "Écris `'6'` avec les guillemets à la place de `6`. Prévois le résultat puis teste. Explique ce que les guillemets changent."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Crée une autre question",
+      "items": [
+        {
+          "id": "adapter",
+          "text": "Écris une question de calcul dans `index.html`. Dans `script.js`, adapte la réponse attendue et les deux messages. Vérifie que chaque message correspond à ta question en essayant une réponse correcte et une réponse incorrecte."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Distinguer l’affectation `=` de la comparaison `===`.",
+    "Prévoir la branche exécutée pour un nombre ou un texte."
+  ],
+  "teacherGuide": {
+    "objective": "Utilise une condition pour afficher le résultat d’un mini-quiz.",
+    "entryDiagnosis": ["Reconnaître un texte et un nombre dans un script."],
+    "preparation": ["Préparer les deux fichiers dans un dossier local."],
+    "discoverySpeech": ["Faire verbaliser la comparaison avant le clic."],
+    "example": {
+      "target": {
+        "moduleId": "js-conditions",
+        "blockId": "exemple"
+      },
+      "comments": ["Faire prévoir le résultat puis comparer avec le navigateur."]
+    },
+    "questions": [
+      {
+        "question": "Pourquoi `'6' === 6` donne-t-il `false` ?",
+        "answer": "À gauche, la valeur est un texte. À droite, c’est un nombre."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-conditions",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-conditions",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le résultat reste incorrect après avoir écrit 6.",
+        "helps": [
+          "Vérifier les guillemets autour de la réponse, la valeur attendue, puis le rechargement de la page."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Lire le code, prévoir un résultat, essayer plusieurs valeurs et adapter la question."
+    ],
+    "references": [
+      {
+        "title": "MDN · Égalité stricte",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality"
+      },
+      {
+        "title": "MDN · Un premier programme JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/A_first_splash"
+      },
+      {
+        "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+        "url": "https://www.raspberrypi.org/teach/pedagogy"
+      }
+    ]
+  }
+}

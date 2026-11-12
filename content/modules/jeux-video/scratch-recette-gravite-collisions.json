@@ -1,0 +1,728 @@
+{
+  "domainId": "jeux-video",
+  "title": "Saut avec gravité et collisions",
+  "type": "lesson",
+  "theme": "fondations",
+  "presentation": "recipe",
+  "recipeDifficulty": "Avancé",
+  "objective": "Déplace ton personnage et fais-le sauter dans un terrain avec sols, trous, murs et plafonds.",
+  "showTool": false,
+  "prerequisitesInContent": true,
+  "skillIds": [
+    "scratch.keyboard",
+    "scratch.conditions",
+    "scratch.loops",
+    "scratch.variables",
+    "scratch.coordinates",
+    "scratch.custom-blocks"
+  ],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "boucle-de-jeu",
+      "title": "Déplacement et gravité",
+      "visualScript": {
+        "caption": "Déplacement et gravité",
+        "blocks": [
+          {
+            "category": "events",
+            "label": "Événements",
+            "parts": [
+              "quand le ",
+              {
+                "flag": true
+              },
+              " est cliqué"
+            ]
+          },
+          {
+            "category": "motion",
+            "label": "Mouvement",
+            "parts": [
+              "fixer le sens de rotation ",
+              {
+                "choice": "gauche-droite"
+              }
+            ]
+          },
+          {
+            "category": "motion",
+            "label": "Mouvement",
+            "parts": [
+              "aller à x: ",
+              {
+                "value": "-150"
+              },
+              " y: ",
+              {
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "mettre ",
+              {
+                "choice": "vitesseY"
+              },
+              " à ",
+              {
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "category": "variables",
+            "label": "Variables",
+            "parts": [
+              "mettre ",
+              {
+                "choice": "au_sol"
+              },
+              " à ",
+              {
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": ["répéter indéfiniment"],
+            "children": [
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "mettre ",
+                  {
+                    "choice": "au_sol"
+                  },
+                  " à ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "category": "variables",
+                "label": "Variables",
+                "parts": [
+                  "ajouter ",
+                  {
+                    "value": "-1"
+                  },
+                  " à ",
+                  {
+                    "choice": "vitesseY"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "vitesseY",
+                        "category": "variables"
+                      },
+                      " < ",
+                      {
+                        "value": "-12"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "vitesseY"
+                      },
+                      " à ",
+                      {
+                        "value": "-12"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "custom",
+                "label": "Mes blocs",
+                "parts": [
+                  "déplacer verticalement ",
+                  {
+                    "reporter": "vitesseY",
+                    "category": "variables"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "condition": [
+                          "touche ",
+                          {
+                            "choice": "espace"
+                          },
+                          " pressée ?"
+                        ]
+                      },
+                      " et ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": "au_sol",
+                            "category": "variables"
+                          },
+                          " = ",
+                          {
+                            "value": "1"
+                          }
+                        ],
+                        "operator": true
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "vitesseY"
+                      },
+                      " à ",
+                      {
+                        "value": "13"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "au_sol"
+                      },
+                      " à ",
+                      {
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      "touche ",
+                      {
+                        "choice": "flèche droite"
+                      },
+                      " pressée ?"
+                    ]
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "s’orienter à ",
+                      {
+                        "value": "90"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "custom",
+                    "label": "Mes blocs",
+                    "parts": [
+                      "déplacer horizontalement ",
+                      {
+                        "value": "5"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      "touche ",
+                      {
+                        "choice": "flèche gauche"
+                      },
+                      " pressée ?"
+                    ]
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "s’orienter à ",
+                      {
+                        "value": "-90"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "custom",
+                    "label": "Mes blocs",
+                    "parts": [
+                      "déplacer horizontalement ",
+                      {
+                        "value": "-5"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Personnage · Déplacement et gravité"],
+      "paragraphs": [
+        "Recette 16 · Mouvement · Avancé",
+        "Prépare un sprite `Personnage` et un sprite fixe `Terrain`. Dessine le sol, les murs et les plateformes dans le costume de Terrain. Laisse libre le point de départ du personnage (x = -150, y = 0).",
+        "Sur Personnage, crée `vitesseY` et `au_sol` pour ce sprite uniquement. Dans Mes blocs, crée déplacer horizontalement avec une entrée nombre ou texte nommée `dx`, puis déplacer verticalement avec `dy`. Coche « Exécuter sans rafraîchissement d’écran » pour les deux blocs.",
+        "La boucle applique la gravité et limite la vitesse de chute à -12. Elle déplace le personnage sur chaque axe en petits pas. Au contact de Terrain, le dernier pas est annulé."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "horizontal",
+      "title": "Déplacer horizontalement",
+      "visualScript": {
+        "caption": "Déplacer horizontalement",
+        "blocks": [
+          {
+            "category": "custom",
+            "label": "Mes blocs",
+            "parts": [
+              "définir déplacer horizontalement ",
+              {
+                "reporter": "dx",
+                "category": "custom"
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "répéter ",
+              {
+                "reporter": [
+                  {
+                    "choice": "abs"
+                  },
+                  " de ",
+                  {
+                    "reporter": "dx",
+                    "category": "custom"
+                  }
+                ],
+                "category": "operators"
+              },
+              " fois"
+            ],
+            "children": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "dx",
+                        "category": "custom"
+                      },
+                      " > ",
+                      {
+                        "value": "0"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "1"
+                      },
+                      " à x"
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "Terrain"
+                          },
+                          " ?"
+                        ]
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "-1"
+                          },
+                          " à x"
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "elseChildren": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "-1"
+                      },
+                      " à x"
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "Terrain"
+                          },
+                          " ?"
+                        ]
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "1"
+                          },
+                          " à x"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Personnage · Mes blocs · déplacer horizontalement (dx)"],
+      "paragraphs": [
+        "Le bloc abs donne le nombre de pas. Le signe de dx choisit la direction. Un mur bloque les pas horizontaux."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "vertical",
+      "title": "Déplacer verticalement",
+      "visualScript": {
+        "caption": "Déplacer verticalement",
+        "blocks": [
+          {
+            "category": "custom",
+            "label": "Mes blocs",
+            "parts": [
+              "définir déplacer verticalement ",
+              {
+                "reporter": "dy",
+                "category": "custom"
+              }
+            ]
+          },
+          {
+            "category": "control",
+            "label": "Contrôle",
+            "parts": [
+              "répéter ",
+              {
+                "reporter": [
+                  {
+                    "choice": "abs"
+                  },
+                  " de ",
+                  {
+                    "reporter": "dy",
+                    "category": "custom"
+                  }
+                ],
+                "category": "operators"
+              },
+              " fois"
+            ],
+            "children": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "dy",
+                        "category": "custom"
+                      },
+                      " > ",
+                      {
+                        "value": "0"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "1"
+                      },
+                      " à y"
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "Terrain"
+                          },
+                          " ?"
+                        ]
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "-1"
+                          },
+                          " à y"
+                        ]
+                      },
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "mettre ",
+                          {
+                            "choice": "vitesseY"
+                          },
+                          " à ",
+                          {
+                            "value": "0"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "elseChildren": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "-1"
+                      },
+                      " à y"
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          "touche le ",
+                          {
+                            "choice": "Terrain"
+                          },
+                          " ?"
+                        ]
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "motion",
+                        "label": "Mouvement",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "1"
+                          },
+                          " à y"
+                        ]
+                      },
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "mettre ",
+                          {
+                            "choice": "vitesseY"
+                          },
+                          " à ",
+                          {
+                            "value": "0"
+                          }
+                        ]
+                      },
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "mettre ",
+                          {
+                            "choice": "au_sol"
+                          },
+                          " à ",
+                          {
+                            "value": "1"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "shortSteps": ["Sur Personnage · Mes blocs · déplacer verticalement (dy)"],
+      "paragraphs": [
+        "Un contact en montant arrête la montée. En descendant, il arrête la chute et met `au_sol` à 1, ce qui permet de sauter. Maintiens espace pour sauter de nouveau à l’atterrissage.",
+        "Adapte 13 pour le saut, -1 pour la gravité, -12 pour la vitesse maximale de chute et 5 et -5 pour la vitesse horizontale. Modifie le costume de Terrain pour placer les surfaces.",
+        "Utilise ce déplacement et ce saut à la place de ceux des recettes 01 et 02. Pour reprendre l’animation de marche, change de costume dans une pile séparée quand `au_sol = 1` et qu’une flèche est pressée.",
+        "Ce terrain utilise des surfaces fixes. Les pentes et les plateformes mobiles de la recette 14 demandent une adaptation des collisions."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "marche",
+      "title": "Reprendre l’animation de marche",
+      "activityLink": {
+        "moduleId": "scratch-recette-marche",
+        "label": "Voir la recette 01 · Animer la marche de mon personnage"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "saut-simple",
+      "title": "Remplacer le saut simple",
+      "activityLink": {
+        "moduleId": "scratch-recette-saut",
+        "label": "Voir la recette 02 · Faire sauter mon personnage"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "plateforme",
+      "title": "Explorer les plateformes mobiles",
+      "activityLink": {
+        "moduleId": "scratch-recette-plateforme-mobile",
+        "label": "Voir la recette 14 · Créer une plateforme mobile"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "source-plateformes",
+      "title": "Source pour la gravité",
+      "externalLink": {
+        "label": "Source d’inspiration · Griffpatch, Code a Platformer Game 1 (nouvel onglet)",
+        "url": "https://www.youtube.com/watch?v=D16hTnDGweo"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "source-collisions",
+      "title": "Source pour les collisions",
+      "externalLink": {
+        "label": "Source d’inspiration · Griffpatch, Geometry Dash 2 (nouvel onglet)",
+        "url": "https://www.youtube.com/watch?v=Zjt01j90crc"
+      }
+    }
+  ]
+}

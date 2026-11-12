@@ -1,0 +1,195 @@
+{
+  "domainId": "web",
+  "title": "Créer une collection de cartes",
+  "type": "project",
+  "objective": "Génère une carte dans la page pour chaque titre de ta liste.",
+  "skillIds": ["js.create-elements"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.dom-text",
+      "expectation": "Sélectionner un élément et remplir son texte."
+    },
+    {
+      "skillId": "js.functions",
+      "expectation": "Appeler une fonction avec un argument et utiliser le résultat."
+    },
+    {
+      "skillId": "js.loops",
+      "expectation": "Parcourir un tableau de titres avec une boucle."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "page",
+      "title": "Prépare la page qui recevra les cartes",
+      "filename": "index.html",
+      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma collection de cartes</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma collection de cartes</h1>\n    <div id=\"cartes\" class=\"cartes\"></div>\n  </body>\n</html>",
+      "paragraphs": [
+        "Reprends le dossier de J11 ou crée un dossier avec `index.html`, `style.css` et `script.js`. Enregistre chaque exemple dans le fichier indiqué.",
+        "Dans le HTML, repère le conteneur `<div>` vide. Le script y ajoutera les cartes. Son identifiant `cartes` permet de le sélectionner et sa classe `cartes` applique la mise en page."
+      ],
+      "activityLink": {
+        "moduleId": "js-boucles",
+        "blockId": "exemple",
+        "label": "Revoir la boucle sur les titres"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "style",
+      "title": "Retrouve la mise en page de la collection",
+      "filename": "style.css",
+      "code": "body {\n  margin: 16px;\n  font: 1rem/1.5 system-ui, sans-serif;\n}\n\n.cartes {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.carte {\n  box-sizing: border-box;\n  width: 156px;\n  max-width: 100%;\n  padding: 12px;\n  border: 1px solid #7653a5;\n  background-color: #f7f1e6;\n}\n\n@media (max-width: 520px) {\n  .cartes {\n    flex-direction: column;\n  }\n\n  .carte {\n    width: 100%;\n  }\n}",
+      "paragraphs": [
+        "Enregistre cette feuille CSS. La classe `cartes` organise les articles et les laisse revenir à la ligne. Chaque article recevra la classe `carte`. Sur un écran de 520 px ou moins, les cartes s’affichent en colonne."
+      ],
+      "activityLink": {
+        "moduleId": "css-adaptation-ecrans",
+        "blockId": "seuil",
+        "label": "Revoir la mise en page sur un petit écran"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Crée et ajoute une première carte",
+      "filename": "script.js",
+      "code": "const conteneur = document.querySelector('#cartes');\n\nfunction creerCarte(titre) {\n  const carte = document.createElement('article');\n  carte.classList.add('carte');\n\n  const nom = document.createElement('h2');\n  nom.textContent = titre;\n  carte.appendChild(nom);\n\n  return carte;\n}\n\nconst carte = creerCarte('Phare');\nconteneur.appendChild(carte);",
+      "paragraphs": [
+        "Remplace le contenu de `script.js` par ce code. Avant d’ouvrir la page, prévois le titre de la carte et l’endroit où elle apparaîtra.",
+        "`createElement()` crée un élément. La fonction crée un `<article>` et un `<h2>`, puis remplit le titre. `carte.appendChild(nom)` ajoute le titre dans l’article.",
+        "La variable `carte` dans `creerCarte()` est locale à la fonction. `return carte` renvoie l’article. La déclaration `const carte = creerCarte('Phare')` range ce résultat dans une autre variable, utilisée à la dernière ligne pour ajouter l’article à la page.",
+        "Ouvre l’inspecteur et retrouve le `<div>`, l’`<article>` et son `<h2>`."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "boucle",
+      "title": "Crée une carte pour chaque titre",
+      "filename": "script.js",
+      "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nfor (const titre of titres) {\n  const carte = creerCarte(titre);\n  conteneur.appendChild(carte);\n}",
+      "paragraphs": [
+        "Dans `script.js`, garde la sélection du conteneur et la définition de `creerCarte()`. Remplace les deux dernières lignes, celles qui créent et ajoutent « Phare », par le code ci-dessous.",
+        "Prévois combien de cartes seront visibles et dans quel ordre. Enregistre et recharge pour vérifier. À chaque passage, la fonction crée une nouvelle carte et la boucle l’ajoute au conteneur."
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Vérifie le lien entre la liste et les cartes",
+      "items": [
+        {
+          "id": "ajouter",
+          "text": "Ajoute « Grotte » à la fin du tableau. Recharge et vérifie qu’une quatrième carte apparaît."
+        },
+        {
+          "id": "vide",
+          "text": "Essaie avec un tableau vide. Recharge et observe la page, puis rétablis la liste. Explique pourquoi le titre de la page reste visible quand aucune carte n’est créée."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Crée ta propre collection",
+      "items": [
+        {
+          "id": "titres",
+          "text": "Reprends les titres de J11 ou choisis-en de nouveaux. Inverse deux titres dans le tableau. Recharge et vérifie que les deux cartes changent de place."
+        },
+        {
+          "id": "style",
+          "text": "Change une règle de la classe `.carte`, par exemple la couleur de fond ou l’espacement intérieur. Vérifie que le changement s’applique à toute la collection."
+        },
+        {
+          "id": "mettre-en-avant",
+          "text": "Ajoute un bouton « Mettre en avant ». Active-le au clavier avec Tab et Entrée et vérifie qu’un contour apparaît autour de la collection. Les cartes doivent rester visibles dans le même ordre.",
+          "hints": [
+            "Reprends la leçon « Faire réagir un bouton » pour relier le clic à une fonction.",
+            "Crée une classe CSS qui ajoute un `outline`. Dans la fonction, ajoute cette classe au conteneur de la collection."
+          ]
+        },
+        {
+          "id": "ecrans",
+          "text": "Essaie la collection dans une fenêtre large, puis à 390 px avec le mode responsive du navigateur. Vérifie que tous les titres restent lisibles et que la page ne déborde pas sur le côté."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Créer un article et un titre, puis les ajouter dans la page.",
+    "Utiliser la boucle pour obtenir une carte par titre dans le même ordre.",
+    "Personnaliser la liste et le style, puis vérifier la disposition à deux largeurs.",
+    "Relier un bouton à une fonction qui change l’apparence de la collection."
+  ],
+  "teacherGuide": {
+    "objective": "Relier les données du tableau aux éléments effectivement ajoutés à la page.",
+    "entryDiagnosis": ["Faire expliquer ce que vaut `titre` à chaque passage de la boucle."],
+    "preparation": [
+      "Préparer les trois fichiers locaux dans le même dossier et ouvrir les outils de développement."
+    ],
+    "discoverySpeech": [
+      "Faire pointer la ligne qui crée la carte, la ligne qui la renvoie et celle qui l’insère dans le conteneur."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-generer-cartes",
+        "blockId": "exemple"
+      },
+      "comments": ["Faire retrouver dans l’inspecteur l’article et le titre ajoutés par le script."]
+    },
+    "questions": [
+      {
+        "question": "Pourquoi obtient-on une carte de plus quand on ajoute un titre ?",
+        "answer": "La boucle fait un passage de plus et crée une nouvelle carte à ce passage."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-generer-cartes",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-generer-cartes",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "Aucune carte ne s’affiche.",
+        "helps": [
+          "Vérifier le chemin du script, le sélecteur du conteneur et l’appel à `appendChild()`."
+        ]
+      },
+      {
+        "symptom": "Seule la dernière carte est visible.",
+        "helps": [
+          "Vérifier que chaque passage appelle la fonction, qui crée un nouvel article, puis ajoute cet article dans la boucle."
+        ]
+      },
+      {
+        "symptom": "La carte « Phare » apparaît deux fois.",
+        "helps": [
+          "Vérifier que les deux lignes de l’essai sur une carte ont été remplacées par la boucle."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Créer une carte, l’inspecter, générer la collection, modifier les données puis essayer deux largeurs."
+    ],
+    "references": [
+      {
+        "title": "MDN · Créer et insérer des éléments",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting#creating_and_placing_new_nodes"
+      },
+      {
+        "title": "The Odin Project · Manipuler le DOM",
+        "url": "https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events"
+      },
+      {
+        "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+        "url": "https://www.raspberrypi.org/teach/pedagogy"
+      }
+    ]
+  }
+}

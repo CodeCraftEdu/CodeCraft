@@ -313,11 +313,16 @@
           const unset = make('option', '', 'Non renseigné');
           unset.value = '';
           pathwaySelect.append(unset);
+          const historical = make('optgroup');
+          historical.label = 'Anciens parcours Web';
           for (const [id, pathway] of Object.entries(catalog.pathways)) {
             const option = make('option', '', pathway.title);
             option.value = id;
-            pathwaySelect.append(option);
+            const isHistorical =
+              pathway.domainId === 'web' && !catalog.domains.web.pathwayIds.includes(id);
+            (isHistorical ? historical : pathwaySelect).append(option);
           }
+          if (historical.childElementCount) pathwaySelect.append(historical);
           pathwaySelect.value = membership.pathwayId || '';
           pathwaySelect.addEventListener('change', () => {
             if (

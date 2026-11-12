@@ -1,6 +1,6 @@
 {
   "domainId": "web",
-  "title": "Mini-page des fondations",
+  "title": "Ma première mini-page",
   "type": "challenge",
   "objective": "Réutiliser seul les premières bases du HTML.",
   "skillIds": ["html.headings", "html.text", "html.lists"],

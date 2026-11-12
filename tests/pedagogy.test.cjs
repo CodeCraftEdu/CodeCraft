@@ -239,7 +239,7 @@ test('catalogue Scratch : contenus réels, prérequis explicites et aucun acquis
     'scratch-projet-personnel',
   ]);
   assert.equal(data.pathways['scratch-debutants'].domainId, 'jeux-video');
-  assert.equal(Object.keys(data.modules).filter((id) => id.startsWith('scratch-')).length, 36);
+  assert.equal(Object.keys(data.modules).filter((id) => id.startsWith('scratch-')).length, 42);
   assert.equal(data.modules['scratch-decouverte'].prerequisiteSkills.length, 0);
   for (const id of data.pathways['scratch-debutants'].moduleIds) {
     const m = data.modules[id];
@@ -764,19 +764,19 @@ test('lots pédagogiques : modules uniques, noyau HTML conservé et extensions f
   assert.equal(
     Object.values(data.modules).filter((m) => m.domainId !== 'python' && m.domainId !== 'robotique')
       .length,
-    76,
+    96,
   );
   assert.equal(
     Object.keys(data.skills).filter(
       (id) => !id.startsWith('python.') && !id.startsWith('robotique.'),
     ).length,
-    56,
+    70,
   );
   assert.equal(
     Object.values(data.modules).filter(
       (m) => m.domainId !== 'python' && m.domainId !== 'robotique' && m.teacherGuide,
     ).length,
-    63,
+    77,
   );
   assert.equal(data.modules['html-mini-page'].type, 'challenge');
   assert.equal(data.modules['web-affiche-numerique'].type, 'project');

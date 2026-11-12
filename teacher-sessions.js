@@ -257,11 +257,22 @@
         label.htmlFor = id;
         const node = make('select');
         node.id = id;
-        for (const [value, text] of options) {
+        const groups = new Map();
+        for (const [value, text, group] of options) {
           const option = make('option', text);
           option.value = value;
-          node.append(option);
+          if (!group) {
+            node.append(option);
+            continue;
+          }
+          if (!groups.has(group)) {
+            const optgroup = make('optgroup');
+            optgroup.label = group;
+            groups.set(group, optgroup);
+          }
+          groups.get(group).append(option);
         }
+        node.append(...groups.values());
         node.value = value;
         node.addEventListener('change', () => {
           if (!save(node.value)) node.value = value;
@@ -952,7 +963,13 @@
             );
             const pathways = [
               ['', 'Aucun parcours précisé'],
-              ...Object.entries(catalog.pathways).map(([id, item]) => [id, item.title]),
+              ...Object.entries(catalog.pathways).map(([id, item]) => [
+                id,
+                item.title,
+                item.domainId === 'web' && !catalog.domains.web.pathwayIds.includes(id)
+                  ? 'Anciens parcours Web'
+                  : null,
+              ]),
             ];
             if (slot.pathwayId && !catalog.pathways[slot.pathwayId])
               pathways.push([slot.pathwayId, slot.pathwayId + ' : référence conservée']);

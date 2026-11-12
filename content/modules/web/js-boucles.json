@@ -1,0 +1,150 @@
+{
+  "domainId": "web",
+  "title": "Parcourir une liste",
+  "type": "lesson",
+  "objective": "Utilise une boucle pour afficher chaque titre de ta collection dans l’ordre.",
+  "skillIds": ["js.loops"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.functions",
+      "expectation": "Appeler une fonction en lui donnant un argument."
+    },
+    {
+      "skillId": "js.arrays",
+      "expectation": "Créer un tableau de titres et retrouver sa longueur."
+    },
+    {
+      "skillId": "js.script",
+      "expectation": "Relier un script à une page et lire la console du navigateur."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "page",
+      "title": "Reprends ta collection",
+      "filename": "index.html",
+      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma collection de cartes</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma collection de cartes</h1>\n  </body>\n</html>",
+      "paragraphs": [
+        "Reprends le dossier de J10 ou crée un dossier avec `index.html` et `script.js`. Si tu crées le dossier, enregistre le code de la page ci-dessous. Tu vas afficher tous les titres en une fois dans la console."
+      ],
+      "activityLink": {
+        "moduleId": "js-tableaux",
+        "blockId": "exemple",
+        "label": "Revoir les tableaux"
+      }
+    },
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Affiche un titre à chaque passage",
+      "filename": "script.js",
+      "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nfor (const titre of titres) {\n  console.log(titre);\n}",
+      "paragraphs": [
+        "Lis le script et prévois le nombre de lignes affichées et leur ordre. Remplace le contenu de `script.js`, enregistre et ouvre la page. Compare ta prévision avec la console.",
+        "`for...of` parcourt les éléments du tableau `titres` dans l’ordre. À chaque passage, `titre` désigne l’élément courant. Il vaut d’abord « Phare », puis « Pont », puis « Refuge ».",
+        "À chaque passage, la boucle crée une nouvelle variable `titre` avec `const`. Elle lui donne le titre courant et exécute le bloc entre les accolades. La boucle s’arrête à la fin du tableau."
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Change le nombre de passages",
+      "items": [
+        {
+          "id": "agrandir",
+          "text": "Ajoute « Grotte » après « Refuge » dans le tableau. Prévois combien de fois le bloc s’exécutera. Enregistre et recharge la page, puis vérifie la nouvelle sortie sans changer la boucle."
+        },
+        {
+          "id": "fin",
+          "text": "Après l’accolade qui ferme la boucle, ajoute `console.log('Fin de la liste');`. Vérifie combien de fois ce message s’affiche."
+        },
+        {
+          "id": "vide",
+          "text": "Remplace le tableau par `[]` et recharge la page. Observe que seul le message de fin s’affiche, puis remets tes titres."
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "fonction",
+      "title": "Prépare un affichage pour une carte",
+      "filename": "script.js",
+      "code": "function afficherCarte(titre) {\n  console.log('Carte : ' + titre);\n}",
+      "paragraphs": [
+        "Ajoute cette fonction à ton script avant la boucle. Quand tu l’appelles avec un titre, elle affiche ce titre précédé de « Carte : »."
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Affiche ta propre liste de cartes",
+      "items": [
+        {
+          "id": "appeler",
+          "text": "Utilise les titres de ta collection de J10 ou choisis-en de nouveaux. Remplace `console.log(titre)` par `afficherCarte(titre)` dans la boucle."
+        },
+        {
+          "id": "verifier",
+          "text": "Vérifie que chaque titre s’affiche dans l’ordre, précédé de « Carte : », et que le message de fin apparaît une seule fois. Garde les deux fichiers pour la prochaine leçon."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Prévoir l’ordre et le nombre de passages d’une boucle `for...of`.",
+    "Distinguer le titre courant du tableau de titres.",
+    "Appeler une fonction une fois par élément et placer le message de fin après la boucle."
+  ],
+  "teacherGuide": {
+    "objective": "Faire distinguer une action répétée d’une action exécutée après la boucle.",
+    "entryDiagnosis": ["Faire retrouver le nombre d’éléments dans un tableau de titres."],
+    "preparation": ["Préparer un dossier avec index.html et script.js, puis ouvrir la console."],
+    "discoverySpeech": ["Faire suivre la valeur de titre sur chacun des trois passages."],
+    "example": {
+      "target": {
+        "moduleId": "js-boucles",
+        "blockId": "exemple"
+      },
+      "comments": ["Demander le nombre et l’ordre des lignes avant de lancer le script."]
+    },
+    "questions": [
+      {
+        "question": "Que reste-t-il dans la console avec un tableau vide et un message après la boucle ?",
+        "answer": "Le bloc n’a aucun élément à traiter. Seul le message de fin s’affiche."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-boucles",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-boucles",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "La console affiche le tableau entier à chaque passage.",
+        "helps": ["Comparer `titre`, la valeur courante, et `titres`, le tableau."]
+      },
+      {
+        "symptom": "Le message de fin apparaît plusieurs fois.",
+        "helps": ["Vérifier qu’il se trouve après l’accolade de fermeture."]
+      }
+    ],
+    "quickConductor": [
+      "Prévoir les sorties, ajouter un titre, essayer un tableau vide, puis appeler la fonction dans la boucle."
+    ],
+    "references": [
+      {
+        "title": "MDN · Parcourir une collection",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Loops#looping_through_a_collection"
+      },
+      {
+        "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+        "url": "https://www.raspberrypi.org/teach/pedagogy"
+      }
+    ]
+  }
+}

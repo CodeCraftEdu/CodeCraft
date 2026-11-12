@@ -1,0 +1,128 @@
+{
+  "domainId": "web",
+  "title": "Faire réagir un bouton",
+  "type": "lesson",
+  "objective": "Relie un bouton à une fonction et réutilise la même technique pour rétablir un texte.",
+  "skillIds": ["js.click"],
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.dom-text",
+      "expectation": "Cibler un élément avec `querySelector()` et modifier son `textContent`."
+    }
+  ],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "page",
+      "title": "Place le bouton sous le message",
+      "paragraphs": [
+        "Dans le `<body>` de ton fichier `index.html`, remplace le paragraphe qui porte l’identifiant `message` par les deux lignes ci-dessous.",
+        "`type=\"button\"` indique un bouton d’action qui ne soumet pas de formulaire. `role=\"status\"` permet à un lecteur d’écran d’annoncer le changement du message."
+      ],
+      "code": "<p id=\"message\" role=\"status\">Prêt à commencer ?</p>\n<button id=\"demarrer\" type=\"button\">Commencer</button>",
+      "filename": "index.html"
+    },
+    {
+      "type": "lesson",
+      "id": "exemple",
+      "title": "Associe le bouton à une action",
+      "paragraphs": [
+        "Remplace le contenu de `script.js`. Repère les deux éléments sélectionnés et la ligne qui change le texte. Prévois à quel moment cette ligne s’exécute.",
+        "`function afficherBienvenue()` déclare la fonction. Son action est écrite entre les accolades. Un appel `afficherBienvenue()` exécuterait cette action tout de suite.",
+        "Dans `addEventListener('click', afficherBienvenue)`, on donne la fonction au navigateur sans l’appeler. Il l’exécute lorsque le bouton reçoit l’événement `click`."
+      ],
+      "code": "const message = document.querySelector('#message');\nconst bouton = document.querySelector('#demarrer');\n\nfunction afficherBienvenue() {\n  message.textContent = 'Bienvenue dans mon site !';\n}\n\nbouton.addEventListener('click', afficherBienvenue);",
+      "filename": "script.js"
+    },
+    {
+      "type": "tasks",
+      "id": "guide",
+      "title": "Essaie la souris et le clavier",
+      "items": [
+        {
+          "id": "clic",
+          "text": "Enregistre les deux fichiers et recharge la page. Vérifie que le texte de départ s’affiche, puis clique sur « Commencer » et observe le nouveau texte."
+        },
+        {
+          "id": "clavier",
+          "text": "Recharge la page. Atteins le bouton avec Tab. Repère le focus visible, puis active le bouton avec Entrée ou Espace et observe le même changement."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "defi",
+      "title": "Ajoute un bouton Recommencer",
+      "items": [
+        {
+          "id": "retablir",
+          "text": "Ajoute un bouton « Recommencer » avec son propre `id`. Sélectionne-le dans `script.js`. Crée une fonction qui remet le texte initial et associe-la au clic du nouveau bouton."
+        },
+        {
+          "id": "transferer",
+          "text": "Vérifie que les deux boutons permettent d’aller et venir entre les deux textes. Reproduis ensuite une interaction de ce type dans une autre page en changeant l’identifiant ciblé et le message."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Identifier le bouton, l’événement et la fonction appelée.",
+    "Créer un second bouton qui restaure le texte initial, à la souris et au clavier.",
+    "Reproduire l’interaction sur un autre paragraphe ou une autre page."
+  ],
+  "teacherGuide": {
+    "objective": "Relie un bouton à une fonction et réutilise la même technique pour rétablir un texte.",
+    "entryDiagnosis": ["Cibler un élément avec `querySelector()` et modifier son `textContent`."],
+    "preparation": ["Ouvrir les deux fichiers de la leçon précédente et le navigateur."],
+    "discoverySpeech": [
+      "Repérer dans le script la cible, l’événement et l’action. La fonction sera appelée à l’activation du bouton."
+    ],
+    "quickConductor": [
+      "Faire prévoir le moment du changement, essayer les deux modes d’activation, puis ajouter Recommencer."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-reagir-clic",
+        "blockId": "exemple"
+      },
+      "comments": ["Faire prévoir le résultat avant d’exécuter l’exemple."]
+    },
+    "questions": [
+      {
+        "question": "Pourquoi la dernière ligne utilise-t-elle `afficherBienvenue` sans parenthèses ?",
+        "answer": "Elle fournit la fonction à appeler lors du clic. Des parenthèses appelleraient la fonction pendant le chargement."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-reagir-clic",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "js-reagir-clic",
+      "blockId": "defi"
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le message change dès le chargement.",
+        "helps": [
+          "Vérifier que la modification est dans la fonction et que son nom est passé sans parenthèses à `addEventListener()`."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "title": "MDN · Introduction aux événements",
+        "url": "https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Scripting/Events"
+      },
+      {
+        "title": "MDN · L’élément button",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button"
+      },
+      {
+        "title": "MDN · Rôle status",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role"
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { loadCatalog } = require('../scripts/catalog/load-catalog.cjs');
 const { withBrowser } = require('./helpers/browser.cjs');
+const { createRouteUrls } = require('../src/student/routes.mjs');
 const data = loadCatalog();
 const { studentScope } = require('./helpers/student-scope.cjs');
 const scope = studentScope(data);
@@ -31,10 +32,139 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
     await screenshot('site-footer-' + width);
   }
   await call('Emulation.clearDeviceMetricsOverride');
+  if (scope.includes('html-titres-paragraphes')) {
+    await navigate('index.html', '#domaine/web', data.domains.web.title);
+    const pathwayIds = data.domains.web.pathwayIds;
+    const routes = createRouteUrls(data);
+    assert.deepEqual(
+      await evaluate(`Array.from(document.querySelectorAll('.student-library__card'), card => ({
+        href: card.getAttribute('href'),
+        title: card.querySelector('.route-card-title').textContent,
+        count: card.querySelector('.student-library__count').textContent,
+      }))`),
+      pathwayIds.map((id) => {
+        const pathway = data.pathways[id];
+        const count = pathway.moduleIds.length;
+        return {
+          href: routes.pathwayStartUrl(id),
+          title: pathway.title,
+          count: count + (count === 1 ? ' module' : ' modules'),
+        };
+      }),
+    );
+    assert.deepEqual(
+      await evaluate(
+        `Array.from(document.querySelectorAll('.student-library__menu a'), link => link.getAttribute('href'))`,
+      ),
+      ['#', ...Object.keys(data.domains).map(routes.domainEntryUrl)],
+    );
+    assert.equal(
+      await evaluate(
+        'document.querySelector(".student-library__menu [aria-current=page]").textContent',
+      ),
+      data.domains.web.title,
+    );
+    for (const width of [1440, 768, 390, 320]) {
+      await call('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 960,
+        deviceScaleFactor: 1,
+        mobile: width < 500,
+      });
+      await wait('innerWidth === ' + width);
+      await evaluate(`new Promise(resolve => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      })`);
+      assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+      assert.ok(
+        await evaluate(`(() => {
+          const rail = document.querySelector('.student-library__rail').getBoundingClientRect();
+          const content = document.querySelector('.student-library__content').getBoundingClientRect();
+          return ${width > 960 ? 'rail.right <= content.left' : 'rail.bottom <= content.top'};
+        })()`),
+      );
+      if (width === 1440 || width === 390) await screenshot('student-library-' + width);
+    }
+    await evaluate('document.querySelector(".student-library__card--js").focus()');
+    await call('Input.dispatchKeyEvent', {
+      type: 'keyDown',
+      key: 'Enter',
+      windowsVirtualKeyCode: 13,
+    });
+    await call('Input.dispatchKeyEvent', {
+      type: 'keyUp',
+      key: 'Enter',
+      windowsVirtualKeyCode: 13,
+    });
+    await wait('location.hash === "#module/js-premier-script?parcours=web-javascript"');
+    await wait('Boolean(document.querySelector(".student-library__rail .course-sidebar"))');
+    await call('Emulation.clearDeviceMetricsOverride');
+  }
   if (scope.includes('scratch-recette-marche')) {
     await require('./recipe-book-scenario.cjs')({ navigate, evaluate, wait, call, screenshot });
   }
   if (scope.includes('python-affichage')) {
+    const chapters = '.course-sidebar details.course-sidebar__group';
+    const openChapters = `Array.from(document.querySelectorAll('${chapters}'), chapter => chapter.open)`;
+    await call('Emulation.setDeviceMetricsOverride', {
+      width: 1920,
+      height: 960,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await open('python-affichage', '?parcours=python-debutants');
+    assert.ok(
+      await evaluate(`(() => {
+        const rail = document.querySelector('.student-library__rail');
+        const menu = rail.querySelector('[aria-current=location]');
+        const lesson = document.querySelector('.lesson-page');
+        return rail.getBoundingClientRect().left === 0
+          && rail.getBoundingClientRect().width >= innerWidth * 0.22
+          && rail.contains(document.querySelector('.course-sidebar'))
+          && rail.getBoundingClientRect().right <= lesson.getBoundingClientRect().left
+          && menu?.textContent === 'Python';
+      })()`),
+    );
+    assert.equal(
+      await evaluate('document.querySelector(".course-sidebar__heading").textContent'),
+      'Table des matières',
+    );
+    assert.deepEqual(await evaluate(openChapters), [true, false, false, false]);
+    await evaluate('window.scrollTo({ top: 0, behavior: "instant" })');
+    await screenshot('python-sommaire-1920');
+    await evaluate(`document.querySelectorAll('${chapters} summary')[1].focus()`);
+    for (const type of ['keyDown', 'keyUp']) {
+      await call('Input.dispatchKeyEvent', {
+        type,
+        key: 'Enter',
+        code: 'Enter',
+        windowsVirtualKeyCode: 13,
+        text: type === 'keyDown' ? '\r' : undefined,
+      });
+    }
+    assert.deepEqual(await evaluate(openChapters), [true, true, false, false]);
+    await evaluate(`document.querySelectorAll('${chapters}')[1].querySelector('a').click()`);
+    await wait('location.hash === "#module/python-calculs?parcours=python-debutants"');
+    await wait(
+      'document.querySelector(".course-sidebar__link[aria-current=page]").hash === location.hash',
+    );
+    assert.deepEqual(await evaluate(openChapters), [false, true, false, false]);
+    await call('Emulation.setDeviceMetricsOverride', {
+      width: 390,
+      height: 960,
+      deviceScaleFactor: 1,
+      mobile: true,
+    });
+    await wait('document.querySelector(".course-sidebar__contents").hidden');
+    await evaluate('document.querySelector(".course-sidebar__toggle").click()');
+    assert.equal(
+      await evaluate('document.querySelector(".course-sidebar__contents").hidden'),
+      false,
+    );
+    assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+    await evaluate('window.scrollTo({ top: 0, behavior: "instant" })');
+    await screenshot('python-sommaire-390');
     await open('python-affichage', '?parcours=python-debutants');
     for (const width of [1280, 320]) {
       await call('Emulation.setDeviceMetricsOverride', {
@@ -83,6 +213,7 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
     scope.pathways.find(([id]) => id === 'web-debutants') || scope.pathways[0] || [];
   if (sidebarPathway) {
     await open(sidebarPathway.moduleIds[0], '?parcours=' + sidebarPathwayId);
+    const sidebarBoundary = '.student-library__rail';
     for (const height of [900, 600]) {
       await call('Emulation.setDeviceMetricsOverride', {
         width: 1280,
@@ -93,7 +224,7 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
       const positions = [];
       for (const position of ['middle', 'bottom']) {
         await evaluate(
-          `(()=>{const end=document.querySelector('.course-layout').getBoundingClientRect().bottom+scrollY;window.scrollTo({top:${position === 'middle' ? 'end/2' : 'end-innerHeight'},behavior:'instant'});return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))})()`,
+          `(()=>{const end=document.querySelector('${sidebarBoundary}').getBoundingClientRect().bottom+scrollY;window.scrollTo({top:${position === 'middle' ? 'end/2' : 'end-innerHeight'},behavior:'instant'});return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))})()`,
         );
         positions.push(
           await evaluate('document.querySelector(".course-sidebar").getBoundingClientRect().top'),
@@ -141,7 +272,12 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
     await call('Emulation.clearDeviceMetricsOverride');
   }
   for (const [id, pathway] of scope.pathways) {
+    if (pathway.books) continue;
     const order = pathway.moduleIds;
+    const webParts = data.domains.web.pathwayIds;
+    const partIndex = webParts.indexOf(id);
+    const previousPart = partIndex > 0 ? webParts[partIndex - 1] : null;
+    const nextPart = partIndex >= 0 ? webParts[partIndex + 1] : null;
     await navigate('index.html', '#parcours/' + id, data.modules[order[0]].title);
     for (let i = 0; i < order.length; i++) {
       await wait(
@@ -151,6 +287,12 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
       const expected = (pathway.navigationMode === 'library' ? [] : [order[i - 1], order[i + 1]])
         .filter(Boolean)
         .map((module) => '#module/' + module + '?parcours=' + id);
+      if (i === 0 && previousPart)
+        expected.unshift(
+          '#module/' + data.pathways[previousPart].moduleIds.at(-1) + '?parcours=' + previousPart,
+        );
+      if (i === order.length - 1 && nextPart)
+        expected.push('#module/' + data.pathways[nextPart].moduleIds[0] + '?parcours=' + nextPart);
       const neighbours = await evaluate(
         'Array.from(document.querySelectorAll(".module-navigation a"), a => a.getAttribute("href")).filter(href => href.startsWith("#module/"))',
       );

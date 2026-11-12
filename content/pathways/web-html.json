@@ -1,0 +1,20 @@
+{
+  "domainId": "web",
+  "title": "Construire avec HTML",
+  "theme": "fondations",
+  "objective": "Écris une mini-page, puis organise un document HTML complet.",
+  "moduleIds": [
+    "html-titres-paragraphes",
+    "html-listes",
+    "html-mini-page-fondations",
+    "html-liens",
+    "html-revision",
+    "html-images",
+    "html-mini-page",
+    "html-document",
+    "html-fichiers-chemins",
+    "html-parent-enfants",
+    "html-zones",
+    "html-formulaires"
+  ]
+}

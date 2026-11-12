@@ -92,6 +92,33 @@ function validateCatalog(data) {
         if (!pathway.moduleIds.includes(moduleId))
           fail(location, 'group references a module outside this pathway: ' + moduleId);
     }
+    if (pathway.books) {
+      if (pathway.navigationMode !== 'library') fail(location, 'books require library navigation');
+      const bookIds = new Set();
+      const primary = new Set();
+      for (const book of pathway.books) {
+        if (bookIds.has(book.id)) fail(location, 'duplicate book: ' + book.id);
+        bookIds.add(book.id);
+        for (const moduleId of book.moduleIds) {
+          if (primary.has(moduleId)) fail(location, 'duplicate primary recipe: ' + moduleId);
+          primary.add(moduleId);
+        }
+        for (const moduleId of [...book.moduleIds, ...(book.relatedModuleIds || [])]) {
+          if (!pathway.moduleIds.includes(moduleId))
+            fail(location, 'book references a module outside this pathway: ' + moduleId);
+          if (
+            data.modules[moduleId].presentation !== 'recipe' ||
+            !data.modules[moduleId].recipeDifficulty
+          )
+            fail(location, 'book module needs a recipe difficulty: ' + moduleId);
+        }
+        if (book.relatedModuleIds?.some((moduleId) => book.moduleIds.includes(moduleId)))
+          fail(location, 'duplicate recipe in book: ' + book.id);
+      }
+      for (const moduleId of pathway.moduleIds)
+        if (!primary.has(moduleId))
+          fail(location, 'recipe missing from its primary book: ' + moduleId);
+    }
   }
   for (const [id, domain] of Object.entries(data.domains)) {
     for (const pathwayId of domain.pathwayIds || []) {

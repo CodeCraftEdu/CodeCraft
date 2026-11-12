@@ -1,3 +1,16 @@
+export function createCourseOverview(sequence, element) {
+  const overview = element('details', 'course-overview');
+  overview.append(
+    element(
+      'summary',
+      '',
+      sequence.navigationMode === 'library' ? 'Utiliser le carnet' : 'Objectif du parcours',
+    ),
+    element('p', '', sequence.objective),
+  );
+  return overview;
+}
+
 export function createCourseNavigation(
   sequence,
   sequenceId,
@@ -6,27 +19,23 @@ export function createCourseNavigation(
 ) {
   const sidebar = element('aside', 'course-sidebar');
   const library = sequence.navigationMode === 'library';
-  const toggle = element(
-    'button',
-    'course-sidebar__toggle',
-    library ? 'Les recettes' : 'Dans ce parcours',
-  );
+  const toggle = element('button', 'course-sidebar__toggle', library ? 'Les recettes' : 'Sommaire');
   toggle.type = 'button';
   toggle.setAttribute('aria-controls', 'course-contents');
   const contents = element('nav', 'course-sidebar__contents');
   contents.id = 'course-contents';
   contents.setAttribute('aria-label', library ? 'Carnet de recettes' : 'Sommaire du parcours');
-  const overview = element('details', 'course-sidebar__overview');
-  overview.append(
-    element('summary', '', library ? 'Utiliser le carnet' : 'Objectif du parcours'),
-    element('p', '', sequence.objective),
-  );
-  contents.append(overview);
   const grouped = new Set();
-  function addModules(ids, title) {
+  function addModules(ids, title, part) {
     if (!ids.length) return;
-    const group = element('div', 'course-sidebar__group');
-    if (title) group.append(element('h2', 'course-sidebar__group-title', title));
+    const group = element(title ? 'details' : 'div', 'course-sidebar__group');
+    if (title) {
+      group.open = ids.includes(currentId);
+      const summary = element('summary', 'course-sidebar__chapter');
+      if (part) summary.append(element('span', 'course-sidebar__part', part));
+      summary.append(element('span', '', title));
+      group.append(summary);
+    }
     const list = element('ol', 'course-sidebar__list');
     ids.forEach((moduleId) => {
       grouped.add(moduleId);
@@ -45,12 +54,14 @@ export function createCourseNavigation(
       sequence.moduleIds.filter(
         (moduleId) => stage.moduleIds.includes(moduleId) && !grouped.has(moduleId),
       ),
-      (sequence.chapters ? 'Partie ' + (index + 1) + ' · ' : '') + stage.title,
+      stage.title,
+      sequence.chapters ? 'Partie ' + (index + 1) : '',
     );
   });
   addModules(sequence.moduleIds.filter((moduleId) => !grouped.has(moduleId)));
+  sidebar.append(element('h2', 'course-sidebar__heading', 'Table des matières'));
   sidebar.append(toggle, contents);
-  const desktop = window.matchMedia('(min-width: 1200px)');
+  const desktop = window.matchMedia('(min-width: 961px)');
   let expanded = false;
   function sync() {
     contents.hidden = !desktop.matches && !expanded;
