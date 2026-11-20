@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="176" viewBox="0 0 1600 176" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="halo">
+      <stop offset=".35" stop-color="#ffcf9f" stop-opacity=".5"/>
+      <stop offset=".75" stop-color="#f9c6b5" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#edb8c2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2=".25" y2="1">
+      <stop stop-color="#fff0cd"/><stop offset=".55" stop-color="#ffd0a5"/><stop offset="1" stop-color="#f4ab9f"/>
+    </linearGradient>
+    <linearGradient id="distance" x2="1" y2=".15">
+      <stop stop-color="#9784aa"/><stop offset=".46" stop-color="#c4afcf"/><stop offset=".66" stop-color="#e3b6c4"/><stop offset="1" stop-color="#b8a3c5"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2=".88" y2=".64">
+      <stop stop-color="#493257"/><stop offset=".42" stop-color="#78587f"/><stop offset=".7" stop-color="#a77da1"/><stop offset="1" stop-color="#695078"/>
+    </linearGradient>
+    <linearGradient id="near" x2="0" y2="1">
+      <stop stop-color="#563859"/><stop offset=".58" stop-color="#412e4e"/><stop offset="1" stop-color="#32263d"/>
+    </linearGradient>
+    <linearGradient id="quartz" x2=".7" y2="1">
+      <stop stop-color="#fff0cd"/><stop offset=".48" stop-color="#efb0bd"/><stop offset="1" stop-color="#9e739c"/>
+    </linearGradient>
+    <g id="spire">
+      <path fill="url(#quartz)" d="M0 0 5-62 28-88 47-68 38-5 19 4Z"/>
+      <path fill="#ffddbc" d="m5-62 23-26-8 35Z"/>
+      <path fill="#f6c2cb" d="m28-88 19 20-27 15Z"/>
+      <path fill="#785687" d="m47-68-9 63-12 6-6-54Z"/>
+      <path fill="#b78bb2" d="m28-88 19 20-11 7Z"/>
+      <path fill="#ffdbb9" d="m0 0 5-62 7 22Z"/>
+    </g>
+  </defs>
+
+  <!-- Le ciel reste transparent de part et d’autre de la jonction. -->
+  <ellipse cx="817" cy="99" rx="154" ry="98" fill="url(#halo)"/>
+  <path fill="url(#sun)" d="m745 92 5-26 16-23 23-15 27-6 29 4 25 14 18 24 6 28-6 29H744Z"/>
+  <path fill="#ffebcd" opacity=".65" d="m789 28 27-6 29 4-12 28-27 9Z"/>
+  <path fill="#ffc4a6" opacity=".6" d="m833 54 37-14 18 24-18 22Z"/>
+  <g fill="#ad8aa7">
+    <path opacity=".62" d="m600 43 2-3 2 3-2 3Z M995 34l2.4-3.4 2.4 3.4-2.4 3.4Z"/>
+    <path opacity=".48" d="m681 26 1.6-2.4 1.6 2.4-1.6 2.4Z M1373 39l2-3 2 3-2 3Z"/>
+  </g>
+  <g fill="#e7b399" opacity=".7">
+    <circle cx="708" cy="46" r="1.4"/><circle cx="1119" cy="60" r="1.7"/><circle cx="1512" cy="35" r="1.4"/>
+  </g>
+
+  <!-- Les lointains lavande se fondent dans la lumière du col. -->
+  <path fill="url(#distance)" d="m0 144 117-33 77 8 143-64 90 26 92-39 99 61 86-35 91 33 103-45 77 39 68-17 67 23 110-53 97 35 90-21 72 12 99-31 52 22v111H0Z"/>
+  <path fill="#e8bdc8" d="m519 42 34 39 65 22Z M898 56l18 33 59 6Z"/>
+  <path fill="#ae97b8" d="m704 68-37 32 66-13Z M898 56l-44 39 62-6Z"/>
+  <path fill="#f1c8bc" d="m1220 48-20 34 62-19Z"/>
+
+  <!-- Les grandes cassures de la roche alternent ombre froide et tranche éclairée. -->
+  <path fill="url(#ridge)" d="M0 127 87 93 154 108 253 118 368 58 457 8 504 93 580 61 674 117 736 105 795 115 869 77 944 121 1079 101 1141 109 1226 67 1293 21 1397 80 1480 100 1544 71 1600 87V176H0Z"/>
+  <path fill="#51365e" d="M253 118 368 58 457 8 405 78Z"/>
+  <path fill="#69456e" d="m405 78 52-70-19 48 20 45-117 21Z"/>
+  <path fill="#432e50" d="m341 122 64-44 33-22-35 61Z"/>
+  <path fill="#eeb399" d="m457 8 47 85-35-30-31-7Z"/>
+  <path fill="#c992b2" d="m438 56 31 7 35 30-46 8Z"/>
+  <path fill="#986e98" d="m504 93 76-32-20 34-49 17Z"/>
+  <path fill="#e6a7ae" d="m580 61 94 56-73-26Z"/>
+  <path fill="#895f84" d="m795 115 74-38-22 35Z"/>
+  <path fill="#dca9b5" d="m869 77 75 44-64-23Z"/>
+  <path fill="#be88a8" d="m1226 67 67-46-31 60-86 20Z"/>
+  <path fill="#e8a5ad" d="m1226 67 67-46-17 28Z"/>
+  <path fill="#785886" d="m1293 21 104 59-70-17-65 18Z"/>
+
+  <path fill="#88658b" d="m0 147 113-41 115 23 109-22 95 12 119-25 140 34 141-17 97 17 105-15 111 11 84-19 104 8 88-31 79 24 100-20v90H0Z"/>
+  <path fill="#d69eb4" d="m432 119 119-25 140 34-145-17Z"/>
+  <path fill="#e8bbbc" d="m691 128 141-17 65 12-71-3Z"/>
+  <path fill="#b89ab9" d="m1034 113 111 11 84-19-96 30Z"/>
+
+  <use href="#spire" transform="translate(1446 113) rotate(7) scale(1.23)"/>
+  <use href="#spire" transform="translate(1397 113) rotate(-7) scale(.76)"/>
+  <use href="#spire" transform="translate(1351 125) scale(.45)"/>
+
+  <path fill="url(#near)" d="M0 133 109 87 228 126 348 141 471 121 551 89 663 134 766 146 872 127 996 140 1123 111 1235 134 1349 124 1441 96 1520 117 1600 90V176H0Z"/>
+  <path fill="#785278" d="M0 133 109 87 70 139 0 169Z"/>
+  <path fill="#ab7597" d="m109 87 119 39 120 15-145-9Z"/>
+  <path fill="#49314f" d="m70 139 39-52 94 45-68-7Z"/>
+  <path fill="#dba3ae" d="m471 121 80-32 70 29-76-22Z"/>
+  <path fill="#644360" d="m551 89 112 45 103 12-130 2Z"/>
+  <path fill="#9a7394" d="m766 146 106-19 124 13-121-5Z"/>
+  <path fill="#735672" d="m1123 111 112 23-72-7Z"/>
+  <path fill="#ab809a" d="m1235 134 114-10 92-28-68 35Z"/>
+</svg>

@@ -194,14 +194,14 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
     await capture('ai-morpion-' + width);
     await activate('step-2');
     if (width === 390) {
-      await focus('.course-sidebar__toggle');
+      await focus('.student-sidebar__open');
       await key();
       assert.equal(
-        await evaluate('document.querySelector(".course-sidebar__contents").hidden'),
+        await evaluate('document.querySelector(".student-library__rail").hidden'),
         false,
       );
       assert.equal(await evaluate('document.querySelector(".ai-teacher-toggle")'), null);
-      await focus('.course-sidebar__toggle');
+      await focus('.student-sidebar__close');
       await key();
       await focus('.ai-sources > summary');
       await key();

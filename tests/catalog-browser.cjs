@@ -53,7 +53,10 @@ async function main() {
             };
       };
       for (const [id, domain] of Object.entries(catalog.domains)) {
-        const single = domain.pathwayIds.length === 1 && !(domain.diagnosticModuleIds || []).length;
+        const single =
+          id !== 'python' &&
+          domain.pathwayIds.length === 1 &&
+          !(domain.diagnosticModuleIds || []).length;
         await navigate(
           'index.html',
           '#domaine/' + id,
@@ -79,7 +82,7 @@ async function main() {
           await evaluate(`Array.from(document.querySelectorAll('.home-domain'), card =>
             card.getAttribute('href'))`),
           Object.entries(catalog.domains).map(([id, domain]) =>
-            domain.pathwayIds.length === 1 && !domain.diagnosticModuleIds?.length
+            id !== 'python' && domain.pathwayIds.length === 1 && !domain.diagnosticModuleIds?.length
               ? pathwayEntry(domain.pathwayIds[0]).hash
               : '#domaine/' + id,
           ),

@@ -16,5 +16,36 @@
     "js-tableaux",
     "js-boucles",
     "js-generer-cartes"
+  ],
+  "chapters": [
+    {
+      "id": "premieres-interactions",
+      "title": "Faire réagir une page",
+      "description": "Relie un script, garde une valeur en mémoire et modifie le texte au clic.",
+      "moduleIds": [
+        "js-premier-script",
+        "js-valeurs-variables",
+        "js-modifier-texte",
+        "js-reagir-clic"
+      ]
+    },
+    {
+      "id": "apparence-compteur",
+      "title": "Changer l’apparence et compter les clics",
+      "description": "Change la classe d’une carte et crée un compteur avec remise à zéro.",
+      "moduleIds": ["js-changer-classe", "js-compteur"]
+    },
+    {
+      "id": "mini-quiz",
+      "title": "Vérifier une réponse dans un quiz",
+      "description": "Lis une réponse saisie et utilise une condition pour la vérifier.",
+      "moduleIds": ["js-conditions", "js-lire-saisie"]
+    },
+    {
+      "id": "collection-cartes",
+      "title": "Générer une collection de cartes",
+      "description": "Utilise des fonctions et une boucle pour créer des cartes à partir d’un tableau.",
+      "moduleIds": ["js-fonctions", "js-tableaux", "js-boucles", "js-generer-cartes"]
+    }
   ]
 }

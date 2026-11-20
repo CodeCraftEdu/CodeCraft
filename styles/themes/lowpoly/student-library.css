@@ -1,8 +1,8 @@
 body.student-lowpoly .site-shell--student-library {
   --library-ink: #281b3b;
   --library-mint: #a2dbbf;
+  --library-rail-base: #281d36;
   display: grid;
-  grid-template-columns: clamp(12rem, 16vw, 16rem) minmax(0, 1fr);
   width: 100%;
   min-height: 100vh;
   padding: 0;
@@ -11,32 +11,64 @@ body.student-lowpoly .site-shell--student-library {
 }
 
 .student-library__rail {
-  padding: 26px 14px 32px;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #a69ab580 transparent;
   color: #fcf7ff;
   background:
     linear-gradient(138deg, #694779 0 46px, transparent 47px) top left / 100% 105px no-repeat,
     linear-gradient(145deg, transparent 64%, #50345e 64% 84%, #68447a 84%) bottom right / 100% 225px
       no-repeat,
-    linear-gradient(155deg, #342540, #281d36);
+    linear-gradient(155deg, #342540, var(--library-rail-base));
 }
 
 body.student-lowpoly .student-library__rail .page-header {
-  margin: 0 0 28px;
-  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  isolation: isolate;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: none;
+  margin: 0 0 20px;
+  padding-block: 8px;
+  background: #32243e;
+  text-align: left;
+}
+
+/* Le fond de l’en-tête couvre aussi la marge haute et les côtés pendant le défilement. */
+.student-library__rail .page-header::before {
+  content: '';
+  position: absolute;
+  inset: -20px -18px -12px;
+  z-index: -1;
+  background: inherit;
 }
 
 body.student-lowpoly .student-library__rail .brand {
   display: inline-grid;
-  justify-items: center;
-  gap: 5px;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 8px;
   color: inherit;
-  font-size: clamp(1.65rem, 2.4vw, 2.2rem);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
   text-shadow: none;
 }
 
 .student-library__rail .brand img {
-  width: 58px;
-  height: 42px;
+  width: 34px;
+  height: 30px;
   filter: brightness(0) saturate(100%) invert(84%) sepia(35%) saturate(490%) hue-rotate(89deg);
 }
 
@@ -53,7 +85,6 @@ body.student-lowpoly .student-library__rail .brand {
   padding: 8px 16px;
   border-radius: 9px;
   font-size: 0.95rem;
-  font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
 }
@@ -128,15 +159,27 @@ body.student-lowpoly .student-library__rail .brand:focus-visible {
 
 .student-library__content--course > .lesson-page {
   width: min(960px, 100%);
-  font-size: clamp(1.125rem, 1.25vw, 1.3125rem);
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.student-library__content--course .lesson-page p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.student-library__content--course .lesson-page .content-card {
+  margin-block: 16px;
+  padding: 24px;
+}
+body.student-lowpoly .student-library__rail--course .brand {
+  font-size: 1.65rem;
 }
 
 body.student-lowpoly[data-lesson-layout='standard']
   .student-library__content--course
   .lesson-intro
   .lesson-title {
-  font-size: clamp(1.875rem, 3vw, 2.625rem);
+  font-size: clamp(1.625rem, 2.5vw, 2rem);
 }
 
 body.student-lowpoly[data-lesson-layout='standard']
@@ -147,14 +190,14 @@ body.student-lowpoly[data-lesson-layout='standard']
 }
 
 .student-library__content--course .lesson-page .section-title {
-  font-size: clamp(1.55rem, 2.35vw, 2rem);
+  font-size: 1.5rem;
 }
 
 body.student-lowpoly[data-lesson-layout='standard']
   .student-library__content--course
   .lesson-preparation
   .section-title {
-  font-size: 1.18rem;
+  font-size: 1rem;
 }
 
 .student-library__content--course .task-text {
@@ -167,74 +210,134 @@ body.student-lowpoly[data-lesson-layout='standard']
   margin-bottom: 12px;
 }
 
+/* Panneau commun, sans deuxième colonne de navigation. */
+body.student-lowpoly .site-shell--student-library.student-library--collapsed {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.student-library__rail[hidden],
+.student-sidebar__open[hidden],
+.student-sidebar__backdrop[hidden] {
+  display: none;
+}
+.student-sidebar__open,
+.student-sidebar__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #e1d7ec;
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.student-sidebar__open {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  justify-self: start;
+  margin: 12px 16px 0;
+  color: #342540;
+  background: #f4efe9;
+  box-shadow: 0 0 0 1px #34254020;
+}
+.student-sidebar__close span {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.student-sidebar__open:hover {
+  background: #e8e0ee;
+}
+.student-sidebar__close:hover {
+  background: #ffffff12;
+}
+.student-sidebar__open:focus-visible,
+.student-sidebar__close:focus-visible,
+.student-library__back:focus-visible {
+  outline: 3px solid var(--library-mint);
+  outline-offset: -3px;
+}
+.student-library__back {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px;
+  color: inherit;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.student-library__back:hover {
+  background: #ffffff16;
+}
+body.student-lowpoly .student-library__rail--course .page-header {
+  margin-bottom: 12px;
+}
+.student-library__chapter {
+  --part-ink: #29487e;
+  --part-tint: #e7eef9;
+  --part-edge: #93a9d1;
+}
+body.student-lowpoly .student-library__chapter > .student-library__card {
+  --part-ink: inherit;
+  --part-tint: inherit;
+  --part-edge: inherit;
+}
+.student-library__item:nth-child(2) .student-library__chapter {
+  --part-ink: #285945;
+  --part-tint: #e7f0e7;
+  --part-edge: #91b79d;
+}
+.student-library__item:nth-child(3) .student-library__chapter {
+  --part-ink: #60417c;
+  --part-tint: #efe8f5;
+  --part-edge: #b29acb;
+}
 @media (min-width: 961px) {
-  body.student-lowpoly
-    .site-shell--student-library:has(> .student-library__rail > .course-sidebar) {
-    grid-template-columns: clamp(19rem, 24vw, 29rem) minmax(0, 1fr);
-  }
-
-  .student-library__rail:has(> .course-sidebar) {
-    padding-inline: clamp(16px, 1.4vw, 26px);
-  }
-
-  body.student-lowpoly .student-library__rail:has(> .course-sidebar) .page-header {
-    margin: 0 0 14px;
-    text-align: left;
-  }
-
-  body.student-lowpoly .student-library__rail:has(> .course-sidebar) .brand {
-    grid-auto-flow: column;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .student-library__rail:has(> .course-sidebar) .student-library__menu {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .student-library__rail:has(> .course-sidebar) .student-library__nav-link {
-    gap: 8px;
-    padding-inline: 9px 15px;
-    font-size: 1.0625rem;
-  }
-
-  body.student-lowpoly .student-library__rail .course-sidebar {
-    display: flex;
-    flex-direction: column;
-    position: sticky;
-    top: 20px;
-    max-height: calc(100dvh - 55px);
-    margin-top: 16px;
-  }
-
-  .course-sidebar .course-sidebar__heading {
-    display: block;
-    margin: 3px 0 12px;
-    font-size: 1.5rem;
-    line-height: 1.3;
-  }
-
-  body.student-lowpoly .course-sidebar .course-sidebar__toggle {
+  .student-library__rail:not(.student-library__rail--course) .student-sidebar__close {
     display: none;
   }
+}
 
-  body.student-lowpoly .course-sidebar .course-sidebar__contents {
-    min-height: 0;
-    max-height: none;
-  }
+@media screen and (min-width: 961px) {
+  body.student-lowpoly:has(> .site-shell--student-library:not(.student-library--collapsed)) {
+    --library-rail-width: 352px;
+    display: grid;
+    grid-template-columns: var(--library-rail-width) minmax(0, 1fr);
+    grid-template-rows: minmax(auto, 1fr) auto;
+    min-height: 100dvh;
 
-  .course-sidebar .course-sidebar__chapter {
-    padding-block: 14px;
-    font-size: 1.3125rem;
-  }
+    &:has(> .site-shell--student-library > .student-library__rail--course) {
+      --library-rail-width: clamp(320px, 28vw, 400px);
+    }
 
-  .course-sidebar .course-sidebar__part {
-    font-size: 0.9375rem;
-  }
+    > .site-shell--student-library {
+      /* La sidebar collante peut défiler jusqu’au bas du pied de page. */
+      grid-area: 1 / 1 / -1 / -1;
+      grid-template: subgrid / subgrid;
+      min-height: 0;
+      background:
+        linear-gradient(var(--library-rail-base), var(--library-rail-base)) left /
+          var(--library-rail-width) 100% no-repeat,
+        linear-gradient(150deg, #fbfaf6, #eaece4);
+    }
 
-  body.student-lowpoly .course-sidebar .course-sidebar__link {
-    min-height: 54px;
-    font-size: 1.3125rem;
+    .student-library__rail {
+      grid-area: 1 / 1 / -1 / 2;
+    }
+
+    .student-library__content {
+      grid-area: 1 / 2;
+    }
+
+    > .site-footer {
+      grid-area: 2 / 2;
+      margin-top: 0;
+    }
   }
 }
 
@@ -246,7 +349,7 @@ body.student-lowpoly[data-lesson-layout='standard']
     display: block;
     background: white;
 
-    > .student-library__rail {
+    > :is(.student-library__rail, .student-sidebar__open, .student-sidebar__backdrop) {
       display: none;
     }
   }
@@ -301,10 +404,15 @@ body.student-lowpoly[data-lesson-layout='standard']
   padding-left: clamp(16px, 2vw, 32px);
   border-left: 1px solid #fff5;
   font-size: clamp(0.92rem, 1.3vw, 1.12rem);
-  font-weight: 600;
   text-wrap: pretty;
 }
 
+.student-library__courses--direct {
+  margin-top: 20px;
+}
+body.student-lowpoly .student-library__card.student-library__card--no-arrow {
+  grid-template-columns: clamp(90px, 11vw, 172px) minmax(0, 1fr) clamp(108px, 10vw, 156px);
+}
 .student-library__heading {
   display: flex;
   align-items: center;
@@ -538,7 +646,6 @@ body.student-lowpoly .student-library__card::after {
 .student-library__part {
   color: var(--part-ink);
   font-size: 0.78rem;
-  font-weight: 800;
   line-height: 1.25;
   text-transform: uppercase;
 }
@@ -547,7 +654,6 @@ body.student-lowpoly .student-library__list .student-library__card .route-card-t
   padding: 0;
   color: var(--library-ink);
   font-size: clamp(1.18rem, 2vw, 1.85rem);
-  font-weight: 800;
 }
 
 .student-library__card .route-card-description {
@@ -563,7 +669,6 @@ body.student-lowpoly .student-library__list .student-library__card .route-card-t
   padding-left: clamp(10px, 1.4vw, 22px);
   border-left: 1px solid #ddd7e2;
   font-size: 0.83rem;
-  font-weight: 700;
 }
 
 .student-library__count {
@@ -609,43 +714,33 @@ body.student-lowpoly .student-library__list .student-library__card .route-card-t
 
 @media (max-width: 960px) {
   body.student-lowpoly .site-shell--student-library {
-    grid-template-columns: minmax(0, 1fr);
+    display: block;
   }
-
   .student-library__rail {
-    padding: 12px 16px;
+    position: fixed;
+    z-index: 40;
+    inset: 0 auto 0 0;
+    width: min(352px, calc(100vw - 24px));
+    box-shadow: 8px 0 24px #281b3b40;
   }
-
-  body.student-lowpoly .student-library__rail .page-header {
-    margin: 0 0 7px;
-    text-align: left;
+  .student-sidebar__backdrop {
+    position: fixed;
+    z-index: 30;
+    inset: 0;
+    background: #20172870;
   }
-
-  body.student-lowpoly .student-library__rail .brand {
-    grid-auto-flow: column;
-    align-items: center;
-  }
-
-  .student-library__rail .brand img {
-    width: 32px;
-    height: 28px;
-  }
-
-  .student-library__menu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-
-  .student-library__nav-link {
-    min-height: 44px;
-    gap: 7px;
-    padding: 6px 12px;
-    font-size: 0.85rem;
+  body.student-sidebar-modal {
+    overflow: hidden;
   }
 }
 
 @media (max-width: 600px) {
+  .student-library__rail {
+    padding-inline: 12px;
+  }
+  body.student-lowpoly .student-library__rail .brand {
+    font-size: 1.45rem;
+  }
   .student-library__banner {
     align-items: flex-start;
     flex-direction: column;
@@ -665,6 +760,10 @@ body.student-lowpoly .student-library__list .student-library__card .route-card-t
     grid-template-columns: 54px minmax(0, 1fr) 28px;
     gap: 7px 10px;
     padding: 14px;
+  }
+
+  body.student-lowpoly .student-library__list .student-library__card--no-arrow {
+    grid-template-columns: 54px minmax(0, 1fr);
   }
 
   .student-library__art {

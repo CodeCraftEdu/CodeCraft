@@ -19,7 +19,8 @@ CodeCraft est un site statique. Les contenus JSON, le rendu navigateur et les ou
 | Affichage des blocs et des activités                 | `src/student/blocks.mjs`                                                                                           |
 | Construction des adresses                            | `src/student/routes.mjs`                                                                                           |
 | Navigation et pages                                  | `src/student/router.mjs`                                                                                           |
-| Sommaire du parcours et événements de largeur        | `src/student/course-navigation.mjs`                                                                                |
+| Sommaire du parcours                               | `src/student/course-navigation.mjs`                                                                                |
+| Sidebar contextuelle, repli et panneau mobile       | `src/student/student-sidebar.mjs`, `src/student/student-library.mjs` |
 | Aide et prolongements propres à un module            | `src/student/support.mjs`                                                                                          |
 | Ressources et panneaux pédagogiques partagés         | `pedagogy.js`                                                                                                      |
 | Guides professeur                                    | `teacher-guides.js`                                                                                                |

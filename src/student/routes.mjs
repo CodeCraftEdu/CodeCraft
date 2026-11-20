@@ -10,7 +10,7 @@ export function createRouteUrls(data) {
   const singlePathway = (domain) =>
     domain.pathwayIds.length === 1 && !(domain.diagnosticModuleIds || []).length;
   const domainEntryUrl = (id) =>
-    singlePathway(data.domains[id])
+    id !== 'python' && singlePathway(data.domains[id])
       ? pathwayStartUrl(data.domains[id].pathwayIds[0])
       : '#domaine/' + id;
   const domainUrl = (id) => (Object.keys(data.domains).length === 1 ? '#' : '#domaine/' + id);

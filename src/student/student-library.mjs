@@ -32,12 +32,6 @@ const gameEntries = {
     description: 'Choisis un livre et ajoute une mécanique à ton jeu.',
     illustration: 'scratch-book-interface.svg',
   },
-  'minecraft-algorithmes': {
-    label: 'Code.org',
-    title: 'Minecraft',
-    description: 'Résous des défis de déplacement, de construction et d’automatisation.',
-    illustration: 'minecraft-reperes.svg',
-  },
   'gdevelop-debutants': {
     label: 'Découverte',
     title: 'GDevelop',
@@ -52,7 +46,44 @@ function decorative(element, className, text) {
   return node;
 }
 
-export function createLibrarySidebar({ data, active, element, link, routes, current = 'page' }) {
+// Même présentation horizontale pour les liens de parcours et de parties.
+function fillLibraryCard(
+  entry,
+  { visual, symbol, illustration, label, count, unit = 'module', tech, showArrow = true },
+  element,
+) {
+  const art = decorative(element, 'student-library__art');
+  if (visual) art.append(decorative(element, 'student-library__drawing', symbol));
+  else {
+    const image = element('img', 'student-library__illustration');
+    image.src = 'images/' + illustration;
+    image.alt = '';
+    art.append(image);
+  }
+  const copy = element('span', 'student-library__copy');
+  if (label) copy.append(element('span', 'student-library__part', label));
+  copy.append(...entry.children);
+  const meta = element('span', 'student-library__meta');
+  meta.append(
+    element('span', 'student-library__count', count + ' ' + unit + (count === 1 ? '' : 's')),
+  );
+  if (tech) meta.append(element('span', 'student-library__tech', tech));
+  entry.classList.add('student-library__card');
+  if (visual) entry.classList.add('student-library__card--' + visual);
+  entry.append(art, copy, meta);
+  if (showArrow) entry.append(decorative(element, 'student-library__arrow'));
+  else entry.classList.add('student-library__card--no-arrow');
+}
+
+export function createLibrarySidebar({
+  data,
+  active,
+  element,
+  link,
+  routes,
+  current = 'page',
+  courseMenu = null,
+}) {
   const icon = (name) => {
     const image = element('img', 'student-library__icon');
     image.src = 'images/home-icon-' + name + '.svg';
@@ -62,11 +93,21 @@ export function createLibrarySidebar({ data, active, element, link, routes, curr
     return image;
   };
 
-  const sidebar = element('div', 'student-library__rail');
+  const sidebar = element('aside', 'student-library__rail');
+  sidebar.id = 'student-sidebar';
   const header = element('header', 'page-header page-header--compact');
   const brand = link(data.site.name, '#', 'brand');
   brand.prepend(icon('web'));
   header.append(brand);
+  sidebar.append(header);
+  if (courseMenu) {
+    sidebar.classList.add('student-library__rail--course');
+    sidebar.append(
+      link('← Toutes les leçons', routes.domainUrl(active), 'student-library__back'),
+      courseMenu,
+    );
+    return sidebar;
+  }
   const menu = element('nav', 'student-library__menu');
   menu.setAttribute('aria-label', 'Navigation principale');
   const home = link('Accueil', '#', 'student-library__nav-link');
@@ -83,7 +124,7 @@ export function createLibrarySidebar({ data, active, element, link, routes, curr
     );
     menu.append(entry);
   }
-  sidebar.append(header, menu);
+  sidebar.append(menu);
   return sidebar;
 }
 
@@ -92,13 +133,49 @@ export function createDomainLibrary({ data, domainId, home, element, card, route
   const isWeb = domainId === 'web';
   const isGame = domainId === 'jeux-video';
   const { moduleUrl, pathwayStartUrl } = routes;
+  const showHeading = domainId !== 'python' && !isGame;
   const heading = element('h2', 'student-library__heading', 'Cours');
   heading.id = 'library-course-title';
   heading.prepend(decorative(element, 'student-library__book'));
   const navigation = element('nav', 'student-library__courses');
-  navigation.setAttribute('aria-labelledby', heading.id);
+  if (showHeading) navigation.setAttribute('aria-labelledby', heading.id);
+  else {
+    navigation.setAttribute('aria-label', domain.title);
+    navigation.classList.add('student-library__courses--direct');
+  }
   const entries = [];
+  if (domainId === 'python') {
+    for (const id of domain.pathwayIds) {
+      const pathway = data.pathways[id];
+      for (const [index, chapter] of (pathway.chapters || []).entries()) {
+        const item = element('li', 'student-library__item');
+        const section = element('div', 'student-library__chapter');
+        const entry = card(
+          chapter.title,
+          chapter.description,
+          moduleUrl(chapter.moduleIds[0], id),
+          pathway.theme,
+        );
+        fillLibraryCard(
+          entry,
+          {
+            visual: 'python',
+            symbol: ['>_', '< >', '↻', 'f(x)'][index % 4],
+            label: 'Partie ' + (index + 1),
+            count: chapter.moduleIds.length,
+            unit: 'leçon',
+            showArrow: false,
+          },
+          element,
+        );
+        section.append(entry);
+        item.append(section);
+        entries.push(item);
+      }
+    }
+  }
   for (const [index, id] of domain.pathwayIds.entries()) {
+    if (domainId === 'python' && data.pathways[id].chapters?.length) continue;
     const pathway = data.pathways[id];
     const game = isGame && gameEntries[id];
     const { visual, tech, symbol } = webParts[id] || game || {};
@@ -108,29 +185,20 @@ export function createDomainLibrary({ data, domainId, home, element, card, route
       pathwayStartUrl(id),
       pathway.theme,
     );
-    const art = decorative(element, 'student-library__art');
-    if (visual) art.append(decorative(element, 'student-library__drawing', symbol));
-    else {
-      const illustration = element('img', 'student-library__illustration');
-      illustration.src =
-        'images/' + (game?.illustration || 'home-' + (domainIcons[domainId] || 'web') + '.svg');
-      illustration.alt = '';
-      art.append(illustration);
-    }
-    const copy = element('span', 'student-library__copy');
-    const label = isWeb ? 'Partie ' + (index + 1) : game?.label;
-    if (label) copy.append(element('span', 'student-library__part', label));
-    copy.append(...entry.children);
-    const meta = element('span', 'student-library__meta');
-    const count = pathway.moduleIds.length;
-    const unit = pathway.books ? 'recette' : 'module';
-    meta.append(
-      element('span', 'student-library__count', count + ' ' + unit + (count === 1 ? '' : 's')),
+    fillLibraryCard(
+      entry,
+      {
+        visual,
+        tech,
+        symbol,
+        illustration: game?.illustration || 'home-' + (domainIcons[domainId] || 'web') + '.svg',
+        label: isWeb ? 'Partie ' + (index + 1) : game?.label,
+        count: pathway.moduleIds.length,
+        unit: pathway.books ? 'recette' : 'module',
+        showArrow: !isGame && domainId !== 'python',
+      },
+      element,
     );
-    if (tech) meta.append(element('span', 'student-library__tech', tech));
-    entry.classList.add('student-library__card');
-    if (visual) entry.classList.add('student-library__card--' + visual);
-    entry.append(art, copy, meta, decorative(element, 'student-library__arrow'));
     const item = element('li', 'student-library__item');
     item.append(entry);
     entries.push(item);
@@ -170,6 +238,7 @@ export function createDomainLibrary({ data, domainId, home, element, card, route
     banner.append(element('h1', '', domain.title), element('p', '', domain.homeDescription));
     content.append(banner);
   }
-  content.append(heading, navigation);
+  if (showHeading) content.append(heading);
+  content.append(navigation);
   return content;
 }

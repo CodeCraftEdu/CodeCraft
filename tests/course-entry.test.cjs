@@ -25,23 +25,40 @@ test('fin de cours : résumé avant le bonus replié et navigation contextualis�
   assert.equal(next.hash, '#module/html-listes?parcours=web-debutants');
 });
 
-test('accueil : domaines uniques directement au cours, domaines multiples au choix', () => {
+test('accueil Python : parties et leçons existantes, autres destinations conservées', () => {
   for (const [domain, pathway, first] of [
-    ['python', 'python-debutants', 'python-thonny'],
     ['robotique', 'robotique-debutants', 'robotique-lumiere'],
   ]) {
     assert.equal(routes.domainEntryUrl(domain), `#module/${first}?parcours=${pathway}`);
   }
-  for (const domain of ['web', 'jeux-video'])
+  for (const domain of ['python', 'web', 'jeux-video'])
     assert.equal(routes.domainEntryUrl(domain), '#domaine/' + domain);
   const dom = studentDom(data);
   try {
     dom.navigate('#domaine/python');
-    assert.equal(dom.window.location.hash, routes.pathwayStartUrl('python-debutants'));
-    assert.equal(
-      dom.main.querySelector('.lesson-title').textContent,
-      data.modules['python-thonny'].title,
+    assert.equal(dom.window.location.hash, '#domaine/python');
+    assert.equal(dom.main.querySelectorAll('.student-library__chapter').length, 4);
+    const cards = [
+      ...dom.main.querySelectorAll('.student-library__chapter a.student-library__card'),
+    ];
+    assert.equal(cards.length, 4);
+    for (const entry of cards) {
+      assert.ok(entry.querySelector('.student-library__art'));
+      assert.equal(entry.querySelector('.student-library__count').textContent, '5 leçons');
+    }
+    assert.deepEqual(
+      cards.map((a) => a.hash),
+      data.pathways['python-debutants'].chapters.map((chapter) =>
+        routes.moduleUrl(chapter.moduleIds[0], 'python-debutants'),
+      ),
     );
+    for (const domain of ['python', 'jeux-video']) {
+      dom.navigate('#domaine/' + domain);
+      const courses = dom.main.querySelector('.student-library__courses');
+      assert.ok(courses.getAttribute('aria-label'));
+      assert.equal(courses.querySelector('details, summary, .student-library__arrow'), null);
+      assert.equal(dom.main.querySelector('.student-library__heading'), null);
+    }
     dom.navigate('#domaine/web');
     assert.equal(
       dom.main.querySelectorAll('.route-card').length,
@@ -61,17 +78,24 @@ test('anciennes routes de parcours : premier cours, contexte conservé et histor
     for (const [id, pathway] of Object.entries(data.pathways)) {
       dom.navigate('#parcours/' + id);
       assert.equal(dom.window.location.hash, routes.pathwayStartUrl(id));
-      assert.equal(
-        dom.main.querySelector('.student-library__menu [aria-current="location"]').textContent,
-        data.domains[pathway.domainId].title,
-      );
+      if (!pathway.books) {
+        assert.equal(dom.main.querySelector('.student-library__menu'), null);
+        assert.equal(
+          dom.main.querySelector('.student-library__back').textContent,
+          '← Toutes les leçons',
+        );
+        assert.equal(
+          dom.main.querySelector('.student-library__back').hash,
+          routes.domainUrl(pathway.domainId),
+        );
+      }
       if (pathway.books) {
         assert.equal(dom.main.querySelector('.lesson-title').textContent, pathway.title);
         assert.equal(
           dom.main.querySelectorAll('.recipe-library__volume').length,
           pathway.books.length,
         );
-        assert.equal(dom.mediaListeners.size, 0);
+        assert.equal(dom.mediaListeners.size, 1);
         continue;
       }
       assert.equal(
@@ -89,7 +113,7 @@ test('anciennes routes de parcours : premier cours, contexte conservé et histor
       assert.equal(dom.mediaListeners.size, 1);
     }
     dom.navigate('');
-    assert.equal(dom.mediaListeners.size, 0);
+    assert.equal(dom.mediaListeners.size, 1);
     assert.equal(dom.main.querySelector('.course-sidebar'), null);
     assert.equal(dom.window.document.body.dataset.domain, undefined);
     assert.equal(dom.window.document.body.dataset.route, undefined);

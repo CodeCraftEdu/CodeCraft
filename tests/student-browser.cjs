@@ -8,17 +8,196 @@ const scope = studentScope(data);
 withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
   const open = (id, query = '') =>
     navigate('index.html', '#module/' + id + query, data.modules[id].title);
-  await navigate('index.html', '#', data.site.name);
+  const key = async (key, windowsVirtualKeyCode, modifiers = 0) => {
+    for (const type of ['keyDown', 'keyUp'])
+      await call('Input.dispatchKeyEvent', {
+        type,
+        key,
+        windowsVirtualKeyCode,
+        modifiers,
+        text: type === 'keyDown' && key === 'Enter' ? '\r' : undefined,
+      });
+  };
+  const showFooter = () =>
+    evaluate(
+      'document.querySelector(".site-footer").scrollIntoView({ block: "end", behavior: "instant" })',
+    );
+  const footerJoinsSidebar = () =>
+    evaluate(`(() => {
+      const sidebar = document.querySelector('.student-library__rail').getBoundingClientRect();
+      const footer = document.querySelector('.site-footer').getBoundingClientRect();
+      const content = document.querySelector('.student-library__content').getBoundingClientRect();
+      return Math.abs(sidebar.right - footer.left) < 1
+        && Math.abs(sidebar.bottom - footer.bottom) < 1
+        && Math.abs(content.bottom - footer.top) < 1
+        && document.elementFromPoint(footer.left + 1, footer.top + 1)?.matches('.site-footer');
+    })()`);
+  async function checkContextualSidebar(id, pathway, domain) {
+    await call('Emulation.setDeviceMetricsOverride', {
+      width: 1280,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await open(id, '?parcours=' + pathway);
+    assert.equal(await evaluate('document.querySelectorAll(".student-library__rail").length'), 1);
+    assert.equal(await evaluate('document.querySelector(".student-library__menu")'), null);
+    assert.ok(
+      await evaluate(`(() => {
+      const rail = document.querySelector('.student-library__rail');
+      const contents = rail.querySelector('.course-sidebar__contents');
+      const close = rail.querySelector('.student-sidebar__close');
+      return Math.round(rail.getBoundingClientRect().width) === 358
+        && getComputedStyle(contents).overflowY === 'visible'
+        && close.closest('.page-header') !== null
+        && close.getAttribute('aria-label') === 'Replier le sommaire'
+        && !close.textContent.includes('Fermer');
+    })()`),
+    );
+    assert.equal(
+      await evaluate('document.querySelector(".student-library__back").textContent'),
+      '← Toutes les leçons',
+    );
+    assert.equal(
+      await evaluate('document.querySelector(".student-library__back").hash'),
+      '#domaine/' + domain,
+    );
+    const width = await evaluate('document.querySelector(".student-library__content").clientWidth');
+    await evaluate('document.querySelector(".student-sidebar__close").click()');
+    assert.ok(await evaluate('document.querySelector(".student-library__rail").hidden'));
+    assert.ok(
+      (await evaluate('document.querySelector(".student-library__content").clientWidth')) > width,
+    );
+    assert.equal(await evaluate('document.activeElement.className'), 'student-sidebar__open');
+    await evaluate('document.querySelector(".student-sidebar__open").click()');
+    assert.equal(await evaluate('document.querySelector(".student-library__rail").hidden'), false);
+    await evaluate('window.scrollTo({ top: 0, behavior: "instant" })');
+    await screenshot(domain + '-navigation-1280');
+    if (id === 'python-affichage') {
+      assert.equal(
+        await evaluate('document.querySelectorAll(".module-navigation__next").length'),
+        1,
+      );
+      assert.equal(
+        await evaluate('document.querySelector(".module-navigation .module-navigation__next")'),
+        null,
+      );
+      assert.equal(
+        await evaluate(
+          'document.querySelector(".course-footer__copy .site-footer__email").getAttribute("href")',
+        ),
+        'mailto:admin.codecraft@gmail.com',
+      );
+      assert.ok(
+        await evaluate(
+          'document.querySelector(".course-footer__copy p").textContent.includes("Afficher des messages")',
+        ),
+      );
+      assert.equal(
+        await evaluate('document.querySelector(".course-footer__action").getAttribute("href")'),
+        '#module/python-variables?parcours=python-debutants',
+      );
+      await showFooter();
+      assert.ok(await evaluate('scrollY > 0'));
+      assert.ok(await footerJoinsSidebar(), 'Le sommaire rejoint le footer au bas de la leçon');
+      await screenshot('python-jonction-footer');
+      await evaluate('window.scrollTo({ top: 0, behavior: "instant" })');
+    }
+    for (const width of [768, 390, 320]) {
+      await call('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 900,
+        deviceScaleFactor: 1,
+        mobile: width < 500,
+      });
+      await wait('document.querySelector(".student-library__rail").hidden');
+      await evaluate('document.querySelector(".student-sidebar__open").click()');
+      assert.ok(
+        await evaluate(`(() => {
+        const brand = document.querySelector('.student-library__rail .brand').getBoundingClientRect();
+        const close = document.querySelector('.student-sidebar__close').getBoundingClientRect();
+        return Math.abs(brand.top + brand.height / 2 - close.top - close.height / 2) < 2;
+      })()`),
+        'Le logo et le contrôle discret restent sur la même ligne',
+      );
+      assert.ok(
+        await evaluate(
+          'document.querySelector(".student-library__content").inert && document.querySelector(".site-footer").inert',
+        ),
+      );
+      assert.equal(
+        await evaluate(
+          'document.querySelector(".student-library__rail").getAttribute("aria-modal")',
+        ),
+        'true',
+      );
+      await evaluate('document.querySelector(".student-library__rail .brand").focus()');
+      await key('Tab', 9, 8);
+      assert.ok(
+        await evaluate(
+          'document.querySelector(".student-library__rail").contains(document.activeElement)',
+        ),
+      );
+      await key('Tab', 9);
+      assert.equal(await evaluate('document.activeElement.className'), 'brand');
+      if (width === 390) await screenshot(domain + '-navigation-mobile');
+      await key('Escape', 27);
+      if (id === 'python-affichage' && width === 390) {
+        await showFooter();
+        await screenshot('python-footer-mobile');
+      }
+      assert.equal(await evaluate('document.activeElement.className'), 'student-sidebar__open');
+      assert.ok(
+        await evaluate(
+          'document.querySelector(".student-library__rail").hidden && !document.querySelector(".student-library__content").inert',
+        ),
+      );
+      assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+    }
+    await evaluate(
+      'document.querySelector(".student-sidebar__open").click(); document.querySelector(".student-library__back").click()',
+    );
+    await wait('location.hash === "#domaine/' + domain + '"');
+    await wait('Boolean(document.querySelector(".student-library__menu"))');
+    assert.ok(
+      await evaluate(
+        '!document.body.classList.contains("student-sidebar-modal") && !document.querySelector(".site-footer").inert',
+      ),
+    );
+    await call('Emulation.setDeviceMetricsOverride', {
+      width: 1280,
+      height: 960,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await wait('!document.querySelector(".student-library__rail").hidden');
+    await evaluate('window.scrollTo({ top: 0, behavior: "instant" })');
+    await screenshot(domain + '-accueil');
+    await evaluate('document.querySelector(".student-library__rail .brand").click()');
+    await wait('Boolean(document.querySelector(".home-domains"))');
+  }
   for (const width of [1280, 320]) {
     await call('Emulation.setDeviceMetricsOverride', {
       width,
-      height: 1000,
+      height: width === 1280 ? 1100 : 1000,
       deviceScaleFactor: 1,
       mobile: width < 500,
     });
-    await evaluate(
-      'document.querySelector(".site-footer").scrollIntoView({block:"end",behavior:"instant"})',
-    );
+    if (width === 1280) await navigate('index.html', '#domaine/python', 'Python');
+    else await navigate('index.html', '#', data.site.name);
+    await showFooter();
+    if (width === 1280) {
+      assert.equal(await evaluate('scrollY'), 0, 'Le footer tient à l’écran sur la page courte');
+      assert.ok(await footerJoinsSidebar(), 'Le menu rejoint le footer au bas du catalogue');
+    } else {
+      assert.ok(
+        await evaluate(`(() => {
+          const footer = document.querySelector('.site-footer').getBoundingClientRect();
+          return footer.left === 0 && footer.right === document.documentElement.clientWidth;
+        })()`),
+        'Le footer occupe toute la largeur sur mobile',
+      );
+    }
     assert.equal(await evaluate('document.querySelectorAll("footer").length'), 1);
     assert.equal(
       await evaluate('document.querySelector(".site-footer__contact").getAttribute("href")'),
@@ -28,10 +207,102 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
       await evaluate('document.querySelector(".site-footer__email").textContent.trim()'),
       'admin.codecraft@gmail.com',
     );
+    assert.equal(await evaluate('document.querySelector(".course-footer__action")'), null);
     assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
     await screenshot('site-footer-' + width);
+    if (width === 1280) {
+      await navigate('index.html', '#', data.site.name);
+      await showFooter();
+      await screenshot('accueil-footer');
+      await open('scratch-boucles', '?parcours=scratch-debutants');
+      await showFooter();
+      assert.ok(await footerJoinsSidebar());
+      assert.equal(
+        await evaluate('document.querySelectorAll(".module-navigation__next").length'),
+        1,
+      );
+      await screenshot('scratch-footer');
+    }
   }
   await call('Emulation.clearDeviceMetricsOverride');
+  if (scope.includes('python-affichage')) {
+    const chapterSelector = '.student-library__chapter > a';
+    for (const width of [1920, 1280, 390, 320]) {
+      await call('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 1000,
+        deviceScaleFactor: 1,
+        mobile: width < 500,
+      });
+      await navigate('index.html', '#', data.site.name);
+      await navigate('index.html', '#domaine/python', 'Python');
+      assert.equal(await evaluate(`document.querySelectorAll('${chapterSelector}').length`), 4);
+      assert.equal(
+        await evaluate(
+          'document.querySelectorAll(".student-library__courses details, .student-library__courses summary, .student-library__heading, .student-library__arrow").length',
+        ),
+        0,
+      );
+      for (let i = 0; i < 4; i++) {
+        const height = await evaluate(
+          `document.querySelectorAll('${chapterSelector}')[${i}].getBoundingClientRect().height`,
+        );
+        if (width >= 1280) assert.ok(height < 190, 'Carte horizontale compacte');
+      }
+      assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+      if (width === 1280 || width === 390) await screenshot('python-cartes-directes-' + width);
+      await evaluate(`document.querySelector('${chapterSelector}').focus()`);
+      await key('Enter', 13);
+      await wait('location.hash === "#module/python-thonny?parcours=python-debutants"');
+    }
+    // Chaque carte ouvre directement la première leçon de sa partie.
+    for (const [index, chapter] of data.pathways['python-debutants'].chapters.entries()) {
+      const id = chapter.moduleIds[0];
+      await navigate('index.html', '#domaine/python', 'Python');
+      await evaluate(`document.querySelectorAll('${chapterSelector}')[${index}].click()`);
+      await wait(
+        'document.querySelector(".lesson-title")?.textContent === ' +
+          JSON.stringify(data.modules[id].title),
+      );
+    }
+    await call('Emulation.setDeviceMetricsOverride', {
+      width: 1280,
+      height: 1000,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await navigate('index.html', '#domaine/jeux-video', data.domains['jeux-video'].title);
+    assert.equal(
+      await evaluate(
+        'document.querySelectorAll(".student-library__heading, .student-library__arrow").length',
+      ),
+      0,
+    );
+    await screenshot('reference-cartes-jeu-video-1280');
+    await call('Emulation.clearDeviceMetricsOverride');
+  }
+  if (scope.includes('python-affichage'))
+    await checkContextualSidebar('python-affichage', 'python-debutants', 'python');
+  if (scope.includes('html-titres-paragraphes')) {
+    await checkContextualSidebar('html-titres-paragraphes', 'web-html', 'web');
+    await open('html-titres-paragraphes', '?parcours=web-html');
+    assert.equal(
+      await evaluate('document.querySelectorAll(".course-sidebar__contents > details").length'),
+      5,
+    );
+    assert.deepEqual(
+      await evaluate(
+        'Array.from(document.querySelectorAll(".course-sidebar__contents > details:last-child > details"), chapter => chapter.querySelectorAll("a").length)',
+      ),
+      [4, 2, 2, 4],
+    );
+    assert.deepEqual(
+      await evaluate('Array.from(document.querySelectorAll(".course-sidebar a"), a => a.hash)'),
+      data.domains.web.pathwayIds.flatMap((part) =>
+        data.pathways[part].moduleIds.map((id) => '#module/' + id + '?parcours=' + part),
+      ),
+    );
+  }
   if (scope.includes('html-titres-paragraphes')) {
     await navigate('index.html', '#domaine/web', data.domains.web.title);
     const pathwayIds = data.domains.web.pathwayIds;
@@ -81,7 +352,7 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
         await evaluate(`(() => {
           const rail = document.querySelector('.student-library__rail').getBoundingClientRect();
           const content = document.querySelector('.student-library__content').getBoundingClientRect();
-          return ${width > 960 ? 'rail.right <= content.left' : 'rail.bottom <= content.top'};
+          return ${width > 960 ? 'rail.right <= content.left' : 'document.querySelector(".student-library__rail").hidden'};
         })()`),
       );
       if (width === 1440 || width === 390) await screenshot('student-library-' + width);
@@ -117,13 +388,14 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
     assert.ok(
       await evaluate(`(() => {
         const rail = document.querySelector('.student-library__rail');
-        const menu = rail.querySelector('[aria-current=location]');
+        const back = rail.querySelector('.student-library__back');
         const lesson = document.querySelector('.lesson-page');
         return rail.getBoundingClientRect().left === 0
-          && rail.getBoundingClientRect().width >= innerWidth * 0.22
+          && rail.getBoundingClientRect().width === 400
           && rail.contains(document.querySelector('.course-sidebar'))
           && rail.getBoundingClientRect().right <= lesson.getBoundingClientRect().left
-          && menu?.textContent === 'Python';
+          && !rail.querySelector('.student-library__menu')
+          && back?.getAttribute('href') === '#domaine/python';
       })()`),
     );
     assert.equal(
@@ -156,12 +428,9 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
       deviceScaleFactor: 1,
       mobile: true,
     });
-    await wait('document.querySelector(".course-sidebar__contents").hidden');
-    await evaluate('document.querySelector(".course-sidebar__toggle").click()');
-    assert.equal(
-      await evaluate('document.querySelector(".course-sidebar__contents").hidden'),
-      false,
-    );
+    await wait('document.querySelector(".student-library__rail").hidden');
+    await evaluate('document.querySelector(".student-sidebar__open").click()');
+    assert.equal(await evaluate('document.querySelector(".student-library__rail").hidden'), false);
     assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
     await evaluate('window.scrollTo({ top: 0, behavior: "instant" })');
     await screenshot('python-sommaire-390');
@@ -213,7 +482,7 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
     scope.pathways.find(([id]) => id === 'web-debutants') || scope.pathways[0] || [];
   if (sidebarPathway) {
     await open(sidebarPathway.moduleIds[0], '?parcours=' + sidebarPathwayId);
-    const sidebarBoundary = '.student-library__rail';
+    const sidebarBoundary = '.student-library__content';
     for (const height of [900, 600]) {
       await call('Emulation.setDeviceMetricsOverride', {
         width: 1280,
@@ -227,10 +496,12 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
           `(()=>{const end=document.querySelector('${sidebarBoundary}').getBoundingClientRect().bottom+scrollY;window.scrollTo({top:${position === 'middle' ? 'end/2' : 'end-innerHeight'},behavior:'instant'});return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))})()`,
         );
         positions.push(
-          await evaluate('document.querySelector(".course-sidebar").getBoundingClientRect().top'),
+          await evaluate(
+            'document.querySelector(".student-library__rail").getBoundingClientRect().top',
+          ),
         );
       }
-      assert.ok(Math.abs(positions[0] - 20) < 1, 'Sidebar pinned mid-page');
+      assert.ok(Math.abs(positions[0]) < 1, 'Sidebar pinned mid-page');
       assert.ok(Math.abs(positions[1] - positions[0]) < 1, 'Sidebar stays pinned at course end');
       await screenshot('sidebar-page-end-' + height);
     }
@@ -294,7 +565,7 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
       if (i === order.length - 1 && nextPart)
         expected.push('#module/' + data.pathways[nextPart].moduleIds[0] + '?parcours=' + nextPart);
       const neighbours = await evaluate(
-        'Array.from(document.querySelectorAll(".module-navigation a"), a => a.getAttribute("href")).filter(href => href.startsWith("#module/"))',
+        'Array.from(document.querySelectorAll(".module-navigation a, .course-footer__action"), a => a.getAttribute("href")).filter(href => href.startsWith("#module/"))',
       );
       assert.deepEqual(neighbours, expected, 'Neighbours: ' + id + '/' + order[i]);
       assert.equal(

@@ -1,31 +1,40 @@
-/* Contact public : identité commune, indépendante de la palette du cours. */
 .site-footer {
-  margin: 1rem 0 0;
-  border-top: 3px solid #d8a17b;
-  background: linear-gradient(
-    135deg,
-    #65445e 0 26px,
-    #32263d 26px calc(100% - 26px),
-    #4d364a calc(100% - 26px)
-  );
+  --horizon-height: clamp(68px, 10.8vw, 184px);
+  --footer-ink: #32263d;
+  position: relative;
+  padding-top: var(--horizon-height);
   color: #fff6e9;
-  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%, 0 18px);
+}
+
+/* One panorama spans the grid boundary. Only the artwork extends outside the footer. */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 calc(0px - var(--library-rail-width, 0px));
+  pointer-events: none;
+  background:
+    url('../../../images/footer-crepuscule.svg') center top / 100% var(--horizon-height) no-repeat,
+    linear-gradient(to bottom, transparent calc(var(--horizon-height) - 1px), var(--footer-ink) 0);
+}
+
+.site-footer > * {
+  position: relative;
 }
 .site-footer__inner {
-  width: min(1100px, calc(100% - 48px));
+  width: min(1100px, calc(100% - 64px));
   margin: 0 auto;
-  padding: 2.75rem 0 1.25rem;
+  padding: 26px 0 16px;
 }
 .site-footer__grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(2rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(24px, 3vw, 48px);
   align-items: start;
 }
 .site-footer__brand {
   display: inline-block;
   color: #fff6e9;
-  font-size: 2rem;
+  font-size: 26px;
   font-weight: 900;
   line-height: 1.2;
   text-decoration: none;
@@ -33,37 +42,39 @@
 }
 .site-footer__identity p {
   max-width: 26ch;
-  margin: 0.9rem 0 0;
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
   color: #dfd0e4;
 }
 .site-footer__invitation h2 {
-  margin: 0 0 0.8rem;
+  margin: 0 0 10px;
   color: #fff6e9;
-  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-size: 20px;
   line-height: 1.35;
 }
 .site-footer__invitation p {
   margin: 0;
   color: #dfd0e4;
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.5;
 }
 .site-footer__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.3rem;
-  margin-top: 1.4rem;
+  margin-top: 14px;
 }
 .site-footer__contact {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 48px;
+  min-height: 44px;
   padding: 0.65rem 1rem;
   border: 1px solid #f3c39e;
-  border-bottom: 4px solid #bc805e;
+  border-bottom: 2px solid #bc805e;
   border-radius: 2px;
   background: #efba8e;
   color: #32263d;
@@ -74,17 +85,6 @@
 .site-footer__contact:hover {
   background: #f8d1ae;
 }
-.site-footer__email {
-  min-width: 0;
-  color: #f5c7a1;
-  font-size: 0.95rem;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-  overflow-wrap: anywhere;
-}
-.site-footer__email:hover {
-  color: #fff6e9;
-}
 .site-footer a:focus-visible {
   outline: 3px solid #f8d1ae;
   outline-offset: 5px;
@@ -94,11 +94,11 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid #66516e;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff18;
   color: #cfbdd5;
-  font-size: 0.8rem;
+  font-size: 13px;
 }
 .site-footer__bottom p {
   margin: 0;
@@ -106,11 +106,11 @@
 @media (max-width: 700px) {
   .site-footer__inner {
     width: calc(100% - 40px);
-    padding-top: 2rem;
+    padding-top: 24px;
   }
   .site-footer__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
+    gap: 24px;
   }
   .site-footer__identity p {
     max-width: 32ch;
@@ -123,5 +123,118 @@
 @media print {
   .site-footer {
     display: none;
+  }
+}
+
+.site-footer--course {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.9fr);
+  align-items: center;
+  gap: 24px;
+  padding: calc(var(--horizon-height) + 12px) clamp(24px, 3vw, 40px) 26px;
+}
+.course-footer__copy h2 {
+  margin: 0 0 8px;
+  color: #fff6e9;
+  font-size: 1.0625rem;
+}
+.course-footer__copy p {
+  margin: 0 0 12px;
+  color: #dfd0e4;
+  font-size: 1rem;
+}
+.site-footer__email {
+  color: #ffd2ad;
+  font-size: 0.9rem;
+  text-underline-offset: 4px;
+}
+.course-footer__action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 20px;
+  padding: 18px 24px;
+  isolation: isolate;
+  color: #32263d;
+  text-decoration: none;
+}
+.course-footer__action::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+  background: linear-gradient(145deg, #ffe0bd, #e9b6a4);
+}
+.course-footer__label {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  font-size: 0.8rem;
+}
+.course-footer__action strong {
+  grid-column: 1;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.course-footer__arrow {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  font-size: 1.7rem;
+}
+.course-footer__action:hover {
+  color: #32263d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-footer .course-footer__action:focus-visible {
+  outline: 3px solid #f8d1ae;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .site-footer--course {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(var(--horizon-height) + 8px) 20px 24px;
+  }
+}
+@media print {
+  .site-footer--course {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 961px) {
+  body.student-lowpoly:has(> .site-shell--student-library:not(.student-library--collapsed)) {
+    > .site-footer {
+      z-index: 2;
+    }
+    .student-library__rail {
+      z-index: 1;
+      background: linear-gradient(138deg, #694779 0 46px, transparent 47px) top left / 100% 105px
+        no-repeat;
+    }
+    > .site-shell--student-library {
+      --library-rail-base: #32263d;
+    }
+    .student-library__rail--course {
+      background-image:
+        linear-gradient(138deg, #694779 0 46px, transparent 47px),
+        linear-gradient(to right, #32263d99 0 84%, transparent);
+      background-size:
+        100% 105px,
+        100% 100%;
+    }
+  }
+}
+@media screen and (max-width: 960px) {
+  .site-footer {
+    background: #eaece4;
   }
 }

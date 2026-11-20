@@ -4,6 +4,7 @@ import { createAiSources } from './ai-support.mjs';
 import { createRecipeBook } from './recipe-book.mjs';
 import { bookRecipeIds, createRecipeLibrary } from './recipe-library.mjs';
 import { createDomainLibrary, createLibrarySidebar } from './student-library.mjs';
+import { mountStudentSidebar } from './student-sidebar.mjs';
 
 export function createRouter({
   data,
@@ -20,12 +21,9 @@ export function createRouter({
   const { moduleUrl, pathwayStartUrl, singlePathway, domainEntryUrl, domainUrl } = routes;
   const own = (collection, id) =>
     Object.prototype.hasOwnProperty.call(collection, id) ? collection[id] : null;
-  let disposeCourseNavigation = null;
 
   function start(title, theme, compact = true, domainId = null) {
     while (demoCleanups.length) demoCleanups.pop()();
-    if (disposeCourseNavigation) disposeCourseNavigation();
-    disposeCourseNavigation = null;
     main.classList.remove('site-shell--student-library');
     delete document.body.dataset.lessonLayout;
     document.title = title + ' : ' + data.site.name;
@@ -67,16 +65,17 @@ export function createRouter({
       link,
       routes,
       current,
+      courseMenu,
     });
-    if (courseMenu) sidebar.append(courseMenu);
-    main.replaceChildren(sidebar, content);
+    demoCleanups.push(mountStudentSidebar({ main, sidebar, content, element }));
   }
 
   function renderDomain(id, home = false) {
     const domain = data.domains[id];
-    if (!home && singlePathway(domain)) return renderPathway(domain.pathwayIds[0]);
+    if (!home && id !== 'python' && singlePathway(domain))
+      return renderPathway(domain.pathwayIds[0]);
     const header = start(home ? data.site.subtitle : domain.title, null, !home, home ? null : id);
-    const content = createDomainLibrary({ data, domainId: id, home, element, card, routes });
+    const content = createDomainLibrary({ data, domainId: id, home, element, link, card, routes });
     if (home) content.prepend(header);
     mountLibrary(content, home ? null : id);
   }
@@ -90,7 +89,7 @@ export function createRouter({
     const navigation = element('nav', 'route-grid home-domains');
     navigation.setAttribute('aria-label', 'Choisir un domaine');
     const homeVisuals = {
-      'jeux-video': { name: 'game', tag: 'Scratch · Minecraft · GDevelop' },
+      'jeux-video': { name: 'game', tag: 'Scratch · GDevelop' },
       python: { name: 'python', tag: 'Thonny' },
       web: { name: 'web', tag: 'HTML · CSS' },
       robotique: { name: 'robotique', tag: 'Circuits virtuels' },
@@ -127,7 +126,11 @@ export function createRouter({
         element(
           'span',
           'home-domain__action',
-          singlePathway(domain) ? 'Commencer le parcours →' : 'Choisir un parcours →',
+          id === 'python'
+            ? 'Voir les leçons →'
+            : singlePathway(domain)
+              ? 'Commencer le parcours →'
+              : 'Choisir un parcours →',
         ),
       );
       navigation.append(entry);
@@ -386,6 +389,7 @@ export function createRouter({
         ),
       );
     const navigation = element('nav', 'module-navigation module-navigation--lesson');
+    let nextCourse = null;
     navigation.setAttribute('aria-label', 'Navigation entre modules');
     if (sequence && sequence.navigationMode !== 'library') {
       const position = sequence.moduleIds.indexOf(id);
@@ -396,6 +400,11 @@ export function createRouter({
       const nextInPart = sequence.moduleIds[position + 1];
       const previous = previousInPart || data.pathways[previousPart]?.moduleIds.at(-1);
       const next = nextInPart || data.pathways[nextPart]?.moduleIds[0];
+      if (next)
+        nextCourse = {
+          title: data.modules[next].title,
+          url: moduleUrl(next, nextInPart ? contextId : nextPart),
+        };
       if (previous)
         navigation.append(
           link(
@@ -424,19 +433,75 @@ export function createRouter({
     if (navigation.childElementCount) article.append(navigation);
     let courseMenu = null;
     if (sequence) {
-      const navigation = createCourseNavigation(sequence, sequenceId, id, {
+      // Les cinq parties Web partagent un sommaire, avec le contexte réel de chaque lien.
+      const canonicalWeb = webPartIds.includes(sequenceId);
+      const menuSequence = canonicalWeb
+        ? {
+            moduleIds: webPartIds.flatMap((partId) => data.pathways[partId].moduleIds),
+            chapters: webPartIds.map((partId) => ({
+              ...data.pathways[partId],
+              sequenceId: partId,
+            })),
+          }
+        : sequence;
+      const navigation = createCourseNavigation(menuSequence, sequenceId, id, {
         data,
         element,
         link,
         moduleUrl,
         studentTitle,
       });
-      disposeCourseNavigation = navigation.dispose;
       courseMenu = navigation.node;
     }
     const content = element('div', 'student-library__content student-library__content--course');
     content.append(article);
     mountLibrary(content, item.domainId, courseMenu, 'location');
+    const footer = document.querySelector('.site-footer');
+    if (footer) {
+      const original = [...footer.childNodes];
+      const originalLabel = footer.getAttribute('aria-labelledby');
+      const copy = element('div', 'course-footer__copy');
+      const heading = element(
+        'h2',
+        '',
+        'Une question sur cette leçon ou envie d’aller plus loin ?',
+      );
+      heading.id = 'course-footer-title';
+      copy.append(
+        heading,
+        element(
+          'p',
+          '',
+          'Besoin d’aide sur « ' + item.title + ' » ou envie d’approfondir le sujet ?',
+        ),
+        footer.querySelector('.site-footer__actions').cloneNode(true),
+      );
+      const action =
+        navigation.querySelector('.module-navigation__next') || link('', domainUrl(item.domainId));
+      action.className = 'course-footer__action module-navigation__next';
+      action.href = nextCourse?.url || domainUrl(item.domainId);
+      action.replaceChildren(
+        element(
+          'span',
+          'course-footer__label',
+          nextCourse ? 'Cours suivant' : 'Explorer le parcours',
+        ),
+        element('strong', '', nextCourse?.title || 'Toutes les leçons'),
+      );
+      const arrow = element('span', 'course-footer__arrow', '→');
+      arrow.setAttribute('aria-hidden', 'true');
+      action.append(arrow);
+      footer.classList.add('site-footer--course');
+      footer.setAttribute('aria-labelledby', heading.id);
+      footer.replaceChildren(copy, action);
+      if (!navigation.childElementCount) navigation.remove();
+      demoCleanups.push(() => {
+        footer.classList.remove('site-footer--course');
+        footer.replaceChildren(...original);
+        if (originalLabel) footer.setAttribute('aria-labelledby', originalLabel);
+        else footer.removeAttribute('aria-labelledby');
+      });
+    }
   }
 
   function notFound() {

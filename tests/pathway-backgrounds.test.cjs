@@ -38,7 +38,8 @@ test('lecture neutre et accents conservés après rééquilibrage des parcours',
     css,
     /--lesson-panel: color-mix\(in srgb, var\(--route-soft\) 18%, var\(--paper\)\);/,
   );
-  assert.match(css, /\.route-card-title\s*\{\s*color: var\(--ink\); font-weight: 700;/);
+  assert.match(css, /\.route-card-title\s*\{\s*color: var\(--ink\);/);
+  assert.match(css, /\.route-card-title,[^{}]*\)\s*\{\s*font-weight: 600;/);
   assert.match(css, /:not\(\[data-lesson-layout\]\) \.lesson-intro\s*\{\s*background: color-mix/);
   assert.match(css, /color: var\(--ink\); background: var\(--lesson-panel\);/);
   assert.match(css, /\.lesson-text-link[^}]*color: var\(--route-dark\)/);

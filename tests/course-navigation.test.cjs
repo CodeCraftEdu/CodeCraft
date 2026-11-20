@@ -91,29 +91,6 @@ test('chaque parcours : tous les modules, ordre conservé, contexte et un seul m
   }
 });
 
-test('petit écran : ouvrir/fermer, changement de largeur et nettoyage du listener', () => {
-  const { sidebar, media, context } = render(
-    data.pathways['python-debutants'],
-    'python-debutants',
-    'python-affichage',
-  );
-  const [, toggle, contents] = sidebar.children;
-  assert.equal(contents.hidden, true);
-  assert.equal(toggle.attributes['aria-expanded'], 'false');
-  toggle.events.click();
-  assert.equal(contents.hidden, false);
-  toggle.events.click();
-  assert.equal(contents.hidden, true);
-  media.matches = true;
-  media.change();
-  assert.equal(contents.hidden, false);
-  media.matches = false;
-  media.change();
-  assert.equal(contents.hidden, true);
-  context.disposeCourseNavigation();
-  assert.equal(media.change, null);
-});
-
 test('titres élèves : retirer numéros et tirets décoratifs sans toucher aux mots composés', () => {
   const { context } = render(
     data.pathways['python-debutants'],
@@ -207,6 +184,6 @@ test('étapes existantes conservées, sortie du cours et aucun parcours choisi a
   const css = require('./helpers/style-source.cjs').readStyle(
     path.join(root, 'student-lowpoly.css'),
   );
-  assert.match(css, /position: sticky; top: 20px/);
-  assert.match(css, /course-sidebar__contents\[hidden\] \{ display: none/);
+  assert.match(css, /position: sticky; top: 0/);
+  assert.match(css, /student-library__rail\[hidden\]/);
 });

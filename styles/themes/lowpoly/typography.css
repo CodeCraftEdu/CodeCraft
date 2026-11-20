@@ -1,0 +1,63 @@
+/* Graisses des éléments de navigation et de lecture de l’espace élève. */
+.student-lowpoly .brand {
+  font-weight: 800;
+}
+
+.student-lowpoly :is(.student-library__banner h1, .lesson-title, .recipe-library__intro h1) {
+  font-weight: 700;
+}
+
+.student-lowpoly
+  :is(
+    .route-card-title,
+    .home-choice,
+    .student-library__heading,
+    .student-library__group-heading,
+    .course-sidebar__heading,
+    .section-title,
+    .subheading,
+    .lesson-action__title,
+    .lesson-checkpoint__title,
+    .pathway-stage__title,
+    .recipe-library__title,
+    .recipe-book__difficulty,
+    .objective-label,
+    .eyebrow,
+    .home-domain__tag,
+    .student-library__part,
+    .student-library__tech,
+    .course-sidebar__part,
+    .course-sidebar__chapter,
+    .pathway-stage__number,
+    .recipe-library__label
+  ) {
+  font-weight: 600;
+}
+
+.student-lowpoly
+  :is(
+    .student-library__nav-link,
+    .student-library__back,
+    .course-sidebar__link,
+    .lesson-text-link,
+    .home-domain__action,
+    .student-library__count,
+    .recipe-library__count
+  ) {
+  font-weight: 500;
+}
+
+.student-lowpoly :is(.student-library__nav-link, .course-sidebar__link)[aria-current] {
+  font-weight: 600;
+}
+
+.student-lowpoly
+  :is(
+    .student-library__banner p,
+    .site-subtitle,
+    .route-card-description,
+    .objective,
+    .recipe-book__objective
+  ) {
+  font-weight: 400;
+}

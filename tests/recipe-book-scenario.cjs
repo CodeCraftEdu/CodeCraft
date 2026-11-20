@@ -31,10 +31,7 @@ module.exports = async function recipeBookScenario({ navigate, evaluate, wait, c
   assert.deepEqual(
     await evaluate(`Array.from(document.querySelectorAll('.student-library__group'), section =>
       Array.from(section.querySelectorAll('.route-card-title'), title => title.textContent))`),
-    [
-      ['Premiers pas', 'Mission balises', 'Recettes Scratch'],
-      ['Minecraft', 'GDevelop'],
-    ],
+    [['Premiers pas', 'Mission balises', 'Recettes Scratch'], ['GDevelop']],
   );
   assert.deepEqual(
     await evaluate(`Array.from(document.querySelectorAll('.student-library__card'), card =>

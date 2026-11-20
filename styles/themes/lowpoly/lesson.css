@@ -42,7 +42,6 @@ body.student-lowpoly[data-lesson-layout='standard'] .lesson-text-link {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--route) 35%, transparent);
   text-underline-offset: 4px;
-  font-weight: 600;
 }
 body.student-lowpoly[data-lesson-layout='standard'] .lesson-text-link:hover {
   color: var(--route);

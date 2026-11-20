@@ -1,20 +1,35 @@
-# Sommaire commun des cours — 10 octobre 2026
+# Navigation contextuelle des cours
 
-Les cours disposent d'un sommaire construit à partir du catalogue existant, sans duplication des contenus ni suivi de progression ajouté.
+## Interface commune
 
-- À partir de 1200 px : colonne gauche de 280 px, fixe pendant le défilement du cours grâce à `position: sticky`, liste à défilement indépendant.
-- En dessous : bouton « Dans ce parcours », replié initialement ; ouverture au clavier ou au clic. Les liens masqués ne sont pas accessibles au clavier.
-- Module actuel indiqué par `aria-current="page"`, un fond léger et une bordure aux couleurs du parcours. Aucun statut « terminé ». Numéros décoratifs retirés des liens du sommaire et des cartes sur les pages de parcours ; repères « Partie » conservés.
-- Étapes existantes conservées en robotique et GDevelop. Python dispose de quatre parties de cinq modules : premiers programmes, calculs et choix, boucles et hasard, données et fonctions pour un quiz. Ces parties sont des repères éditoriaux (`chapters`), sans pause ou validation automatique ajoutée. Elles apparaissent aussi sur la page du parcours. Les autres parcours gardent leur ordre actuel.
-- Tous les liens du sommaire conservent le contexte du parcours, y compris les leçons Web partagées.
-- Une entrée directe n'affiche un sommaire que si le module appartient à un unique parcours ; aucun choix arbitraire pour les modules partagés.
-- Le titre du parcours n'est pas répété en haut du sommaire. Le fil d'Ariane ramène au premier cours ; navigation précédente/suivante conservée en bas du cours. L'objectif global reste consultable dans un encart repliable du sommaire.
-- Sommaire absent de l'impression, de l'accueil et de l'espace enseignant. Les pages intermédiaires de parcours sont remplacées par le premier cours : anciennes routes `#parcours/...` compatibles par remplacement de l'historique. Python et robotique s'ouvrent directement depuis l'accueil ; Web et Jeu vidéo gardent le choix du parcours, dont chaque carte ouvre le premier cours.
+`student-library.mjs` construit une seule sidebar violette. Son contenu dépend de la page :
 
-Vérifications : tests du catalogue complet, ordre, module actif, ouverture/fermeture, changement de largeur et nettoyage des écouteurs. Contrôle visuel local de Python (début et fin du parcours), robotique et menu à 390 px. Aucun débordement horizontal observé sur la vue robotique à 1440 px.
+- Accueil et bibliothèques : logo CodeCraft et navigation générale vers les univers disponibles.
+- Leçons : même logo, lien « ← Toutes les leçons » vers le domaine, puis sommaire. Aucun menu général supplémentaire dans le sommaire.
+- Livres Scratch : navigation générale et navigation interne StPageFlip conservées.
 
-Scratch est regroupé en quatre parties (commandes, premier jeu, enrichissement, correction et projet personnel). Web Fondations a trois parties (première page HTML, liens et images, CSS). Web Débutants a cinq parties (bases HTML, personnalisation, fichiers et structure, mise en forme, mini-site). L'ordre, les identifiants et le contenu des modules partagés restent inchangés. Web Avancés, court et en pause, reste en liste simple ; robotique et GDevelop gardent leurs étapes.
+Le logo renvoie toujours à `#`. Les liens et contenus pédagogiques sont conservés, sans suivi de progression ajouté.
 
-Suite : validation visuelle par l'utilisateur, puis poursuite de la revue des cours.
+## Web et Python
 
-Les titres élèves sont nettoyés à l'affichage : préfixes numériques comme « 1 — » retirés, séparateurs à tirets remplacés par deux-points. Les mots composés, données sources, extraits de code et étapes procédurales des exercices sont conservés.
+L’accueil Web `#domaine/web` conserve les cinq cartes, leurs descriptions, leurs illustrations et leurs destinations.
+
+L’accueil Python `#domaine/python` présente les quatre parties à partir des `chapters` de `python-debutants`. Chaque partie utilise la présentation horizontale des cartes Jeu vidéo (vignette, titre, description et nombre réel de leçons), sans panneau dépliant ni flèche. Le clic ouvre la première leçon de la partie ; le sommaire latéral permet ensuite de choisir les autres leçons. Les accueils Python et Jeu vidéo n’affichent pas le titre « Cours ». Aucun contenu n’est dupliqué. Les anciens liens `#parcours/python-debutants` continuent d’ouvrir la première leçon ; les URL de modules restent identiques.
+
+Sur les leçons Web des cinq parties actuelles, le sommaire réunit les parties dans leur ordre réel. Chaque lien conserve l’identifiant du parcours auquel la leçon appartient. Les anciens parcours Web explicites gardent leur propre sommaire. Python conserve ses quatre accordéons. Seul le groupe contenant la leçon active est ouvert initialement.
+
+Les autres domaines conservent leurs destinations d’entrée actuelles. Les boutons précédent/suivant, fils d’Ariane, aides et ressources restent inchangés.
+
+## Dimensions et accessibilité
+
+`student-sidebar.mjs` gère le panneau partagé et le nettoyage des événements lors des changements de route.
+
+- Ordinateur, à partir de 961 px : le sommaire des leçons mesure entre 320 et 400 px selon la largeur de la fenêtre. Le menu principal mesure 352 px. Le panneau reste collant et défile avec une barre fine. Le sommaire ne possède aucun conteneur de défilement imbriqué. Une icône discrète dans l’en-tête replie la sidebar des leçons ; une icône de menu permet de la rouvrir. Le contenu récupère la colonne libérée, avec une largeur de lecture plafonnée.
+- Tablette et téléphone : panneau temporaire, fermé par défaut, ouvert par une icône nommée « Ouvrir le sommaire » ou « Ouvrir la navigation » pour les technologies d’assistance. Aucun menu horizontal. Le fond et le pied de page deviennent inertes pendant l’ouverture ; le focus reste dans le panneau. Échap, l’icône de fermeture ou un clic sur le fond ferment le panneau.
+- Les contrôles exposent `aria-controls` et `aria-expanded`. Le panneau temporaire expose un rôle de dialogue et `aria-modal`. La fermeture rend le focus au bouton d’ouverture.
+- Le changement de largeur et la navigation nettoient l’état modal. Le panneau de leçon est absent de l’impression.
+- `aria-current="page"` indique uniquement la leçon affichée. Aucun indicateur de validation ni stockage de progression n’est ajouté.
+
+## Vérifications
+
+Les tests Node vérifient les destinations, l’ordre des leçons, les contextes historiques et le nettoyage des écouteurs. Les tests Chrome vérifient les accueils, les retours, les accordéons, le repli avec récupération de largeur, le clavier, le panneau mobile et les débordements de 320 à 1920 px. Les captures sont disponibles dans `browser-artifacts/` après exécution.

@@ -5,13 +5,13 @@ const { validateSource } = require('../scripts/catalog/validate-schema.cjs');
 const { studentDom } = require('./helpers/student-dom.cjs');
 const data = loadCatalog();
 
-test('Minecraft : seules les missions disponibles sont accessibles depuis le parcours', (t) => {
+test('Minecraft : parcours retiré du catalogue élève et anciennes adresses accessibles', (t) => {
   const dom = studentDom(data);
   t.after(() => dom.close());
   dom.navigate('#domaine/jeux-video');
   const entry = dom.main.querySelector('a[href*="parcours=minecraft-algorithmes"]');
-  assert.ok(entry);
-  dom.navigate(entry.hash);
+  assert.equal(entry, null);
+  dom.navigate('#module/minecraft-trajets?parcours=minecraft-algorithmes');
   assert.equal(dom.main.querySelector('h1').textContent, data.modules['minecraft-trajets'].title);
   const next = dom.main.querySelector('.module-navigation__next');
   assert.equal(next.hash, '#module/minecraft-repetitions?parcours=minecraft-algorithmes');

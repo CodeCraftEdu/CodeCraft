@@ -8,13 +8,12 @@
   },
   "jeux-video": {
     "title": "Jeu vidéo",
-    "homeDescription": "Crée tes jeux avec Scratch, résous des défis Minecraft sur Code.org ou découvre GDevelop.",
-    "homeTag": "SCRATCH · MINECRAFT · GDEVELOP",
+    "homeDescription": "Crée tes jeux avec Scratch ou découvre GDevelop.",
+    "homeTag": "SCRATCH · GDEVELOP",
     "pathwayIds": [
       "scratch-debutants",
       "scratch-avances",
       "scratch-recettes",
-      "minecraft-algorithmes",
       "gdevelop-debutants"
     ],
     "diagnosticModuleIds": []

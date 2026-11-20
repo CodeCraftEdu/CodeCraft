@@ -203,7 +203,6 @@ body.student-lowpoly .home-domain .route-card-description {
 body.student-lowpoly .home-domain__tag {
   margin-top: 6px;
   font-size: 0.8rem;
-  font-weight: 600;
   letter-spacing: 0.03em;
 }
 body.student-lowpoly .home-domain__action {
@@ -245,7 +244,6 @@ body.student-lowpoly .pathway-stage__number {
   flex-shrink: 0;
   padding: 8px 12px;
   font-size: 0.8rem;
-  font-weight: 700;
   color: var(--route-dark);
   background: var(--route-soft);
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
@@ -304,7 +302,6 @@ body.student-lowpoly .lesson-stage-pause {
 /* Titres de bibliothèque neutres : la couleur reste dans les facettes et les liens. */
 body.student-lowpoly[data-domain]:not(.student-home) .route-card-title {
   color: var(--ink);
-  font-weight: 700;
 }
 
 /* Bandeaux de parcours clairs : pas de grande surface sombre derrière l'objectif. */
