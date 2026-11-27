@@ -2,11 +2,15 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { execFileSync, execSync } = require('node:child_process');
+const { execFileSync, execSync, spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const { withBrowser } = require('./helpers/browser.cjs');
 const { publicFile } = require('../scripts/lib/public-files.cjs');
 const { loadCatalog } = require('../scripts/catalog/load-catalog.cjs');
+
+function installExerciseDependencies(cwd) {
+  execSync('npm ci --no-audit --no-fund --prefer-offline', { cwd, timeout: 90000 });
+}
 
 withBrowser(async ({ call, evaluate, wait, profile, screenshot }) => {
   const root = path.resolve(__dirname, '..');
@@ -14,11 +18,11 @@ withBrowser(async ({ call, evaluate, wait, profile, screenshot }) => {
   const ids = data.pathways['web-javascript'].moduleIds;
   const first = Number(process.argv[2] || 14);
   const last = Number(process.argv[3] || ids.length);
-  const p4Files = new Map();
+  const exerciseFiles = new Map();
   const server = http.createServer((req, res) => {
     const pathname = new URL(req.url, 'http://localhost').pathname;
     const file =
-      p4Files.get(pathname) ||
+      exerciseFiles.get(pathname) ||
       (pathname.startsWith('/CodeCraft/') && publicFile(root, pathname.slice(10)));
     if (!file) {
       res.writeHead(404);
@@ -31,6 +35,13 @@ withBrowser(async ({ call, evaluate, wait, profile, screenshot }) => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = 'http://127.0.0.1:' + server.address().port + '/CodeCraft/';
   const route = (id) => '#module/' + id + '?parcours=web-javascript';
+  const openExercise = async (directory) => {
+    const url = pathToFileURL(path.join(directory, 'index.html')).href;
+    await call('Page.navigate', { url });
+    await wait(
+      'location.href === ' + JSON.stringify(url) + ' && document.readyState === "complete"',
+    );
+  };
   const key = async (key, code, number) => {
     for (const type of ['keyDown', 'keyUp'])
       await call('Input.dispatchKeyEvent', {
@@ -85,13 +96,6 @@ withBrowser(async ({ call, evaluate, wait, profile, screenshot }) => {
     if (first <= 19 && last >= 19) {
       const folder = path.join(profile, '19');
       const project = path.join(folder, 'correction');
-      const openPage = async (directory) => {
-        const url = pathToFileURL(path.join(directory, 'index.html')).href;
-        await call('Page.navigate', { url });
-        await wait(
-          'location.href === ' + JSON.stringify(url) + ' && document.readyState === "complete"',
-        );
-      };
       const expect = async (...ids) =>
         assert.deepEqual(
           await evaluate('Array.from(document.querySelectorAll("article"),a=>a.dataset.id)'),
@@ -104,7 +108,7 @@ withBrowser(async ({ call, evaluate, wait, profile, screenshot }) => {
           select.dispatchEvent(new Event('change'));
         })()`);
       const starter = path.join(folder, 'depart');
-      await openPage(starter);
+      await openExercise(starter);
       await expect('l01', 'l02', 'l03', 'l04');
       await chooseCategory('Ville');
       await expect('l04');
@@ -136,7 +140,7 @@ withBrowser(async ({ call, evaluate, wait, profile, screenshot }) => {
           ].join('\n'),
         ),
       );
-      await openPage(guided);
+      await openExercise(guided);
       await expect('l01', 'l04');
       await chooseCategory('Ville');
       await expect('l04');
@@ -173,7 +177,7 @@ withBrowser(async ({ call, evaluate, wait, profile, screenshot }) => {
       const home = () => key('Home', 'Home', 36);
       const down = () => key('ArrowDown', 'ArrowDown', 40);
       const input = (text) => call('Input.insertText', { text });
-      await openPage(project);
+      await openExercise(project);
       await expect(...all);
       await tab();
       await input('  pOrT  ');
@@ -233,7 +237,7 @@ withBrowser(async ({ call, evaluate, wait, profile, screenshot }) => {
         path.join(project, 'lieux.js'),
         "\nlieux.push({id:'l06',titre:'Phare du Port',categorie:'nature'});",
       );
-      await openPage(project);
+      await openExercise(project);
       await tab();
       await input('port');
       await tab();
@@ -269,6 +273,18 @@ withBrowser(async ({ call, evaluate, wait, profile, screenshot }) => {
         }
         await evaluate('document.querySelector("#nouveau").click()');
       }
+    }
+    if (first <= 29 && last >= 29) {
+      const trace = 'document.querySelector("#sortie").textContent.trim()';
+      await openExercise(path.join(profile, '29', 'depart'));
+      assert.equal(await evaluate(trace), 'Départ …');
+      await evaluate('attendreLieu()');
+      assert.equal(await evaluate(trace), 'Départ …');
+
+      await openExercise(path.join(profile, '29', 'correction'));
+      await wait(trace + '.includes("Phare")');
+      assert.equal(await evaluate(trace), 'Départ … Phare');
+      console.log('J29 : trace du départ et résultat affiché par la promesse vérifiés.');
     }
     if (first <= 33 && last >= 33) {
       const service = require('node:child_process').spawn('python', ['-u', 'serveur.py'], {
@@ -391,6 +407,21 @@ withBrowser(async ({ call, evaluate, wait, profile, screenshot }) => {
         service.kill();
       }
     }
+    if (first <= 44 && last >= 44) {
+      const trace = 'document.querySelector("#trace").textContent.trim()';
+      for (const [version, expected] of [
+        ['depart', 'début fin temporisateur'],
+        ['correction', 'début fin promesse temporisateur'],
+      ]) {
+        await openExercise(path.join(profile, '44', version));
+        assert.equal(await evaluate(trace), '');
+        await key('Tab', 'Tab', 9);
+        await key('Enter', 'Enter', 13);
+        await wait(trace + '.includes("temporisateur")');
+        assert.equal(await evaluate(trace), expected);
+      }
+      console.log('J44 : traces du départ et du corrigé vérifiées après activation au clavier.');
+    }
     if (first <= 46 && last >= 46) {
       await call('Page.navigate', {
         url: pathToFileURL(path.join(profile, '46/correction/index.html')).href,
@@ -398,21 +429,110 @@ withBrowser(async ({ call, evaluate, wait, profile, screenshot }) => {
       await wait('document.querySelectorAll("li").length===400');
       assert.ok(await evaluate('JSON.stringify(a)===JSON.stringify(b)'));
     }
+    if (first <= 49 && last >= 49) {
+      const url = new URL('/assistance/', base).href;
+      const serve = (version) => {
+        const folder = path.join(profile, '49', version);
+        exerciseFiles.set('/assistance/', {
+          file: path.join(folder, 'index.html'),
+          type: 'text/html; charset=utf-8',
+        });
+        exerciseFiles.set('/assistance/style.css', {
+          file: path.join(folder, 'style.css'),
+          type: 'text/css; charset=utf-8',
+        });
+        exerciseFiles.set('/assistance/script.js', {
+          file: path.join(folder, 'script.js'),
+          type: 'text/javascript; charset=utf-8',
+        });
+      };
+      const scriptUrl = 'document.querySelector("script[src]").src';
+      const scriptStatus = 'fetch(' + scriptUrl + ').then(response => response.status)';
+
+      serve('depart');
+      await call('Page.navigate', { url });
+      await wait(
+        'location.href === ' + JSON.stringify(url) + ' && document.readyState === "complete"',
+      );
+      assert.equal(await evaluate(scriptUrl), new URL('/script.js', url).href);
+      assert.equal(await evaluate(scriptStatus), 404);
+      assert.equal(await evaluate('document.querySelectorAll("#resultats button").length'), 0);
+
+      serve('correction');
+      await call('Page.reload', { ignoreCache: true });
+      await wait('document.querySelector("#resultats button")');
+      assert.equal(await evaluate('location.href'), url);
+      assert.equal(await evaluate(scriptUrl), new URL('script.js', url).href);
+      assert.equal(await evaluate(scriptStatus), 200);
+      console.log(
+        'J49 : script introuvable au départ, puis chargé sous /assistance/ après correction.',
+      );
+    }
+    if (first <= 52 && last >= 52) {
+      const folder = path.join(profile, '52');
+      const starter = path.join(folder, 'depart');
+      const correction = path.join(folder, 'correction');
+
+      // Both versions resolve the same dependencies from their parent folder.
+      for (const name of ['package.json', 'package-lock.json']) {
+        const source = path.join(starter, name);
+        assert.deepEqual(
+          fs.readFileSync(source),
+          fs.readFileSync(path.join(correction, name)),
+          'P2 : dépendances différentes entre le départ et le corrigé',
+        );
+        fs.copyFileSync(source, path.join(folder, name));
+      }
+      installExerciseDependencies(folder);
+
+      const test = (cwd) => {
+        const result = spawnSync('npm test', {
+          cwd,
+          shell: true,
+          encoding: 'utf8',
+          timeout: 30000,
+        });
+        assert.ifError(result.error);
+        return { status: result.status, output: result.stdout + result.stderr };
+      };
+      const initial = test(starter);
+      assert.notEqual(initial.status, 0, initial.output);
+      assert.match(initial.output, /src\/exemples\.ts[^\n]*error TS2322/, initial.output);
+      assert.deepEqual(initial.output.match(/error TS\d+/g), ['error TS2322'], initial.output);
+
+      const example = path.join(starter, 'src', 'exemples.ts');
+      const source = fs.readFileSync(example, 'utf8');
+      assert.ok(source.includes("statut: 'en attente'"), 'P2 : statut du départ introuvable');
+      fs.writeFileSync(example, source.replace("statut: 'en attente'", "statut: 'ouverte'"));
+
+      const statusFixed = test(starter);
+      assert.notEqual(statusFixed.status, 0, statusFixed.output);
+      assert.doesNotMatch(statusFixed.output, /error TS\d+/, statusFixed.output);
+      assert.match(statusFixed.output, /signale un titre absent/, statusFixed.output);
+      assert.match(statusFixed.output, /Missing expected exception/, statusFixed.output);
+
+      const corrected = test(correction);
+      assert.equal(corrected.status, 0, corrected.output);
+      assert.match(corrected.output, /signale un titre absent/, corrected.output);
+      console.log(
+        'P2 : erreur de statut, échec du test du titre manquant et réussite du corrigé vérifiés.',
+      );
+    }
     if (first <= 54 && last >= 54) {
       const project = path.join(profile, '54', 'correction');
       const build = path.join(project, 'dist');
-      execSync('npm ci --no-audit --no-fund --prefer-offline', { cwd: project, timeout: 90000 });
+      installExerciseDependencies(project);
       execFileSync(
         process.execPath,
         [path.join(project, 'node_modules/vite/bin/vite.js'), 'build', '--base', './'],
         { cwd: project, timeout: 30000 },
       );
-      p4Files.set('/P4/', {
+      exerciseFiles.set('/P4/', {
         file: path.join(build, 'index.html'),
         type: 'text/html; charset=utf-8',
       });
       for (const asset of fs.readdirSync(path.join(build, 'assets'))) {
-        p4Files.set('/P4/assets/' + asset, {
+        exerciseFiles.set('/P4/assets/' + asset, {
           file: path.join(build, 'assets', asset),
           type: asset.endsWith('.css')
             ? 'text/css; charset=utf-8'
