@@ -1,0 +1,129 @@
+{
+  "domainId": "web",
+  "title": "Mesurer le coût d’une recherche",
+  "type": "lesson",
+  "objective": "Compare deux stratégies en incluant le coût de construction de l’index.",
+  "skillIds": ["js.delivery"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+        "performance.now mesure une durée. La liste balaie ses éléments pour chaque identifiant, Map associe directement une clé à une fiche. Le DOM est mesuré à part ; le panneau Performance permet d’observer la peinture."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J46 (.zip)",
+          "path": "resources/web/javascript/j46.zip",
+          "filename": "j46.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Quel travail entre dans chacune des trois durées ?",
+          "hints": ["Recherche la création de Map."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Corrige le départ de la seconde mesure. Rejoue trois fois avec 400 recherches puis avec une seule. Note les résultats réellement observés.",
+          "hints": [
+            "Recherche la création de Map.",
+            "Replace le chronomètre immédiatement avant new Map."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le coût initial peut dépasser le gain pour une seule recherche. On compare les mêmes titres, pas uniquement deux nombres de millisecondes.",
+            "Remettre les durées et les conditions ; justifier conserver ou remplacer la version initiale."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Remettre les durées et les conditions ; justifier conserver ou remplacer la version initiale."
+  ],
+  "teacherGuide": {
+    "objective": "Compare deux stratégies en incluant le coût de construction de l’index.",
+    "entryDiagnosis": ["Quel travail entre dans chacune des trois durées ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-mesurer",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-mesurer",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Remettre les durées et les conditions ; justifier conserver ou remplacer la version initiale.",
+        "answer": "Le coût initial peut dépasser le gain pour une seule recherche. On compare les mêmes titres, pas uniquement deux nombres de millisecondes."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+    ],
+    "discoverySpeech": [
+      "performance.now mesure une durée. La liste balaie ses éléments pour chaque identifiant, Map associe directement une clé à une fiche. Le DOM est mesuré à part ; le panneau Performance permet d’observer la peinture."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-mesurer",
+        "blockId": "depart"
+      },
+      "comments": ["Accepter un gain nul si les mesures et les sorties concordent."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Les deux mesures comparent des travaux différents.",
+        "helps": [
+          "Recherche la création de Map.",
+          "Replace le chronomètre immédiatement avant new Map."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Quel travail entre dans chacune des trois durées ?",
+      "Corrige le départ de la seconde mesure. Rejoue trois fois avec 400 recherches puis avec une seule. Note les résultats réellement observés.",
+      "Remettre les durées et les conditions ; justifier conserver ou remplacer la version initiale."
+    ],
+    "references": [
+      {
+        "title": "Chrome DevTools, performance",
+        "url": "https://developer.chrome.com/docs/devtools/performance"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.catalogue",
+      "expectation": "Retrouver une fiche par identifiant et comparer deux résultats."
+    }
+  ]
+}

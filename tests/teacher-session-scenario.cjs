@@ -228,8 +228,15 @@ module.exports = async ({ evaluate, wait, call, directory }) => {
   );
   await input('#attendance-' + b, 'absent', 'change');
   await input('#session-start-time', '14:00', 'change');
-  const returnScroll = await evaluate('window.scrollY');
-  await click('#open-conductor-mode');
+  await saved();
+  const returnScroll = await evaluate(`(() => {
+    const trigger = document.querySelector('#open-conductor-mode');
+    trigger.scrollIntoView({ behavior: 'instant', block: 'center' });
+    trigger.focus({ preventScroll: true });
+    const position = window.scrollY;
+    trigger.click();
+    return position;
+  })()`);
   assert.equal(await evaluate('document.getElementById("main-content").inert'), true);
   assert.equal(
     await evaluate('getComputedStyle(document.getElementById("conductor-mode")).overflowY'),

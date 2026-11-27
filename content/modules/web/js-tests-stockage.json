@@ -1,0 +1,129 @@
+{
+  "domainId": "web",
+  "title": "Tester ensemble chargement et sauvegarde",
+  "type": "lesson",
+  "objective": "Vérifie que le chargement relit la valeur sauvegardée.",
+  "skillIds": ["js.modules-tests"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+        "Le test fournit un objet en mémoire avec getItem et setItem. Il joue le rôle du stockage pour tester les modules sans ouvrir le navigateur."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J40 (.zip)",
+          "path": "resources/web/javascript/j40.zip",
+          "filename": "j40.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Pourquoi le test des règles passe-t-il alors que sauver puis rouvrir échoue ?",
+          "hints": ["Suis la valeur depuis memoire.set jusqu’à memoire.get."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Compare les clés de lecture et d’écriture, corrige la lecture et rejoue node --test.",
+          "hints": [
+            "Suis la valeur depuis memoire.set jusqu’à memoire.get.",
+            "Les deux modules doivent s’accorder sur la même clé."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le faux stockage garde les écritures de cet essai. Avec deux clés différentes, le chargement retombe sur le cas du premier lancement.",
+            "La bibliothèque rouverte contient a et une sauvegarde illisible rend []."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["La bibliothèque rouverte contient a et une sauvegarde illisible rend []."],
+  "teacherGuide": {
+    "objective": "Vérifie que le chargement relit la valeur sauvegardée.",
+    "entryDiagnosis": [
+      "Pourquoi le test des règles passe-t-il alors que sauver puis rouvrir échoue ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-tests-stockage",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-tests-stockage",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? La bibliothèque rouverte contient a et une sauvegarde illisible rend [].",
+        "answer": "Le faux stockage garde les écritures de cet essai. Avec deux clés différentes, le chargement retombe sur le cas du premier lancement."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+    ],
+    "discoverySpeech": [
+      "Le test fournit un objet en mémoire avec getItem et setItem. Il joue le rôle du stockage pour tester les modules sans ouvrir le navigateur."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-tests-stockage",
+        "blockId": "depart"
+      },
+      "comments": ["Faire localiser le défaut à la frontière des modules."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le test d’écriture réussit, puis la lecture rend une liste vide.",
+        "helps": [
+          "Suis la valeur depuis memoire.set jusqu’à memoire.get.",
+          "Les deux modules doivent s’accorder sur la même clé."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Pourquoi le test des règles passe-t-il alors que sauver puis rouvrir échoue ?",
+      "Compare les clés de lecture et d’écriture, corrige la lecture et rejoue node --test.",
+      "La bibliothèque rouverte contient a et une sauvegarde illisible rend []."
+    ],
+    "references": [
+      {
+        "title": "Odin, Testing Practice",
+        "url": "https://www.theodinproject.com/lessons/node-path-javascript-testing-practice"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.modules-tests",
+      "expectation": "Lancer les tests d’un module avec Node."
+    }
+  ]
+}

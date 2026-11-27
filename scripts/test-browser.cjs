@@ -9,6 +9,7 @@ const suites = [
   'ai-experience-browser',
   'web-examples-browser',
   'web-collection-browser',
+  'javascript-pathway-browser',
   'scratch-lot3-browser',
   'scratch-mission-browser',
   'teacher-browser',

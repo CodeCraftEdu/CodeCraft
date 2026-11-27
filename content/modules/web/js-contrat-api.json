@@ -1,0 +1,127 @@
+{
+  "domainId": "web",
+  "title": "Préparer les fiches d’une API",
+  "type": "lesson",
+  "objective": "Contrôle la forme d’une fiche avant de la présenter.",
+  "skillIds": ["js.remote-data"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+        "Le service local reçoit q et filtre les lieux. URLSearchParams encode la saisie ; map appelle preparer sur chaque objet de la réponse. Un champ obligatoire absent rend la fiche inutilisable."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J32 (.zip)",
+          "path": "resources/web/javascript/j32.zip",
+          "filename": "j32.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Que donne /api/lieux?q=pha dans Réseau ?",
+          "hints": ["Lis le contenu de incomplet.json."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Traite explicitement Champ manquant comme une erreur et vérifie qu’aucune ligne incomplète ne s’affiche.",
+          "hints": [
+            "Lis le contenu de incomplet.json.",
+            "Dans preparer, lance une erreur quand nom ou zone manque."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "La transformation se termine avant l’ajout des lignes. Le diagnostic remonte à catch ; textContent insère les noms comme texte.",
+            "pha donne Phare (Littoral). Champ manquant indique Fiche incomplète."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["pha donne Phare (Littoral). Champ manquant indique Fiche incomplète."],
+  "teacherGuide": {
+    "objective": "Contrôle la forme d’une fiche avant de la présenter.",
+    "entryDiagnosis": ["Que donne /api/lieux?q=pha dans Réseau ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-contrat-api",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-contrat-api",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? pha donne Phare (Littoral). Champ manquant indique Fiche incomplète.",
+        "answer": "La transformation se termine avant l’ajout des lignes. Le diagnostic remonte à catch ; textContent insère les noms comme texte."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+    ],
+    "discoverySpeech": [
+      "Le service local reçoit q et filtre les lieux. URLSearchParams encode la saisie ; map appelle preparer sur chaque objet de la réponse. Un champ obligatoire absent rend la fiche inutilisable."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-contrat-api",
+        "blockId": "depart"
+      },
+      "comments": ["Comparer contrat attendu et fiche reçue."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "La liste affiche un titre manquant.",
+        "helps": [
+          "Lis le contenu de incomplet.json.",
+          "Dans preparer, lance une erreur quand nom ou zone manque."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Que donne /api/lieux?q=pha dans Réseau ?",
+      "Traite explicitement Champ manquant comme une erreur et vérifie qu’aucune ligne incomplète ne s’affiche.",
+      "pha donne Phare (Littoral). Champ manquant indique Fiche incomplète."
+    ],
+    "references": [
+      {
+        "title": "MDN, utiliser Fetch",
+        "url": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.remote-data",
+      "expectation": "Distinguer un échec de requête d’une erreur de lecture du JSON."
+    }
+  ]
+}

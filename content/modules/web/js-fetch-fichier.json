@@ -1,0 +1,129 @@
+{
+  "domainId": "web",
+  "title": "Charger un fichier dans la page",
+  "type": "lesson",
+  "objective": "Attends les données avant de remplir la page.",
+  "skillIds": ["js.remote-data"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+        "fetch et json renvoient chacun une promesse. await permet à la fonction async de reprendre avec sa valeur. map produit ici une liste des noms."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J30 (.zip)",
+          "path": "resources/web/javascript/j30.zip",
+          "filename": "j30.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Le serveur répond 200, pourtant la page ne montre rien. Que vaut lieux au moment de map ?",
+          "hints": ["Inspecte lieux avec un point d’arrêt."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Corrige la seconde attente puis ajoute un troisième lieu au JSON.",
+          "hints": [
+            "Inspecte lieux avec un point d’arrêt.",
+            "Attends la lecture du corps de la réponse."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "La première attente fournit une réponse HTTP. La seconde fournit le tableau contenu dans son corps.",
+            "Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté."],
+  "teacherGuide": {
+    "objective": "Attends les données avant de remplir la page.",
+    "entryDiagnosis": [
+      "Le serveur répond 200, pourtant la page ne montre rien. Que vaut lieux au moment de map ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-fetch-fichier",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-fetch-fichier",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté.",
+        "answer": "La première attente fournit une réponse HTTP. La seconde fournit le tableau contenu dans son corps."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+    ],
+    "discoverySpeech": [
+      "fetch et json renvoient chacun une promesse. await permet à la fonction async de reprendre avec sa valeur. map produit ici une liste des noms."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-fetch-fichier",
+        "blockId": "depart"
+      },
+      "comments": ["Faire désigner les deux résultats successifs."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "La console refuse l’appel à map.",
+        "helps": [
+          "Inspecte lieux avec un point d’arrêt.",
+          "Attends la lecture du corps de la réponse."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Le serveur répond 200, pourtant la page ne montre rien. Que vaut lieux au moment de map ?",
+      "Corrige la seconde attente puis ajoute un troisième lieu au JSON.",
+      "Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté."
+    ],
+    "references": [
+      {
+        "title": "MDN, utiliser Fetch",
+        "url": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.remote-data",
+      "expectation": "Repérer le moment où une promesse fournit son résultat."
+    }
+  ]
+}

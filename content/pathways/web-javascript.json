@@ -2,7 +2,7 @@
   "domainId": "web",
   "title": "Rendre une page interactive avec JavaScript",
   "theme": "debutants",
-  "objective": "Fais réagir une page à un clic, vérifie un quiz et génère une collection de cartes.",
+  "objective": "Pars d’une page qui réagit au clic, puis construis, teste et livre une application JavaScript. La passerelle prépare ta première contribution avec React et TypeScript.",
   "moduleIds": [
     "js-premier-script",
     "js-valeurs-variables",
@@ -15,7 +15,50 @@
     "js-fonctions",
     "js-tableaux",
     "js-boucles",
-    "js-generer-cartes"
+    "js-generer-cartes",
+    "js-objets",
+    "js-choisir-categorie",
+    "js-predicat",
+    "js-trouver-identifiant",
+    "js-copier-fiche",
+    "js-selecteur-lieux",
+    "js-catalogue-lieux",
+    "js-brief-quiz",
+    "js-etat-quiz",
+    "js-calcul-score",
+    "js-suite-quiz",
+    "js-deboguer-score",
+    "js-limites-quiz",
+    "js-projet-quiz",
+    "js-lire-json",
+    "js-observer-http",
+    "js-attendre-promesse",
+    "js-fetch-fichier",
+    "js-erreurs-reseau",
+    "js-contrat-api",
+    "js-projet-explorateur",
+    "js-modules",
+    "js-etat-prive",
+    "js-classe",
+    "js-composer",
+    "js-persister",
+    "js-tests-regles",
+    "js-tests-stockage",
+    "js-regression",
+    "js-projet-bibliotheque",
+    "js-tableau-assistance",
+    "js-ordre-execution",
+    "js-requetes-concurrentes",
+    "js-mesurer",
+    "js-parcours-clavier",
+    "js-test-navigateur",
+    "js-livrer",
+    "js-ticket-assistance",
+    "js-atelier-depot",
+    "js-atelier-types",
+    "js-atelier-composants",
+    "js-atelier-formulaire",
+    "js-atelier-contribution"
   ],
   "chapters": [
     {
@@ -45,7 +88,91 @@
       "id": "collection-cartes",
       "title": "Générer une collection de cartes",
       "description": "Utilise des fonctions et une boucle pour créer des cartes à partir d’un tableau.",
-      "moduleIds": ["js-fonctions", "js-tableaux", "js-boucles", "js-generer-cartes"]
+      "moduleIds": ["js-fonctions", "js-tableaux", "js-boucles", "js-generer-cartes", "js-objets"]
+    },
+    {
+      "id": "catalogue-lieux",
+      "title": "Rechercher des lieux",
+      "description": "Filtrer des fiches et actualiser un catalogue accessible.",
+      "moduleIds": [
+        "js-choisir-categorie",
+        "js-predicat",
+        "js-trouver-identifiant",
+        "js-copier-fiche",
+        "js-selecteur-lieux",
+        "js-catalogue-lieux"
+      ]
+    },
+    {
+      "id": "quiz-autonome",
+      "title": "Construire un quiz autonome",
+      "description": "Concevoir, déboguer et tester les règles d’un quiz.",
+      "moduleIds": [
+        "js-brief-quiz",
+        "js-etat-quiz",
+        "js-calcul-score",
+        "js-suite-quiz",
+        "js-deboguer-score",
+        "js-limites-quiz",
+        "js-projet-quiz"
+      ]
+    },
+    {
+      "id": "donnees-distantes",
+      "title": "Charger des données distantes",
+      "description": "Charger, contrôler et afficher une réponse HTTP.",
+      "moduleIds": [
+        "js-lire-json",
+        "js-observer-http",
+        "js-attendre-promesse",
+        "js-fetch-fichier",
+        "js-erreurs-reseau",
+        "js-contrat-api",
+        "js-projet-explorateur"
+      ]
+    },
+    {
+      "id": "bibliotheque-modulaire",
+      "title": "Organiser et tester une bibliothèque",
+      "description": "Isoler les modules et protéger la persistance par des tests.",
+      "moduleIds": [
+        "js-modules",
+        "js-etat-prive",
+        "js-classe",
+        "js-composer",
+        "js-persister",
+        "js-tests-regles",
+        "js-tests-stockage",
+        "js-regression",
+        "js-projet-bibliotheque"
+      ]
+    },
+    {
+      "id": "application-assistance",
+      "title": "Concevoir et livrer un tableau d’assistance",
+      "description": "Vérifier une application accessible et traiter une demande après livraison.",
+      "moduleIds": [
+        "js-tableau-assistance",
+        "js-ordre-execution",
+        "js-requetes-concurrentes",
+        "js-mesurer",
+        "js-parcours-clavier",
+        "js-test-navigateur",
+        "js-livrer",
+        "js-ticket-assistance"
+      ]
+    },
+    {
+      "id": "passerelle-front-end",
+      "title": "Passerelle front-end · React et TypeScript",
+      "description": "Reprendre un dépôt front-end typé et livrer une contribution vérifiée.",
+      "moduleIds": [
+        "js-atelier-depot",
+        "js-atelier-types",
+        "js-atelier-composants",
+        "js-atelier-formulaire",
+        "js-atelier-contribution"
+      ]
     }
   ]
 }

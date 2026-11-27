@@ -1,0 +1,129 @@
+{
+  "domainId": "web",
+  "title": "Observer une requête HTTP",
+  "type": "lesson",
+  "objective": "Explique un statut HTTP à partir d’une requête.",
+  "skillIds": ["js.remote-data"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+        "Le serveur associe chaque chemin à une ressource. L’onglet Réseau montre l’adresse appelée, le statut et le contenu reçu."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J28 (.zip)",
+          "path": "resources/web/javascript/j28.zip",
+          "filename": "j28.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Suis le lien du départ avec Réseau ouvert. Quel fichier le navigateur a-t-il demandé ?",
+          "hints": ["Compare le nom sur le disque et celui du lien."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Corrige le lien dans index.html. Observe les deux requêtes, puis retrouve le JSON directement par son URL.",
+          "hints": [
+            "Compare le nom sur le disque et celui du lien.",
+            "Le fichier s’appelle lieux.json au pluriel."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "La première URL mène à un fichier absent. La seconde renvoie la liste et le statut 200. Si la connexion échoue avant tout statut, vérifie le serveur et son adresse.",
+            "Le premier essai donne 404, le second donne les deux lieux."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Le premier essai donne 404, le second donne les deux lieux."],
+  "teacherGuide": {
+    "objective": "Explique un statut HTTP à partir d’une requête.",
+    "entryDiagnosis": [
+      "Suis le lien du départ avec Réseau ouvert. Quel fichier le navigateur a-t-il demandé ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-observer-http",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-observer-http",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Le premier essai donne 404, le second donne les deux lieux.",
+        "answer": "La première URL mène à un fichier absent. La seconde renvoie la liste et le statut 200. Si la connexion échoue avant tout statut, vérifie le serveur et son adresse."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+    ],
+    "discoverySpeech": [
+      "Le serveur associe chaque chemin à une ressource. L’onglet Réseau montre l’adresse appelée, le statut et le contenu reçu."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-observer-http",
+        "blockId": "depart"
+      },
+      "comments": ["Faire distinguer absence de fichier et serveur arrêté."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "La page indique 404 pour le fichier de lieux.",
+        "helps": [
+          "Compare le nom sur le disque et celui du lien.",
+          "Le fichier s’appelle lieux.json au pluriel."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Suis le lien du départ avec Réseau ouvert. Quel fichier le navigateur a-t-il demandé ?",
+      "Corrige le lien dans index.html. Observe les deux requêtes, puis retrouve le JSON directement par son URL.",
+      "Le premier essai donne 404, le second donne les deux lieux."
+    ],
+    "references": [
+      {
+        "title": "MDN, utiliser Fetch",
+        "url": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.remote-data",
+      "expectation": "Reconnaître un tableau dans un fichier JSON."
+    }
+  ]
+}

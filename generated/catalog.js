@@ -339,6 +339,9 @@ window.CODECRAFT_DATA = {
     "js.create-elements": {
       "title": "Créer et insérer des éléments HTML à partir des données d’un tableau"
     },
+    "js.objects": {
+      "title": "Regrouper des données dans un objet JavaScript et lire ses propriétés"
+    },
     "html.document": {
       "title": "Créer la structure complète d’un document HTML"
     },
@@ -413,6 +416,24 @@ window.CODECRAFT_DATA = {
     },
     "ia.evaluation": {
       "title": "Distinguer score et résultats mesurés pour choisir des tests"
+    },
+    "js.catalogue": {
+      "title": "Filtrer des fiches et actualiser un catalogue accessible."
+    },
+    "js.quiz-state": {
+      "title": "Concevoir, déboguer et tester les règles d’un quiz."
+    },
+    "js.remote-data": {
+      "title": "Charger, contrôler et afficher une réponse HTTP."
+    },
+    "js.modules-tests": {
+      "title": "Isoler les modules et protéger la persistance par des tests."
+    },
+    "js.delivery": {
+      "title": "Vérifier une application accessible et traiter une demande après livraison."
+    },
+    "js.frontend": {
+      "title": "Reprendre un dépôt front-end typé et livrer une contribution vérifiée."
     }
   },
   "modules": {
@@ -20738,7 +20759,11 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "deux-messages",
-              "text": "Ajoute une instruction qui affiche un deuxième message dans la console. Avant de recharger, prévois leur ordre d’apparition."
+              "text": "Ajoute une instruction qui affiche un deuxième message dans la console. Avant de recharger, prévois leur ordre d’apparition.",
+              "hints": [
+                "Cherche la ligne qui écrit le premier message.",
+                "Ajoute un autre appel à console.log sur la ligne suivante."
+              ]
             }
           ]
         },
@@ -20763,6 +20788,21 @@ window.CODECRAFT_DATA = {
             "blockId": "exemple",
             "label": "Revoir les fichiers et chemins"
           }
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Après console.log('Le script fonctionne.'), écris console.log('Deuxième message.'). Le navigateur exécute ces instructions de haut en bas."
+              ]
+            }
+          ]
         }
       ],
       "masteryCriteria": [
@@ -20883,7 +20923,26 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "total",
-              "text": "Dans `script.js`, crée une variable `total` qui commence à 4. Ajoute-lui 3, puis 2. Affiche sa valeur après chaque ajout et vérifie les résultats."
+              "text": "Dans `script.js`, crée une variable `total` qui commence à 4. Ajoute-lui 3, puis 2. Affiche sa valeur après chaque ajout et vérifie les résultats.",
+              "hints": [
+                "La valeur doit pouvoir changer.",
+                "Après chaque addition, affiche total, puis repars de cette valeur pour l’addition suivante."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Avec let total = 4, puis total = total + 3, le premier affichage donne 7. Après total = total + 2, le second donne 9."
+              ]
             }
           ]
         }
@@ -21020,7 +21079,11 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "autre-paragraphe",
-              "text": "Ajoute un second paragraphe avec un autre `id`. Adapte le sélecteur et le nouveau texte dans `script.js`. Recharge et vérifie que seul le deuxième paragraphe change."
+              "text": "Ajoute un second paragraphe avec un autre `id`. Adapte le sélecteur et le nouveau texte dans `script.js`. Recharge et vérifie que seul le deuxième paragraphe change.",
+              "hints": [
+                "Donne au nouveau paragraphe un identifiant distinct.",
+                "Cherche cet identifiant avec son préfixe # dans querySelector."
+              ]
             }
           ]
         },
@@ -21034,6 +21097,21 @@ window.CODECRAFT_DATA = {
             "blockId": "selecteur-css",
             "label": "Revoir les classes CSS"
           }
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Avec \u003cp id=\"suite\">À suivre\u003c/p>, document.querySelector('#suite').textContent = 'Bonjour !' modifie uniquement le deuxième paragraphe."
+              ]
+            }
+          ]
         }
       ],
       "masteryCriteria": [
@@ -21162,11 +21240,30 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "retablir",
-              "text": "Ajoute un bouton « Recommencer » avec son propre `id`. Sélectionne-le dans `script.js`. Crée une fonction qui remet le texte initial et associe-la au clic du nouveau bouton."
+              "text": "Ajoute un bouton « Recommencer » avec son propre `id`. Sélectionne-le dans `script.js`. Crée une fonction qui remet le texte initial et associe-la au clic du nouveau bouton.",
+              "hints": [
+                "Repère où le premier bouton reçoit son écouteur.",
+                "Donne au deuxième bouton l’id recommencer et associe une autre fonction à son clic."
+              ]
             },
             {
               "id": "transferer",
               "text": "Vérifie que les deux boutons permettent d’aller et venir entre les deux textes. Reproduis ensuite une interaction de ce type dans une autre page en changeant l’identifiant ciblé et le message."
+            }
+          ]
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Dans la fonction recommencer, affecte à message.textContent le texte initial du paragraphe. Relie-la avec document.querySelector('#recommencer').addEventListener('click', recommencer). Chaque bouton déclenche sa propre action."
+              ]
             }
           ]
         }
@@ -21311,11 +21408,30 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "retirer",
-              "text": "Ajoute un bouton « Retirer la mise en avant » avec son propre `id`. Associe-le à une fonction qui retire la classe avec `carte.classList.remove('mise-en-avant')`."
+              "text": "Ajoute un bouton « Retirer la mise en avant » avec son propre `id`. Associe-le à une fonction qui retire la classe avec `carte.classList.remove('mise-en-avant')`.",
+              "hints": [
+                "Observe les deux classes présentes après activation.",
+                "Utilise classList.remove avec le seul nom de la classe ajoutée."
+              ]
             },
             {
               "id": "verifier",
               "text": "Alterne entre les deux boutons, puis essaie avec Tab et Entrée. Vérifie dans l’inspecteur que la classe `carte` reste présente."
+            }
+          ]
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Avec id=\"retirer\" sur le second bouton, document.querySelector('#retirer').addEventListener('click', () => carte.classList.remove('mise-en-avant')) retire le contour. La classe carte continue d’appliquer le style commun."
+              ]
             }
           ]
         }
@@ -21454,7 +21570,11 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "bouton",
-              "text": "Ajoute un bouton « Remettre à zéro » avec un nouvel `id`. Relie-le à une fonction qui affecte 0 à `points`, puis affiche cette valeur."
+              "text": "Ajoute un bouton « Remettre à zéro » avec un nouvel `id`. Relie-le à une fonction qui affecte 0 à `points`, puis affiche cette valeur.",
+              "hints": [
+                "Distingue le nombre retenu par le programme et le nombre visible.",
+                "Dans la fonction de remise à zéro, affecte d’abord 0 à points, puis copie points dans total.textContent."
+              ]
             },
             {
               "id": "tester",
@@ -21463,6 +21583,21 @@ window.CODECRAFT_DATA = {
             {
               "id": "diagnostic",
               "text": "Si le nombre passe de 0 à 3 après la remise à zéro, cherche quelle ligne met à jour la variable et quelle ligne change le texte affiché."
+            }
+          ]
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Ajoute un bouton d’id zero. Dans son écouteur de clic, écris points = 0 puis total.textContent = points. Le clic suivant donne 1, car ajouterPoint repart de la nouvelle valeur."
+              ]
             }
           ]
         }
@@ -21596,7 +21731,26 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "adapter",
-              "text": "Écris une question de calcul dans `index.html`. Dans `script.js`, adapte la réponse attendue et les deux messages. Vérifie que chaque message correspond à ta question en essayant une réponse correcte et une réponse incorrecte."
+              "text": "Écris une question de calcul dans `index.html`. Dans `script.js`, adapte la réponse attendue et les deux messages. Vérifie que chaque message correspond à ta question en essayant une réponse correcte et une réponse incorrecte.",
+              "hints": [
+                "Choisis une question dont tu connais le résultat.",
+                "Adapte ensemble la constante de comparaison et le texte de réussite."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Pour « Combien font 4 + 3 ? », compare reponse === 7. Avec reponse = 7, affiche « Oui, la somme vaut 7. » Avec 6, la branche else invite à recommencer."
+              ]
             }
           ]
         }
@@ -21735,11 +21889,30 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "adapter",
-              "text": "Choisis une question dont la réponse est un entier. Adapte le libellé, la valeur attendue et le message de réussite."
+              "text": "Choisis une question dont la réponse est un entier. Adapte le libellé, la valeur attendue et le message de réussite.",
+              "hints": [
+                "Choisis un résultat entier et vérifie le libellé du champ.",
+                "Repère la comparaison après Number(champ.value) et garde le champ obligatoire pour le cas vide."
+              ]
             },
             {
               "id": "tester",
               "text": "Vérifie au clavier trois cas : champ vide, réponse incorrecte, réponse correcte. Corrige une réponse et vérifie que le message se met à jour."
+            }
+          ]
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Pour « Combien font 4 + 3 ? », compare reponse === 7 et adapte le message. Le champ required bloque un envoi vide. Avec 6, le message invite à recommencer. Après correction à 7, la même zone affiche la réussite."
+              ]
             }
           ]
         }
@@ -21899,11 +22072,30 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "adapter",
-              "text": "Demande combien de côtés a un carré. Adapte le libellé dans `index.html`, le deuxième argument de l’appel dans `verifier()` et le message de réussite. Garde la définition de `estCorrecte()` telle quelle."
+              "text": "Demande combien de côtés a un carré. Adapte le libellé dans `index.html`, le deuxième argument de l’appel dans `verifier()` et le message de réussite. Garde la définition de `estCorrecte()` telle quelle.",
+              "hints": [
+                "Cherche où la fonction reçoit une réponse attendue.",
+                "Change la deuxième valeur passée à estCorrecte dans verifier."
+              ]
             },
             {
               "id": "verifier",
               "text": "Vérifie que 4 donne le message de réussite et que 6 invite à réessayer."
+            }
+          ]
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Pour le carré, utilise estCorrecte(reponse, 4). Le paramètre attendue vaut alors 4. La même fonction renvoie true pour 4 et false pour 6. Adapte le libellé et le texte de réussite au carré."
+              ]
             }
           ]
         }
@@ -22061,11 +22253,30 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "collection",
-              "text": "Remplace la liste par au moins trois titres de ton choix. Garde trois affichages dans la console : le deuxième titre, le dernier titre et le nombre de titres."
+              "text": "Remplace la liste par au moins trois titres de ton choix. Garde trois affichages dans la console : le deuxième titre, le dernier titre et le nombre de titres.",
+              "hints": [
+                "Le deuxième élément porte l’indice 1.",
+                "La longueur dépasse de un l’indice du dernier titre."
+              ]
             },
             {
               "id": "tester",
               "text": "Ajoute un titre à la fin du tableau. Vérifie que le dernier titre et la longueur se mettent à jour sans changer les expressions d’affichage. Garde ces fichiers pour la suite."
+            }
+          ]
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Pour ['Lac', 'Col', 'Tour'], titres[1] donne Col, titres[titres.length - 1] donne Tour et titres.length vaut 3. Après ajout de Quai, les deux derniers résultats deviennent Quai et 4."
+              ]
             }
           ]
         }
@@ -22225,11 +22436,30 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "appeler",
-              "text": "Utilise les titres de ta collection de J10 ou choisis-en de nouveaux. Remplace `console.log(titre)` par `afficherCarte(titre)` dans la boucle."
+              "text": "Utilise les titres de ta collection de J10 ou choisis-en de nouveaux. Remplace `console.log(titre)` par `afficherCarte(titre)` dans la boucle.",
+              "hints": [
+                "Repère la partie du code répétée pour chaque titre.",
+                "Place l’appel à afficherCarte à l’intérieur des accolades et l’annonce finale après leur fermeture."
+              ]
             },
             {
               "id": "verifier",
               "text": "Vérifie que chaque titre s’affiche dans l’ordre, précédé de « Carte : », et que le message de fin apparaît une seule fois. Garde les deux fichiers pour la prochaine leçon."
+            }
+          ]
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Dans for (const titre of titres), appelle afficherCarte(titre). Cette fonction affiche 'Carte : ' + titre. Un console.log('Fin') après la boucle apparaît une seule fois, même quand le tableau est vide."
+              ]
             }
           ]
         }
@@ -22403,7 +22633,11 @@ window.CODECRAFT_DATA = {
           "items": [
             {
               "id": "titres",
-              "text": "Reprends les titres de J11 ou choisis-en de nouveaux. Inverse deux titres dans le tableau. Recharge et vérifie que les deux cartes changent de place."
+              "text": "Reprends les titres de J11 ou choisis-en de nouveaux. Inverse deux titres dans le tableau. Recharge et vérifie que les deux cartes changent de place.",
+              "hints": [
+                "Change l’ordre dans le tableau, puis observe l’ordre dans le conteneur.",
+                "Associe le clic du bouton à une classe sur #cartes. Donne un contour à cette classe dans la feuille de style."
+              ]
             },
             {
               "id": "style",
@@ -22420,6 +22654,21 @@ window.CODECRAFT_DATA = {
             {
               "id": "ecrans",
               "text": "Essaie la collection dans une fenêtre large, puis à 390 px avec le mode responsive du navigateur. Vérifie que tous les titres restent lisibles et que la page ne déborde pas sur le côté."
+            }
+          ]
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Après l’échange des titres, la boucle ajoute les articles dans le nouvel ordre. Une règle .carte { padding: 1rem; } touche chaque carte. Avec un bouton d’id activer, document.querySelector('#activer').addEventListener('click', () => conteneur.classList.add('selection')) applique au groupe .selection { outline: 2px solid navy; }. Vérifie le contour à 390 px."
+              ]
             }
           ]
         }
@@ -22499,6 +22748,186 @@ window.CODECRAFT_DATA = {
           {
             "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
             "url": "https://www.raspberrypi.org/teach/pedagogy"
+          }
+        ]
+      }
+    },
+    "js-objets": {
+      "domainId": "web",
+      "title": "Décrire une carte avec un objet",
+      "type": "lesson",
+      "objective": "Réunis le titre et la catégorie de chaque lieu dans un objet pour les afficher sur la même carte.",
+      "skillIds": [
+        "js.objects"
+      ],
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.create-elements",
+          "expectation": "Créer une carte et l’ajouter à la page depuis une boucle."
+        }
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "objet",
+          "title": "Lis deux informations sur un lieu",
+          "paragraphs": [
+            "Reprends la page de la leçon précédente. Dans son script, retrouve comment le texte « Phare » passe du tableau au titre d’une carte. Tu vas maintenant afficher aussi sa catégorie.",
+            "Ouvre la console de cette page. Prévois les deux mots que le code va afficher, puis exécute les trois lignes ensemble.",
+            "Les accolades regroupent les propriétés du lieu dans un objet. Dans `categorie: 'Littoral'`, `categorie` est le nom de la propriété et `'Littoral'` est sa valeur. Le point dans `lieu.categorie` permet de lire cette valeur. Si tu écris la catégorie en premier dans l’objet, quelle expression te donne toujours le titre ?"
+          ],
+          "filename": "Console du navigateur",
+          "code": "const lieu = { titre: 'Phare', categorie: 'Littoral' };\nconsole.log(lieu.titre);\nconsole.log(lieu.categorie);",
+          "activityLink": {
+            "moduleId": "js-generer-cartes",
+            "blockId": "boucle",
+            "label": "Retrouver la collection de J12"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Affiche le titre et la catégorie du phare",
+          "paragraphs": [
+            "Garde les fichiers `index.html` et `style.css` de ta collection. Remplace le contenu de `script.js` par cet exemple, puis recharge la page. La carte affiche « Phare » en titre et « Littoral » juste en dessous.",
+            "Suis l’appel `creerCarte(phare)`. La fonction reçoit l’objet dans le paramètre `lieu`. Elle lit `lieu.titre` pour remplir le `\u003ch2>`, puis `lieu.categorie` pour remplir le `\u003cp>`. Les deux éléments sont ajoutés au même article."
+          ],
+          "filename": "script.js",
+          "code": "const conteneur = document.querySelector('#cartes');\n\nfunction creerCarte(lieu) {\n  const carte = document.createElement('article');\n  carte.classList.add('carte');\n\n  const nom = document.createElement('h2');\n  nom.textContent = lieu.titre;\n  carte.appendChild(nom);\n\n  const categorie = document.createElement('p');\n  categorie.textContent = lieu.categorie;\n  carte.appendChild(categorie);\n\n  return carte;\n}\n\nconst phare = { titre: 'Phare', categorie: 'Littoral' };\nconteneur.appendChild(creerCarte(phare));"
+        },
+        {
+          "type": "lesson",
+          "id": "collection",
+          "title": "Parcours un tableau de lieux",
+          "paragraphs": [
+            "Dans `script.js`, garde le conteneur et la fonction. Remplace les deux dernières lignes, à partir de `const phare`, par le code ci-dessous.",
+            "Les crochets délimitent le tableau. Chaque paire d’accolades contient les informations d’un lieu. Au deuxième passage de la boucle, quel objet reçoit la fonction ? Prévois les deux textes de la deuxième carte, puis recharge la page pour les vérifier."
+          ],
+          "filename": "script.js",
+          "code": "const lieux = [\n  { titre: 'Phare', categorie: 'Littoral' },\n  { titre: 'Pont', categorie: 'Rivière' },\n  { titre: 'Refuge', categorie: 'Montagne' },\n];\n\nfor (const lieu of lieux) {\n  const carte = creerCarte(lieu);\n  conteneur.appendChild(carte);\n}"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Change la catégorie du pont",
+          "items": [
+            {
+              "id": "modifier",
+              "text": "Dans l’objet du pont, remplace « Rivière » par « Canal ». Prévois la ligne de la carte qui va changer. Recharge et retrouve « Canal » sous le titre « Pont »."
+            },
+            {
+              "id": "lire",
+              "text": "Dans la console, saisis `lieux[1]` pour examiner le deuxième objet. Lis ensuite `lieux[1].categorie`. Quelle valeur retrouves-tu à la fois dans la console et sur la carte ?"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "defi",
+          "title": "Ajoute un lieu et déplace sa carte",
+          "items": [
+            {
+              "id": "ajouter",
+              "text": "Choisis un quatrième lieu et une catégorie déjà utilisée. Ajoute ton objet à la fin du tableau, puis recharge. Vérifie le titre et la catégorie de la quatrième carte.",
+              "hints": [
+                "Repère les deux propriétés utilisées par creerCarte.",
+                "Choisis une catégorie présente dans le tableau et déplace l’objet complet avec ses accolades."
+              ]
+            },
+            {
+              "id": "deplacer",
+              "text": "Déplace cet objet en tête du tableau. Recharge et montre où sont passés son titre et sa catégorie. Explique pourquoi une seule modification du tableau a déplacé les deux textes.",
+              "hints": [
+                "Déplace ensemble les deux propriétés entre accolades. Une virgule sépare deux objets voisins dans le tableau."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "correction-defi",
+          "type": "details",
+          "title": "Comparer avec une solution",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "solution",
+              "title": "Résultat du défi",
+              "paragraphs": [
+                "Ajoute { titre: 'Dune', categorie: 'Littoral' } en quatrième position. Lorsque tu le déplaces en tête, la boucle donne ce même objet à creerCarte en premier. Dune et Littoral apparaissent ensemble avant Phare."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Lire une propriété par son nom avec la notation pointée.",
+        "Afficher les deux propriétés d’un même lieu sur sa carte.",
+        "Ajouter et déplacer une carte en modifiant les objets du tableau."
+      ],
+      "teacherGuide": {
+        "objective": "Relier un objet du tableau aux deux textes visibles dans un article.",
+        "entryDiagnosis": [
+          "Dans J12, faire suivre « Phare » depuis le tableau jusqu’au titre de la carte."
+        ],
+        "preparation": [
+          "Ouvrir les trois fichiers de J12 et la console du navigateur."
+        ],
+        "discoverySpeech": [
+          "Faire prévoir les deux sorties de la console, puis inverser l’ordre des propriétés dans la déclaration. Faire expliquer pourquoi la lecture par nom donne les mêmes résultats."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-objets",
+            "blockId": "exemple"
+          },
+          "comments": [
+            "Faire suivre le même objet depuis l’argument phare jusqu’aux deux affectations à textContent."
+          ]
+        },
+        "questions": [
+          {
+            "question": "Au deuxième passage de la boucle, d’où vient le texte sous le titre « Pont » ?",
+            "answer": "La boucle fournit le deuxième objet du tableau. La fonction lit sa propriété `categorie` et copie « Rivière » dans le paragraphe."
+          }
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-objets",
+          "blockId": "guide"
+        },
+        "independentActivity": {
+          "moduleId": "js-objets",
+          "blockId": "defi"
+        },
+        "commonErrors": [
+          {
+            "symptom": "La catégorie du pont est vide.",
+            "helps": [
+              "Examiner `lieux[1]` puis `lieux[1].categorie` dans la console. Une propriété absente sur cet objet donne `undefined`. Comparer son nom dans le tableau et dans la fonction."
+            ]
+          },
+          {
+            "symptom": "Le titre de la carte affiche `[object Object]`.",
+            "helps": [
+              "Faire repérer la valeur affectée à `nom.textContent`. Lire `lieu.titre` pour obtenir la chaîne attendue."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Lire un objet, afficher une carte, parcourir la collection, modifier une catégorie puis déplacer un lieu."
+        ],
+        "references": [
+          {
+            "title": "MDN · Utiliser les objets",
+            "url": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Working_with_objects"
+          },
+          {
+            "title": "MDN Learn · JavaScript object basics",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Object_basics"
+          },
+          {
+            "title": "Raspberry Pi Foundation · Pédagogie de la programmation",
+            "url": "https://www.raspberrypi.org/teach/pedagogy/"
           }
         ]
       }
@@ -46383,6 +46812,5763 @@ window.CODECRAFT_DATA = {
           }
         }
       ]
+    },
+    "js-choisir-categorie": {
+      "domainId": "web",
+      "title": "Choisir une catégorie",
+      "type": "lesson",
+      "objective": "Construis une deuxième liste avec les lieux d’une catégorie.",
+      "skillIds": [
+        "js.catalogue"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "Un tableau vide se note `[]`. La méthode `push(lieu)` ajoute la fiche à la fin. Crée le tableau avant la boucle pour conserver les fiches déjà retenues."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J14 (.zip)",
+              "path": "resources/web/javascript/j14.zip",
+              "filename": "j14.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Au premier tour, le lieu est Phare. Compare Littoral à la catégorie fixée. Quel tableau dois-tu voir juste après ce tour ?",
+              "hints": [
+                "Observe à quel moment le tableau est créé."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Complète l’ajout. Essaie Rivière, puis Désert. Ajoute ensuite Dune, de catégorie Littoral, aux données et réessaie Littoral.",
+              "hints": [
+                "Observe à quel moment le tableau est créé.",
+                "Place l’ajout dans la condition qui compare la catégorie du lieu courant."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le test décide à chaque tour. Le tableau créé avant la boucle conserve les lieux retenus dans leur ordre de passage. Un ajout après la condition garderait aussi les lieux écartés.",
+                "Rivière donne Pont, Désert donne zéro ligne, puis Littoral donne Phare et Dune. Les fiches restent dans la source."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Rivière donne Pont, Désert donne zéro ligne, puis Littoral donne Phare et Dune. Les fiches restent dans la source."
+      ],
+      "teacherGuide": {
+        "objective": "Construis une deuxième liste avec les lieux d’une catégorie.",
+        "entryDiagnosis": [
+          "Au premier tour, le lieu est Phare. Compare Littoral à la catégorie fixée. Quel tableau dois-tu voir juste après ce tour ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-choisir-categorie",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-choisir-categorie",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Rivière donne Pont, Désert donne zéro ligne, puis Littoral donne Phare et Dune. Les fiches restent dans la source.",
+            "answer": "Le test décide à chaque tour. Le tableau créé avant la boucle conserve les lieux retenus dans leur ordre de passage. Un ajout après la condition garderait aussi les lieux écartés."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "Un tableau vide se note `[]`. La méthode `push(lieu)` ajoute la fiche à la fin. Crée le tableau avant la boucle pour conserver les fiches déjà retenues."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-choisir-categorie",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire tracer deux tours avec deux colonnes : catégorie courante et contenu du résultat."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Désert donne encore une fiche.",
+            "helps": [
+              "Observe à quel moment le tableau est créé.",
+              "Place l’ajout dans la condition qui compare la catégorie du lieu courant."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Au premier tour, le lieu est Phare. Compare Littoral à la catégorie fixée. Quel tableau dois-tu voir juste après ce tour ?",
+          "Complète l’ajout. Essaie Rivière, puis Désert. Ajoute ensuite Dune, de catégorie Littoral, aux données et réessaie Littoral.",
+          "Rivière donne Pont, Désert donne zéro ligne, puis Littoral donne Phare et Dune. Les fiches restent dans la source."
+        ],
+        "references": [
+          {
+            "title": "JavaScript.info, méthodes de tableau",
+            "url": "https://fr.javascript.info/array-methods"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.objects",
+          "expectation": "Lire le titre et la catégorie d’un lieu avec la notation pointée."
+        }
+      ]
+    },
+    "js-predicat": {
+      "domainId": "web",
+      "title": "Passer une fonction à un filtre",
+      "type": "lesson",
+      "objective": "Fais choisir les lieux par une fonction passée à `filter()`.",
+      "skillIds": [
+        "js.catalogue"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "Un prédicat est une fonction qui répond vrai ou faux. Le filtre appelle cette fonction une fois pour chaque lieu et rassemble les fiches acceptées."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J15 (.zip)",
+              "path": "resources/web/javascript/j15.zip",
+              "filename": "j15.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Prévois les deux réponses pour Phare et Pont.",
+              "hints": [
+                "Teste la fonction sur une seule fiche."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Remplace la réponse fixe. Compare avec J14, puis écris un prédicat pour Montagne.",
+              "hints": [
+                "Teste la fonction sur une seule fiche.",
+                "Dans le filtre, passe le nom de la fonction. Le filtre lui fournira le lieu."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le prédicat reçoit la fiche entière. La comparaison renvoie un booléen. Le filtre garde la fiche quand la réponse vaut vrai.",
+                "Les deux appels donnent true puis false et le premier filtre affiche Phare. Le filtre Montagne affiche Refuge."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Les deux appels donnent true puis false et le premier filtre affiche Phare. Le filtre Montagne affiche Refuge."
+      ],
+      "teacherGuide": {
+        "objective": "Fais choisir les lieux par une fonction passée à `filter()`.",
+        "entryDiagnosis": [
+          "Prévois les deux réponses pour Phare et Pont."
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-predicat",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-predicat",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Les deux appels donnent true puis false et le premier filtre affiche Phare. Le filtre Montagne affiche Refuge.",
+            "answer": "Le prédicat reçoit la fiche entière. La comparaison renvoie un booléen. Le filtre garde la fiche quand la réponse vaut vrai."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "Un prédicat est une fonction qui répond vrai ou faux. Le filtre appelle cette fonction une fois pour chaque lieu et rassemble les fiches acceptées."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-predicat",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Demander qui fournit le paramètre pendant le filtrage."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le filtre conserve toutes les fiches.",
+            "helps": [
+              "Teste la fonction sur une seule fiche.",
+              "Dans le filtre, passe le nom de la fonction. Le filtre lui fournira le lieu."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Prévois les deux réponses pour Phare et Pont.",
+          "Remplace la réponse fixe. Compare avec J14, puis écris un prédicat pour Montagne.",
+          "Les deux appels donnent true puis false et le premier filtre affiche Phare. Le filtre Montagne affiche Refuge."
+        ],
+        "references": [
+          {
+            "title": "JavaScript.info, méthodes de tableau",
+            "url": "https://fr.javascript.info/array-methods"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.catalogue",
+          "expectation": "Construire une sélection dans une boucle en comparant les catégories."
+        }
+      ]
+    },
+    "js-trouver-identifiant": {
+      "domainId": "web",
+      "title": "Retrouver un lieu par identifiant",
+      "type": "lesson",
+      "objective": "Distingue deux fiches du même nom grâce à leur identifiant.",
+      "skillIds": [
+        "js.catalogue"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "Un identifiant reste attaché à une fiche. La méthode `find()` renvoie le premier objet dont le prédicat est vrai. La flèche sépare le paramètre de l’expression renvoyée."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J16 (.zip)",
+              "path": "resources/web/javascript/j16.zip",
+              "filename": "j16.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Pourquoi le départ retrouve-t-il le premier phare même quand tu demandes l04 ?",
+              "hints": [
+                "Repère la valeur qui distingue les deux phares."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Cherche par identifiant. Vérifie l04, un identifiant absent et l01 après avoir déplacé la première fiche en dernier.",
+              "hints": [
+                "Repère la valeur qui distingue les deux phares.",
+                "Compare la propriété id au paramètre reçu."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Avec le titre identique, la première correspondance gagne. Le test par identifiant retrouve le phare demandé quelle que soit sa position.",
+                "l04 est le phare de Ville ; l99 donne undefined. l01 reste celui du Littoral après le déplacement."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "l04 est le phare de Ville ; l99 donne undefined. l01 reste celui du Littoral après le déplacement."
+      ],
+      "teacherGuide": {
+        "objective": "Distingue deux fiches du même nom grâce à leur identifiant.",
+        "entryDiagnosis": [
+          "Pourquoi le départ retrouve-t-il le premier phare même quand tu demandes l04 ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-trouver-identifiant",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-trouver-identifiant",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? l04 est le phare de Ville ; l99 donne undefined. l01 reste celui du Littoral après le déplacement.",
+            "answer": "Avec le titre identique, la première correspondance gagne. Le test par identifiant retrouve le phare demandé quelle que soit sa position."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "Un identifiant reste attaché à une fiche. La méthode `find()` renvoie le premier objet dont le prédicat est vrai. La flèche sépare le paramètre de l’expression renvoyée."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-trouver-identifiant",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire changer le titre sans modifier la clé."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Deux lieux homonymes ouvrent la même fiche.",
+            "helps": [
+              "Repère la valeur qui distingue les deux phares.",
+              "Compare la propriété id au paramètre reçu."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Pourquoi le départ retrouve-t-il le premier phare même quand tu demandes l04 ?",
+          "Cherche par identifiant. Vérifie l04, un identifiant absent et l01 après avoir déplacé la première fiche en dernier.",
+          "l04 est le phare de Ville ; l99 donne undefined. l01 reste celui du Littoral après le déplacement."
+        ],
+        "references": [
+          {
+            "title": "JavaScript.info, méthodes de tableau",
+            "url": "https://fr.javascript.info/array-methods"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.catalogue",
+          "expectation": "Écrire une fonction qui renvoie vrai ou faux pour une fiche."
+        }
+      ]
+    },
+    "js-copier-fiche": {
+      "domainId": "web",
+      "title": "Modifier une fiche indépendamment",
+      "type": "lesson",
+      "objective": "Essaie une modification sans renommer le lieu d’origine.",
+      "skillIds": [
+        "js.catalogue"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "Le filtre crée un nouveau tableau qui contient des références aux mêmes fiches. pop() retire sa dernière entrée. Les accolades avec trois points copient les propriétés de la fiche dans un nouvel objet."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J17 (.zip)",
+              "path": "resources/web/javascript/j17.zip",
+              "filename": "j17.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Après le retrait, prévois les deux longueurs ; après le renommage, compare les deux titres.",
+              "hints": [
+                "Compare les longueurs avant d’examiner les titres."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Observe d’abord le partage dans le départ. Copie la fiche avant de la renommer. Essaie aussi une autre catégorie sur la copie.",
+              "hints": [
+                "Compare les longueurs avant d’examiner les titres.",
+                "Entoure ...selection[0] d’accolades pour copier ses propriétés."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Retirer un élément du nouveau tableau laisse les quatre entrées initiales. Renommer une fiche partagée modifie le même objet. Ici les propriétés copiées contiennent uniquement des textes.",
+                "Après copie on lit 1 et 4, puis Balise et Phare."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Après copie on lit 1 et 4, puis Balise et Phare."
+      ],
+      "teacherGuide": {
+        "objective": "Essaie une modification sans renommer le lieu d’origine.",
+        "entryDiagnosis": [
+          "Après le retrait, prévois les deux longueurs ; après le renommage, compare les deux titres."
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-copier-fiche",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-copier-fiche",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Après copie on lit 1 et 4, puis Balise et Phare.",
+            "answer": "Retirer un élément du nouveau tableau laisse les quatre entrées initiales. Renommer une fiche partagée modifie le même objet. Ici les propriétés copiées contiennent uniquement des textes."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "Le filtre crée un nouveau tableau qui contient des références aux mêmes fiches. pop() retire sa dernière entrée. Les accolades avec trois points copient les propriétés de la fiche dans un nouvel objet."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-copier-fiche",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire dessiner deux tableaux pointant vers le même objet."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Renommer la copie change aussi le titre d’origine.",
+            "helps": [
+              "Compare les longueurs avant d’examiner les titres.",
+              "Entoure ...selection[0] d’accolades pour copier ses propriétés."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Après le retrait, prévois les deux longueurs ; après le renommage, compare les deux titres.",
+          "Observe d’abord le partage dans le départ. Copie la fiche avant de la renommer. Essaie aussi une autre catégorie sur la copie.",
+          "Après copie on lit 1 et 4, puis Balise et Phare."
+        ],
+        "references": [
+          {
+            "title": "JavaScript.info, références et copies",
+            "url": "https://fr.javascript.info/object-copy"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.catalogue",
+          "expectation": "Retrouver un objet par son identifiant."
+        }
+      ]
+    },
+    "js-selecteur-lieux": {
+      "domainId": "web",
+      "title": "Relier les filtres à la page",
+      "type": "lesson",
+      "objective": "Affiche les lieux de la catégorie choisie.",
+      "skillIds": [
+        "js.catalogue"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "Le sélecteur envoie change. replaceChildren() vide la zone avant de la remplir. Le contrôle et le statut sont en dehors de cette zone."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J18 (.zip)",
+              "path": "resources/web/javascript/j18.zip",
+              "filename": "j18.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Choisis Rivière puis Montagne et compte les cartes du départ.",
+              "hints": [
+                "Observe les articles après chaque changement."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Corrige le rendu pour que chaque sélection remplace la précédente. Reviens à Toutes au clavier.",
+              "hints": [
+                "Observe les articles après chaque changement.",
+                "Vide le conteneur avant la boucle."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Vider une seule fois conserve toutes les nouvelles cartes. Le focus reste sur le sélecteur et le statut indique le nombre obtenu.",
+                "Montagne montre Refuge seul. Toutes restitue quatre cartes."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Montagne montre Refuge seul. Toutes restitue quatre cartes."
+      ],
+      "teacherGuide": {
+        "objective": "Affiche les lieux de la catégorie choisie.",
+        "entryDiagnosis": [
+          "Choisis Rivière puis Montagne et compte les cartes du départ."
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-selecteur-lieux",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-selecteur-lieux",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Montagne montre Refuge seul. Toutes restitue quatre cartes.",
+            "answer": "Vider une seule fois conserve toutes les nouvelles cartes. Le focus reste sur le sélecteur et le statut indique le nombre obtenu."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "Le sélecteur envoie change. replaceChildren() vide la zone avant de la remplir. Le contrôle et le statut sont en dehors de cette zone."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-selecteur-lieux",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire comparer le compteur et le nombre d’articles après deux sélections."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Les anciennes cartes subsistent après un changement.",
+            "helps": [
+              "Observe les articles après chaque changement.",
+              "Vide le conteneur avant la boucle."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Choisis Rivière puis Montagne et compte les cartes du départ.",
+          "Corrige le rendu pour que chaque sélection remplace la précédente. Reviens à Toutes au clavier.",
+          "Montagne montre Refuge seul. Toutes restitue quatre cartes."
+        ],
+        "references": [
+          {
+            "title": "JavaScript.info, méthodes de tableau",
+            "url": "https://fr.javascript.info/array-methods"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.catalogue",
+          "expectation": "Filtrer un tableau de lieux à partir d’une catégorie."
+        }
+      ]
+    },
+    "js-catalogue-lieux": {
+      "domainId": "web",
+      "title": "Projet : construire un catalogue de lieux",
+      "type": "project",
+      "objective": "Livre un catalogue de lieux pour une association.",
+      "skillIds": [
+        "js.catalogue"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre `depart/index.html` et vérifie que les quatre cartes s’affichent. Sélectionne « Ville » pour retrouver un seul Phare, puis reviens à « Toutes ». Ouvre `depart/script.js` et repère `afficher()` et `actualiser()`, reprises de J18. Pour suivre tes changements avec Git, enregistre cet état de départ en suivant `Git.txt`.",
+            "Essaie dans la console `'  pOrT  '.trim().toLowerCase()` puis `'port des pins'.includes('port')`. Ces opérations retirent les espaces extérieurs, harmonisent la casse et cherchent un fragment. Les accents gardent leur valeur.",
+            "Enregistre tes modifications puis recharge la page. Après tes essais, compare avec `correction/script.js`."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J19 (.zip)",
+              "path": "resources/web/javascript/j19.zip",
+              "filename": "j19.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans `actualiser()`, ajoute une recherche fixe `pha` au filtre de catégorie. Recharge la page et vérifie que « Toutes » laisse les deux phares et que « Ville » laisse un seul Phare. Avec « Rivière », tu dois obtenir le message « Aucun lieu trouvé. »",
+              "hints": [
+                "Pour chaque fiche, pose deux questions. Son titre contient-il `pha` ? Sa catégorie est-elle acceptée ? Garde la fiche si les deux réponses sont vraies.",
+                "Dans le prédicat de `filter()`, combine le test de catégorie existant et `lieu.titre.toLowerCase().includes(terme)` avec `&&`."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Remplace `pha` par la valeur du champ de recherche. Fais évoluer les résultats pendant la frappe et quand la catégorie change. Programme le bouton « Réinitialiser » pour retrouver toutes les cartes et remettre le focus dans le champ. Copie ensuite `verification/lieux.js` à la place du fichier `lieux.js` du projet et rejoue les neuf essais de `verification/essais.md`.",
+              "hints": [
+                "Lis la valeur de `#recherche` dans `actualiser()`, puis applique `trim()` et `toLowerCase()`. Relie l’événement `input` à `actualiser()` comme tu le fais déjà avec `change`.",
+                "Au clic sur « Réinitialiser », mets la valeur des deux contrôles à `''`, appelle `actualiser()`, puis redonne le focus au champ avec `focus()`."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Avec `pha`, chaque phare satisfait le test du titre. Avec « Ville », seul le phare de cette catégorie satisfait aussi le deuxième test. `&&` exige que les deux tests soient vrais. À chaque changement, on repart de la liste entière pour pouvoir retrouver les fiches écartées.",
+                "Quand le champ est vide, `includes('')` est vrai pour chaque titre. La remise à zéro vide aussi le sélecteur. Les deux contrôles laissent alors passer toutes les fiches.",
+                "Avec les données de vérification, la recherche `port` dans « nature » affiche `l04`, puis `l04` et `l06` après l’ajout prévu en T09."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Avec les données de vérification, la recherche `port` dans « nature » affiche `l04`, puis `l04` et `l06` après l’ajout prévu en T09."
+      ],
+      "teacherGuide": {
+        "objective": "Livre un catalogue de lieux pour une association.",
+        "entryDiagnosis": [
+          "À l’ouverture, combien de cartes vois-tu avec « Toutes » ? Quel titre reste visible avec « Ville » ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-catalogue-lieux",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-catalogue-lieux",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Avec les données de vérification, port et nature donnent l04 puis l04 et l06 après l’ajout prévu en T09.",
+            "answer": "Avec `pha`, chaque phare satisfait le test du titre. Avec « Ville », seul le phare de cette catégorie satisfait aussi le deuxième test. `&&` exige que les deux tests soient vrais. À chaque changement, on repart de la liste entière pour pouvoir retrouver les fiches écartées."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre `depart/index.html` et vérifie que les quatre cartes s’affichent. Sélectionne « Ville » pour retrouver un seul Phare, puis reviens à « Toutes ». Ouvre `depart/script.js` et repère `afficher()` et `actualiser()`, reprises de J18. Pour suivre tes changements avec Git, enregistre cet état de départ en suivant `Git.txt`."
+        ],
+        "discoverySpeech": [
+          "Essaie dans la console `'  pOrT  '.trim().toLowerCase()` puis `'port des pins'.includes('port')`. Ces opérations retirent les espaces extérieurs, harmonisent la casse et cherchent un fragment. Les accents gardent leur valeur."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-catalogue-lieux",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire prédire les résultats avec `pha` et « Toutes », « Ville », puis « Rivière ». Rejouer les choix avant de brancher la saisie."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Après réinitialisation, la catégorie filtre encore les cartes.",
+            "helps": [
+              "Au clic sur « Réinitialiser », mets la valeur des deux contrôles à `''`, appelle `actualiser()`, puis redonne le focus au champ avec `focus()`."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Dans `actualiser()`, ajoute une recherche fixe `pha` au filtre de catégorie. Recharge la page et vérifie que « Toutes » laisse les deux phares et que « Ville » laisse un seul Phare. Avec « Rivière », tu dois obtenir le message « Aucun lieu trouvé. »",
+          "Remplace `pha` par la valeur du champ de recherche. Fais évoluer les résultats pendant la frappe et quand la catégorie change. Programme le bouton « Réinitialiser » pour retrouver toutes les cartes et remettre le focus dans le champ. Copie ensuite `verification/lieux.js` à la place du fichier `lieux.js` du projet et rejoue les neuf essais de `verification/essais.md`.",
+          "Avec les données de vérification, la recherche `port` dans « nature » affiche `l04`, puis `l04` et `l06` après l’ajout prévu en T09."
+        ],
+        "references": [
+          {
+            "title": "JavaScript.info, méthodes de tableau",
+            "url": "https://fr.javascript.info/array-methods"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.catalogue",
+          "expectation": "Relier une sélection de catégorie au rendu des cartes."
+        }
+      ]
+    },
+    "js-brief-quiz": {
+      "domainId": "web",
+      "title": "Décomposer les règles du quiz",
+      "type": "lesson",
+      "objective": "Prépare une trace de deux parties et d’un sans-faute.",
+      "skillIds": [
+        "js.quiz-state"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Pour cet exercice, ouvre `depart/brief.md` et `depart/index.html`. La correction du tableau se trouve dans `correction/brief.md`.",
+            "Un état rassemble les valeurs qui expliquent l’écran actuel. Le passage à la question suivante suit la soumission."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J20 (.zip)",
+              "path": "resources/web/javascript/j20.zip",
+              "filename": "j20.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Que doit proposer le bilan après 0, 4, 5 ?",
+              "hints": [
+                "Dessine la question, puis le bilan."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre `depart/brief.md`. Prévois les trois bilans à partir des réponses indiquées, puis rejoue les parties dans `depart/index.html` pour comparer.",
+              "hints": [
+                "Dessine la question, puis le bilan.",
+                "Trace séparément score et questions manquées."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Seul le triangle rejoint la seconde tentative de la partie A. La partie B commence sur une nouvelle liste d’erreurs.",
+                "Comparer les trois traces au jeu et identifier les transitions."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Comparer les trois traces au jeu et identifier les transitions."
+      ],
+      "teacherGuide": {
+        "objective": "Prépare une trace de deux parties et d’un sans-faute.",
+        "entryDiagnosis": [
+          "Que doit proposer le bilan après 0, 4, 5 ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-brief-quiz",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-brief-quiz",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Comparer les trois traces au jeu et identifier les transitions.",
+            "answer": "Seul le triangle rejoint la seconde tentative de la partie A. La partie B commence sur une nouvelle liste d’erreurs."
+          }
+        ],
+        "preparation": [
+          "Pour cet exercice, ouvre `depart/brief.md` et `depart/index.html`. La correction du tableau se trouve dans `correction/brief.md`."
+        ],
+        "discoverySpeech": [
+          "Un état rassemble les valeurs qui expliquent l’écran actuel. Le passage à la question suivante suit la soumission."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-brief-quiz",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Cacher le code et demander de prévoir la deuxième partie."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "La seconde tentative reprend une bonne réponse.",
+            "helps": [
+              "Dessine la question, puis le bilan.",
+              "Trace séparément score et questions manquées."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Que doit proposer le bilan après 0, 4, 5 ?",
+          "Ouvre `depart/brief.md`. Prévois les trois bilans à partir des réponses indiquées, puis rejoue les parties dans `depart/index.html` pour comparer.",
+          "Comparer les trois traces au jeu et identifier les transitions."
+        ],
+        "references": [
+          {
+            "title": "OpenClassrooms, logique de programmation",
+            "url": "https://openclassrooms.com/fr/courses/7696886-apprenez-a-programmer-avec-javascript/8205116-apprehendez-la-logique-de-programmation"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.functions",
+          "expectation": "Écrire et appeler une fonction qui compare deux réponses."
+        }
+      ]
+    },
+    "js-etat-quiz": {
+      "domainId": "web",
+      "title": "Représenter une partie",
+      "type": "lesson",
+      "objective": "Réinitialise toutes les données d’une partie.",
+      "skillIds": [
+        "js.quiz-state"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "Chaque appel à commencer crée un état. Un indice démarre à zéro ; le numéro visible ajoute un."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J21 (.zip)",
+              "path": "resources/web/javascript/j21.zip",
+              "filename": "j21.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Quel énoncé s’affiche si l’indice commence à un ?",
+              "hints": [
+                "Repère la première case du tableau."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Corrige le départ et vérifie deux redémarrages.",
+              "hints": [
+                "Repère la première case du tableau.",
+                "Rétablis l’indice dans la fonction de création."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le premier objet est à l’indice zéro. La liste d’erreurs créée à chaque appel est indépendante.",
+                "Deux nouvelles parties commencent par le triangle avec un score nul."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Deux nouvelles parties commencent par le triangle avec un score nul."
+      ],
+      "teacherGuide": {
+        "objective": "Réinitialise toutes les données d’une partie.",
+        "entryDiagnosis": [
+          "Quel énoncé s’affiche si l’indice commence à un ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-etat-quiz",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-etat-quiz",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Deux nouvelles parties commencent par le triangle avec un score nul.",
+            "answer": "Le premier objet est à l’indice zéro. La liste d’erreurs créée à chaque appel est indépendante."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "Chaque appel à commencer crée un état. Un indice démarre à zéro ; le numéro visible ajoute un."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-etat-quiz",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Comparer la durée de vie de courante et de partie."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le quiz commence par la deuxième question.",
+            "helps": [
+              "Repère la première case du tableau.",
+              "Rétablis l’indice dans la fonction de création."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Quel énoncé s’affiche si l’indice commence à un ?",
+          "Corrige le départ et vérifie deux redémarrages.",
+          "Deux nouvelles parties commencent par le triangle avec un score nul."
+        ],
+        "references": [
+          {
+            "title": "OpenClassrooms, logique de programmation",
+            "url": "https://openclassrooms.com/fr/courses/7696886-apprenez-a-programmer-avec-javascript/8205116-apprehendez-la-logique-de-programmation"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.quiz-state",
+          "expectation": "Repérer les étapes et le bilan d’une partie de quiz."
+        }
+      ]
+    },
+    "js-calcul-score": {
+      "domainId": "web",
+      "title": "Séparer le calcul de l’affichage",
+      "type": "lesson",
+      "objective": "Calcule le prochain score sans lire la page.",
+      "skillIds": [
+        "js.quiz-state"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "La fonction reçoit le score courant et une réponse booléenne. Son résultat peut être testé avant de l’afficher."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J22 (.zip)",
+              "path": "resources/web/javascript/j22.zip",
+              "filename": "j22.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Que doit renvoyer calculerScore(2, false) ?",
+              "hints": [
+                "Conserve le score en cas d’erreur."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Corrige la fonction et vérifie à la console pour deux réponses différentes.",
+              "hints": [
+                "Conserve le score en cas d’erreur.",
+                "Une condition peut choisir entre score + 1 et score."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le score augmente seulement pour une réponse juste. La fonction renvoie une valeur ; avancer la range dans l’état.",
+                "Avec 2 et false on retrouve 2, avec 2 et true on obtient 3."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Avec 2 et false on retrouve 2, avec 2 et true on obtient 3."
+      ],
+      "teacherGuide": {
+        "objective": "Calcule le prochain score sans lire la page.",
+        "entryDiagnosis": [
+          "Que doit renvoyer calculerScore(2, false) ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-calcul-score",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-calcul-score",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Avec 2 et false on retrouve 2, avec 2 et true on obtient 3.",
+            "answer": "Le score augmente seulement pour une réponse juste. La fonction renvoie une valeur ; avancer la range dans l’état."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "La fonction reçoit le score courant et une réponse booléenne. Son résultat peut être testé avant de l’afficher."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-calcul-score",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Demander quelle fonction écrit dans la page."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Une réponse fausse modifie le score.",
+            "helps": [
+              "Conserve le score en cas d’erreur.",
+              "Une condition peut choisir entre score + 1 et score."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Que doit renvoyer calculerScore(2, false) ?",
+          "Corrige la fonction et vérifie à la console pour deux réponses différentes.",
+          "Avec 2 et false on retrouve 2, avec 2 et true on obtient 3."
+        ],
+        "references": [
+          {
+            "title": "OpenClassrooms, logique de programmation",
+            "url": "https://openclassrooms.com/fr/courses/7696886-apprenez-a-programmer-avec-javascript/8205116-apprehendez-la-logique-de-programmation"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.quiz-state",
+          "expectation": "Lire le score et l’indice dans l’état d’une partie."
+        }
+      ]
+    },
+    "js-suite-quiz": {
+      "domainId": "web",
+      "title": "Enchaîner les questions",
+      "type": "lesson",
+      "objective": "Passe au bilan après la dernière réponse.",
+      "skillIds": [
+        "js.quiz-state"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "L’événement submit sert aussi à la validation par Entrée. Avancer change l’indice une fois puis afficher lit ce nouvel état."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J23 (.zip)",
+              "path": "resources/web/javascript/j23.zip",
+              "filename": "j23.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Que se passe-t-il après une réponse si l’indice reste fixe ?",
+              "hints": [
+                "Repère la fin de la fonction."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Complète avancer puis parcours les trois questions au clavier.",
+              "hints": [
+                "Repère la fin de la fonction.",
+                "Incrémente l’indice après le traitement de la question courante."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le bilan apparaît dès que l’indice vaut la longueur. L’accès à un nouvel énoncé n’a lieu que si la partie continue.",
+                "La troisième validation ouvre le bilan sans quatrième question."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "La troisième validation ouvre le bilan sans quatrième question."
+      ],
+      "teacherGuide": {
+        "objective": "Passe au bilan après la dernière réponse.",
+        "entryDiagnosis": [
+          "Que se passe-t-il après une réponse si l’indice reste fixe ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-suite-quiz",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-suite-quiz",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? La troisième validation ouvre le bilan sans quatrième question.",
+            "answer": "Le bilan apparaît dès que l’indice vaut la longueur. L’accès à un nouvel énoncé n’a lieu que si la partie continue."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "L’événement submit sert aussi à la validation par Entrée. Avancer change l’indice une fois puis afficher lit ce nouvel état."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-suite-quiz",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire suivre l’indice au dernier tour."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "La même question revient après validation.",
+            "helps": [
+              "Repère la fin de la fonction.",
+              "Incrémente l’indice après le traitement de la question courante."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Que se passe-t-il après une réponse si l’indice reste fixe ?",
+          "Complète avancer puis parcours les trois questions au clavier.",
+          "La troisième validation ouvre le bilan sans quatrième question."
+        ],
+        "references": [
+          {
+            "title": "OpenClassrooms, logique de programmation",
+            "url": "https://openclassrooms.com/fr/courses/7696886-apprenez-a-programmer-avec-javascript/8205116-apprehendez-la-logique-de-programmation"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.quiz-state",
+          "expectation": "Calculer le prochain score à partir d’une réponse."
+        }
+      ]
+    },
+    "js-deboguer-score": {
+      "domainId": "web",
+      "title": "Diagnostiquer un double comptage",
+      "type": "lesson",
+      "objective": "Localise les deux écritures qui comptent la même réponse.",
+      "skillIds": [
+        "js.quiz-state"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "Dans Sources, place un point d’arrêt sur la première affectation du score. Valide 3 puis avance instruction par instruction en observant partie.score."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J24 (.zip)",
+              "path": "resources/web/javascript/j24.zip",
+              "filename": "j24.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "À quelle instruction le score passe-t-il de 1 à 2 ?",
+              "hints": [
+                "Suis les écritures, pas seulement la valeur affichée."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Suis `Git.md` pour enregistrer le départ dans ton dépôt d’exercice avant de modifier le script. Supprime l’écriture en trop, refais la partie et vérifie avec `git diff -- script.js` quelle ligne a disparu.",
+              "hints": [
+                "Suis les écritures, pas seulement la valeur affichée.",
+                "Conserve l’appel à la règle de calcul testée."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "La règle avait déjà ajouté le point. Une seconde incrémentation dans le même appel doublait le résultat.",
+                "Trois bonnes réponses donnent 3/3 ; une erreur rapporte zéro."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Trois bonnes réponses donnent 3/3 ; une erreur rapporte zéro."
+      ],
+      "teacherGuide": {
+        "objective": "Localise les deux écritures qui comptent la même réponse.",
+        "entryDiagnosis": [
+          "À quelle instruction le score passe-t-il de 1 à 2 ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-deboguer-score",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-deboguer-score",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Trois bonnes réponses donnent 3/3 ; une erreur rapporte zéro.",
+            "answer": "La règle avait déjà ajouté le point. Une seconde incrémentation dans le même appel doublait le résultat."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "Dans Sources, place un point d’arrêt sur la première affectation du score. Valide 3 puis avance instruction par instruction en observant partie.score."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-deboguer-score",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Demander la première ligne où les valeurs divergent."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Une seule réponse correcte donne deux points.",
+            "helps": [
+              "Suis les écritures, pas seulement la valeur affichée.",
+              "Conserve l’appel à la règle de calcul testée."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "À quelle instruction le score passe-t-il de 1 à 2 ?",
+          "Suis `Git.md` pour enregistrer le départ dans ton dépôt d’exercice avant de modifier le script. Supprime l’écriture en trop, refais la partie et vérifie avec `git diff -- script.js` quelle ligne a disparu.",
+          "Trois bonnes réponses donnent 3/3 ; une erreur rapporte zéro."
+        ],
+        "references": [
+          {
+            "title": "Chrome DevTools, déboguer JavaScript",
+            "url": "https://developer.chrome.com/docs/devtools/javascript"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.quiz-state",
+          "expectation": "Suivre une soumission depuis le formulaire jusqu’au bilan."
+        }
+      ]
+    },
+    "js-limites-quiz": {
+      "domainId": "web",
+      "title": "Vérifier les limites du quiz",
+      "type": "lesson",
+      "objective": "Rends une erreur de calcul reproductible avec des assertions.",
+      "skillIds": [
+        "js.quiz-state"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "console.assert affiche un diagnostic quand l’expression est fausse. Le test crée sa propre partie."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J25 (.zip)",
+              "path": "resources/web/javascript/j25.zip",
+              "filename": "j25.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Pourquoi le test de la dernière réponse échoue-t-il pour 3, 0, 5 ?",
+              "hints": [
+                "Compte les deux réponses justes."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Suis `Git.md` pour enregistrer le départ. Corrige l’attendu de la dernière réponse. Pour vérifier que le test détecte une erreur réelle, fais temporairement gagner un point même en cas de mauvaise réponse dans `calculerScore()`. Recharge, observe l’assertion en échec, puis rétablis le calcul. Enregistre la correction de l’assertion comme indiqué dans `Git.md`.",
+              "hints": [
+                "Compte les deux réponses justes.",
+                "Vérifie l’indice et le score indépendamment."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Les trois validations donnent deux points et indice 3. Une partie neuve a sa propre liste vide.",
+                "La console signale la modification fautive puis reste sans assertion en échec après correction."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "La console signale la modification fautive puis reste sans assertion en échec après correction."
+      ],
+      "teacherGuide": {
+        "objective": "Rends une erreur de calcul reproductible avec des assertions.",
+        "entryDiagnosis": [
+          "Pourquoi le test de la dernière réponse échoue-t-il pour 3, 0, 5 ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-limites-quiz",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-limites-quiz",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? La console signale la modification fautive puis reste sans assertion en échec après correction.",
+            "answer": "Les trois validations donnent deux points et indice 3. Une partie neuve a sa propre liste vide."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "console.assert affiche un diagnostic quand l’expression est fausse. Le test crée sa propre partie."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-limites-quiz",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire expliquer la différence entre erreur du test et défaut du jeu."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "La dernière réponse manque au bilan.",
+            "helps": [
+              "Compte les deux réponses justes.",
+              "Vérifie l’indice et le score indépendamment."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Pourquoi le test de la dernière réponse échoue-t-il pour 3, 0, 5 ?",
+          "Suis `Git.md` pour enregistrer le départ. Corrige l’attendu de la dernière réponse. Pour vérifier que le test détecte une erreur réelle, fais temporairement gagner un point même en cas de mauvaise réponse dans `calculerScore()`. Recharge, observe l’assertion en échec, puis rétablis le calcul. Enregistre la correction de l’assertion comme indiqué dans `Git.md`.",
+          "La console signale la modification fautive puis reste sans assertion en échec après correction."
+        ],
+        "references": [
+          {
+            "title": "MDN, version control",
+            "url": "https://developer.mozilla.org/en-US/curriculum/core/version-control/"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.quiz-state",
+          "expectation": "Reproduire une erreur de score à partir d’une partie précise."
+        }
+      ]
+    },
+    "js-projet-quiz": {
+      "domainId": "web",
+      "title": "Projet : rejouer les questions manquées",
+      "type": "project",
+      "objective": "Livre un quiz qui adapte le deuxième essai aux erreurs de la partie.",
+      "skillIds": [
+        "js.quiz-state"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "La nouvelle tentative doit recevoir les fiches manquées dans leur ordre. Le redémarrage complet recharge toutes les questions."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J26 (.zip)",
+              "path": "resources/web/javascript/j26.zip",
+              "filename": "j26.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans le quiz de départ, saisis 0, 4 et 5. Clique sur « Revoir mes erreurs ». Combien de questions reviennent ? D’après le bilan de cette partie, laquelle devrait revenir ?",
+              "hints": [
+                "Cherche la liste constituée dans avancer."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Modifie « Revoir mes erreurs » pour reprendre seulement les questions ratées. Puis remplace les trois questions de géométrie par tes propres questions et complète les trois essais de `verification.md`. Vérifie que « Recommencer » relance toujours tout le quiz.",
+              "hints": [
+                "Cherche la liste constituée dans avancer.",
+                "Passe cette liste à commencer lors du second essai."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "L’argument est évalué avant de remplacer partie. Le nouvel état possède un score et une liste d’erreurs neufs.",
+                "Deux parties différentes proposent deux secondes tentatives différentes. Un sans-faute masque le bouton."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Deux parties différentes proposent deux secondes tentatives différentes. Un sans-faute masque le bouton."
+      ],
+      "teacherGuide": {
+        "objective": "Livre un quiz qui adapte le deuxième essai aux erreurs de la partie.",
+        "entryDiagnosis": [
+          "Dans le quiz de départ, saisis 0, 4 et 5. Clique sur « Revoir mes erreurs ». Combien de questions reviennent ? D’après le bilan de cette partie, laquelle devrait revenir ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-projet-quiz",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-projet-quiz",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Deux parties différentes proposent deux secondes tentatives différentes. Un sans-faute masque le bouton.",
+            "answer": "L’argument est évalué avant de remplacer partie. Le nouvel état possède un score et une liste d’erreurs neufs."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "La nouvelle tentative doit recevoir les fiches manquées dans leur ordre. Le redémarrage complet recharge toutes les questions."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-projet-quiz",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Comparer avec la grille après une démonstration au clavier."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Les erreurs d’une partie reviennent dans la suivante.",
+            "helps": [
+              "Cherche la liste constituée dans avancer.",
+              "Passe cette liste à commencer lors du second essai."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Dans le quiz de départ, saisis 0, 4 et 5. Clique sur « Revoir mes erreurs ». Combien de questions reviennent ? D’après le bilan de cette partie, laquelle devrait revenir ?",
+          "Modifie « Revoir mes erreurs » pour reprendre seulement les questions ratées. Puis remplace les trois questions de géométrie par tes propres questions et complète les trois essais de `verification.md`. Vérifie que « Recommencer » relance toujours tout le quiz.",
+          "Deux parties différentes proposent deux secondes tentatives différentes. Un sans-faute masque le bouton."
+        ],
+        "references": [
+          {
+            "title": "OpenClassrooms, logique de programmation",
+            "url": "https://openclassrooms.com/fr/courses/7696886-apprenez-a-programmer-avec-javascript/8205116-apprehendez-la-logique-de-programmation"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.quiz-state",
+          "expectation": "Vérifier par assertion le score et la dernière réponse d’une partie."
+        }
+      ]
+    },
+    "js-lire-json": {
+      "domainId": "web",
+      "title": "Passer du texte JSON aux objets",
+      "type": "lesson",
+      "objective": "Affiche le nom du premier lieu à partir du texte JSON.",
+      "skillIds": [
+        "js.remote-data"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+            "JSON représente ici une liste. JSON.parse transforme sa chaîne de caractères en tableau. Les noms des propriétés et les chaînes utilisent des guillemets doubles."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J27 (.zip)",
+              "path": "resources/web/javascript/j27.zip",
+              "filename": "j27.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Que vaut texte[0] avant la transformation ?",
+              "hints": [
+                "Observe typeof texte."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Complète la conversion. Modifie le nom dans la chaîne et retrouve-le sur la page.",
+              "hints": [
+                "Observe typeof texte.",
+                "Utilise JSON.parse avant de lire la première fiche."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le premier caractère est un crochet. Après conversion, la première entrée est un objet avec la propriété nom.",
+                "Le nom affiché suit la donnée modifiée."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Le nom affiché suit la donnée modifiée."
+      ],
+      "teacherGuide": {
+        "objective": "Affiche le nom du premier lieu à partir du texte JSON.",
+        "entryDiagnosis": [
+          "Que vaut texte[0] avant la transformation ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-lire-json",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-lire-json",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Le nom affiché suit la donnée modifiée.",
+            "answer": "Le premier caractère est un crochet. Après conversion, la première entrée est un objet avec la propriété nom."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+        ],
+        "discoverySpeech": [
+          "JSON représente ici une liste. JSON.parse transforme sa chaîne de caractères en tableau. Les noms des propriétés et les chaînes utilisent des guillemets doubles."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-lire-json",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Demander de distinguer caractère, objet et propriété."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "La première entrée est affichée comme un caractère.",
+            "helps": [
+              "Observe typeof texte.",
+              "Utilise JSON.parse avant de lire la première fiche."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Que vaut texte[0] avant la transformation ?",
+          "Complète la conversion. Modifie le nom dans la chaîne et retrouve-le sur la page.",
+          "Le nom affiché suit la donnée modifiée."
+        ],
+        "references": [
+          {
+            "title": "MDN, promesses",
+            "url": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Using_promises"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.objects",
+          "expectation": "Lire les propriétés d’une fiche et parcourir un tableau."
+        }
+      ]
+    },
+    "js-observer-http": {
+      "domainId": "web",
+      "title": "Observer une requête HTTP",
+      "type": "lesson",
+      "objective": "Explique un statut HTTP à partir d’une requête.",
+      "skillIds": [
+        "js.remote-data"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+            "Le serveur associe chaque chemin à une ressource. L’onglet Réseau montre l’adresse appelée, le statut et le contenu reçu."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J28 (.zip)",
+              "path": "resources/web/javascript/j28.zip",
+              "filename": "j28.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Suis le lien du départ avec Réseau ouvert. Quel fichier le navigateur a-t-il demandé ?",
+              "hints": [
+                "Compare le nom sur le disque et celui du lien."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Corrige le lien dans index.html. Observe les deux requêtes, puis retrouve le JSON directement par son URL.",
+              "hints": [
+                "Compare le nom sur le disque et celui du lien.",
+                "Le fichier s’appelle lieux.json au pluriel."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "La première URL mène à un fichier absent. La seconde renvoie la liste et le statut 200. Si la connexion échoue avant tout statut, vérifie le serveur et son adresse.",
+                "Le premier essai donne 404, le second donne les deux lieux."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Le premier essai donne 404, le second donne les deux lieux."
+      ],
+      "teacherGuide": {
+        "objective": "Explique un statut HTTP à partir d’une requête.",
+        "entryDiagnosis": [
+          "Suis le lien du départ avec Réseau ouvert. Quel fichier le navigateur a-t-il demandé ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-observer-http",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-observer-http",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Le premier essai donne 404, le second donne les deux lieux.",
+            "answer": "La première URL mène à un fichier absent. La seconde renvoie la liste et le statut 200. Si la connexion échoue avant tout statut, vérifie le serveur et son adresse."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+        ],
+        "discoverySpeech": [
+          "Le serveur associe chaque chemin à une ressource. L’onglet Réseau montre l’adresse appelée, le statut et le contenu reçu."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-observer-http",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire distinguer absence de fichier et serveur arrêté."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "La page indique 404 pour le fichier de lieux.",
+            "helps": [
+              "Compare le nom sur le disque et celui du lien.",
+              "Le fichier s’appelle lieux.json au pluriel."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Suis le lien du départ avec Réseau ouvert. Quel fichier le navigateur a-t-il demandé ?",
+          "Corrige le lien dans index.html. Observe les deux requêtes, puis retrouve le JSON directement par son URL.",
+          "Le premier essai donne 404, le second donne les deux lieux."
+        ],
+        "references": [
+          {
+            "title": "MDN, utiliser Fetch",
+            "url": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.remote-data",
+          "expectation": "Reconnaître un tableau dans un fichier JSON."
+        }
+      ]
+    },
+    "js-attendre-promesse": {
+      "domainId": "web",
+      "title": "Attendre un résultat différé",
+      "type": "lesson",
+      "objective": "Explique quand la valeur d’une promesse devient disponible.",
+      "skillIds": [
+        "js.remote-data"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+            "Une promesse représente un résultat à venir. La fonction passée à then reçoit la valeur lorsque la promesse réussit. Le temporisateur simule ici l’attente."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J29 (.zip)",
+              "path": "resources/web/javascript/j29.zip",
+              "filename": "j29.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Recharge la page. Quel texte s’affiche au départ ? Prévois où « Phare » apparaîtra quand tu ajouteras son affichage dans `then()`.",
+              "hints": [
+                "Observe le texte immédiatement après le rechargement."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Affiche le lieu à sa réception, puis augmente le délai et prédis l’ordre.",
+              "hints": [
+                "Observe le texte immédiatement après le rechargement.",
+                "Ajoute le nom dans la fonction passée à then."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Les écritures synchrones terminent d’abord. Le lieu est ajouté plus tard quand la promesse fournit sa valeur.",
+                "Départ … précède Phare avec les deux délais."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Départ … précède Phare avec les deux délais."
+      ],
+      "teacherGuide": {
+        "objective": "Explique quand la valeur d’une promesse devient disponible.",
+        "entryDiagnosis": [
+          "Recharge la page. Quel texte s’affiche au départ ? Prévois où « Phare » apparaîtra quand tu ajouteras son affichage dans `then()`."
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-attendre-promesse",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-attendre-promesse",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Départ … précède Phare avec les deux délais.",
+            "answer": "Les écritures synchrones terminent d’abord. Le lieu est ajouté plus tard quand la promesse fournit sa valeur."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+        ],
+        "discoverySpeech": [
+          "Une promesse représente un résultat à venir. La fonction passée à then reçoit la valeur lorsque la promesse réussit. Le temporisateur simule ici l’attente."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-attendre-promesse",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire tracer un axe du temps."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le nom apparaît avant le message d’attente.",
+            "helps": [
+              "Observe le texte immédiatement après le rechargement.",
+              "Ajoute le nom dans la fonction passée à then."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Recharge la page. Quel texte s’affiche au départ ? Prévois où « Phare » apparaîtra quand tu ajouteras son affichage dans `then()`.",
+          "Affiche le lieu à sa réception, puis augmente le délai et prédis l’ordre.",
+          "Départ … précède Phare avec les deux délais."
+        ],
+        "references": [
+          {
+            "title": "MDN, promesses",
+            "url": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Using_promises"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.functions",
+          "expectation": "Suivre l’appel d’une fonction et sa valeur de retour."
+        }
+      ]
+    },
+    "js-fetch-fichier": {
+      "domainId": "web",
+      "title": "Charger un fichier dans la page",
+      "type": "lesson",
+      "objective": "Attends les données avant de remplir la page.",
+      "skillIds": [
+        "js.remote-data"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+            "fetch et json renvoient chacun une promesse. await permet à la fonction async de reprendre avec sa valeur. map produit ici une liste des noms."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J30 (.zip)",
+              "path": "resources/web/javascript/j30.zip",
+              "filename": "j30.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Le serveur répond 200, pourtant la page ne montre rien. Que vaut lieux au moment de map ?",
+              "hints": [
+                "Inspecte lieux avec un point d’arrêt."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Corrige la seconde attente puis ajoute un troisième lieu au JSON.",
+              "hints": [
+                "Inspecte lieux avec un point d’arrêt.",
+                "Attends la lecture du corps de la réponse."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "La première attente fournit une réponse HTTP. La seconde fournit le tableau contenu dans son corps.",
+                "Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté."
+      ],
+      "teacherGuide": {
+        "objective": "Attends les données avant de remplir la page.",
+        "entryDiagnosis": [
+          "Le serveur répond 200, pourtant la page ne montre rien. Que vaut lieux au moment de map ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-fetch-fichier",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-fetch-fichier",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté.",
+            "answer": "La première attente fournit une réponse HTTP. La seconde fournit le tableau contenu dans son corps."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+        ],
+        "discoverySpeech": [
+          "fetch et json renvoient chacun une promesse. await permet à la fonction async de reprendre avec sa valeur. map produit ici une liste des noms."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-fetch-fichier",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire désigner les deux résultats successifs."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "La console refuse l’appel à map.",
+            "helps": [
+              "Inspecte lieux avec un point d’arrêt.",
+              "Attends la lecture du corps de la réponse."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Le serveur répond 200, pourtant la page ne montre rien. Que vaut lieux au moment de map ?",
+          "Corrige la seconde attente puis ajoute un troisième lieu au JSON.",
+          "Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté."
+        ],
+        "references": [
+          {
+            "title": "MDN, utiliser Fetch",
+            "url": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.remote-data",
+          "expectation": "Repérer le moment où une promesse fournit son résultat."
+        }
+      ]
+    },
+    "js-erreurs-reseau": {
+      "domainId": "web",
+      "title": "Rendre une erreur compréhensible",
+      "type": "lesson",
+      "objective": "Distingue une erreur HTTP, une panne réseau et des données illisibles.",
+      "skillIds": [
+        "js.remote-data"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+            "Un statut 404 arrive avec une réponse HTTP. Un échec de connexion rejette la promesse. Une erreur de syntaxe JSON peut survenir après une réponse 200. catch reçoit l’erreur."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J31 (.zip)",
+              "path": "resources/web/javascript/j31.zip",
+              "filename": "j31.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Choisis Fichier absent. Pourquoi une tentative de lecture JSON peut-elle masquer le statut ?",
+              "hints": [
+                "Examine le statut avant json()."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Rétablis le contrôle de ok. Compare Fichier absent et JSON illisible. Passe hors connexion dans Réseau, cherche, rétablis la connexion et recommence.",
+              "hints": [
+                "Examine le statut avant json().",
+                "Lance une erreur portant reponse.status quand ok est faux."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "L’erreur est interceptée dans catch. La région de statut est déjà présente et reçoit le diagnostic, le formulaire reste utilisable.",
+                "404, texte JSON illisible et panne réseau aboutissent à un échec ; un nouvel essai en ligne rend deux fiches."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "404, texte JSON illisible et panne réseau aboutissent à un échec ; un nouvel essai en ligne rend deux fiches."
+      ],
+      "teacherGuide": {
+        "objective": "Distingue une erreur HTTP, une panne réseau et des données illisibles.",
+        "entryDiagnosis": [
+          "Choisis Fichier absent. Pourquoi une tentative de lecture JSON peut-elle masquer le statut ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-erreurs-reseau",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-erreurs-reseau",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? 404, texte JSON illisible et panne réseau aboutissent à un échec ; un nouvel essai en ligne rend deux fiches.",
+            "answer": "L’erreur est interceptée dans catch. La région de statut est déjà présente et reçoit le diagnostic, le formulaire reste utilisable."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+        ],
+        "discoverySpeech": [
+          "Un statut 404 arrive avec une réponse HTTP. Un échec de connexion rejette la promesse. Une erreur de syntaxe JSON peut survenir après une réponse 200. catch reçoit l’erreur."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-erreurs-reseau",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Demander si une réponse HTTP existe dans chaque cas."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Un fichier absent est signalé comme du JSON illisible.",
+            "helps": [
+              "Examine le statut avant json().",
+              "Lance une erreur portant reponse.status quand ok est faux."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Choisis Fichier absent. Pourquoi une tentative de lecture JSON peut-elle masquer le statut ?",
+          "Rétablis le contrôle de ok. Compare Fichier absent et JSON illisible. Passe hors connexion dans Réseau, cherche, rétablis la connexion et recommence.",
+          "404, texte JSON illisible et panne réseau aboutissent à un échec ; un nouvel essai en ligne rend deux fiches."
+        ],
+        "references": [
+          {
+            "title": "MDN, utiliser Fetch",
+            "url": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.remote-data",
+          "expectation": "Attendre la réponse HTTP, puis décoder ses données."
+        }
+      ]
+    },
+    "js-contrat-api": {
+      "domainId": "web",
+      "title": "Préparer les fiches d’une API",
+      "type": "lesson",
+      "objective": "Contrôle la forme d’une fiche avant de la présenter.",
+      "skillIds": [
+        "js.remote-data"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+            "Le service local reçoit q et filtre les lieux. URLSearchParams encode la saisie ; map appelle preparer sur chaque objet de la réponse. Un champ obligatoire absent rend la fiche inutilisable."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J32 (.zip)",
+              "path": "resources/web/javascript/j32.zip",
+              "filename": "j32.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Que donne /api/lieux?q=pha dans Réseau ?",
+              "hints": [
+                "Lis le contenu de incomplet.json."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Traite explicitement Champ manquant comme une erreur et vérifie qu’aucune ligne incomplète ne s’affiche.",
+              "hints": [
+                "Lis le contenu de incomplet.json.",
+                "Dans preparer, lance une erreur quand nom ou zone manque."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "La transformation se termine avant l’ajout des lignes. Le diagnostic remonte à catch ; textContent insère les noms comme texte.",
+                "pha donne Phare (Littoral). Champ manquant indique Fiche incomplète."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "pha donne Phare (Littoral). Champ manquant indique Fiche incomplète."
+      ],
+      "teacherGuide": {
+        "objective": "Contrôle la forme d’une fiche avant de la présenter.",
+        "entryDiagnosis": [
+          "Que donne /api/lieux?q=pha dans Réseau ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-contrat-api",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-contrat-api",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? pha donne Phare (Littoral). Champ manquant indique Fiche incomplète.",
+            "answer": "La transformation se termine avant l’ajout des lignes. Le diagnostic remonte à catch ; textContent insère les noms comme texte."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+        ],
+        "discoverySpeech": [
+          "Le service local reçoit q et filtre les lieux. URLSearchParams encode la saisie ; map appelle preparer sur chaque objet de la réponse. Un champ obligatoire absent rend la fiche inutilisable."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-contrat-api",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Comparer contrat attendu et fiche reçue."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "La liste affiche un titre manquant.",
+            "helps": [
+              "Lis le contenu de incomplet.json.",
+              "Dans preparer, lance une erreur quand nom ou zone manque."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Que donne /api/lieux?q=pha dans Réseau ?",
+          "Traite explicitement Champ manquant comme une erreur et vérifie qu’aucune ligne incomplète ne s’affiche.",
+          "pha donne Phare (Littoral). Champ manquant indique Fiche incomplète."
+        ],
+        "references": [
+          {
+            "title": "MDN, utiliser Fetch",
+            "url": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.remote-data",
+          "expectation": "Distinguer un échec de requête d’une erreur de lecture du JSON."
+        }
+      ]
+    },
+    "js-projet-explorateur": {
+      "domainId": "web",
+      "title": "Projet : explorer un service de lieux",
+      "type": "project",
+      "objective": "Livre une recherche capable de reprendre après un échec.",
+      "skillIds": [
+        "js.remote-data"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+            "Le statut transitoire distingue le chargement d’une recherche terminée avec zéro ligne. La région role=status reçoit le bilan sans déplacer le focus."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J33 (.zip)",
+              "path": "resources/web/javascript/j33.zip",
+              "filename": "j33.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Avec une recherche vide puis zzz, quelles réponses vois-tu dans Réseau ?",
+              "hints": [
+                "Calcule le nombre après la transformation."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans `script.js`, affiche le statut final après un chargement réussi. Personnalise les deux lieux dans `lieux.json`, puis suis les essais de `verification.md` dans le dossier extrait.",
+              "hints": [
+                "Calcule le nombre après la transformation.",
+                "Garde la même région de statut pour chaque essai."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le statut dépend de la longueur seulement après une lecture réussie. Une liste vide est un succès de la requête.",
+                "Une recherche à vide donne deux lignes, zzz zéro, la reprise réaffiche les lignes ; le focus reste au formulaire."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Une recherche à vide donne deux lignes, zzz zéro, la reprise réaffiche les lignes ; le focus reste au formulaire."
+      ],
+      "teacherGuide": {
+        "objective": "Livre une recherche capable de reprendre après un échec.",
+        "entryDiagnosis": [
+          "Avec une recherche vide puis zzz, quelles réponses vois-tu dans Réseau ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-projet-explorateur",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-projet-explorateur",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Une recherche à vide donne deux lignes, zzz zéro, la reprise réaffiche les lignes ; le focus reste au formulaire.",
+            "answer": "Le statut dépend de la longueur seulement après une lecture réussie. Une liste vide est un succès de la requête."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+        ],
+        "discoverySpeech": [
+          "Le statut transitoire distingue le chargement d’une recherche terminée avec zéro ligne. La région role=status reçoit le bilan sans déplacer le focus."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-projet-explorateur",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire rejouer un échec et consigner la différence entre balisage inspecté et annonce entendue."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Une erreur de chargement laisse à l’écran d’anciens résultats.",
+            "helps": [
+              "Calcule le nombre après la transformation.",
+              "Garde la même région de statut pour chaque essai."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Avec une recherche vide puis zzz, quelles réponses vois-tu dans Réseau ?",
+          "Dans `script.js`, affiche le statut final après un chargement réussi. Personnalise les deux lieux dans `lieux.json`, puis suis les essais de `verification.md` dans le dossier extrait.",
+          "Une recherche à vide donne deux lignes, zzz zéro, la reprise réaffiche les lignes ; le focus reste au formulaire."
+        ],
+        "references": [
+          {
+            "title": "W3C WAI, messages de statut",
+            "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.remote-data",
+          "expectation": "Construire la requête depuis une saisie et vérifier les champs des fiches."
+        }
+      ]
+    },
+    "js-modules": {
+      "domainId": "web",
+      "title": "Relier les modules d’une bibliothèque",
+      "type": "lesson",
+      "objective": "Retrouve le point d’entrée et importe la source des livres.",
+      "skillIds": [
+        "js.modules-tests"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+            "Le HTML charge interface.js en module. Une déclaration export rend un nom disponible ; import le demande dans un fichier précis. Le navigateur résout le chemin depuis le module appelant."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J34 (.zip)",
+              "path": "resources/web/javascript/j34.zip",
+              "filename": "j34.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Quel nom de fichier absent vois-tu dans Réseau ?",
+              "hints": [
+                "Ouvre source.js pour repérer le nom exporté."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Suis le chemin HTML → interface → données. Corrige l’import et ajoute une fiche dans la source.",
+              "hints": [
+                "Ouvre source.js pour repérer le nom exporté.",
+                "Compare le chemin de l’import avec le fichier présent."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Une erreur de chargement d’un module empêche l’exécution de ses dépendants. Une fois la source trouvée, la boucle construit les boutons.",
+                "Les deux titres apparaissent, puis le troisième après ton ajout."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Les deux titres apparaissent, puis le troisième après ton ajout."
+      ],
+      "teacherGuide": {
+        "objective": "Retrouve le point d’entrée et importe la source des livres.",
+        "entryDiagnosis": [
+          "Quel nom de fichier absent vois-tu dans Réseau ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-modules",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-modules",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Les deux titres apparaissent, puis le troisième après ton ajout.",
+            "answer": "Une erreur de chargement d’un module empêche l’exécution de ses dépendants. Une fois la source trouvée, la boucle construit les boutons."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+        ],
+        "discoverySpeech": [
+          "Le HTML charge interface.js en module. Une déclaration export rend un nom disponible ; import le demande dans un fichier précis. Le navigateur résout le chemin depuis le module appelant."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-modules",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire dessiner le trajet du point d’entrée à la liste."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le navigateur échoue à charger une dépendance du module principal.",
+            "helps": [
+              "Ouvre source.js pour repérer le nom exporté.",
+              "Compare le chemin de l’import avec le fichier présent."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Quel nom de fichier absent vois-tu dans Réseau ?",
+          "Suis le chemin HTML → interface → données. Corrige l’import et ajoute une fiche dans la source.",
+          "Les deux titres apparaissent, puis le troisième après ton ajout."
+        ],
+        "references": [
+          {
+            "title": "MDN, modules",
+            "url": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.remote-data",
+          "expectation": "Lancer une page depuis un serveur local et suivre son chargement."
+        }
+      ]
+    },
+    "js-etat-prive": {
+      "domainId": "web",
+      "title": "Garder un état privé",
+      "type": "lesson",
+      "objective": "Crée deux collections indépendantes.",
+      "skillIds": [
+        "js.modules-tests"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+            "Une fermeture permet aux méthodes de retrouver une variable du contexte où elles ont été créées. Un Set garde chaque identifiant une seule fois."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J35 (.zip)",
+              "path": "resources/web/javascript/j35.zip",
+              "filename": "j35.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Prévois le résultat du test de deux bibliothèques avec le Set créé hors de la fonction.",
+              "hints": [
+                "Compte les exécutions de new Set."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Déplace la création du Set dans creerFavoris et transmets les identifiants initiaux. Relance le test d’indépendance.",
+              "hints": [
+                "Compte les exécutions de new Set.",
+                "Chaque appel à creerFavoris doit créer son propre ensemble."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Les méthodes d’une collection partagent le Set de leur appel. Une seconde collection reçoit une autre mémoire.",
+                "L’ajout de a dans la première conserve une seconde liste vide."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "L’ajout de a dans la première conserve une seconde liste vide."
+      ],
+      "teacherGuide": {
+        "objective": "Crée deux collections indépendantes.",
+        "entryDiagnosis": [
+          "Prévois le résultat du test de deux bibliothèques avec le Set créé hors de la fonction."
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-etat-prive",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-etat-prive",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? L’ajout de a dans la première conserve une seconde liste vide.",
+            "answer": "Les méthodes d’une collection partagent le Set de leur appel. Une seconde collection reçoit une autre mémoire."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+        ],
+        "discoverySpeech": [
+          "Une fermeture permet aux méthodes de retrouver une variable du contexte où elles ont été créées. Un Set garde chaque identifiant une seule fois."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-etat-prive",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire comparer deux appels successifs."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Une bibliothèque vide contient les favoris de l’autre.",
+            "helps": [
+              "Compte les exécutions de new Set.",
+              "Chaque appel à creerFavoris doit créer son propre ensemble."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Prévois le résultat du test de deux bibliothèques avec le Set créé hors de la fonction.",
+          "Déplace la création du Set dans creerFavoris et transmets les identifiants initiaux. Relance le test d’indépendance.",
+          "L’ajout de a dans la première conserve une seconde liste vide."
+        ],
+        "references": [
+          {
+            "title": "JavaScript.info, fermetures",
+            "url": "https://fr.javascript.info/closure"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.modules-tests",
+          "expectation": "Importer une fonction dans un autre module."
+        }
+      ]
+    },
+    "js-classe": {
+      "domainId": "web",
+      "title": "Lire une classe simple",
+      "type": "lesson",
+      "objective": "Explique ce que désigne this dans une méthode.",
+      "skillIds": [
+        "js.modules-tests"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+            "new construit une instance. Dans favoris.retirer(id), this désigne l’instance qui reçoit cet appel. Le constructeur crée son ensemble."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J36 (.zip)",
+              "path": "resources/web/javascript/j36.zip",
+              "filename": "j36.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Pourquoi le livre reste-t-il en favori au deuxième clic ?",
+              "hints": [
+                "Observe le nom de la méthode appelée sur le Set."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Corrige retirer. En approfondissement, compare Object.getPrototypeOf sur deux instances et repère leur méthode commune.",
+              "hints": [
+                "Observe le nom de la méthode appelée sur le Set.",
+                "Dans retirer, utilise delete."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "add conserve ou ajoute la valeur ; delete retire l’identifiant. Les instances partagent les méthodes du prototype et conservent des ensembles distincts.",
+                "Le bouton alterne et le test du retrait réussit."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Le bouton alterne et le test du retrait réussit."
+      ],
+      "teacherGuide": {
+        "objective": "Explique ce que désigne this dans une méthode.",
+        "entryDiagnosis": [
+          "Pourquoi le livre reste-t-il en favori au deuxième clic ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-classe",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-classe",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Le bouton alterne et le test du retrait réussit.",
+            "answer": "add conserve ou ajoute la valeur ; delete retire l’identifiant. Les instances partagent les méthodes du prototype et conservent des ensembles distincts."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+        ],
+        "discoverySpeech": [
+          "new construit une instance. Dans favoris.retirer(id), this désigne l’instance qui reçoit cet appel. Le constructeur crée son ensemble."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-classe",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Comparer avec la fabrique de J35 sur la même opération."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le favori reste actif après deux clics.",
+            "helps": [
+              "Observe le nom de la méthode appelée sur le Set.",
+              "Dans retirer, utilise delete."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Pourquoi le livre reste-t-il en favori au deuxième clic ?",
+          "Corrige retirer. En approfondissement, compare Object.getPrototypeOf sur deux instances et repère leur méthode commune.",
+          "Le bouton alterne et le test du retrait réussit."
+        ],
+        "references": [
+          {
+            "title": "JavaScript.info, prototypes",
+            "url": "https://fr.javascript.info/prototypes"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.modules-tests",
+          "expectation": "Créer deux collections indépendantes à partir d’une fonction."
+        }
+      ]
+    },
+    "js-composer": {
+      "domainId": "web",
+      "title": "Adapter une source de livres",
+      "type": "lesson",
+      "objective": "Branche une nouvelle source sur la bibliothèque.",
+      "skillIds": [
+        "js.modules-tests"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+            "Un adaptateur traduit les noms de champs en un format connu par la vue. La fonction passée à map reçoit chaque fiche source."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J37 (.zip)",
+              "path": "resources/web/javascript/j37.zip",
+              "filename": "j37.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Compare les clés du catalogue et celles lues dans interface.js.",
+              "hints": [
+                "Relève le couple code et nom."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Rétablis les titres en modifiant seulement source.js. Ajoute un livre au même format.",
+              "hints": [
+                "Relève le couple code et nom.",
+                "Fais correspondre code à id et nom à titre."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "L’adaptateur construit une fiche par entrée et laisse la gestion des favoris indépendante de la source.",
+                "Les marées et Le grand large apparaissent, avec deux identifiants distincts."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Les marées et Le grand large apparaissent, avec deux identifiants distincts."
+      ],
+      "teacherGuide": {
+        "objective": "Branche une nouvelle source sur la bibliothèque.",
+        "entryDiagnosis": [
+          "Compare les clés du catalogue et celles lues dans interface.js."
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-composer",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-composer",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Les marées et Le grand large apparaissent, avec deux identifiants distincts.",
+            "answer": "L’adaptateur construit une fiche par entrée et laisse la gestion des favoris indépendante de la source."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+        ],
+        "discoverySpeech": [
+          "Un adaptateur traduit les noms de champs en un format connu par la vue. La fonction passée à map reçoit chaque fiche source."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-composer",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire changer de fournisseur sans changer la vue."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Les titres de la nouvelle source disparaissent.",
+            "helps": [
+              "Relève le couple code et nom.",
+              "Fais correspondre code à id et nom à titre."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Compare les clés du catalogue et celles lues dans interface.js.",
+          "Rétablis les titres en modifiant seulement source.js. Ajoute un livre au même format.",
+          "Les marées et Le grand large apparaissent, avec deux identifiants distincts."
+        ],
+        "references": [
+          {
+            "title": "MDN, modules",
+            "url": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.modules-tests",
+          "expectation": "Suivre les imports depuis le point d’entrée jusqu’au rendu."
+        }
+      ]
+    },
+    "js-persister": {
+      "domainId": "web",
+      "title": "Retrouver les favoris après rechargement",
+      "type": "lesson",
+      "objective": "Sauvegarde les identifiants de manière relisible.",
+      "skillIds": [
+        "js.modules-tests"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+            "localStorage garde des textes pour l’origine du site. JSON.stringify encode une liste et JSON.parse la relit. Le chargement prévoit une absence de valeur ou une valeur illisible."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J38 (.zip)",
+              "path": "resources/web/javascript/j38.zip",
+              "filename": "j38.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Que contient la clé favoris après sélection de deux livres ?",
+              "hints": [
+                "Examine le texte fourni à setItem."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Répare la sauvegarde, recharge, puis remplace sa valeur par { dans le panneau Stockage. Recharge à nouveau.",
+              "hints": [
+                "Examine le texte fourni à setItem.",
+                "Encode le tableau en JSON avant d’écrire."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Une liste convertie par String donne des valeurs séparées par des virgules. JSON encode la structure et les guillemets nécessaires à sa lecture.",
+                "Les favoris valides reviennent après rechargement ; une valeur illisible ouvre une bibliothèque sans favoris."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Les favoris valides reviennent après rechargement ; une valeur illisible ouvre une bibliothèque sans favoris."
+      ],
+      "teacherGuide": {
+        "objective": "Sauvegarde les identifiants de manière relisible.",
+        "entryDiagnosis": [
+          "Que contient la clé favoris après sélection de deux livres ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-persister",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-persister",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Les favoris valides reviennent après rechargement ; une valeur illisible ouvre une bibliothèque sans favoris.",
+            "answer": "Une liste convertie par String donne des valeurs séparées par des virgules. JSON encode la structure et les guillemets nécessaires à sa lecture."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+        ],
+        "discoverySpeech": [
+          "localStorage garde des textes pour l’origine du site. JSON.stringify encode une liste et JSON.parse la relit. Le chargement prévoit une absence de valeur ou une valeur illisible."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-persister",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Comparer dans le stockage une liste vide et la clé absente."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Les favoris disparaissent à la réouverture.",
+            "helps": [
+              "Examine le texte fourni à setItem.",
+              "Encode le tableau en JSON avant d’écrire."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Que contient la clé favoris après sélection de deux livres ?",
+          "Répare la sauvegarde, recharge, puis remplace sa valeur par { dans le panneau Stockage. Recharge à nouveau.",
+          "Les favoris valides reviennent après rechargement ; une valeur illisible ouvre une bibliothèque sans favoris."
+        ],
+        "references": [
+          {
+            "title": "MDN, Web Storage",
+            "url": "https://developer.mozilla.org/fr/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.modules-tests",
+          "expectation": "Séparer l’adaptation des données de leur affichage."
+        }
+      ]
+    },
+    "js-tests-regles": {
+      "domainId": "web",
+      "title": "Automatiser les tests des favoris",
+      "type": "lesson",
+      "objective": "Écris un test qui protège le retrait d’un seul favori.",
+      "skillIds": [
+        "js.modules-tests"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+            "Lance `node --test` pour exécuter les fichiers `*.test.js`. Dans `favoris.test.js`, un test vérifie déjà que retirer `a` de `['a', 'b']` laisse `['b']`. Tu vas ajouter un autre cas, celui où l’identifiant demandé est absent."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J39 (.zip)",
+              "path": "resources/web/javascript/j39.zip",
+              "filename": "j39.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Pourquoi un test avec un seul livre manquerait-il une suppression de tous les livres ?",
+              "hints": [
+                "Vérifie node --version. Ouvre le test des règles."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Lance node --test dans depart, lis le cas qui échoue et corrige le retrait. Ajoute ensuite un test où tu retires un identifiant absent d’une collection de deux livres.",
+              "hints": [
+                "Vérifie node --version. Ouvre le test des règles.",
+                "Pour le nouveau test, crée les favoris `['a', 'b']`, retire `z` et vérifie que la liste contient encore `a` et `b`."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "clear vide l’ensemble. delete(id) retire la seule valeur demandée. Un test à deux livres distingue les comportements.",
+                "Le test ajouté passe après correction et échoue si clear revient."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Le test ajouté passe après correction et échoue si clear revient."
+      ],
+      "teacherGuide": {
+        "objective": "Écris un test qui protège le retrait d’un seul favori.",
+        "entryDiagnosis": [
+          "Pourquoi un test avec un seul livre manquerait-il une suppression de tous les livres ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-tests-regles",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-tests-regles",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Le test ajouté passe après correction et échoue si clear revient.",
+            "answer": "clear vide l’ensemble. delete(id) retire la seule valeur demandée. Un test à deux livres distingue les comportements."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+        ],
+        "discoverySpeech": [
+          "Lance `node --test` pour exécuter les fichiers `*.test.js`. Dans `favoris.test.js`, un test vérifie déjà que retirer `a` de `['a', 'b']` laisse `['b']`. Tu vas ajouter un autre cas, celui où l’identifiant demandé est absent."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-tests-regles",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Demander le cas minimal qui révèle le défaut."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Retirer un favori vide toute la collection.",
+            "helps": [
+              "Vérifie node --version. Ouvre le test des règles.",
+              "Pour le nouveau test, crée les favoris `['a', 'b']`, retire `z` et vérifie que la liste contient encore `a` et `b`."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Pourquoi un test avec un seul livre manquerait-il une suppression de tous les livres ?",
+          "Lance node --test dans depart, lis le cas qui échoue et corrige le retrait. Ajoute ensuite un test où tu retires un identifiant absent d’une collection de deux livres.",
+          "Le test ajouté passe après correction et échoue si clear revient."
+        ],
+        "references": [
+          {
+            "title": "Node.js, découvrir le lanceur de tests",
+            "url": "https://nodejs.org/learn/test-runner/introduction"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.quiz-state",
+          "expectation": "Écrire une assertion pour une règle de calcul."
+        }
+      ]
+    },
+    "js-tests-stockage": {
+      "domainId": "web",
+      "title": "Tester ensemble chargement et sauvegarde",
+      "type": "lesson",
+      "objective": "Vérifie que le chargement relit la valeur sauvegardée.",
+      "skillIds": [
+        "js.modules-tests"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+            "Le test fournit un objet en mémoire avec getItem et setItem. Il joue le rôle du stockage pour tester les modules sans ouvrir le navigateur."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J40 (.zip)",
+              "path": "resources/web/javascript/j40.zip",
+              "filename": "j40.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Pourquoi le test des règles passe-t-il alors que sauver puis rouvrir échoue ?",
+              "hints": [
+                "Suis la valeur depuis memoire.set jusqu’à memoire.get."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Compare les clés de lecture et d’écriture, corrige la lecture et rejoue node --test.",
+              "hints": [
+                "Suis la valeur depuis memoire.set jusqu’à memoire.get.",
+                "Les deux modules doivent s’accorder sur la même clé."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le faux stockage garde les écritures de cet essai. Avec deux clés différentes, le chargement retombe sur le cas du premier lancement.",
+                "La bibliothèque rouverte contient a et une sauvegarde illisible rend []."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "La bibliothèque rouverte contient a et une sauvegarde illisible rend []."
+      ],
+      "teacherGuide": {
+        "objective": "Vérifie que le chargement relit la valeur sauvegardée.",
+        "entryDiagnosis": [
+          "Pourquoi le test des règles passe-t-il alors que sauver puis rouvrir échoue ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-tests-stockage",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-tests-stockage",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? La bibliothèque rouverte contient a et une sauvegarde illisible rend [].",
+            "answer": "Le faux stockage garde les écritures de cet essai. Avec deux clés différentes, le chargement retombe sur le cas du premier lancement."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+        ],
+        "discoverySpeech": [
+          "Le test fournit un objet en mémoire avec getItem et setItem. Il joue le rôle du stockage pour tester les modules sans ouvrir le navigateur."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-tests-stockage",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire localiser le défaut à la frontière des modules."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le test d’écriture réussit, puis la lecture rend une liste vide.",
+            "helps": [
+              "Suis la valeur depuis memoire.set jusqu’à memoire.get.",
+              "Les deux modules doivent s’accorder sur la même clé."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Pourquoi le test des règles passe-t-il alors que sauver puis rouvrir échoue ?",
+          "Compare les clés de lecture et d’écriture, corrige la lecture et rejoue node --test.",
+          "La bibliothèque rouverte contient a et une sauvegarde illisible rend []."
+        ],
+        "references": [
+          {
+            "title": "Odin, Testing Practice",
+            "url": "https://www.theodinproject.com/lessons/node-path-javascript-testing-practice"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.modules-tests",
+          "expectation": "Lancer les tests d’un module avec Node."
+        }
+      ]
+    },
+    "js-regression": {
+      "domainId": "web",
+      "title": "Protéger une correction par un test",
+      "type": "lesson",
+      "objective": "Reproduis une donnée de sauvegarde invalide et protège la correction.",
+      "skillIds": [
+        "js.modules-tests"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+            "Le JSON [3] est lisible mais une bibliothèque attend des identifiants texte. Une régression est un défaut qui revient après une modification."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J41 (.zip)",
+              "path": "resources/web/javascript/j41.zip",
+              "filename": "j41.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Que renvoie charger si le stockage contient [3] ?",
+              "hints": [
+                "La vérification Array.isArray porte uniquement sur le conteneur."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans stockage.test.js ajoute le cas [3] attendu []. Observe l’échec, puis valide chaque entrée avant d’accepter le tableau.",
+              "hints": [
+                "La vérification Array.isArray porte uniquement sur le conteneur.",
+                "every permet de vérifier chaque identifiant."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le chargement accepte seulement une liste de textes. Le nouveau test force le chemin où le JSON est valide mais son contenu incorrect.",
+                "Le test détecte le défaut initial et passe après la correction."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Le test détecte le défaut initial et passe après la correction."
+      ],
+      "teacherGuide": {
+        "objective": "Reproduis une donnée de sauvegarde invalide et protège la correction.",
+        "entryDiagnosis": [
+          "Que renvoie charger si le stockage contient [3] ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-regression",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-regression",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Le test détecte le défaut initial et passe après la correction.",
+            "answer": "Le chargement accepte seulement une liste de textes. Le nouveau test force le chemin où le JSON est valide mais son contenu incorrect."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+        ],
+        "discoverySpeech": [
+          "Le JSON [3] est lisible mais une bibliothèque attend des identifiants texte. Une régression est un défaut qui revient après une modification."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-regression",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire expliquer le cas inédit avant de lire le corrigé."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le stockage accepte un identifiant numérique.",
+            "helps": [
+              "La vérification Array.isArray porte uniquement sur le conteneur.",
+              "every permet de vérifier chaque identifiant."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Que renvoie charger si le stockage contient [3] ?",
+          "Dans stockage.test.js ajoute le cas [3] attendu []. Observe l’échec, puis valide chaque entrée avant d’accepter le tableau.",
+          "Le test détecte le défaut initial et passe après la correction."
+        ],
+        "references": [
+          {
+            "title": "Odin, Testing Practice",
+            "url": "https://www.theodinproject.com/lessons/node-path-javascript-testing-practice"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.modules-tests",
+          "expectation": "Vérifier ce qui est relu après une sauvegarde."
+        }
+      ]
+    },
+    "js-projet-bibliotheque": {
+      "domainId": "web",
+      "title": "Projet : livrer et reprendre une bibliothèque",
+      "type": "project",
+      "objective": "Livre ta bibliothèque puis adapte une seconde base depuis sa notice.",
+      "skillIds": [
+        "js.modules-tests"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+            "Le ZIP comprend deux projets indépendants. Commence dans depart ; ensuite ouvre bibliotheque-inconnue en suivant son propre README, avec une collection aux champs différents."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J42 (.zip)",
+              "path": "resources/web/javascript/j42.zip",
+              "filename": "j42.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Quelle partie du premier projet doit changer pour que le favori survive au rechargement ?",
+              "hints": [
+                "Trouve la frontière entre vue et stockage, puis entre source et vue."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Livre le README, les tests et la persistance. En solo, adapte la seconde base et teste sa première fiche. Compare avec reprise-corrigee. Avec un pair, échangez les notices et intégrez un retour concret.",
+              "hints": [
+                "Trouve la frontière entre vue et stockage, puis entre source et vue.",
+                "Relie sauver au clic. Dans la seconde base, convertis isbn et libelle en id et titre."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Les deux reprises touchent des frontières différentes. La sauvegarde rend le premier projet durable ; un adaptateur traduit les fiches du second.",
+                "Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9."
+      ],
+      "teacherGuide": {
+        "objective": "Livre ta bibliothèque puis adapte une seconde base depuis sa notice.",
+        "entryDiagnosis": [
+          "Quelle partie du premier projet doit changer pour que le favori survive au rechargement ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-projet-bibliotheque",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-projet-bibliotheque",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9.",
+            "answer": "Les deux reprises touchent des frontières différentes. La sauvegarde rend le premier projet durable ; un adaptateur traduit les fiches du second."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+        ],
+        "discoverySpeech": [
+          "Le ZIP comprend deux projets indépendants. Commence dans depart ; ensuite ouvre bibliotheque-inconnue en suivant son propre README, avec une collection aux champs différents."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-projet-bibliotheque",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Échanger les dépôts ou utiliser la seconde base fournie. Faire noter le degré d’aide."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le second catalogue affiche des titres vides.",
+            "helps": [
+              "Trouve la frontière entre vue et stockage, puis entre source et vue.",
+              "Relie sauver au clic. Dans la seconde base, convertis isbn et libelle en id et titre."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Quelle partie du premier projet doit changer pour que le favori survive au rechargement ?",
+          "Livre le README, les tests et la persistance. En solo, adapte la seconde base et teste sa première fiche. Compare avec reprise-corrigee. Avec un pair, échangez les notices et intégrez un retour concret.",
+          "Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9."
+        ],
+        "references": [
+          {
+            "title": "Odin, Library",
+            "url": "https://www.theodinproject.com/lessons/javascript-library"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.modules-tests",
+          "expectation": "Protéger la correction d’une règle avec un test de régression."
+        }
+      ]
+    },
+    "js-tableau-assistance": {
+      "domainId": "web",
+      "title": "Construire un tableau de demandes",
+      "type": "lesson",
+      "objective": "Définis le parcours d’une demande, de la recherche à la clôture.",
+      "skillIds": [
+        "js.delivery"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "Le formulaire édite une fiche sélectionnée dans la liste. La sauvegarde est simulée en mémoire. Une fermeture doit conserver un motif."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J43 (.zip)",
+              "path": "resources/web/javascript/j43.zip",
+              "filename": "j43.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Peut-on actuellement fermer Port fermé avec un motif vide ?",
+              "hints": [
+                "Lis le statut choisi et le motif nettoyé."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Écris les critères de recherche, d’ouverture, de sauvegarde et de retour. Implémente la règle du motif et vérifie la liste filtrée.",
+              "hints": [
+                "Lis le statut choisi et le motif nettoyé.",
+                "Teste ensemble la clôture et le motif vide avant de changer la fiche."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le contrôle doit précéder toute écriture dans la demande. Une sauvegarde réussie réaffiche la liste à partir du filtre courant.",
+                "Une clôture vide laisse la fiche ouverte et donne le focus au motif."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Une clôture vide laisse la fiche ouverte et donne le focus au motif."
+      ],
+      "teacherGuide": {
+        "objective": "Définis le parcours d’une demande, de la recherche à la clôture.",
+        "entryDiagnosis": [
+          "Peut-on actuellement fermer Port fermé avec un motif vide ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-tableau-assistance",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-tableau-assistance",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Une clôture vide laisse la fiche ouverte et donne le focus au motif.",
+            "answer": "Le contrôle doit précéder toute écriture dans la demande. Une sauvegarde réussie réaffiche la liste à partir du filtre courant."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "Le formulaire édite une fiche sélectionnée dans la liste. La sauvegarde est simulée en mémoire. Une fermeture doit conserver un motif."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-tableau-assistance",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire rédiger un scénario avant de consulter la règle."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Une clôture vide est acceptée.",
+            "helps": [
+              "Lis le statut choisi et le motif nettoyé.",
+              "Teste ensemble la clôture et le motif vide avant de changer la fiche."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Peut-on actuellement fermer Port fermé avec un motif vide ?",
+          "Écris les critères de recherche, d’ouverture, de sauvegarde et de retour. Implémente la règle du motif et vérifie la liste filtrée.",
+          "Une clôture vide laisse la fiche ouverte et donne le focus au motif."
+        ],
+        "references": [
+          {
+            "title": "GitHub, faire relire une modification",
+            "url": "https://docs.github.com/fr/get-started/using-github/github-flow"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.modules-tests",
+          "expectation": "Lancer, tester et documenter un projet à plusieurs fichiers."
+        }
+      ]
+    },
+    "js-ordre-execution": {
+      "domainId": "web",
+      "title": "Suivre l’ordre d’exécution",
+      "type": "lesson",
+      "objective": "Explique pourquoi la promesse est observée avant le temporisateur.",
+      "skillIds": [
+        "js.delivery"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "Le clic lance une tâche. Après le code synchrone, le navigateur vide les microtâches prêtes, dont cette réaction à une promesse. Le temporisateur attend une tâche ultérieure."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J44 (.zip)",
+              "path": "resources/web/javascript/j44.zip",
+              "filename": "j44.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Prévois les positions de fin et temporisateur.",
+              "hints": [
+                "Les deux écritures directes terminent le gestionnaire."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Complète la trace de la promesse. Inverse l’ordre de programmation du temporisateur et de la promesse, puis prédis le résultat.",
+              "hints": [
+                "Les deux écritures directes terminent le gestionnaire.",
+                "Ajoute le mot dans le corps de then."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Une promesse déjà résolue programme sa réaction comme microtâche. Une longue tâche synchrone retarderait les deux rappels.",
+                "On lit début fin promesse temporisateur dans les deux essais."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "On lit début fin promesse temporisateur dans les deux essais."
+      ],
+      "teacherGuide": {
+        "objective": "Explique pourquoi la promesse est observée avant le temporisateur.",
+        "entryDiagnosis": [
+          "Prévois les positions de fin et temporisateur."
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-ordre-execution",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-ordre-execution",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? On lit début fin promesse temporisateur dans les deux essais.",
+            "answer": "Une promesse déjà résolue programme sa réaction comme microtâche. Une longue tâche synchrone retarderait les deux rappels."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "Le clic lance une tâche. Après le code synchrone, le navigateur vide les microtâches prêtes, dont cette réaction à une promesse. Le temporisateur attend une tâche ultérieure."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-ordre-execution",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Demander de séparer inscription du rappel et exécution."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le temporisateur semble s’exécuter avant la fin du clic.",
+            "helps": [
+              "Les deux écritures directes terminent le gestionnaire.",
+              "Ajoute le mot dans le corps de then."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Prévois les positions de fin et temporisateur.",
+          "Complète la trace de la promesse. Inverse l’ordre de programmation du temporisateur et de la promesse, puis prédis le résultat.",
+          "On lit début fin promesse temporisateur dans les deux essais."
+        ],
+        "references": [
+          {
+            "title": "JavaScript.info, boucle d’événements",
+            "url": "https://fr.javascript.info/event-loop"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.remote-data",
+          "expectation": "Distinguer le code exécuté immédiatement d’un rappel de promesse."
+        }
+      ]
+    },
+    "js-requetes-concurrentes": {
+      "domainId": "web",
+      "title": "Ignorer une réponse devenue ancienne",
+      "type": "lesson",
+      "objective": "Protège les résultats et le message de la dernière recherche.",
+      "skillIds": [
+        "js.delivery"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "Une recherche reçoit un numéro croissant. Le service simulé répond lentement à atlas et rapidement à port. L’ordre de réception peut différer de l’ordre des saisies."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J45 (.zip)",
+              "path": "resources/web/javascript/j45.zip",
+              "filename": "j45.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Colle atlas puis immédiatement port. Quelle recherche gagne après une seconde ?",
+              "hints": [
+                "Attribue le numéro avant await."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Compare le numéro reçu avec celui de la dernière saisie avant chaque affichage. Rejoue avec la panne de la recherche lente activée.",
+              "hints": [
+                "Attribue le numéro avant await.",
+                "Applique la même garde au succès et dans catch."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Une réponse périmée quitte la fonction avant de toucher le DOM, y compris si elle arrive dans catch.",
+                "Dans les deux courses, port garde ses deux résultats et le statut correspondant."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Dans les deux courses, port garde ses deux résultats et le statut correspondant."
+      ],
+      "teacherGuide": {
+        "objective": "Protège les résultats et le message de la dernière recherche.",
+        "entryDiagnosis": [
+          "Colle atlas puis immédiatement port. Quelle recherche gagne après une seconde ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-requetes-concurrentes",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-requetes-concurrentes",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Dans les deux courses, port garde ses deux résultats et le statut correspondant.",
+            "answer": "Une réponse périmée quitte la fonction avant de toucher le DOM, y compris si elle arrive dans catch."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "Une recherche reçoit un numéro croissant. Le service simulé répond lentement à atlas et rapidement à port. L’ordre de réception peut différer de l’ordre des saisies."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-requetes-concurrentes",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Déclencher les deux saisies à la console si la frappe est trop lente."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Un ancien résultat remplace la dernière recherche.",
+            "helps": [
+              "Attribue le numéro avant await.",
+              "Applique la même garde au succès et dans catch."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Colle atlas puis immédiatement port. Quelle recherche gagne après une seconde ?",
+          "Compare le numéro reçu avec celui de la dernière saisie avant chaque affichage. Rejoue avec la panne de la recherche lente activée.",
+          "Dans les deux courses, port garde ses deux résultats et le statut correspondant."
+        ],
+        "references": [
+          {
+            "title": "MDN, annuler une requête Fetch",
+            "url": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.delivery",
+          "expectation": "Prédire l’ordre de deux traitements différés."
+        }
+      ]
+    },
+    "js-mesurer": {
+      "domainId": "web",
+      "title": "Mesurer le coût d’une recherche",
+      "type": "lesson",
+      "objective": "Compare deux stratégies en incluant le coût de construction de l’index.",
+      "skillIds": [
+        "js.delivery"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "performance.now mesure une durée. La liste balaie ses éléments pour chaque identifiant, Map associe directement une clé à une fiche. Le DOM est mesuré à part ; le panneau Performance permet d’observer la peinture."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J46 (.zip)",
+              "path": "resources/web/javascript/j46.zip",
+              "filename": "j46.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Quel travail entre dans chacune des trois durées ?",
+              "hints": [
+                "Recherche la création de Map."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Corrige le départ de la seconde mesure. Rejoue trois fois avec 400 recherches puis avec une seule. Note les résultats réellement observés.",
+              "hints": [
+                "Recherche la création de Map.",
+                "Replace le chronomètre immédiatement avant new Map."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le coût initial peut dépasser le gain pour une seule recherche. On compare les mêmes titres, pas uniquement deux nombres de millisecondes.",
+                "Remettre les durées et les conditions ; justifier conserver ou remplacer la version initiale."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Remettre les durées et les conditions ; justifier conserver ou remplacer la version initiale."
+      ],
+      "teacherGuide": {
+        "objective": "Compare deux stratégies en incluant le coût de construction de l’index.",
+        "entryDiagnosis": [
+          "Quel travail entre dans chacune des trois durées ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-mesurer",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-mesurer",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Remettre les durées et les conditions ; justifier conserver ou remplacer la version initiale.",
+            "answer": "Le coût initial peut dépasser le gain pour une seule recherche. On compare les mêmes titres, pas uniquement deux nombres de millisecondes."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "performance.now mesure une durée. La liste balaie ses éléments pour chaque identifiant, Map associe directement une clé à une fiche. Le DOM est mesuré à part ; le panneau Performance permet d’observer la peinture."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-mesurer",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Accepter un gain nul si les mesures et les sorties concordent."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Les deux mesures comparent des travaux différents.",
+            "helps": [
+              "Recherche la création de Map.",
+              "Replace le chronomètre immédiatement avant new Map."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Quel travail entre dans chacune des trois durées ?",
+          "Corrige le départ de la seconde mesure. Rejoue trois fois avec 400 recherches puis avec une seule. Note les résultats réellement observés.",
+          "Remettre les durées et les conditions ; justifier conserver ou remplacer la version initiale."
+        ],
+        "references": [
+          {
+            "title": "Chrome DevTools, performance",
+            "url": "https://developer.chrome.com/docs/devtools/performance"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.catalogue",
+          "expectation": "Retrouver une fiche par identifiant et comparer deux résultats."
+        }
+      ]
+    },
+    "js-parcours-clavier": {
+      "domainId": "web",
+      "title": "Corriger la reprise au clavier",
+      "type": "lesson",
+      "objective": "Garde le motif saisi après une panne.",
+      "skillIds": [
+        "js.delivery"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+            "Les libellés nomment les contrôles, le statut rapporte l’échec et le champ contient encore le texte de l’utilisateur. L’écriture textContent affiche même les chevrons d’un titre comme texte."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J47 (.zip)",
+              "path": "resources/web/javascript/j47.zip",
+              "filename": "j47.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Sur une fermeture refusée puis une panne, où est le focus et que reste-t-il du motif ?",
+              "hints": [
+                "Inspecte le chemin où la case panne est cochée."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Parcours toute la fiche au clavier, répare la perte de saisie et réussis à la seconde tentative. Observe le titre Port \u003cnord>.",
+              "hints": [
+                "Inspecte le chemin où la case panne est cochée.",
+                "Garde le contenu du formulaire jusqu’au succès."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "L’échec revient avant toute modification des données. La fiche reste ouverte et le motif prêt à être soumis.",
+                "Un motif vide est signalé ; après panne le motif saisi reste intact et le retour conserve port."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Un motif vide est signalé ; après panne le motif saisi reste intact et le retour conserve port."
+      ],
+      "teacherGuide": {
+        "objective": "Garde le motif saisi après une panne.",
+        "entryDiagnosis": [
+          "Sur une fermeture refusée puis une panne, où est le focus et que reste-t-il du motif ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-parcours-clavier",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-parcours-clavier",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Un motif vide est signalé ; après panne le motif saisi reste intact et le retour conserve port.",
+            "answer": "L’échec revient avant toute modification des données. La fiche reste ouverte et le motif prêt à être soumis."
+          }
+        ],
+        "preparation": [
+          "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+        ],
+        "discoverySpeech": [
+          "Les libellés nomment les contrôles, le statut rapporte l’échec et le champ contient encore le texte de l’utilisateur. L’écriture textContent affiche même les chevrons d’un titre comme texte."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-parcours-clavier",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Observer séparément le clavier, le balisage du statut et l’annonce réellement entendue."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Une sauvegarde refusée efface la saisie.",
+            "helps": [
+              "Inspecte le chemin où la case panne est cochée.",
+              "Garde le contenu du formulaire jusqu’au succès."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Sur une fermeture refusée puis une panne, où est le focus et que reste-t-il du motif ?",
+          "Parcours toute la fiche au clavier, répare la perte de saisie et réussis à la seconde tentative. Observe le titre Port \u003cnord>.",
+          "Un motif vide est signalé ; après panne le motif saisi reste intact et le retour conserve port."
+        ],
+        "references": [
+          {
+            "title": "W3C WAI, premières vérifications",
+            "url": "https://www.w3.org/WAI/test-evaluate/easy-checks/"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.delivery",
+          "expectation": "Filtrer les demandes, ouvrir une fiche et modifier son statut."
+        }
+      ]
+    },
+    "js-test-navigateur": {
+      "domainId": "web",
+      "title": "Vérifier la clôture de bout en bout",
+      "type": "lesson",
+      "objective": "Écris une assertion sur un résultat visible par l’utilisateur.",
+      "skillIds": [
+        "js.delivery"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison.",
+            "Playwright ouvre le navigateur et repère les éléments par leur rôle ou leur libellé. Une assertion attend un état observable. Le service de l’exercice contrôle l’ordre des réponses et la panne."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J48 (.zip)",
+              "path": "resources/web/javascript/j48.zip",
+              "filename": "j48.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "À quel moment du scénario le motif pourrait-il être perdu ?",
+              "hints": [
+                "Place le contrôle entre échec et deuxième validation."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Lance le test fourni, ajoute l’assertion manquante, provoque la régression de J47 puis répare-la.",
+              "hints": [
+                "Place le contrôle entre échec et deuxième validation.",
+                "Sur le champ Motif, attends la valeur saisie."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "La vérification cible le contenu conservé avant la reprise, donc une saisie effacée est détectée même si un autre état semble correct.",
+                "Les deux scénarios passent dans un dossier fraîchement extrait."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Les deux scénarios passent dans un dossier fraîchement extrait."
+      ],
+      "teacherGuide": {
+        "objective": "Écris une assertion sur un résultat visible par l’utilisateur.",
+        "entryDiagnosis": [
+          "À quel moment du scénario le motif pourrait-il être perdu ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-test-navigateur",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-test-navigateur",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Les deux scénarios passent dans un dossier fraîchement extrait.",
+            "answer": "La vérification cible le contenu conservé avant la reprise, donc une saisie effacée est détectée même si un autre état semble correct."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison."
+        ],
+        "discoverySpeech": [
+          "Playwright ouvre le navigateur et repère les éléments par leur rôle ou leur libellé. Une assertion attend un état observable. Le service de l’exercice contrôle l’ordre des réponses et la panne."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-test-navigateur",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Demander la preuve que le test détecte le défaut."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le test réussit sans avoir vérifié le nouvel essai.",
+            "helps": [
+              "Place le contrôle entre échec et deuxième validation.",
+              "Sur le champ Motif, attends la valeur saisie."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "À quel moment du scénario le motif pourrait-il être perdu ?",
+          "Lance le test fourni, ajoute l’assertion manquante, provoque la régression de J47 puis répare-la.",
+          "Les deux scénarios passent dans un dossier fraîchement extrait."
+        ],
+        "references": [
+          {
+            "title": "Playwright, écrire un test",
+            "url": "https://playwright.dev/docs/writing-tests"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.delivery",
+          "expectation": "Rejouer au clavier une clôture refusée puis réussie."
+        }
+      ]
+    },
+    "js-livrer": {
+      "domainId": "web",
+      "title": "Préparer la publication du projet élève",
+      "type": "lesson",
+      "objective": "Vérifie les chemins de l’application sous un sous-dossier.",
+      "skillIds": [
+        "js.delivery"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive. Ouvre `publication.md` et suis « Essai local sous un sous-dossier ». Travaille dans la copie `assistance` pour tester le chargement du script et préparer tes fichiers à publier.",
+            "Sur un site de projet, un chemin commençant par / repart à la racine de l’hôte. Un chemin relatif suit le dossier de la page."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J49 (.zip)",
+              "path": "resources/web/javascript/j49.zip",
+              "filename": "j49.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Si la page est servie sous /assistance/, où /script.js cherche-t-il le fichier ?",
+              "hints": [
+                "Observe l’adresse demandée dans Réseau."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Suis publication.md. Corrige le chemin et prépare le dépôt de ton exercice, sa notice et une courte démo. Vérifie l’URL de ton projet dans une deuxième session.",
+              "hints": [
+                "Observe l’adresse demandée dans Réseau.",
+                "Utilise script.js comme chemin relatif."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le script se charge depuis le même répertoire que la page. Un nouvel onglet privé permet de vérifier la version accessible à une autre personne.",
+                "Présenter l’URL du projet élève et distinguer contrôle local et vérification publique."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Présenter l’URL du projet élève et distinguer contrôle local et vérification publique."
+      ],
+      "teacherGuide": {
+        "objective": "Vérifie les chemins de l’application sous un sous-dossier.",
+        "entryDiagnosis": [
+          "Si la page est servie sous /assistance/, où /script.js cherche-t-il le fichier ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-livrer",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-livrer",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Présenter l’URL du projet élève et distinguer contrôle local et vérification publique.",
+            "answer": "Le script se charge depuis le même répertoire que la page. Un nouvel onglet privé permet de vérifier la version accessible à une autre personne."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive. Ouvre `publication.md` et suis « Essai local sous un sous-dossier ». Travaille dans la copie `assistance` pour tester le chargement du script et préparer tes fichiers à publier."
+        ],
+        "discoverySpeech": [
+          "Sur un site de projet, un chemin commençant par / repart à la racine de l’hôte. Un chemin relatif suit le dossier de la page."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-livrer",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Relire le README et ouvrir le lien dans une autre session."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "La page publiée sous un sous-dossier perd son script.",
+            "helps": [
+              "Observe l’adresse demandée dans Réseau.",
+              "Utilise script.js comme chemin relatif."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Si la page est servie sous /assistance/, où /script.js cherche-t-il le fichier ?",
+          "Suis publication.md. Corrige le chemin et prépare le dépôt de ton exercice, sa notice et une courte démo. Vérifie l’URL de ton projet dans une deuxième session.",
+          "Présenter l’URL du projet élève et distinguer contrôle local et vérification publique."
+        ],
+        "references": [
+          {
+            "title": "GitHub Pages, publier",
+            "url": "https://docs.github.com/fr/pages/getting-started-with-github-pages/creating-a-github-pages-site"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.delivery",
+          "expectation": "Exécuter un test de bout en bout sur le tableau de demandes."
+        }
+      ]
+    },
+    "js-ticket-assistance": {
+      "domainId": "web",
+      "title": "Projet : traiter un ticket après livraison",
+      "type": "project",
+      "objective": "Livre une modification et réponds à une revue.",
+      "skillIds": [
+        "js.delivery"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison.",
+            "Le ticket fourni porte sur un comportement visible après la clôture. La correction conserve le contenu sous forme de texte et adapte le test à la nouvelle règle."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J50 (.zip)",
+              "path": "resources/web/javascript/j50.zip",
+              "filename": "j50.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Quel libellé doit rester identique sur une demande ouverte ?",
+              "hints": [
+                "Observe la construction du texte du bouton."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre ticket.md, prépare ton exemple de résultat, modifie le rendu et le test. Réponds au commentaire simulé dans ta notice ; avec un pair, consigne son retour réel. Rejoue la recette sur ta version.",
+              "hints": [
+                "Observe la construction du texte du bouton.",
+                "Ajoute le motif seulement lorsque le statut vaut Close."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le motif fait partie du texte du bouton après clôture. Le test utilise des chevrons pour vérifier leur affichage et le filtre reste appliqué après sauvegarde.",
+                "Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève."
+      ],
+      "teacherGuide": {
+        "objective": "Livre une modification et réponds à une revue.",
+        "entryDiagnosis": [
+          "Quel libellé doit rester identique sur une demande ouverte ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-ticket-assistance",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-ticket-assistance",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève.",
+            "answer": "Le motif fait partie du texte du bouton après clôture. Le test utilise des chevrons pour vérifier leur affichage et le filtre reste appliqué après sauvegarde."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison."
+        ],
+        "discoverySpeech": [
+          "Le ticket fourni porte sur un comportement visible après la clôture. La correction conserve le contenu sous forme de texte et adapte le test à la nouvelle règle."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-ticket-assistance",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire choisir un motif inédit et demander une limite de la sauvegarde."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le motif disparaît du bouton après clôture.",
+            "helps": [
+              "Observe la construction du texte du bouton.",
+              "Ajoute le motif seulement lorsque le statut vaut Close."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Quel libellé doit rester identique sur une demande ouverte ?",
+          "Ouvre ticket.md, prépare ton exemple de résultat, modifie le rendu et le test. Réponds au commentaire simulé dans ta notice ; avec un pair, consigne son retour réel. Rejoue la recette sur ta version.",
+          "Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève."
+        ],
+        "references": [
+          {
+            "title": "GitHub, faire relire une modification",
+            "url": "https://docs.github.com/fr/get-started/using-github/github-flow"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.delivery",
+          "expectation": "Retrouver le point d’entrée et les commandes de la version livrée."
+        }
+      ]
+    },
+    "js-atelier-depot": {
+      "domainId": "web",
+      "title": "Prendre en main un dépôt React",
+      "type": "lesson",
+      "objective": "Lancer le projet à partir de sa copie et retrouver la source de la liste.",
+      "skillIds": [
+        "js.frontend"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
+            "package-lock.json enregistre les versions installées par npm ci. Vite sert la page. React l’affiche à partir du composant App, une fonction qui décrit son interface en JSX."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de P1 (.zip)",
+              "path": "resources/web/javascript/p1.zip",
+              "filename": "p1.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Avant d’ajouter une ligne, suis le trajet de index.html jusqu’aux deux titres affichés. Où intervient la fonction map ?",
+              "hints": [
+                "Suis l’import de demandes en haut de src/App.tsx."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ajoute une demande ouverte « Prise réseau » d’identifiant 3. Note les commandes de lancement et les fichiers traversés dans PRISE-EN-MAIN.md.",
+              "hints": [
+                "Suis l’import de demandes en haut de src/App.tsx.",
+                "Dans src/donnees.ts, ajoute un objet au tableau reponse. Conserve les clés id, titre et statut."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "La liste utilise map pour produire une ligne par objet. La nouvelle donnée suffit pour obtenir la troisième ligne.",
+                "Trois demandes apparaissent, le test passe et npm run build crée dist/."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Trois demandes apparaissent, le test passe et npm run build crée dist/."
+      ],
+      "teacherGuide": {
+        "objective": "Lancer le projet à partir de sa copie et retrouver la source de la liste.",
+        "entryDiagnosis": [
+          "Avant d’ajouter une ligne, suis le trajet de index.html jusqu’aux deux titres affichés. Où intervient la fonction map ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-atelier-depot",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-atelier-depot",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Trois demandes apparaissent, le test passe et npm run build crée dist/.",
+            "answer": "La liste utilise map pour produire une ligne par objet. La nouvelle donnée suffit pour obtenir la troisième ligne."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+        ],
+        "discoverySpeech": [
+          "package-lock.json enregistre les versions installées par npm ci. Vite sert la page. React l’affiche à partir du composant App, une fonction qui décrit son interface en JSX."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-atelier-depot",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire partir l’élève d’un titre visible et lui faire remonter les imports avant toute modification."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "La troisième demande ne figure pas dans la liste.",
+            "helps": [
+              "Suis l’import de demandes en haut de src/App.tsx.",
+              "Dans src/donnees.ts, ajoute un objet au tableau reponse. Conserve les clés id, titre et statut."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Avant d’ajouter une ligne, suis le trajet de index.html jusqu’aux deux titres affichés. Où intervient la fonction map ?",
+          "Ajoute une demande ouverte « Prise réseau » d’identifiant 3. Note les commandes de lancement et les fichiers traversés dans PRISE-EN-MAIN.md.",
+          "Trois demandes apparaissent, le test passe et npm run build crée dist/."
+        ],
+        "references": [
+          {
+            "title": "Mozilla, MDN Curriculum",
+            "url": "https://developer.mozilla.org/en-US/curriculum/"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.delivery",
+          "expectation": "Lire les commandes d’un dépôt et vérifier un changement avec un test."
+        }
+      ]
+    },
+    "js-atelier-types": {
+      "domainId": "web",
+      "title": "Typer et vérifier une réponse",
+      "type": "lesson",
+      "objective": "Distinguer une erreur de type dans le code d’une réponse incomplète à l’exécution.",
+      "skillIds": [
+        "js.frontend"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
+            "Demande décrit une fiche, Statut limite les valeurs autorisées et motif? marque un champ facultatif. unknown oblige à examiner une donnée reçue avant de l’utiliser."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de P2 (.zip)",
+              "path": "resources/web/javascript/p2.zip",
+              "filename": "p2.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Lance npm test. À quelle ligne le compilateur refuse-t-il le statut de exemple ? Qu’arrive-t-il au test du titre après cette première réparation ?",
+              "hints": [
+                "Lis les deux valeurs acceptées par Statut avant de modifier src/exemples.ts."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Rends le premier objet conforme. Dans lireDemande, remplace l’affirmation de type sur titre par une vérification du champ reçu. Affiche le diagnostic de la réponse incomplète.",
+              "hints": [
+                "Lis les deux valeurs acceptées par Statut avant de modifier src/exemples.ts.",
+                "Dans le garde de src/modele.ts, vérifie que 'titre' est présent et que typeof valeur.titre vaut 'string'. Tu peux alors renvoyer valeur.titre directement."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Le compilateur repère le statut inconnu dans l’objet écrit à la main. Le garde lit les vraies propriétés de la réponse et déclenche une erreur si le titre manque.",
+                "Les deux tests passent. La page affiche Lampe puis Demande incomplète."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Les deux tests passent. La page affiche Lampe puis Demande incomplète."
+      ],
+      "teacherGuide": {
+        "objective": "Distinguer une erreur de type dans le code d’une réponse incomplète à l’exécution.",
+        "entryDiagnosis": [
+          "Lance npm test. À quelle ligne le compilateur refuse-t-il le statut de exemple ? Qu’arrive-t-il au test du titre après cette première réparation ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-atelier-types",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-atelier-types",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Les deux tests passent. La page affiche Lampe puis Demande incomplète.",
+            "answer": "Le compilateur repère le statut inconnu dans l’objet écrit à la main. Le garde lit les vraies propriétés de la réponse et déclenche une erreur si le titre manque."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+        ],
+        "discoverySpeech": [
+          "Demande décrit une fiche, Statut limite les valeurs autorisées et motif? marque un champ facultatif. unknown oblige à examiner une donnée reçue avant de l’utiliser."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-atelier-types",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Demander deux preuves distinctes, le diagnostic du compilateur puis le résultat du test d’exécution."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "La compilation réussit mais une réponse sans titre est acceptée.",
+            "helps": [
+              "Lis les deux valeurs acceptées par Statut avant de modifier src/exemples.ts.",
+              "Dans le garde de src/modele.ts, vérifie que 'titre' est présent et que typeof valeur.titre vaut 'string'. Tu peux alors renvoyer valeur.titre directement."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Lance npm test. À quelle ligne le compilateur refuse-t-il le statut de exemple ? Qu’arrive-t-il au test du titre après cette première réparation ?",
+          "Rends le premier objet conforme. Dans lireDemande, remplace l’affirmation de type sur titre par une vérification du champ reçu. Affiche le diagnostic de la réponse incomplète.",
+          "Les deux tests passent. La page affiche Lampe puis Demande incomplète."
+        ],
+        "references": [
+          {
+            "title": "Équipe TypeScript, TypeScript for JavaScript Programmers",
+            "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.frontend",
+          "expectation": "Installer le dépôt depuis son fichier de verrouillage et lancer ses tests."
+        }
+      ]
+    },
+    "js-atelier-composants": {
+      "domainId": "web",
+      "title": "Intégrer une maquette en composants",
+      "type": "lesson",
+      "objective": "Construire une vue liste et fiche qui suit la sélection au clavier et se réorganise sur téléphone.",
+      "skillIds": [
+        "js.frontend"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
+            "App conserve l’identifiant et le filtre avec useState. Il envoie les données aux composants enfants et leur donne une fonction pour signaler un choix."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de P3 (.zip)",
+              "path": "resources/web/javascript/p3.zip",
+              "filename": "p3.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre maquette.html à côté de l’application. Change de statut et active un titre au clavier. Quelles zones devraient réagir ?",
+              "hints": [
+                "Transmets setId comme fonction choisir. Calcule visibles depuis demandes et filtre."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Relie Liste et Filtre à l’état de App. Dispose liste et fiche côte à côte sur ordinateur et empile-les à 390 px.",
+              "hints": [
+                "Transmets setId comme fonction choisir. Calcule visibles depuis demandes et filtre.",
+                "Utilise une grille de deux colonnes dans .colonnes, puis une colonne sous 38rem. Vérifie le trajet Tab, sélection, Tab, Entrée."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "La sélection vit dans le parent commun. Un changement de filtre recalcule la liste et efface la sélection devenue obsolète.",
+                "Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal."
+      ],
+      "teacherGuide": {
+        "objective": "Construire une vue liste et fiche qui suit la sélection au clavier et se réorganise sur téléphone.",
+        "entryDiagnosis": [
+          "Ouvre maquette.html à côté de l’application. Change de statut et active un titre au clavier. Quelles zones devraient réagir ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-atelier-composants",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-atelier-composants",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal.",
+            "answer": "La sélection vit dans le parent commun. Un changement de filtre recalcule la liste et efface la sélection devenue obsolète."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+        ],
+        "discoverySpeech": [
+          "App conserve l’identifiant et le filtre avec useState. Il envoie les données aux composants enfants et leur donne une fonction pour signaler un choix."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-atelier-composants",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire montrer le propriétaire de l’état, puis rejouer la sélection après un changement de largeur."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Le filtre change sans modifier la fiche.",
+            "helps": [
+              "Transmets setId comme fonction choisir. Calcule visibles depuis demandes et filtre.",
+              "Utilise une grille de deux colonnes dans .colonnes, puis une colonne sous 38rem. Vérifie le trajet Tab, sélection, Tab, Entrée."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Ouvre maquette.html à côté de l’application. Change de statut et active un titre au clavier. Quelles zones devraient réagir ?",
+          "Relie Liste et Filtre à l’état de App. Dispose liste et fiche côte à côte sur ordinateur et empile-les à 390 px.",
+          "Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal."
+        ],
+        "references": [
+          {
+            "title": "Équipe React, Thinking in React",
+            "url": "https://react.dev/learn/thinking-in-react"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.frontend",
+          "expectation": "Lire une demande typée et reconnaître un champ facultatif."
+        }
+      ]
+    },
+    "js-atelier-formulaire": {
+      "domainId": "web",
+      "title": "Traiter un formulaire métier",
+      "type": "lesson",
+      "objective": "Valider une clôture et reprendre une sauvegarde après un échec.",
+      "skillIds": [
+        "js.frontend"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
+            "Le formulaire garde la saisie dans l’état. La fonction enregistrer contrôle la règle de clôture puis appelle le service reçu en argument. L’exercice simule un premier échec du service."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de P4 (.zip)",
+              "path": "resources/web/javascript/p4.zip",
+              "filename": "p4.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Choisis Close, laisse le motif vide puis valide. Que devrait afficher la page avant même d’appeler le service ?",
+              "hints": [
+                "Dans edition.ts, contrôle le statut et le résultat de motif.trim() avant await sauver."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Refuse une clôture avec un motif vide ou composé d’espaces. Au clavier, choisis « Close », laisse le motif vide et valide pour vérifier le message. Saisis « Câble changé », valide, puis contrôle le texte encore visible dans le champ après la panne simulée. Valide de nouveau sans ressaisir le motif. Vérifie la confirmation et relance les tests.",
+              "hints": [
+                "Dans edition.ts, contrôle le statut et le résultat de motif.trim() avant await sauver.",
+                "Dans le catch de App, conserve l’état du champ. Seul le message change."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "Une erreur de validation laisse intact le premier essai du service. Après la panne simulée, la deuxième soumission utilise la même saisie.",
+                "À vide, la page demande un motif. Avec « Câble changé », elle signale la panne, conserve le texte puis confirme au second clic. Les tests passent.",
+                "Le test appelle deux fois la règle avec le même objet. La vérification au clavier montre si le champ à l’écran a lui aussi gardé le texte."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "À vide, la page demande un motif. Avec « Câble changé », elle signale la panne, conserve le texte puis confirme au second clic. Les tests passent."
+      ],
+      "teacherGuide": {
+        "objective": "Valider une clôture et reprendre une sauvegarde après un échec.",
+        "entryDiagnosis": [
+          "Choisis Close, laisse le motif vide puis valide. Que devrait afficher la page avant même d’appeler le service ?"
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-atelier-formulaire",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-atelier-formulaire",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? À vide, la page demande un motif. Avec « Câble changé », elle signale la panne, conserve le texte puis confirme au second clic. Les tests passent.",
+            "answer": "Une erreur de validation laisse intact le premier essai du service. Après la panne simulée, la deuxième soumission utilise la même saisie."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+        ],
+        "discoverySpeech": [
+          "Le formulaire garde la saisie dans l’état. La fonction enregistrer contrôle la règle de clôture puis appelle le service reçu en argument. L’exercice simule un premier échec du service."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-atelier-formulaire",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Observer le champ après le premier échec et demander quel test vérifie la règle sans React."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "La première panne vide le champ motif.",
+            "helps": [
+              "Dans edition.ts, contrôle le statut et le résultat de motif.trim() avant await sauver.",
+              "Dans le catch de App, conserve l’état du champ. Seul le message change."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Choisis Close, laisse le motif vide puis valide. Que devrait afficher la page avant même d’appeler le service ?",
+          "Refuse une clôture avec un motif vide ou composé d’espaces. Au clavier, choisis « Close », laisse le motif vide et valide pour vérifier le message. Saisis « Câble changé », valide, puis contrôle le texte encore visible dans le champ après la panne simulée. Valide de nouveau sans ressaisir le motif. Vérifie la confirmation et relance les tests.",
+          "À vide, la page demande un motif. Avec « Câble changé », elle signale la panne, conserve le texte puis confirme au second clic. Les tests passent."
+        ],
+        "references": [
+          {
+            "title": "W3C WAI, User Notifications",
+            "url": "https://www.w3.org/WAI/tutorials/forms/notifications/"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.frontend",
+          "expectation": "Relier un contrôle React à l’état d’un composant."
+        }
+      ]
+    },
+    "js-atelier-contribution": {
+      "domainId": "web",
+      "title": "Contribuer sur un ticket inédit",
+      "type": "project",
+      "objective": "Reprendre une autre base, traiter le ticket de réservation puis défendre la correction.",
+      "skillIds": [
+        "js.frontend"
+      ],
+      "showTool": false,
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Point de départ",
+          "paragraphs": [
+            "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
+            "Le dépôt de prêt possède son propre modèle. La capacité et l’unicité des inscriptions sont deux règles distinctes. L’ordre des vérifications détermine le message affiché."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de P5 (.zip)",
+              "path": "resources/web/javascript/p5.zip",
+              "filename": "p5.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "essai",
+          "title": "Prévoir et vérifier",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Sur la copie initiale, tente de réserver sous «  lINA  ». Qui occupe la dernière place ? Lis `tests/pret.test.ts` et repère le cas du doublon qu’il reste à ajouter.",
+              "hints": [
+                "Les tests fournis vérifient une inscription réussie et une liste pleine. Quel résultat faut-il attendre si Lina s’inscrit deux fois ?"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "mission",
+          "title": "À toi de jouer",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Lis TICKET-B17.md. Écris le test du doublon, fais-le échouer puis corrige src/pret.ts. Rejoue sur une liste pleine. Réponds au commentaire de RETOUR-SIMULE.md avec le diff et les preuves.",
+              "hints": [
+                "Compare les noms après trim et passage en minuscules. Garde la graphie d’origine dans les données.",
+                "Teste le doublon avant la capacité pour donner le message convenu. Vérifie aussi que la liste source conserve une seule entrée."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "correction",
+          "title": "Comparer avec la correction",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "explication",
+              "title": "Pourquoi cela fonctionne",
+              "paragraphs": [
+                "La règle repère le lecteur déjà inscrit quelle que soit la casse. Un autre lecteur peut utiliser la place restante. Le test de priorité protège la réponse au commentaire de revue.",
+                "La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation."
+              ]
+            }
+          ]
+        }
+      ],
+      "masteryCriteria": [
+        "La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation."
+      ],
+      "teacherGuide": {
+        "objective": "Reprendre une autre base, traiter le ticket de réservation puis défendre la correction.",
+        "entryDiagnosis": [
+          "Sur la copie initiale, tente de réserver sous «  lINA  ». Qui occupe la dernière place ? Lis `tests/pret.test.ts` et repère le cas du doublon qu’il reste à ajouter."
+        ],
+        "accompaniedActivity": {
+          "moduleId": "js-atelier-contribution",
+          "blockId": "essai"
+        },
+        "independentActivity": {
+          "moduleId": "js-atelier-contribution",
+          "blockId": "mission"
+        },
+        "questions": [
+          {
+            "question": "Comment obtiens-tu le résultat suivant ? La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation.",
+            "answer": "La règle repère le lecteur déjà inscrit quelle que soit la casse. Un autre lecteur peut utiliser la place restante. Le test de priorité protège la réponse au commentaire de revue."
+          }
+        ],
+        "preparation": [
+          "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+        ],
+        "discoverySpeech": [
+          "Le dépôt de prêt possède son propre modèle. La capacité et l’unicité des inscriptions sont deux règles distinctes. L’ordre des vérifications détermine le message affiché."
+        ],
+        "example": {
+          "target": {
+            "moduleId": "js-atelier-contribution",
+            "blockId": "depart"
+          },
+          "comments": [
+            "Faire découvrir les fichiers à l’élève. Proposer un vrai retour sur le diff ou utiliser le commentaire préparé en le signalant comme simulé."
+          ]
+        },
+        "commonErrors": [
+          {
+            "symptom": "Un doublon est signalé comme une liste pleine.",
+            "helps": [
+              "Compare les noms après trim et passage en minuscules. Garde la graphie d’origine dans les données.",
+              "Teste le doublon avant la capacité pour donner le message convenu. Vérifie aussi que la liste source conserve une seule entrée."
+            ]
+          }
+        ],
+        "quickConductor": [
+          "Sur la copie initiale, tente de réserver sous «  lINA  ». Qui occupe la dernière place ? Lis `tests/pret.test.ts` et repère le cas du doublon qu’il reste à ajouter.",
+          "Lis TICKET-B17.md. Écris le test du doublon, fais-le échouer puis corrige src/pret.ts. Rejoue sur une liste pleine. Réponds au commentaire de RETOUR-SIMULE.md avec le diff et les preuves.",
+          "La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation."
+        ],
+        "references": [
+          {
+            "title": "GitHub, GitHub flow",
+            "url": "https://docs.github.com/fr/get-started/using-github/github-flow"
+          }
+        ]
+      },
+      "prerequisiteSkills": [
+        {
+          "skillId": "js.frontend",
+          "expectation": "Reproduire puis tester un cas limite dans une règle métier."
+        }
+      ]
     }
   },
   "pathways": {
@@ -46831,7 +53017,7 @@ window.CODECRAFT_DATA = {
       "domainId": "web",
       "title": "Rendre une page interactive avec JavaScript",
       "theme": "debutants",
-      "objective": "Fais réagir une page à un clic, vérifie un quiz et génère une collection de cartes.",
+      "objective": "Pars d’une page qui réagit au clic, puis construis, teste et livre une application JavaScript. La passerelle prépare ta première contribution avec React et TypeScript.",
       "moduleIds": [
         "js-premier-script",
         "js-valeurs-variables",
@@ -46844,7 +53030,50 @@ window.CODECRAFT_DATA = {
         "js-fonctions",
         "js-tableaux",
         "js-boucles",
-        "js-generer-cartes"
+        "js-generer-cartes",
+        "js-objets",
+        "js-choisir-categorie",
+        "js-predicat",
+        "js-trouver-identifiant",
+        "js-copier-fiche",
+        "js-selecteur-lieux",
+        "js-catalogue-lieux",
+        "js-brief-quiz",
+        "js-etat-quiz",
+        "js-calcul-score",
+        "js-suite-quiz",
+        "js-deboguer-score",
+        "js-limites-quiz",
+        "js-projet-quiz",
+        "js-lire-json",
+        "js-observer-http",
+        "js-attendre-promesse",
+        "js-fetch-fichier",
+        "js-erreurs-reseau",
+        "js-contrat-api",
+        "js-projet-explorateur",
+        "js-modules",
+        "js-etat-prive",
+        "js-classe",
+        "js-composer",
+        "js-persister",
+        "js-tests-regles",
+        "js-tests-stockage",
+        "js-regression",
+        "js-projet-bibliotheque",
+        "js-tableau-assistance",
+        "js-ordre-execution",
+        "js-requetes-concurrentes",
+        "js-mesurer",
+        "js-parcours-clavier",
+        "js-test-navigateur",
+        "js-livrer",
+        "js-ticket-assistance",
+        "js-atelier-depot",
+        "js-atelier-types",
+        "js-atelier-composants",
+        "js-atelier-formulaire",
+        "js-atelier-contribution"
       ],
       "chapters": [
         {
@@ -46884,7 +53113,92 @@ window.CODECRAFT_DATA = {
             "js-fonctions",
             "js-tableaux",
             "js-boucles",
-            "js-generer-cartes"
+            "js-generer-cartes",
+            "js-objets"
+          ]
+        },
+        {
+          "id": "catalogue-lieux",
+          "title": "Rechercher des lieux",
+          "description": "Filtrer des fiches et actualiser un catalogue accessible.",
+          "moduleIds": [
+            "js-choisir-categorie",
+            "js-predicat",
+            "js-trouver-identifiant",
+            "js-copier-fiche",
+            "js-selecteur-lieux",
+            "js-catalogue-lieux"
+          ]
+        },
+        {
+          "id": "quiz-autonome",
+          "title": "Construire un quiz autonome",
+          "description": "Concevoir, déboguer et tester les règles d’un quiz.",
+          "moduleIds": [
+            "js-brief-quiz",
+            "js-etat-quiz",
+            "js-calcul-score",
+            "js-suite-quiz",
+            "js-deboguer-score",
+            "js-limites-quiz",
+            "js-projet-quiz"
+          ]
+        },
+        {
+          "id": "donnees-distantes",
+          "title": "Charger des données distantes",
+          "description": "Charger, contrôler et afficher une réponse HTTP.",
+          "moduleIds": [
+            "js-lire-json",
+            "js-observer-http",
+            "js-attendre-promesse",
+            "js-fetch-fichier",
+            "js-erreurs-reseau",
+            "js-contrat-api",
+            "js-projet-explorateur"
+          ]
+        },
+        {
+          "id": "bibliotheque-modulaire",
+          "title": "Organiser et tester une bibliothèque",
+          "description": "Isoler les modules et protéger la persistance par des tests.",
+          "moduleIds": [
+            "js-modules",
+            "js-etat-prive",
+            "js-classe",
+            "js-composer",
+            "js-persister",
+            "js-tests-regles",
+            "js-tests-stockage",
+            "js-regression",
+            "js-projet-bibliotheque"
+          ]
+        },
+        {
+          "id": "application-assistance",
+          "title": "Concevoir et livrer un tableau d’assistance",
+          "description": "Vérifier une application accessible et traiter une demande après livraison.",
+          "moduleIds": [
+            "js-tableau-assistance",
+            "js-ordre-execution",
+            "js-requetes-concurrentes",
+            "js-mesurer",
+            "js-parcours-clavier",
+            "js-test-navigateur",
+            "js-livrer",
+            "js-ticket-assistance"
+          ]
+        },
+        {
+          "id": "passerelle-front-end",
+          "title": "Passerelle front-end · React et TypeScript",
+          "description": "Reprendre un dépôt front-end typé et livrer une contribution vérifiée.",
+          "moduleIds": [
+            "js-atelier-depot",
+            "js-atelier-types",
+            "js-atelier-composants",
+            "js-atelier-formulaire",
+            "js-atelier-contribution"
           ]
         }
       ]

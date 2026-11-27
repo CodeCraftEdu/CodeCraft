@@ -1,0 +1,131 @@
+{
+  "domainId": "web",
+  "title": "Projet : rejouer les questions manquées",
+  "type": "project",
+  "objective": "Livre un quiz qui adapte le deuxième essai aux erreurs de la partie.",
+  "skillIds": ["js.quiz-state"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+        "La nouvelle tentative doit recevoir les fiches manquées dans leur ordre. Le redémarrage complet recharge toutes les questions."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J26 (.zip)",
+          "path": "resources/web/javascript/j26.zip",
+          "filename": "j26.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Dans le quiz de départ, saisis 0, 4 et 5. Clique sur « Revoir mes erreurs ». Combien de questions reviennent ? D’après le bilan de cette partie, laquelle devrait revenir ?",
+          "hints": ["Cherche la liste constituée dans avancer."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Modifie « Revoir mes erreurs » pour reprendre seulement les questions ratées. Puis remplace les trois questions de géométrie par tes propres questions et complète les trois essais de `verification.md`. Vérifie que « Recommencer » relance toujours tout le quiz.",
+          "hints": [
+            "Cherche la liste constituée dans avancer.",
+            "Passe cette liste à commencer lors du second essai."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "L’argument est évalué avant de remplacer partie. Le nouvel état possède un score et une liste d’erreurs neufs.",
+            "Deux parties différentes proposent deux secondes tentatives différentes. Un sans-faute masque le bouton."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Deux parties différentes proposent deux secondes tentatives différentes. Un sans-faute masque le bouton."
+  ],
+  "teacherGuide": {
+    "objective": "Livre un quiz qui adapte le deuxième essai aux erreurs de la partie.",
+    "entryDiagnosis": [
+      "Dans le quiz de départ, saisis 0, 4 et 5. Clique sur « Revoir mes erreurs ». Combien de questions reviennent ? D’après le bilan de cette partie, laquelle devrait revenir ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-projet-quiz",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-projet-quiz",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Deux parties différentes proposent deux secondes tentatives différentes. Un sans-faute masque le bouton.",
+        "answer": "L’argument est évalué avant de remplacer partie. Le nouvel état possède un score et une liste d’erreurs neufs."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+    ],
+    "discoverySpeech": [
+      "La nouvelle tentative doit recevoir les fiches manquées dans leur ordre. Le redémarrage complet recharge toutes les questions."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-projet-quiz",
+        "blockId": "depart"
+      },
+      "comments": ["Comparer avec la grille après une démonstration au clavier."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Les erreurs d’une partie reviennent dans la suivante.",
+        "helps": [
+          "Cherche la liste constituée dans avancer.",
+          "Passe cette liste à commencer lors du second essai."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Dans le quiz de départ, saisis 0, 4 et 5. Clique sur « Revoir mes erreurs ». Combien de questions reviennent ? D’après le bilan de cette partie, laquelle devrait revenir ?",
+      "Modifie « Revoir mes erreurs » pour reprendre seulement les questions ratées. Puis remplace les trois questions de géométrie par tes propres questions et complète les trois essais de `verification.md`. Vérifie que « Recommencer » relance toujours tout le quiz.",
+      "Deux parties différentes proposent deux secondes tentatives différentes. Un sans-faute masque le bouton."
+    ],
+    "references": [
+      {
+        "title": "OpenClassrooms, logique de programmation",
+        "url": "https://openclassrooms.com/fr/courses/7696886-apprenez-a-programmer-avec-javascript/8205116-apprehendez-la-logique-de-programmation"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.quiz-state",
+      "expectation": "Vérifier par assertion le score et la dernière réponse d’une partie."
+    }
+  ]
+}

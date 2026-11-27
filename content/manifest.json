@@ -287,6 +287,10 @@
       "file": "modules/web/js-generer-cartes.json"
     },
     {
+      "id": "js-objets",
+      "file": "modules/web/js-objets.json"
+    },
+    {
       "id": "css-textes-lisibles",
       "file": "modules/web/css-textes-lisibles.json"
     },
@@ -513,6 +517,174 @@
     {
       "id": "scratch-recette-poursuite",
       "file": "modules/jeux-video/scratch-recette-poursuite.json"
+    },
+    {
+      "id": "js-choisir-categorie",
+      "file": "modules/web/js-choisir-categorie.json"
+    },
+    {
+      "id": "js-predicat",
+      "file": "modules/web/js-predicat.json"
+    },
+    {
+      "id": "js-trouver-identifiant",
+      "file": "modules/web/js-trouver-identifiant.json"
+    },
+    {
+      "id": "js-copier-fiche",
+      "file": "modules/web/js-copier-fiche.json"
+    },
+    {
+      "id": "js-selecteur-lieux",
+      "file": "modules/web/js-selecteur-lieux.json"
+    },
+    {
+      "id": "js-catalogue-lieux",
+      "file": "modules/web/js-catalogue-lieux.json"
+    },
+    {
+      "id": "js-brief-quiz",
+      "file": "modules/web/js-brief-quiz.json"
+    },
+    {
+      "id": "js-etat-quiz",
+      "file": "modules/web/js-etat-quiz.json"
+    },
+    {
+      "id": "js-calcul-score",
+      "file": "modules/web/js-calcul-score.json"
+    },
+    {
+      "id": "js-suite-quiz",
+      "file": "modules/web/js-suite-quiz.json"
+    },
+    {
+      "id": "js-deboguer-score",
+      "file": "modules/web/js-deboguer-score.json"
+    },
+    {
+      "id": "js-limites-quiz",
+      "file": "modules/web/js-limites-quiz.json"
+    },
+    {
+      "id": "js-projet-quiz",
+      "file": "modules/web/js-projet-quiz.json"
+    },
+    {
+      "id": "js-lire-json",
+      "file": "modules/web/js-lire-json.json"
+    },
+    {
+      "id": "js-observer-http",
+      "file": "modules/web/js-observer-http.json"
+    },
+    {
+      "id": "js-attendre-promesse",
+      "file": "modules/web/js-attendre-promesse.json"
+    },
+    {
+      "id": "js-fetch-fichier",
+      "file": "modules/web/js-fetch-fichier.json"
+    },
+    {
+      "id": "js-erreurs-reseau",
+      "file": "modules/web/js-erreurs-reseau.json"
+    },
+    {
+      "id": "js-contrat-api",
+      "file": "modules/web/js-contrat-api.json"
+    },
+    {
+      "id": "js-projet-explorateur",
+      "file": "modules/web/js-projet-explorateur.json"
+    },
+    {
+      "id": "js-modules",
+      "file": "modules/web/js-modules.json"
+    },
+    {
+      "id": "js-etat-prive",
+      "file": "modules/web/js-etat-prive.json"
+    },
+    {
+      "id": "js-classe",
+      "file": "modules/web/js-classe.json"
+    },
+    {
+      "id": "js-composer",
+      "file": "modules/web/js-composer.json"
+    },
+    {
+      "id": "js-persister",
+      "file": "modules/web/js-persister.json"
+    },
+    {
+      "id": "js-tests-regles",
+      "file": "modules/web/js-tests-regles.json"
+    },
+    {
+      "id": "js-tests-stockage",
+      "file": "modules/web/js-tests-stockage.json"
+    },
+    {
+      "id": "js-regression",
+      "file": "modules/web/js-regression.json"
+    },
+    {
+      "id": "js-projet-bibliotheque",
+      "file": "modules/web/js-projet-bibliotheque.json"
+    },
+    {
+      "id": "js-tableau-assistance",
+      "file": "modules/web/js-tableau-assistance.json"
+    },
+    {
+      "id": "js-ordre-execution",
+      "file": "modules/web/js-ordre-execution.json"
+    },
+    {
+      "id": "js-requetes-concurrentes",
+      "file": "modules/web/js-requetes-concurrentes.json"
+    },
+    {
+      "id": "js-mesurer",
+      "file": "modules/web/js-mesurer.json"
+    },
+    {
+      "id": "js-parcours-clavier",
+      "file": "modules/web/js-parcours-clavier.json"
+    },
+    {
+      "id": "js-test-navigateur",
+      "file": "modules/web/js-test-navigateur.json"
+    },
+    {
+      "id": "js-livrer",
+      "file": "modules/web/js-livrer.json"
+    },
+    {
+      "id": "js-ticket-assistance",
+      "file": "modules/web/js-ticket-assistance.json"
+    },
+    {
+      "id": "js-atelier-depot",
+      "file": "modules/web/js-atelier-depot.json"
+    },
+    {
+      "id": "js-atelier-types",
+      "file": "modules/web/js-atelier-types.json"
+    },
+    {
+      "id": "js-atelier-composants",
+      "file": "modules/web/js-atelier-composants.json"
+    },
+    {
+      "id": "js-atelier-formulaire",
+      "file": "modules/web/js-atelier-formulaire.json"
+    },
+    {
+      "id": "js-atelier-contribution",
+      "file": "modules/web/js-atelier-contribution.json"
     }
   ],
   "pathways": [

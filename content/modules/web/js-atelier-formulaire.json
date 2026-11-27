@@ -1,0 +1,136 @@
+{
+  "domainId": "web",
+  "title": "Traiter un formulaire métier",
+  "type": "lesson",
+  "objective": "Valider une clôture et reprendre une sauvegarde après un échec.",
+  "skillIds": ["js.frontend"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
+        "Le formulaire garde la saisie dans l’état. La fonction enregistrer contrôle la règle de clôture puis appelle le service reçu en argument. L’exercice simule un premier échec du service."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de P4 (.zip)",
+          "path": "resources/web/javascript/p4.zip",
+          "filename": "p4.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Choisis Close, laisse le motif vide puis valide. Que devrait afficher la page avant même d’appeler le service ?",
+          "hints": [
+            "Dans edition.ts, contrôle le statut et le résultat de motif.trim() avant await sauver."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Refuse une clôture avec un motif vide ou composé d’espaces. Au clavier, choisis « Close », laisse le motif vide et valide pour vérifier le message. Saisis « Câble changé », valide, puis contrôle le texte encore visible dans le champ après la panne simulée. Valide de nouveau sans ressaisir le motif. Vérifie la confirmation et relance les tests.",
+          "hints": [
+            "Dans edition.ts, contrôle le statut et le résultat de motif.trim() avant await sauver.",
+            "Dans le catch de App, conserve l’état du champ. Seul le message change."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Une erreur de validation laisse intact le premier essai du service. Après la panne simulée, la deuxième soumission utilise la même saisie.",
+            "À vide, la page demande un motif. Avec « Câble changé », elle signale la panne, conserve le texte puis confirme au second clic. Les tests passent.",
+            "Le test appelle deux fois la règle avec le même objet. La vérification au clavier montre si le champ à l’écran a lui aussi gardé le texte."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "À vide, la page demande un motif. Avec « Câble changé », elle signale la panne, conserve le texte puis confirme au second clic. Les tests passent."
+  ],
+  "teacherGuide": {
+    "objective": "Valider une clôture et reprendre une sauvegarde après un échec.",
+    "entryDiagnosis": [
+      "Choisis Close, laisse le motif vide puis valide. Que devrait afficher la page avant même d’appeler le service ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-atelier-formulaire",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-atelier-formulaire",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? À vide, la page demande un motif. Avec « Câble changé », elle signale la panne, conserve le texte puis confirme au second clic. Les tests passent.",
+        "answer": "Une erreur de validation laisse intact le premier essai du service. Après la panne simulée, la deuxième soumission utilise la même saisie."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+    ],
+    "discoverySpeech": [
+      "Le formulaire garde la saisie dans l’état. La fonction enregistrer contrôle la règle de clôture puis appelle le service reçu en argument. L’exercice simule un premier échec du service."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-atelier-formulaire",
+        "blockId": "depart"
+      },
+      "comments": [
+        "Observer le champ après le premier échec et demander quel test vérifie la règle sans React."
+      ]
+    },
+    "commonErrors": [
+      {
+        "symptom": "La première panne vide le champ motif.",
+        "helps": [
+          "Dans edition.ts, contrôle le statut et le résultat de motif.trim() avant await sauver.",
+          "Dans le catch de App, conserve l’état du champ. Seul le message change."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Choisis Close, laisse le motif vide puis valide. Que devrait afficher la page avant même d’appeler le service ?",
+      "Refuse une clôture avec un motif vide ou composé d’espaces. Au clavier, choisis « Close », laisse le motif vide et valide pour vérifier le message. Saisis « Câble changé », valide, puis contrôle le texte encore visible dans le champ après la panne simulée. Valide de nouveau sans ressaisir le motif. Vérifie la confirmation et relance les tests.",
+      "À vide, la page demande un motif. Avec « Câble changé », elle signale la panne, conserve le texte puis confirme au second clic. Les tests passent."
+    ],
+    "references": [
+      {
+        "title": "W3C WAI, User Notifications",
+        "url": "https://www.w3.org/WAI/tutorials/forms/notifications/"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.frontend",
+      "expectation": "Relier un contrôle React à l’état d’un composant."
+    }
+  ]
+}

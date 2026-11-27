@@ -1,0 +1,135 @@
+{
+  "domainId": "web",
+  "title": "Intégrer une maquette en composants",
+  "type": "lesson",
+  "objective": "Construire une vue liste et fiche qui suit la sélection au clavier et se réorganise sur téléphone.",
+  "skillIds": ["js.frontend"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
+        "App conserve l’identifiant et le filtre avec useState. Il envoie les données aux composants enfants et leur donne une fonction pour signaler un choix."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de P3 (.zip)",
+          "path": "resources/web/javascript/p3.zip",
+          "filename": "p3.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Ouvre maquette.html à côté de l’application. Change de statut et active un titre au clavier. Quelles zones devraient réagir ?",
+          "hints": [
+            "Transmets setId comme fonction choisir. Calcule visibles depuis demandes et filtre."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Relie Liste et Filtre à l’état de App. Dispose liste et fiche côte à côte sur ordinateur et empile-les à 390 px.",
+          "hints": [
+            "Transmets setId comme fonction choisir. Calcule visibles depuis demandes et filtre.",
+            "Utilise une grille de deux colonnes dans .colonnes, puis une colonne sous 38rem. Vérifie le trajet Tab, sélection, Tab, Entrée."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "La sélection vit dans le parent commun. Un changement de filtre recalcule la liste et efface la sélection devenue obsolète.",
+            "Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal."
+  ],
+  "teacherGuide": {
+    "objective": "Construire une vue liste et fiche qui suit la sélection au clavier et se réorganise sur téléphone.",
+    "entryDiagnosis": [
+      "Ouvre maquette.html à côté de l’application. Change de statut et active un titre au clavier. Quelles zones devraient réagir ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-atelier-composants",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-atelier-composants",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal.",
+        "answer": "La sélection vit dans le parent commun. Un changement de filtre recalcule la liste et efface la sélection devenue obsolète."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+    ],
+    "discoverySpeech": [
+      "App conserve l’identifiant et le filtre avec useState. Il envoie les données aux composants enfants et leur donne une fonction pour signaler un choix."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-atelier-composants",
+        "blockId": "depart"
+      },
+      "comments": [
+        "Faire montrer le propriétaire de l’état, puis rejouer la sélection après un changement de largeur."
+      ]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le filtre change sans modifier la fiche.",
+        "helps": [
+          "Transmets setId comme fonction choisir. Calcule visibles depuis demandes et filtre.",
+          "Utilise une grille de deux colonnes dans .colonnes, puis une colonne sous 38rem. Vérifie le trajet Tab, sélection, Tab, Entrée."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Ouvre maquette.html à côté de l’application. Change de statut et active un titre au clavier. Quelles zones devraient réagir ?",
+      "Relie Liste et Filtre à l’état de App. Dispose liste et fiche côte à côte sur ordinateur et empile-les à 390 px.",
+      "Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal."
+    ],
+    "references": [
+      {
+        "title": "Équipe React, Thinking in React",
+        "url": "https://react.dev/learn/thinking-in-react"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.frontend",
+      "expectation": "Lire une demande typée et reconnaître un champ facultatif."
+    }
+  ]
+}

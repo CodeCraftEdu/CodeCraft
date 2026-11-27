@@ -1,0 +1,127 @@
+{
+  "domainId": "web",
+  "title": "Lire une classe simple",
+  "type": "lesson",
+  "objective": "Explique ce que désigne this dans une méthode.",
+  "skillIds": ["js.modules-tests"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+        "new construit une instance. Dans favoris.retirer(id), this désigne l’instance qui reçoit cet appel. Le constructeur crée son ensemble."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J36 (.zip)",
+          "path": "resources/web/javascript/j36.zip",
+          "filename": "j36.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Pourquoi le livre reste-t-il en favori au deuxième clic ?",
+          "hints": ["Observe le nom de la méthode appelée sur le Set."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Corrige retirer. En approfondissement, compare Object.getPrototypeOf sur deux instances et repère leur méthode commune.",
+          "hints": [
+            "Observe le nom de la méthode appelée sur le Set.",
+            "Dans retirer, utilise delete."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "add conserve ou ajoute la valeur ; delete retire l’identifiant. Les instances partagent les méthodes du prototype et conservent des ensembles distincts.",
+            "Le bouton alterne et le test du retrait réussit."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Le bouton alterne et le test du retrait réussit."],
+  "teacherGuide": {
+    "objective": "Explique ce que désigne this dans une méthode.",
+    "entryDiagnosis": ["Pourquoi le livre reste-t-il en favori au deuxième clic ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-classe",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-classe",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Le bouton alterne et le test du retrait réussit.",
+        "answer": "add conserve ou ajoute la valeur ; delete retire l’identifiant. Les instances partagent les méthodes du prototype et conservent des ensembles distincts."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+    ],
+    "discoverySpeech": [
+      "new construit une instance. Dans favoris.retirer(id), this désigne l’instance qui reçoit cet appel. Le constructeur crée son ensemble."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-classe",
+        "blockId": "depart"
+      },
+      "comments": ["Comparer avec la fabrique de J35 sur la même opération."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le favori reste actif après deux clics.",
+        "helps": [
+          "Observe le nom de la méthode appelée sur le Set.",
+          "Dans retirer, utilise delete."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Pourquoi le livre reste-t-il en favori au deuxième clic ?",
+      "Corrige retirer. En approfondissement, compare Object.getPrototypeOf sur deux instances et repère leur méthode commune.",
+      "Le bouton alterne et le test du retrait réussit."
+    ],
+    "references": [
+      {
+        "title": "JavaScript.info, prototypes",
+        "url": "https://fr.javascript.info/prototypes"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.modules-tests",
+      "expectation": "Créer deux collections indépendantes à partir d’une fonction."
+    }
+  ]
+}

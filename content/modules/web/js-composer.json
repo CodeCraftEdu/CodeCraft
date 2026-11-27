@@ -1,0 +1,123 @@
+{
+  "domainId": "web",
+  "title": "Adapter une source de livres",
+  "type": "lesson",
+  "objective": "Branche une nouvelle source sur la bibliothèque.",
+  "skillIds": ["js.modules-tests"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+        "Un adaptateur traduit les noms de champs en un format connu par la vue. La fonction passée à map reçoit chaque fiche source."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J37 (.zip)",
+          "path": "resources/web/javascript/j37.zip",
+          "filename": "j37.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Compare les clés du catalogue et celles lues dans interface.js.",
+          "hints": ["Relève le couple code et nom."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Rétablis les titres en modifiant seulement source.js. Ajoute un livre au même format.",
+          "hints": ["Relève le couple code et nom.", "Fais correspondre code à id et nom à titre."]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "L’adaptateur construit une fiche par entrée et laisse la gestion des favoris indépendante de la source.",
+            "Les marées et Le grand large apparaissent, avec deux identifiants distincts."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Les marées et Le grand large apparaissent, avec deux identifiants distincts."
+  ],
+  "teacherGuide": {
+    "objective": "Branche une nouvelle source sur la bibliothèque.",
+    "entryDiagnosis": ["Compare les clés du catalogue et celles lues dans interface.js."],
+    "accompaniedActivity": {
+      "moduleId": "js-composer",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-composer",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Les marées et Le grand large apparaissent, avec deux identifiants distincts.",
+        "answer": "L’adaptateur construit une fiche par entrée et laisse la gestion des favoris indépendante de la source."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+    ],
+    "discoverySpeech": [
+      "Un adaptateur traduit les noms de champs en un format connu par la vue. La fonction passée à map reçoit chaque fiche source."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-composer",
+        "blockId": "depart"
+      },
+      "comments": ["Faire changer de fournisseur sans changer la vue."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Les titres de la nouvelle source disparaissent.",
+        "helps": ["Relève le couple code et nom.", "Fais correspondre code à id et nom à titre."]
+      }
+    ],
+    "quickConductor": [
+      "Compare les clés du catalogue et celles lues dans interface.js.",
+      "Rétablis les titres en modifiant seulement source.js. Ajoute un livre au même format.",
+      "Les marées et Le grand large apparaissent, avec deux identifiants distincts."
+    ],
+    "references": [
+      {
+        "title": "MDN, modules",
+        "url": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.modules-tests",
+      "expectation": "Suivre les imports depuis le point d’entrée jusqu’au rendu."
+    }
+  ]
+}

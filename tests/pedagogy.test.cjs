@@ -764,19 +764,19 @@ test('lots pédagogiques : modules uniques, noyau HTML conservé et extensions f
   assert.equal(
     Object.values(data.modules).filter((m) => m.domainId !== 'python' && m.domainId !== 'robotique')
       .length,
-    96,
+    139,
   );
   assert.equal(
     Object.keys(data.skills).filter(
       (id) => !id.startsWith('python.') && !id.startsWith('robotique.'),
     ).length,
-    70,
+    77,
   );
   assert.equal(
     Object.values(data.modules).filter(
       (m) => m.domainId !== 'python' && m.domainId !== 'robotique' && m.teacherGuide,
     ).length,
-    77,
+    120,
   );
   assert.equal(data.modules['html-mini-page'].type, 'challenge');
   assert.equal(data.modules['web-affiche-numerique'].type, 'project');

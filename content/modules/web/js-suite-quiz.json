@@ -1,0 +1,127 @@
+{
+  "domainId": "web",
+  "title": "Enchaîner les questions",
+  "type": "lesson",
+  "objective": "Passe au bilan après la dernière réponse.",
+  "skillIds": ["js.quiz-state"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+        "L’événement submit sert aussi à la validation par Entrée. Avancer change l’indice une fois puis afficher lit ce nouvel état."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J23 (.zip)",
+          "path": "resources/web/javascript/j23.zip",
+          "filename": "j23.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Que se passe-t-il après une réponse si l’indice reste fixe ?",
+          "hints": ["Repère la fin de la fonction."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Complète avancer puis parcours les trois questions au clavier.",
+          "hints": [
+            "Repère la fin de la fonction.",
+            "Incrémente l’indice après le traitement de la question courante."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le bilan apparaît dès que l’indice vaut la longueur. L’accès à un nouvel énoncé n’a lieu que si la partie continue.",
+            "La troisième validation ouvre le bilan sans quatrième question."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["La troisième validation ouvre le bilan sans quatrième question."],
+  "teacherGuide": {
+    "objective": "Passe au bilan après la dernière réponse.",
+    "entryDiagnosis": ["Que se passe-t-il après une réponse si l’indice reste fixe ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-suite-quiz",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-suite-quiz",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? La troisième validation ouvre le bilan sans quatrième question.",
+        "answer": "Le bilan apparaît dès que l’indice vaut la longueur. L’accès à un nouvel énoncé n’a lieu que si la partie continue."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+    ],
+    "discoverySpeech": [
+      "L’événement submit sert aussi à la validation par Entrée. Avancer change l’indice une fois puis afficher lit ce nouvel état."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-suite-quiz",
+        "blockId": "depart"
+      },
+      "comments": ["Faire suivre l’indice au dernier tour."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "La même question revient après validation.",
+        "helps": [
+          "Repère la fin de la fonction.",
+          "Incrémente l’indice après le traitement de la question courante."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Que se passe-t-il après une réponse si l’indice reste fixe ?",
+      "Complète avancer puis parcours les trois questions au clavier.",
+      "La troisième validation ouvre le bilan sans quatrième question."
+    ],
+    "references": [
+      {
+        "title": "OpenClassrooms, logique de programmation",
+        "url": "https://openclassrooms.com/fr/courses/7696886-apprenez-a-programmer-avec-javascript/8205116-apprehendez-la-logique-de-programmation"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.quiz-state",
+      "expectation": "Calculer le prochain score à partir d’une réponse."
+    }
+  ]
+}

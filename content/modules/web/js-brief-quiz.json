@@ -1,0 +1,127 @@
+{
+  "domainId": "web",
+  "title": "Décomposer les règles du quiz",
+  "type": "lesson",
+  "objective": "Prépare une trace de deux parties et d’un sans-faute.",
+  "skillIds": ["js.quiz-state"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Pour cet exercice, ouvre `depart/brief.md` et `depart/index.html`. La correction du tableau se trouve dans `correction/brief.md`.",
+        "Un état rassemble les valeurs qui expliquent l’écran actuel. Le passage à la question suivante suit la soumission."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J20 (.zip)",
+          "path": "resources/web/javascript/j20.zip",
+          "filename": "j20.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Que doit proposer le bilan après 0, 4, 5 ?",
+          "hints": ["Dessine la question, puis le bilan."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Ouvre `depart/brief.md`. Prévois les trois bilans à partir des réponses indiquées, puis rejoue les parties dans `depart/index.html` pour comparer.",
+          "hints": [
+            "Dessine la question, puis le bilan.",
+            "Trace séparément score et questions manquées."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Seul le triangle rejoint la seconde tentative de la partie A. La partie B commence sur une nouvelle liste d’erreurs.",
+            "Comparer les trois traces au jeu et identifier les transitions."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Comparer les trois traces au jeu et identifier les transitions."],
+  "teacherGuide": {
+    "objective": "Prépare une trace de deux parties et d’un sans-faute.",
+    "entryDiagnosis": ["Que doit proposer le bilan après 0, 4, 5 ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-brief-quiz",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-brief-quiz",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Comparer les trois traces au jeu et identifier les transitions.",
+        "answer": "Seul le triangle rejoint la seconde tentative de la partie A. La partie B commence sur une nouvelle liste d’erreurs."
+      }
+    ],
+    "preparation": [
+      "Pour cet exercice, ouvre `depart/brief.md` et `depart/index.html`. La correction du tableau se trouve dans `correction/brief.md`."
+    ],
+    "discoverySpeech": [
+      "Un état rassemble les valeurs qui expliquent l’écran actuel. Le passage à la question suivante suit la soumission."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-brief-quiz",
+        "blockId": "depart"
+      },
+      "comments": ["Cacher le code et demander de prévoir la deuxième partie."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "La seconde tentative reprend une bonne réponse.",
+        "helps": [
+          "Dessine la question, puis le bilan.",
+          "Trace séparément score et questions manquées."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Que doit proposer le bilan après 0, 4, 5 ?",
+      "Ouvre `depart/brief.md`. Prévois les trois bilans à partir des réponses indiquées, puis rejoue les parties dans `depart/index.html` pour comparer.",
+      "Comparer les trois traces au jeu et identifier les transitions."
+    ],
+    "references": [
+      {
+        "title": "OpenClassrooms, logique de programmation",
+        "url": "https://openclassrooms.com/fr/courses/7696886-apprenez-a-programmer-avec-javascript/8205116-apprehendez-la-logique-de-programmation"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.functions",
+      "expectation": "Écrire et appeler une fonction qui compare deux réponses."
+    }
+  ]
+}

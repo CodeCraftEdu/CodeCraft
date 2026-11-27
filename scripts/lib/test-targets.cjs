@@ -18,7 +18,12 @@ const profiles = {
       'web-comparison',
       'flex-property-demo',
     ],
-    browser: ['student-browser', 'web-examples-browser', 'web-collection-browser'],
+    browser: [
+      'student-browser',
+      'web-examples-browser',
+      'web-collection-browser',
+      'javascript-pathway-browser',
+    ],
   },
   python: {
     node: [...catalog, ...student, 'pedagogy', 'python', 'python-lot7'],

@@ -97,7 +97,11 @@
       "items": [
         {
           "id": "titres",
-          "text": "Reprends les titres de J11 ou choisis-en de nouveaux. Inverse deux titres dans le tableau. Recharge et vérifie que les deux cartes changent de place."
+          "text": "Reprends les titres de J11 ou choisis-en de nouveaux. Inverse deux titres dans le tableau. Recharge et vérifie que les deux cartes changent de place.",
+          "hints": [
+            "Change l’ordre dans le tableau, puis observe l’ordre dans le conteneur.",
+            "Associe le clic du bouton à une classe sur #cartes. Donne un contour à cette classe dans la feuille de style."
+          ]
         },
         {
           "id": "style",
@@ -114,6 +118,21 @@
         {
           "id": "ecrans",
           "text": "Essaie la collection dans une fenêtre large, puis à 390 px avec le mode responsive du navigateur. Vérifie que tous les titres restent lisibles et que la page ne déborde pas sur le côté."
+        }
+      ]
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Après l’échange des titres, la boucle ajoute les articles dans le nouvel ordre. Une règle .carte { padding: 1rem; } touche chaque carte. Avec un bouton d’id activer, document.querySelector('#activer').addEventListener('click', () => conteneur.classList.add('selection')) applique au groupe .selection { outline: 2px solid navy; }. Vérifie le contour à 390 px."
+          ]
         }
       ]
     }

@@ -1,0 +1,127 @@
+{
+  "domainId": "web",
+  "title": "Représenter une partie",
+  "type": "lesson",
+  "objective": "Réinitialise toutes les données d’une partie.",
+  "skillIds": ["js.quiz-state"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+        "Chaque appel à commencer crée un état. Un indice démarre à zéro ; le numéro visible ajoute un."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J21 (.zip)",
+          "path": "resources/web/javascript/j21.zip",
+          "filename": "j21.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Quel énoncé s’affiche si l’indice commence à un ?",
+          "hints": ["Repère la première case du tableau."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Corrige le départ et vérifie deux redémarrages.",
+          "hints": [
+            "Repère la première case du tableau.",
+            "Rétablis l’indice dans la fonction de création."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le premier objet est à l’indice zéro. La liste d’erreurs créée à chaque appel est indépendante.",
+            "Deux nouvelles parties commencent par le triangle avec un score nul."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Deux nouvelles parties commencent par le triangle avec un score nul."],
+  "teacherGuide": {
+    "objective": "Réinitialise toutes les données d’une partie.",
+    "entryDiagnosis": ["Quel énoncé s’affiche si l’indice commence à un ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-etat-quiz",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-etat-quiz",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Deux nouvelles parties commencent par le triangle avec un score nul.",
+        "answer": "Le premier objet est à l’indice zéro. La liste d’erreurs créée à chaque appel est indépendante."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+    ],
+    "discoverySpeech": [
+      "Chaque appel à commencer crée un état. Un indice démarre à zéro ; le numéro visible ajoute un."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-etat-quiz",
+        "blockId": "depart"
+      },
+      "comments": ["Comparer la durée de vie de courante et de partie."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le quiz commence par la deuxième question.",
+        "helps": [
+          "Repère la première case du tableau.",
+          "Rétablis l’indice dans la fonction de création."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Quel énoncé s’affiche si l’indice commence à un ?",
+      "Corrige le départ et vérifie deux redémarrages.",
+      "Deux nouvelles parties commencent par le triangle avec un score nul."
+    ],
+    "references": [
+      {
+        "title": "OpenClassrooms, logique de programmation",
+        "url": "https://openclassrooms.com/fr/courses/7696886-apprenez-a-programmer-avec-javascript/8205116-apprehendez-la-logique-de-programmation"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.quiz-state",
+      "expectation": "Repérer les étapes et le bilan d’une partie de quiz."
+    }
+  ]
+}

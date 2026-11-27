@@ -57,11 +57,30 @@
       "items": [
         {
           "id": "retablir",
-          "text": "Ajoute un bouton « Recommencer » avec son propre `id`. Sélectionne-le dans `script.js`. Crée une fonction qui remet le texte initial et associe-la au clic du nouveau bouton."
+          "text": "Ajoute un bouton « Recommencer » avec son propre `id`. Sélectionne-le dans `script.js`. Crée une fonction qui remet le texte initial et associe-la au clic du nouveau bouton.",
+          "hints": [
+            "Repère où le premier bouton reçoit son écouteur.",
+            "Donne au deuxième bouton l’id recommencer et associe une autre fonction à son clic."
+          ]
         },
         {
           "id": "transferer",
           "text": "Vérifie que les deux boutons permettent d’aller et venir entre les deux textes. Reproduis ensuite une interaction de ce type dans une autre page en changeant l’identifiant ciblé et le message."
+        }
+      ]
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Dans la fonction recommencer, affecte à message.textContent le texte initial du paragraphe. Relie-la avec document.querySelector('#recommencer').addEventListener('click', recommencer). Chaque bouton déclenche sa propre action."
+          ]
         }
       ]
     }

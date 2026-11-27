@@ -1,0 +1,127 @@
+{
+  "domainId": "web",
+  "title": "Relier les filtres à la page",
+  "type": "lesson",
+  "objective": "Affiche les lieux de la catégorie choisie.",
+  "skillIds": ["js.catalogue"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+        "Le sélecteur envoie change. replaceChildren() vide la zone avant de la remplir. Le contrôle et le statut sont en dehors de cette zone."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J18 (.zip)",
+          "path": "resources/web/javascript/j18.zip",
+          "filename": "j18.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Choisis Rivière puis Montagne et compte les cartes du départ.",
+          "hints": ["Observe les articles après chaque changement."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Corrige le rendu pour que chaque sélection remplace la précédente. Reviens à Toutes au clavier.",
+          "hints": [
+            "Observe les articles après chaque changement.",
+            "Vide le conteneur avant la boucle."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Vider une seule fois conserve toutes les nouvelles cartes. Le focus reste sur le sélecteur et le statut indique le nombre obtenu.",
+            "Montagne montre Refuge seul. Toutes restitue quatre cartes."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Montagne montre Refuge seul. Toutes restitue quatre cartes."],
+  "teacherGuide": {
+    "objective": "Affiche les lieux de la catégorie choisie.",
+    "entryDiagnosis": ["Choisis Rivière puis Montagne et compte les cartes du départ."],
+    "accompaniedActivity": {
+      "moduleId": "js-selecteur-lieux",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-selecteur-lieux",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Montagne montre Refuge seul. Toutes restitue quatre cartes.",
+        "answer": "Vider une seule fois conserve toutes les nouvelles cartes. Le focus reste sur le sélecteur et le statut indique le nombre obtenu."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+    ],
+    "discoverySpeech": [
+      "Le sélecteur envoie change. replaceChildren() vide la zone avant de la remplir. Le contrôle et le statut sont en dehors de cette zone."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-selecteur-lieux",
+        "blockId": "depart"
+      },
+      "comments": ["Faire comparer le compteur et le nombre d’articles après deux sélections."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Les anciennes cartes subsistent après un changement.",
+        "helps": [
+          "Observe les articles après chaque changement.",
+          "Vide le conteneur avant la boucle."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Choisis Rivière puis Montagne et compte les cartes du départ.",
+      "Corrige le rendu pour que chaque sélection remplace la précédente. Reviens à Toutes au clavier.",
+      "Montagne montre Refuge seul. Toutes restitue quatre cartes."
+    ],
+    "references": [
+      {
+        "title": "JavaScript.info, méthodes de tableau",
+        "url": "https://fr.javascript.info/array-methods"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.catalogue",
+      "expectation": "Filtrer un tableau de lieux à partir d’une catégorie."
+    }
+  ]
+}

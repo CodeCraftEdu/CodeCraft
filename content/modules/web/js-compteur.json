@@ -65,7 +65,11 @@
       "items": [
         {
           "id": "bouton",
-          "text": "Ajoute un bouton « Remettre à zéro » avec un nouvel `id`. Relie-le à une fonction qui affecte 0 à `points`, puis affiche cette valeur."
+          "text": "Ajoute un bouton « Remettre à zéro » avec un nouvel `id`. Relie-le à une fonction qui affecte 0 à `points`, puis affiche cette valeur.",
+          "hints": [
+            "Distingue le nombre retenu par le programme et le nombre visible.",
+            "Dans la fonction de remise à zéro, affecte d’abord 0 à points, puis copie points dans total.textContent."
+          ]
         },
         {
           "id": "tester",
@@ -74,6 +78,21 @@
         {
           "id": "diagnostic",
           "text": "Si le nombre passe de 0 à 3 après la remise à zéro, cherche quelle ligne met à jour la variable et quelle ligne change le texte affiché."
+        }
+      ]
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Ajoute un bouton d’id zero. Dans son écouteur de clic, écris points = 0 puis total.textContent = points. Le clic suivant donne 1, car ajouterPoint repart de la nouvelle valeur."
+          ]
         }
       ]
     }

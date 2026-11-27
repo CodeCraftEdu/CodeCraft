@@ -1,0 +1,131 @@
+{
+  "domainId": "web",
+  "title": "Rendre une erreur compréhensible",
+  "type": "lesson",
+  "objective": "Distingue une erreur HTTP, une panne réseau et des données illisibles.",
+  "skillIds": ["js.remote-data"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+        "Un statut 404 arrive avec une réponse HTTP. Un échec de connexion rejette la promesse. Une erreur de syntaxe JSON peut survenir après une réponse 200. catch reçoit l’erreur."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J31 (.zip)",
+          "path": "resources/web/javascript/j31.zip",
+          "filename": "j31.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Choisis Fichier absent. Pourquoi une tentative de lecture JSON peut-elle masquer le statut ?",
+          "hints": ["Examine le statut avant json()."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Rétablis le contrôle de ok. Compare Fichier absent et JSON illisible. Passe hors connexion dans Réseau, cherche, rétablis la connexion et recommence.",
+          "hints": [
+            "Examine le statut avant json().",
+            "Lance une erreur portant reponse.status quand ok est faux."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "L’erreur est interceptée dans catch. La région de statut est déjà présente et reçoit le diagnostic, le formulaire reste utilisable.",
+            "404, texte JSON illisible et panne réseau aboutissent à un échec ; un nouvel essai en ligne rend deux fiches."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "404, texte JSON illisible et panne réseau aboutissent à un échec ; un nouvel essai en ligne rend deux fiches."
+  ],
+  "teacherGuide": {
+    "objective": "Distingue une erreur HTTP, une panne réseau et des données illisibles.",
+    "entryDiagnosis": [
+      "Choisis Fichier absent. Pourquoi une tentative de lecture JSON peut-elle masquer le statut ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-erreurs-reseau",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-erreurs-reseau",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? 404, texte JSON illisible et panne réseau aboutissent à un échec ; un nouvel essai en ligne rend deux fiches.",
+        "answer": "L’erreur est interceptée dans catch. La région de statut est déjà présente et reçoit le diagnostic, le formulaire reste utilisable."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+    ],
+    "discoverySpeech": [
+      "Un statut 404 arrive avec une réponse HTTP. Un échec de connexion rejette la promesse. Une erreur de syntaxe JSON peut survenir après une réponse 200. catch reçoit l’erreur."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-erreurs-reseau",
+        "blockId": "depart"
+      },
+      "comments": ["Demander si une réponse HTTP existe dans chaque cas."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Un fichier absent est signalé comme du JSON illisible.",
+        "helps": [
+          "Examine le statut avant json().",
+          "Lance une erreur portant reponse.status quand ok est faux."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Choisis Fichier absent. Pourquoi une tentative de lecture JSON peut-elle masquer le statut ?",
+      "Rétablis le contrôle de ok. Compare Fichier absent et JSON illisible. Passe hors connexion dans Réseau, cherche, rétablis la connexion et recommence.",
+      "404, texte JSON illisible et panne réseau aboutissent à un échec ; un nouvel essai en ligne rend deux fiches."
+    ],
+    "references": [
+      {
+        "title": "MDN, utiliser Fetch",
+        "url": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.remote-data",
+      "expectation": "Attendre la réponse HTTP, puis décoder ses données."
+    }
+  ]
+}

@@ -83,11 +83,30 @@
       "items": [
         {
           "id": "appeler",
-          "text": "Utilise les titres de ta collection de J10 ou choisis-en de nouveaux. Remplace `console.log(titre)` par `afficherCarte(titre)` dans la boucle."
+          "text": "Utilise les titres de ta collection de J10 ou choisis-en de nouveaux. Remplace `console.log(titre)` par `afficherCarte(titre)` dans la boucle.",
+          "hints": [
+            "Repère la partie du code répétée pour chaque titre.",
+            "Place l’appel à afficherCarte à l’intérieur des accolades et l’annonce finale après leur fermeture."
+          ]
         },
         {
           "id": "verifier",
           "text": "Vérifie que chaque titre s’affiche dans l’ordre, précédé de « Carte : », et que le message de fin apparaît une seule fois. Garde les deux fichiers pour la prochaine leçon."
+        }
+      ]
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Dans for (const titre of titres), appelle afficherCarte(titre). Cette fonction affiche 'Carte : ' + titre. Un console.log('Fin') après la boucle apparaît une seule fois, même quand le tableau est vide."
+          ]
         }
       ]
     }

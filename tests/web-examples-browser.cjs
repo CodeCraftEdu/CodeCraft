@@ -957,6 +957,59 @@ function remettreAZero() {
     'document.querySelector(\'[data-activity-id="boucle"] .code-editor\').scrollIntoView({ block: "center", behavior: "instant" })',
   );
   await screenshot('web-javascript-collection-390');
+
+  const objects = 'js-objets';
+  await evaluate('document.querySelector(".course-footer__action").click()');
+  await wait(
+    'location.hash === "#module/js-objets?parcours=web-javascript" && document.querySelector("h1")?.textContent === "Décrire une carte avec un objet"',
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate(
+    'document.querySelector(\'[data-activity-id="collection"] .code-editor\').scrollIntoView({ block: "center", behavior: "instant" })',
+  );
+  await screenshot('web-javascript-objets-390');
+
+  const objectExample = block(objects, 'exemple').code;
+  const objectLoop = block(objects, 'collection').code;
+  const lessonConsole = block(objects, 'objet').code;
+  assert.deepEqual(
+    await evaluate(`(() => {
+    const messages = [];
+    const console = { log: value => messages.push(value) };
+    ${lessonConsole}
+    return messages;
+  })()`),
+    ['Phare', 'Littoral'],
+  );
+
+  const places = [
+    ['Phare', 'Littoral'],
+    ['Pont', 'Rivière'],
+    ['Refuge', 'Montagne'],
+  ];
+  const renderPlaces = async (script, expected) => {
+    fs.writeFileSync(jsFile, script);
+    await openFile();
+    assert.deepEqual(
+      await evaluate(`Array.from(document.querySelectorAll('#cartes > article.carte'), card =>
+      [card.querySelector('h2').textContent, card.querySelector('h2 + p').textContent])`),
+      expected,
+    );
+  };
+  await renderPlaces(objectExample, places.slice(0, 1));
+  const withPlaces = (loop) =>
+    objectExample.slice(0, objectExample.indexOf('const phare =')) + loop;
+  await renderPlaces(withPlaces(objectLoop), places);
+  const edited = objectLoop
+    .replace("'Rivière'", "'Canal'")
+    .replace('const lieux = [', "const lieux = [\n  { titre: 'Dune', categorie: 'Littoral' },");
+  await renderPlaces(withPlaces(edited), [
+    ['Dune', 'Littoral'],
+    places[0],
+    ['Pont', 'Canal'],
+    places[2],
+  ]);
+  assert.deepEqual(await collection(), expectedColumn(4));
   console.log(
     'Web examples passed: local HTML, CSS and JavaScript files, responsive layout and keyboard activation.',
   );

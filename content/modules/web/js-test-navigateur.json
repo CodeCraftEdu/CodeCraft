@@ -1,0 +1,127 @@
+{
+  "domainId": "web",
+  "title": "Vérifier la clôture de bout en bout",
+  "type": "lesson",
+  "objective": "Écris une assertion sur un résultat visible par l’utilisateur.",
+  "skillIds": ["js.delivery"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison.",
+        "Playwright ouvre le navigateur et repère les éléments par leur rôle ou leur libellé. Une assertion attend un état observable. Le service de l’exercice contrôle l’ordre des réponses et la panne."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J48 (.zip)",
+          "path": "resources/web/javascript/j48.zip",
+          "filename": "j48.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "À quel moment du scénario le motif pourrait-il être perdu ?",
+          "hints": ["Place le contrôle entre échec et deuxième validation."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Lance le test fourni, ajoute l’assertion manquante, provoque la régression de J47 puis répare-la.",
+          "hints": [
+            "Place le contrôle entre échec et deuxième validation.",
+            "Sur le champ Motif, attends la valeur saisie."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "La vérification cible le contenu conservé avant la reprise, donc une saisie effacée est détectée même si un autre état semble correct.",
+            "Les deux scénarios passent dans un dossier fraîchement extrait."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Les deux scénarios passent dans un dossier fraîchement extrait."],
+  "teacherGuide": {
+    "objective": "Écris une assertion sur un résultat visible par l’utilisateur.",
+    "entryDiagnosis": ["À quel moment du scénario le motif pourrait-il être perdu ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-test-navigateur",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-test-navigateur",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Les deux scénarios passent dans un dossier fraîchement extrait.",
+        "answer": "La vérification cible le contenu conservé avant la reprise, donc une saisie effacée est détectée même si un autre état semble correct."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison."
+    ],
+    "discoverySpeech": [
+      "Playwright ouvre le navigateur et repère les éléments par leur rôle ou leur libellé. Une assertion attend un état observable. Le service de l’exercice contrôle l’ordre des réponses et la panne."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-test-navigateur",
+        "blockId": "depart"
+      },
+      "comments": ["Demander la preuve que le test détecte le défaut."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le test réussit sans avoir vérifié le nouvel essai.",
+        "helps": [
+          "Place le contrôle entre échec et deuxième validation.",
+          "Sur le champ Motif, attends la valeur saisie."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "À quel moment du scénario le motif pourrait-il être perdu ?",
+      "Lance le test fourni, ajoute l’assertion manquante, provoque la régression de J47 puis répare-la.",
+      "Les deux scénarios passent dans un dossier fraîchement extrait."
+    ],
+    "references": [
+      {
+        "title": "Playwright, écrire un test",
+        "url": "https://playwright.dev/docs/writing-tests"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.delivery",
+      "expectation": "Rejouer au clavier une clôture refusée puis réussie."
+    }
+  ]
+}

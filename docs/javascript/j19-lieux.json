@@ -1,0 +1,7 @@
+[
+  { "id": "l01", "titre": "Atelier du Port", "categorie": "culture" },
+  { "id": "l02", "titre": "Jardin Bleu", "categorie": "nature" },
+  { "id": "l03", "titre": "Atelier du Port", "categorie": "loisirs" },
+  { "id": "l04", "titre": "Port des Pins", "categorie": "nature" },
+  { "id": "l05", "titre": "Galerie du Lac", "categorie": "culture" }
+]

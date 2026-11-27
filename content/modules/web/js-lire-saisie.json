@@ -65,11 +65,30 @@
       "items": [
         {
           "id": "adapter",
-          "text": "Choisis une question dont la réponse est un entier. Adapte le libellé, la valeur attendue et le message de réussite."
+          "text": "Choisis une question dont la réponse est un entier. Adapte le libellé, la valeur attendue et le message de réussite.",
+          "hints": [
+            "Choisis un résultat entier et vérifie le libellé du champ.",
+            "Repère la comparaison après Number(champ.value) et garde le champ obligatoire pour le cas vide."
+          ]
         },
         {
           "id": "tester",
           "text": "Vérifie au clavier trois cas : champ vide, réponse incorrecte, réponse correcte. Corrige une réponse et vérifie que le message se met à jour."
+        }
+      ]
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Pour « Combien font 4 + 3 ? », compare reponse === 7 et adapte le message. Le champ required bloque un envoi vide. Avec 6, le message invite à recommencer. Après correction à 7, la même zone affiche la réussite."
+          ]
         }
       ]
     }

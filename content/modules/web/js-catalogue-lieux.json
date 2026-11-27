@@ -1,0 +1,137 @@
+{
+  "domainId": "web",
+  "title": "Projet : construire un catalogue de lieux",
+  "type": "project",
+  "objective": "Livre un catalogue de lieux pour une association.",
+  "skillIds": ["js.catalogue"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre `depart/index.html` et vérifie que les quatre cartes s’affichent. Sélectionne « Ville » pour retrouver un seul Phare, puis reviens à « Toutes ». Ouvre `depart/script.js` et repère `afficher()` et `actualiser()`, reprises de J18. Pour suivre tes changements avec Git, enregistre cet état de départ en suivant `Git.txt`.",
+        "Essaie dans la console `'  pOrT  '.trim().toLowerCase()` puis `'port des pins'.includes('port')`. Ces opérations retirent les espaces extérieurs, harmonisent la casse et cherchent un fragment. Les accents gardent leur valeur.",
+        "Enregistre tes modifications puis recharge la page. Après tes essais, compare avec `correction/script.js`."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J19 (.zip)",
+          "path": "resources/web/javascript/j19.zip",
+          "filename": "j19.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Dans `actualiser()`, ajoute une recherche fixe `pha` au filtre de catégorie. Recharge la page et vérifie que « Toutes » laisse les deux phares et que « Ville » laisse un seul Phare. Avec « Rivière », tu dois obtenir le message « Aucun lieu trouvé. »",
+          "hints": [
+            "Pour chaque fiche, pose deux questions. Son titre contient-il `pha` ? Sa catégorie est-elle acceptée ? Garde la fiche si les deux réponses sont vraies.",
+            "Dans le prédicat de `filter()`, combine le test de catégorie existant et `lieu.titre.toLowerCase().includes(terme)` avec `&&`."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Remplace `pha` par la valeur du champ de recherche. Fais évoluer les résultats pendant la frappe et quand la catégorie change. Programme le bouton « Réinitialiser » pour retrouver toutes les cartes et remettre le focus dans le champ. Copie ensuite `verification/lieux.js` à la place du fichier `lieux.js` du projet et rejoue les neuf essais de `verification/essais.md`.",
+          "hints": [
+            "Lis la valeur de `#recherche` dans `actualiser()`, puis applique `trim()` et `toLowerCase()`. Relie l’événement `input` à `actualiser()` comme tu le fais déjà avec `change`.",
+            "Au clic sur « Réinitialiser », mets la valeur des deux contrôles à `''`, appelle `actualiser()`, puis redonne le focus au champ avec `focus()`."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Avec `pha`, chaque phare satisfait le test du titre. Avec « Ville », seul le phare de cette catégorie satisfait aussi le deuxième test. `&&` exige que les deux tests soient vrais. À chaque changement, on repart de la liste entière pour pouvoir retrouver les fiches écartées.",
+            "Quand le champ est vide, `includes('')` est vrai pour chaque titre. La remise à zéro vide aussi le sélecteur. Les deux contrôles laissent alors passer toutes les fiches.",
+            "Avec les données de vérification, la recherche `port` dans « nature » affiche `l04`, puis `l04` et `l06` après l’ajout prévu en T09."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Avec les données de vérification, la recherche `port` dans « nature » affiche `l04`, puis `l04` et `l06` après l’ajout prévu en T09."
+  ],
+  "teacherGuide": {
+    "objective": "Livre un catalogue de lieux pour une association.",
+    "entryDiagnosis": [
+      "À l’ouverture, combien de cartes vois-tu avec « Toutes » ? Quel titre reste visible avec « Ville » ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-catalogue-lieux",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-catalogue-lieux",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Avec les données de vérification, port et nature donnent l04 puis l04 et l06 après l’ajout prévu en T09.",
+        "answer": "Avec `pha`, chaque phare satisfait le test du titre. Avec « Ville », seul le phare de cette catégorie satisfait aussi le deuxième test. `&&` exige que les deux tests soient vrais. À chaque changement, on repart de la liste entière pour pouvoir retrouver les fiches écartées."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre `depart/index.html` et vérifie que les quatre cartes s’affichent. Sélectionne « Ville » pour retrouver un seul Phare, puis reviens à « Toutes ». Ouvre `depart/script.js` et repère `afficher()` et `actualiser()`, reprises de J18. Pour suivre tes changements avec Git, enregistre cet état de départ en suivant `Git.txt`."
+    ],
+    "discoverySpeech": [
+      "Essaie dans la console `'  pOrT  '.trim().toLowerCase()` puis `'port des pins'.includes('port')`. Ces opérations retirent les espaces extérieurs, harmonisent la casse et cherchent un fragment. Les accents gardent leur valeur."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-catalogue-lieux",
+        "blockId": "depart"
+      },
+      "comments": [
+        "Faire prédire les résultats avec `pha` et « Toutes », « Ville », puis « Rivière ». Rejouer les choix avant de brancher la saisie."
+      ]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Après réinitialisation, la catégorie filtre encore les cartes.",
+        "helps": [
+          "Au clic sur « Réinitialiser », mets la valeur des deux contrôles à `''`, appelle `actualiser()`, puis redonne le focus au champ avec `focus()`."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Dans `actualiser()`, ajoute une recherche fixe `pha` au filtre de catégorie. Recharge la page et vérifie que « Toutes » laisse les deux phares et que « Ville » laisse un seul Phare. Avec « Rivière », tu dois obtenir le message « Aucun lieu trouvé. »",
+      "Remplace `pha` par la valeur du champ de recherche. Fais évoluer les résultats pendant la frappe et quand la catégorie change. Programme le bouton « Réinitialiser » pour retrouver toutes les cartes et remettre le focus dans le champ. Copie ensuite `verification/lieux.js` à la place du fichier `lieux.js` du projet et rejoue les neuf essais de `verification/essais.md`.",
+      "Avec les données de vérification, la recherche `port` dans « nature » affiche `l04`, puis `l04` et `l06` après l’ajout prévu en T09."
+    ],
+    "references": [
+      {
+        "title": "JavaScript.info, méthodes de tableau",
+        "url": "https://fr.javascript.info/array-methods"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.catalogue",
+      "expectation": "Relier une sélection de catégorie au rendu des cartes."
+    }
+  ]
+}

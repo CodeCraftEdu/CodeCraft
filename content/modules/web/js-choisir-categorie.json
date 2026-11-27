@@ -1,0 +1,133 @@
+{
+  "domainId": "web",
+  "title": "Choisir une catégorie",
+  "type": "lesson",
+  "objective": "Construis une deuxième liste avec les lieux d’une catégorie.",
+  "skillIds": ["js.catalogue"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+        "Un tableau vide se note `[]`. La méthode `push(lieu)` ajoute la fiche à la fin. Crée le tableau avant la boucle pour conserver les fiches déjà retenues."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J14 (.zip)",
+          "path": "resources/web/javascript/j14.zip",
+          "filename": "j14.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Au premier tour, le lieu est Phare. Compare Littoral à la catégorie fixée. Quel tableau dois-tu voir juste après ce tour ?",
+          "hints": ["Observe à quel moment le tableau est créé."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Complète l’ajout. Essaie Rivière, puis Désert. Ajoute ensuite Dune, de catégorie Littoral, aux données et réessaie Littoral.",
+          "hints": [
+            "Observe à quel moment le tableau est créé.",
+            "Place l’ajout dans la condition qui compare la catégorie du lieu courant."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le test décide à chaque tour. Le tableau créé avant la boucle conserve les lieux retenus dans leur ordre de passage. Un ajout après la condition garderait aussi les lieux écartés.",
+            "Rivière donne Pont, Désert donne zéro ligne, puis Littoral donne Phare et Dune. Les fiches restent dans la source."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Rivière donne Pont, Désert donne zéro ligne, puis Littoral donne Phare et Dune. Les fiches restent dans la source."
+  ],
+  "teacherGuide": {
+    "objective": "Construis une deuxième liste avec les lieux d’une catégorie.",
+    "entryDiagnosis": [
+      "Au premier tour, le lieu est Phare. Compare Littoral à la catégorie fixée. Quel tableau dois-tu voir juste après ce tour ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-choisir-categorie",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-choisir-categorie",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Rivière donne Pont, Désert donne zéro ligne, puis Littoral donne Phare et Dune. Les fiches restent dans la source.",
+        "answer": "Le test décide à chaque tour. Le tableau créé avant la boucle conserve les lieux retenus dans leur ordre de passage. Un ajout après la condition garderait aussi les lieux écartés."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+    ],
+    "discoverySpeech": [
+      "Un tableau vide se note `[]`. La méthode `push(lieu)` ajoute la fiche à la fin. Crée le tableau avant la boucle pour conserver les fiches déjà retenues."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-choisir-categorie",
+        "blockId": "depart"
+      },
+      "comments": [
+        "Faire tracer deux tours avec deux colonnes : catégorie courante et contenu du résultat."
+      ]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Désert donne encore une fiche.",
+        "helps": [
+          "Observe à quel moment le tableau est créé.",
+          "Place l’ajout dans la condition qui compare la catégorie du lieu courant."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Au premier tour, le lieu est Phare. Compare Littoral à la catégorie fixée. Quel tableau dois-tu voir juste après ce tour ?",
+      "Complète l’ajout. Essaie Rivière, puis Désert. Ajoute ensuite Dune, de catégorie Littoral, aux données et réessaie Littoral.",
+      "Rivière donne Pont, Désert donne zéro ligne, puis Littoral donne Phare et Dune. Les fiches restent dans la source."
+    ],
+    "references": [
+      {
+        "title": "JavaScript.info, méthodes de tableau",
+        "url": "https://fr.javascript.info/array-methods"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.objects",
+      "expectation": "Lire le titre et la catégorie d’un lieu avec la notation pointée."
+    }
+  ]
+}

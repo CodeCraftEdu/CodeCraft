@@ -63,7 +63,11 @@
       "items": [
         {
           "id": "autre-paragraphe",
-          "text": "Ajoute un second paragraphe avec un autre `id`. Adapte le sélecteur et le nouveau texte dans `script.js`. Recharge et vérifie que seul le deuxième paragraphe change."
+          "text": "Ajoute un second paragraphe avec un autre `id`. Adapte le sélecteur et le nouveau texte dans `script.js`. Recharge et vérifie que seul le deuxième paragraphe change.",
+          "hints": [
+            "Donne au nouveau paragraphe un identifiant distinct.",
+            "Cherche cet identifiant avec son préfixe # dans querySelector."
+          ]
         }
       ]
     },
@@ -77,6 +81,21 @@
         "blockId": "selecteur-css",
         "label": "Revoir les classes CSS"
       }
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Avec <p id=\"suite\">À suivre</p>, document.querySelector('#suite').textContent = 'Bonjour !' modifie uniquement le deuxième paragraphe."
+          ]
+        }
+      ]
     }
   ],
   "masteryCriteria": [

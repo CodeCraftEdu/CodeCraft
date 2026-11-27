@@ -224,6 +224,9 @@
   "js.create-elements": {
     "title": "Créer et insérer des éléments HTML à partir des données d’un tableau"
   },
+  "js.objects": {
+    "title": "Regrouper des données dans un objet JavaScript et lire ses propriétés"
+  },
   "html.document": {
     "title": "Créer la structure complète d’un document HTML"
   },
@@ -298,5 +301,23 @@
   },
   "ia.evaluation": {
     "title": "Distinguer score et résultats mesurés pour choisir des tests"
+  },
+  "js.catalogue": {
+    "title": "Filtrer des fiches et actualiser un catalogue accessible."
+  },
+  "js.quiz-state": {
+    "title": "Concevoir, déboguer et tester les règles d’un quiz."
+  },
+  "js.remote-data": {
+    "title": "Charger, contrôler et afficher une réponse HTTP."
+  },
+  "js.modules-tests": {
+    "title": "Isoler les modules et protéger la persistance par des tests."
+  },
+  "js.delivery": {
+    "title": "Vérifier une application accessible et traiter une demande après livraison."
+  },
+  "js.frontend": {
+    "title": "Reprendre un dépôt front-end typé et livrer une contribution vérifiée."
   }
 }

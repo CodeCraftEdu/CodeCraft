@@ -77,11 +77,30 @@
       "items": [
         {
           "id": "collection",
-          "text": "Remplace la liste par au moins trois titres de ton choix. Garde trois affichages dans la console : le deuxième titre, le dernier titre et le nombre de titres."
+          "text": "Remplace la liste par au moins trois titres de ton choix. Garde trois affichages dans la console : le deuxième titre, le dernier titre et le nombre de titres.",
+          "hints": [
+            "Le deuxième élément porte l’indice 1.",
+            "La longueur dépasse de un l’indice du dernier titre."
+          ]
         },
         {
           "id": "tester",
           "text": "Ajoute un titre à la fin du tableau. Vérifie que le dernier titre et la longueur se mettent à jour sans changer les expressions d’affichage. Garde ces fichiers pour la suite."
+        }
+      ]
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Pour ['Lac', 'Col', 'Tour'], titres[1] donne Col, titres[titres.length - 1] donne Tour et titres.length vaut 3. Après ajout de Quai, les deux derniers résultats deviennent Quai et 4."
+          ]
         }
       ]
     }

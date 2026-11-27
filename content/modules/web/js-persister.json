@@ -1,0 +1,126 @@
+{
+  "domainId": "web",
+  "title": "Retrouver les favoris après rechargement",
+  "type": "lesson",
+  "objective": "Sauvegarde les identifiants de manière relisible.",
+  "skillIds": ["js.modules-tests"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+        "localStorage garde des textes pour l’origine du site. JSON.stringify encode une liste et JSON.parse la relit. Le chargement prévoit une absence de valeur ou une valeur illisible."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J38 (.zip)",
+          "path": "resources/web/javascript/j38.zip",
+          "filename": "j38.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Que contient la clé favoris après sélection de deux livres ?",
+          "hints": ["Examine le texte fourni à setItem."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Répare la sauvegarde, recharge, puis remplace sa valeur par { dans le panneau Stockage. Recharge à nouveau.",
+          "hints": [
+            "Examine le texte fourni à setItem.",
+            "Encode le tableau en JSON avant d’écrire."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Une liste convertie par String donne des valeurs séparées par des virgules. JSON encode la structure et les guillemets nécessaires à sa lecture.",
+            "Les favoris valides reviennent après rechargement ; une valeur illisible ouvre une bibliothèque sans favoris."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Les favoris valides reviennent après rechargement ; une valeur illisible ouvre une bibliothèque sans favoris."
+  ],
+  "teacherGuide": {
+    "objective": "Sauvegarde les identifiants de manière relisible.",
+    "entryDiagnosis": ["Que contient la clé favoris après sélection de deux livres ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-persister",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-persister",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Les favoris valides reviennent après rechargement ; une valeur illisible ouvre une bibliothèque sans favoris.",
+        "answer": "Une liste convertie par String donne des valeurs séparées par des virgules. JSON encode la structure et les guillemets nécessaires à sa lecture."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+    ],
+    "discoverySpeech": [
+      "localStorage garde des textes pour l’origine du site. JSON.stringify encode une liste et JSON.parse la relit. Le chargement prévoit une absence de valeur ou une valeur illisible."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-persister",
+        "blockId": "depart"
+      },
+      "comments": ["Comparer dans le stockage une liste vide et la clé absente."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Les favoris disparaissent à la réouverture.",
+        "helps": ["Examine le texte fourni à setItem.", "Encode le tableau en JSON avant d’écrire."]
+      }
+    ],
+    "quickConductor": [
+      "Que contient la clé favoris après sélection de deux livres ?",
+      "Répare la sauvegarde, recharge, puis remplace sa valeur par { dans le panneau Stockage. Recharge à nouveau.",
+      "Les favoris valides reviennent après rechargement ; une valeur illisible ouvre une bibliothèque sans favoris."
+    ],
+    "references": [
+      {
+        "title": "MDN, Web Storage",
+        "url": "https://developer.mozilla.org/fr/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.modules-tests",
+      "expectation": "Séparer l’adaptation des données de leur affichage."
+    }
+  ]
+}

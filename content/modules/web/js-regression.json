@@ -1,0 +1,127 @@
+{
+  "domainId": "web",
+  "title": "Protéger une correction par un test",
+  "type": "lesson",
+  "objective": "Reproduis une donnée de sauvegarde invalide et protège la correction.",
+  "skillIds": ["js.modules-tests"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+        "Le JSON [3] est lisible mais une bibliothèque attend des identifiants texte. Une régression est un défaut qui revient après une modification."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J41 (.zip)",
+          "path": "resources/web/javascript/j41.zip",
+          "filename": "j41.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Que renvoie charger si le stockage contient [3] ?",
+          "hints": ["La vérification Array.isArray porte uniquement sur le conteneur."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Dans stockage.test.js ajoute le cas [3] attendu []. Observe l’échec, puis valide chaque entrée avant d’accepter le tableau.",
+          "hints": [
+            "La vérification Array.isArray porte uniquement sur le conteneur.",
+            "every permet de vérifier chaque identifiant."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le chargement accepte seulement une liste de textes. Le nouveau test force le chemin où le JSON est valide mais son contenu incorrect.",
+            "Le test détecte le défaut initial et passe après la correction."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Le test détecte le défaut initial et passe après la correction."],
+  "teacherGuide": {
+    "objective": "Reproduis une donnée de sauvegarde invalide et protège la correction.",
+    "entryDiagnosis": ["Que renvoie charger si le stockage contient [3] ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-regression",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-regression",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Le test détecte le défaut initial et passe après la correction.",
+        "answer": "Le chargement accepte seulement une liste de textes. Le nouveau test force le chemin où le JSON est valide mais son contenu incorrect."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+    ],
+    "discoverySpeech": [
+      "Le JSON [3] est lisible mais une bibliothèque attend des identifiants texte. Une régression est un défaut qui revient après une modification."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-regression",
+        "blockId": "depart"
+      },
+      "comments": ["Faire expliquer le cas inédit avant de lire le corrigé."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le stockage accepte un identifiant numérique.",
+        "helps": [
+          "La vérification Array.isArray porte uniquement sur le conteneur.",
+          "every permet de vérifier chaque identifiant."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Que renvoie charger si le stockage contient [3] ?",
+      "Dans stockage.test.js ajoute le cas [3] attendu []. Observe l’échec, puis valide chaque entrée avant d’accepter le tableau.",
+      "Le test détecte le défaut initial et passe après la correction."
+    ],
+    "references": [
+      {
+        "title": "Odin, Testing Practice",
+        "url": "https://www.theodinproject.com/lessons/node-path-javascript-testing-practice"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.modules-tests",
+      "expectation": "Vérifier ce qui est relu après une sauvegarde."
+    }
+  ]
+}

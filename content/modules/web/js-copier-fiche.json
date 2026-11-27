@@ -1,0 +1,129 @@
+{
+  "domainId": "web",
+  "title": "Modifier une fiche indépendamment",
+  "type": "lesson",
+  "objective": "Essaie une modification sans renommer le lieu d’origine.",
+  "skillIds": ["js.catalogue"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+        "Le filtre crée un nouveau tableau qui contient des références aux mêmes fiches. pop() retire sa dernière entrée. Les accolades avec trois points copient les propriétés de la fiche dans un nouvel objet."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J17 (.zip)",
+          "path": "resources/web/javascript/j17.zip",
+          "filename": "j17.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Après le retrait, prévois les deux longueurs ; après le renommage, compare les deux titres.",
+          "hints": ["Compare les longueurs avant d’examiner les titres."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Observe d’abord le partage dans le départ. Copie la fiche avant de la renommer. Essaie aussi une autre catégorie sur la copie.",
+          "hints": [
+            "Compare les longueurs avant d’examiner les titres.",
+            "Entoure ...selection[0] d’accolades pour copier ses propriétés."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Retirer un élément du nouveau tableau laisse les quatre entrées initiales. Renommer une fiche partagée modifie le même objet. Ici les propriétés copiées contiennent uniquement des textes.",
+            "Après copie on lit 1 et 4, puis Balise et Phare."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Après copie on lit 1 et 4, puis Balise et Phare."],
+  "teacherGuide": {
+    "objective": "Essaie une modification sans renommer le lieu d’origine.",
+    "entryDiagnosis": [
+      "Après le retrait, prévois les deux longueurs ; après le renommage, compare les deux titres."
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-copier-fiche",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-copier-fiche",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Après copie on lit 1 et 4, puis Balise et Phare.",
+        "answer": "Retirer un élément du nouveau tableau laisse les quatre entrées initiales. Renommer une fiche partagée modifie le même objet. Ici les propriétés copiées contiennent uniquement des textes."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+    ],
+    "discoverySpeech": [
+      "Le filtre crée un nouveau tableau qui contient des références aux mêmes fiches. pop() retire sa dernière entrée. Les accolades avec trois points copient les propriétés de la fiche dans un nouvel objet."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-copier-fiche",
+        "blockId": "depart"
+      },
+      "comments": ["Faire dessiner deux tableaux pointant vers le même objet."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Renommer la copie change aussi le titre d’origine.",
+        "helps": [
+          "Compare les longueurs avant d’examiner les titres.",
+          "Entoure ...selection[0] d’accolades pour copier ses propriétés."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Après le retrait, prévois les deux longueurs ; après le renommage, compare les deux titres.",
+      "Observe d’abord le partage dans le départ. Copie la fiche avant de la renommer. Essaie aussi une autre catégorie sur la copie.",
+      "Après copie on lit 1 et 4, puis Balise et Phare."
+    ],
+    "references": [
+      {
+        "title": "JavaScript.info, références et copies",
+        "url": "https://fr.javascript.info/object-copy"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.catalogue",
+      "expectation": "Retrouver un objet par son identifiant."
+    }
+  ]
+}

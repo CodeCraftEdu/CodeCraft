@@ -1,0 +1,131 @@
+{
+  "domainId": "web",
+  "title": "Préparer la publication du projet élève",
+  "type": "lesson",
+  "objective": "Vérifie les chemins de l’application sous un sous-dossier.",
+  "skillIds": ["js.delivery"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre `publication.md` et suis « Essai local sous un sous-dossier ». Travaille dans la copie `assistance` pour tester le chargement du script et préparer tes fichiers à publier.",
+        "Sur un site de projet, un chemin commençant par / repart à la racine de l’hôte. Un chemin relatif suit le dossier de la page."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J49 (.zip)",
+          "path": "resources/web/javascript/j49.zip",
+          "filename": "j49.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Si la page est servie sous /assistance/, où /script.js cherche-t-il le fichier ?",
+          "hints": ["Observe l’adresse demandée dans Réseau."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Suis publication.md. Corrige le chemin et prépare le dépôt de ton exercice, sa notice et une courte démo. Vérifie l’URL de ton projet dans une deuxième session.",
+          "hints": [
+            "Observe l’adresse demandée dans Réseau.",
+            "Utilise script.js comme chemin relatif."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le script se charge depuis le même répertoire que la page. Un nouvel onglet privé permet de vérifier la version accessible à une autre personne.",
+            "Présenter l’URL du projet élève et distinguer contrôle local et vérification publique."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Présenter l’URL du projet élève et distinguer contrôle local et vérification publique."
+  ],
+  "teacherGuide": {
+    "objective": "Vérifie les chemins de l’application sous un sous-dossier.",
+    "entryDiagnosis": [
+      "Si la page est servie sous /assistance/, où /script.js cherche-t-il le fichier ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-livrer",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-livrer",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Présenter l’URL du projet élève et distinguer contrôle local et vérification publique.",
+        "answer": "Le script se charge depuis le même répertoire que la page. Un nouvel onglet privé permet de vérifier la version accessible à une autre personne."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive. Ouvre `publication.md` et suis « Essai local sous un sous-dossier ». Travaille dans la copie `assistance` pour tester le chargement du script et préparer tes fichiers à publier."
+    ],
+    "discoverySpeech": [
+      "Sur un site de projet, un chemin commençant par / repart à la racine de l’hôte. Un chemin relatif suit le dossier de la page."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-livrer",
+        "blockId": "depart"
+      },
+      "comments": ["Relire le README et ouvrir le lien dans une autre session."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "La page publiée sous un sous-dossier perd son script.",
+        "helps": [
+          "Observe l’adresse demandée dans Réseau.",
+          "Utilise script.js comme chemin relatif."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Si la page est servie sous /assistance/, où /script.js cherche-t-il le fichier ?",
+      "Suis publication.md. Corrige le chemin et prépare le dépôt de ton exercice, sa notice et une courte démo. Vérifie l’URL de ton projet dans une deuxième session.",
+      "Présenter l’URL du projet élève et distinguer contrôle local et vérification publique."
+    ],
+    "references": [
+      {
+        "title": "GitHub Pages, publier",
+        "url": "https://docs.github.com/fr/pages/getting-started-with-github-pages/creating-a-github-pages-site"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.delivery",
+      "expectation": "Exécuter un test de bout en bout sur le tableau de demandes."
+    }
+  ]
+}

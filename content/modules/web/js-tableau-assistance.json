@@ -1,0 +1,127 @@
+{
+  "domainId": "web",
+  "title": "Construire un tableau de demandes",
+  "type": "lesson",
+  "objective": "Définis le parcours d’une demande, de la recherche à la clôture.",
+  "skillIds": ["js.delivery"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+        "Le formulaire édite une fiche sélectionnée dans la liste. La sauvegarde est simulée en mémoire. Une fermeture doit conserver un motif."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J43 (.zip)",
+          "path": "resources/web/javascript/j43.zip",
+          "filename": "j43.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Peut-on actuellement fermer Port fermé avec un motif vide ?",
+          "hints": ["Lis le statut choisi et le motif nettoyé."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Écris les critères de recherche, d’ouverture, de sauvegarde et de retour. Implémente la règle du motif et vérifie la liste filtrée.",
+          "hints": [
+            "Lis le statut choisi et le motif nettoyé.",
+            "Teste ensemble la clôture et le motif vide avant de changer la fiche."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le contrôle doit précéder toute écriture dans la demande. Une sauvegarde réussie réaffiche la liste à partir du filtre courant.",
+            "Une clôture vide laisse la fiche ouverte et donne le focus au motif."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Une clôture vide laisse la fiche ouverte et donne le focus au motif."],
+  "teacherGuide": {
+    "objective": "Définis le parcours d’une demande, de la recherche à la clôture.",
+    "entryDiagnosis": ["Peut-on actuellement fermer Port fermé avec un motif vide ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-tableau-assistance",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-tableau-assistance",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Une clôture vide laisse la fiche ouverte et donne le focus au motif.",
+        "answer": "Le contrôle doit précéder toute écriture dans la demande. Une sauvegarde réussie réaffiche la liste à partir du filtre courant."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+    ],
+    "discoverySpeech": [
+      "Le formulaire édite une fiche sélectionnée dans la liste. La sauvegarde est simulée en mémoire. Une fermeture doit conserver un motif."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-tableau-assistance",
+        "blockId": "depart"
+      },
+      "comments": ["Faire rédiger un scénario avant de consulter la règle."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Une clôture vide est acceptée.",
+        "helps": [
+          "Lis le statut choisi et le motif nettoyé.",
+          "Teste ensemble la clôture et le motif vide avant de changer la fiche."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Peut-on actuellement fermer Port fermé avec un motif vide ?",
+      "Écris les critères de recherche, d’ouverture, de sauvegarde et de retour. Implémente la règle du motif et vérifie la liste filtrée.",
+      "Une clôture vide laisse la fiche ouverte et donne le focus au motif."
+    ],
+    "references": [
+      {
+        "title": "GitHub, faire relire une modification",
+        "url": "https://docs.github.com/fr/get-started/using-github/github-flow"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.modules-tests",
+      "expectation": "Lancer, tester et documenter un projet à plusieurs fichiers."
+    }
+  ]
+}

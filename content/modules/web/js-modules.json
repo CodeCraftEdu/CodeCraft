@@ -1,0 +1,127 @@
+{
+  "domainId": "web",
+  "title": "Relier les modules d’une bibliothèque",
+  "type": "lesson",
+  "objective": "Retrouve le point d’entrée et importe la source des livres.",
+  "skillIds": ["js.modules-tests"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+        "Le HTML charge interface.js en module. Une déclaration export rend un nom disponible ; import le demande dans un fichier précis. Le navigateur résout le chemin depuis le module appelant."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J34 (.zip)",
+          "path": "resources/web/javascript/j34.zip",
+          "filename": "j34.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Quel nom de fichier absent vois-tu dans Réseau ?",
+          "hints": ["Ouvre source.js pour repérer le nom exporté."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Suis le chemin HTML → interface → données. Corrige l’import et ajoute une fiche dans la source.",
+          "hints": [
+            "Ouvre source.js pour repérer le nom exporté.",
+            "Compare le chemin de l’import avec le fichier présent."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Une erreur de chargement d’un module empêche l’exécution de ses dépendants. Une fois la source trouvée, la boucle construit les boutons.",
+            "Les deux titres apparaissent, puis le troisième après ton ajout."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Les deux titres apparaissent, puis le troisième après ton ajout."],
+  "teacherGuide": {
+    "objective": "Retrouve le point d’entrée et importe la source des livres.",
+    "entryDiagnosis": ["Quel nom de fichier absent vois-tu dans Réseau ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-modules",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-modules",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Les deux titres apparaissent, puis le troisième après ton ajout.",
+        "answer": "Une erreur de chargement d’un module empêche l’exécution de ses dépendants. Une fois la source trouvée, la boucle construit les boutons."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+    ],
+    "discoverySpeech": [
+      "Le HTML charge interface.js en module. Une déclaration export rend un nom disponible ; import le demande dans un fichier précis. Le navigateur résout le chemin depuis le module appelant."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-modules",
+        "blockId": "depart"
+      },
+      "comments": ["Faire dessiner le trajet du point d’entrée à la liste."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le navigateur échoue à charger une dépendance du module principal.",
+        "helps": [
+          "Ouvre source.js pour repérer le nom exporté.",
+          "Compare le chemin de l’import avec le fichier présent."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Quel nom de fichier absent vois-tu dans Réseau ?",
+      "Suis le chemin HTML → interface → données. Corrige l’import et ajoute une fiche dans la source.",
+      "Les deux titres apparaissent, puis le troisième après ton ajout."
+    ],
+    "references": [
+      {
+        "title": "MDN, modules",
+        "url": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Modules"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.remote-data",
+      "expectation": "Lancer une page depuis un serveur local et suivre son chargement."
+    }
+  ]
+}

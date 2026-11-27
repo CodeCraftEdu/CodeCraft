@@ -1,0 +1,129 @@
+{
+  "domainId": "web",
+  "title": "Attendre un résultat différé",
+  "type": "lesson",
+  "objective": "Explique quand la valeur d’une promesse devient disponible.",
+  "skillIds": ["js.remote-data"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+        "Une promesse représente un résultat à venir. La fonction passée à then reçoit la valeur lorsque la promesse réussit. Le temporisateur simule ici l’attente."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J29 (.zip)",
+          "path": "resources/web/javascript/j29.zip",
+          "filename": "j29.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Recharge la page. Quel texte s’affiche au départ ? Prévois où « Phare » apparaîtra quand tu ajouteras son affichage dans `then()`.",
+          "hints": ["Observe le texte immédiatement après le rechargement."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Affiche le lieu à sa réception, puis augmente le délai et prédis l’ordre.",
+          "hints": [
+            "Observe le texte immédiatement après le rechargement.",
+            "Ajoute le nom dans la fonction passée à then."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Les écritures synchrones terminent d’abord. Le lieu est ajouté plus tard quand la promesse fournit sa valeur.",
+            "Départ … précède Phare avec les deux délais."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Départ … précède Phare avec les deux délais."],
+  "teacherGuide": {
+    "objective": "Explique quand la valeur d’une promesse devient disponible.",
+    "entryDiagnosis": [
+      "Recharge la page. Quel texte s’affiche au départ ? Prévois où « Phare » apparaîtra quand tu ajouteras son affichage dans `then()`."
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-attendre-promesse",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-attendre-promesse",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Départ … précède Phare avec les deux délais.",
+        "answer": "Les écritures synchrones terminent d’abord. Le lieu est ajouté plus tard quand la promesse fournit sa valeur."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+    ],
+    "discoverySpeech": [
+      "Une promesse représente un résultat à venir. La fonction passée à then reçoit la valeur lorsque la promesse réussit. Le temporisateur simule ici l’attente."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-attendre-promesse",
+        "blockId": "depart"
+      },
+      "comments": ["Faire tracer un axe du temps."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le nom apparaît avant le message d’attente.",
+        "helps": [
+          "Observe le texte immédiatement après le rechargement.",
+          "Ajoute le nom dans la fonction passée à then."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Recharge la page. Quel texte s’affiche au départ ? Prévois où « Phare » apparaîtra quand tu ajouteras son affichage dans `then()`.",
+      "Affiche le lieu à sa réception, puis augmente le délai et prédis l’ordre.",
+      "Départ … précède Phare avec les deux délais."
+    ],
+    "references": [
+      {
+        "title": "MDN, promesses",
+        "url": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Using_promises"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.functions",
+      "expectation": "Suivre l’appel d’une fonction et sa valeur de retour."
+    }
+  ]
+}

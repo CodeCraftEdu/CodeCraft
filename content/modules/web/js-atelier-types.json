@@ -1,0 +1,131 @@
+{
+  "domainId": "web",
+  "title": "Typer et vérifier une réponse",
+  "type": "lesson",
+  "objective": "Distinguer une erreur de type dans le code d’une réponse incomplète à l’exécution.",
+  "skillIds": ["js.frontend"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
+        "Demande décrit une fiche, Statut limite les valeurs autorisées et motif? marque un champ facultatif. unknown oblige à examiner une donnée reçue avant de l’utiliser."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de P2 (.zip)",
+          "path": "resources/web/javascript/p2.zip",
+          "filename": "p2.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Lance npm test. À quelle ligne le compilateur refuse-t-il le statut de exemple ? Qu’arrive-t-il au test du titre après cette première réparation ?",
+          "hints": ["Lis les deux valeurs acceptées par Statut avant de modifier src/exemples.ts."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Rends le premier objet conforme. Dans lireDemande, remplace l’affirmation de type sur titre par une vérification du champ reçu. Affiche le diagnostic de la réponse incomplète.",
+          "hints": [
+            "Lis les deux valeurs acceptées par Statut avant de modifier src/exemples.ts.",
+            "Dans le garde de src/modele.ts, vérifie que 'titre' est présent et que typeof valeur.titre vaut 'string'. Tu peux alors renvoyer valeur.titre directement."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le compilateur repère le statut inconnu dans l’objet écrit à la main. Le garde lit les vraies propriétés de la réponse et déclenche une erreur si le titre manque.",
+            "Les deux tests passent. La page affiche Lampe puis Demande incomplète."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Les deux tests passent. La page affiche Lampe puis Demande incomplète."],
+  "teacherGuide": {
+    "objective": "Distinguer une erreur de type dans le code d’une réponse incomplète à l’exécution.",
+    "entryDiagnosis": [
+      "Lance npm test. À quelle ligne le compilateur refuse-t-il le statut de exemple ? Qu’arrive-t-il au test du titre après cette première réparation ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-atelier-types",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-atelier-types",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Les deux tests passent. La page affiche Lampe puis Demande incomplète.",
+        "answer": "Le compilateur repère le statut inconnu dans l’objet écrit à la main. Le garde lit les vraies propriétés de la réponse et déclenche une erreur si le titre manque."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+    ],
+    "discoverySpeech": [
+      "Demande décrit une fiche, Statut limite les valeurs autorisées et motif? marque un champ facultatif. unknown oblige à examiner une donnée reçue avant de l’utiliser."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-atelier-types",
+        "blockId": "depart"
+      },
+      "comments": [
+        "Demander deux preuves distinctes, le diagnostic du compilateur puis le résultat du test d’exécution."
+      ]
+    },
+    "commonErrors": [
+      {
+        "symptom": "La compilation réussit mais une réponse sans titre est acceptée.",
+        "helps": [
+          "Lis les deux valeurs acceptées par Statut avant de modifier src/exemples.ts.",
+          "Dans le garde de src/modele.ts, vérifie que 'titre' est présent et que typeof valeur.titre vaut 'string'. Tu peux alors renvoyer valeur.titre directement."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Lance npm test. À quelle ligne le compilateur refuse-t-il le statut de exemple ? Qu’arrive-t-il au test du titre après cette première réparation ?",
+      "Rends le premier objet conforme. Dans lireDemande, remplace l’affirmation de type sur titre par une vérification du champ reçu. Affiche le diagnostic de la réponse incomplète.",
+      "Les deux tests passent. La page affiche Lampe puis Demande incomplète."
+    ],
+    "references": [
+      {
+        "title": "Équipe TypeScript, TypeScript for JavaScript Programmers",
+        "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.frontend",
+      "expectation": "Installer le dépôt depuis son fichier de verrouillage et lancer ses tests."
+    }
+  ]
+}

@@ -60,7 +60,26 @@
       "items": [
         {
           "id": "adapter",
-          "text": "Écris une question de calcul dans `index.html`. Dans `script.js`, adapte la réponse attendue et les deux messages. Vérifie que chaque message correspond à ta question en essayant une réponse correcte et une réponse incorrecte."
+          "text": "Écris une question de calcul dans `index.html`. Dans `script.js`, adapte la réponse attendue et les deux messages. Vérifie que chaque message correspond à ta question en essayant une réponse correcte et une réponse incorrecte.",
+          "hints": [
+            "Choisis une question dont tu connais le résultat.",
+            "Adapte ensemble la constante de comparaison et le texte de réussite."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Pour « Combien font 4 + 3 ? », compare reponse === 7. Avec reponse = 7, affiche « Oui, la somme vaut 7. » Avec 6, la branche else invite à recommencer."
+          ]
         }
       ]
     }

@@ -53,7 +53,26 @@
       "items": [
         {
           "id": "total",
-          "text": "Dans `script.js`, crée une variable `total` qui commence à 4. Ajoute-lui 3, puis 2. Affiche sa valeur après chaque ajout et vérifie les résultats."
+          "text": "Dans `script.js`, crée une variable `total` qui commence à 4. Ajoute-lui 3, puis 2. Affiche sa valeur après chaque ajout et vérifie les résultats.",
+          "hints": [
+            "La valeur doit pouvoir changer.",
+            "Après chaque addition, affiche total, puis repars de cette valeur pour l’addition suivante."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Avec let total = 4, puis total = total + 3, le premier affichage donne 7. Après total = total + 2, le second donne 9."
+          ]
         }
       ]
     }

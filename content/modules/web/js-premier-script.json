@@ -69,7 +69,11 @@
       "items": [
         {
           "id": "deux-messages",
-          "text": "Ajoute une instruction qui affiche un deuxième message dans la console. Avant de recharger, prévois leur ordre d’apparition."
+          "text": "Ajoute une instruction qui affiche un deuxième message dans la console. Avant de recharger, prévois leur ordre d’apparition.",
+          "hints": [
+            "Cherche la ligne qui écrit le premier message.",
+            "Ajoute un autre appel à console.log sur la ligne suivante."
+          ]
         }
       ]
     },
@@ -94,6 +98,21 @@
         "blockId": "exemple",
         "label": "Revoir les fichiers et chemins"
       }
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Après console.log('Le script fonctionne.'), écris console.log('Deuxième message.'). Le navigateur exécute ces instructions de haut en bas."
+          ]
+        }
+      ]
     }
   ],
   "masteryCriteria": [

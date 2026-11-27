@@ -294,7 +294,7 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
       await evaluate(
         'Array.from(document.querySelectorAll(".course-sidebar__contents > details:last-child > details"), chapter => chapter.querySelectorAll("a").length)',
       ),
-      [4, 2, 2, 4],
+      [4, 2, 2, 5, 6, 7, 7, 9, 8, 5],
     );
     assert.deepEqual(
       await evaluate('Array.from(document.querySelectorAll(".course-sidebar a"), a => a.hash)'),

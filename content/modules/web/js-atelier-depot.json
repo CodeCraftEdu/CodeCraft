@@ -1,0 +1,131 @@
+{
+  "domainId": "web",
+  "title": "Prendre en main un dépôt React",
+  "type": "lesson",
+  "objective": "Lancer le projet à partir de sa copie et retrouver la source de la liste.",
+  "skillIds": ["js.frontend"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
+        "package-lock.json enregistre les versions installées par npm ci. Vite sert la page. React l’affiche à partir du composant App, une fonction qui décrit son interface en JSX."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de P1 (.zip)",
+          "path": "resources/web/javascript/p1.zip",
+          "filename": "p1.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Avant d’ajouter une ligne, suis le trajet de index.html jusqu’aux deux titres affichés. Où intervient la fonction map ?",
+          "hints": ["Suis l’import de demandes en haut de src/App.tsx."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Ajoute une demande ouverte « Prise réseau » d’identifiant 3. Note les commandes de lancement et les fichiers traversés dans PRISE-EN-MAIN.md.",
+          "hints": [
+            "Suis l’import de demandes en haut de src/App.tsx.",
+            "Dans src/donnees.ts, ajoute un objet au tableau reponse. Conserve les clés id, titre et statut."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "La liste utilise map pour produire une ligne par objet. La nouvelle donnée suffit pour obtenir la troisième ligne.",
+            "Trois demandes apparaissent, le test passe et npm run build crée dist/."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Trois demandes apparaissent, le test passe et npm run build crée dist/."],
+  "teacherGuide": {
+    "objective": "Lancer le projet à partir de sa copie et retrouver la source de la liste.",
+    "entryDiagnosis": [
+      "Avant d’ajouter une ligne, suis le trajet de index.html jusqu’aux deux titres affichés. Où intervient la fonction map ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-atelier-depot",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-atelier-depot",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Trois demandes apparaissent, le test passe et npm run build crée dist/.",
+        "answer": "La liste utilise map pour produire une ligne par objet. La nouvelle donnée suffit pour obtenir la troisième ligne."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+    ],
+    "discoverySpeech": [
+      "package-lock.json enregistre les versions installées par npm ci. Vite sert la page. React l’affiche à partir du composant App, une fonction qui décrit son interface en JSX."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-atelier-depot",
+        "blockId": "depart"
+      },
+      "comments": [
+        "Faire partir l’élève d’un titre visible et lui faire remonter les imports avant toute modification."
+      ]
+    },
+    "commonErrors": [
+      {
+        "symptom": "La troisième demande ne figure pas dans la liste.",
+        "helps": [
+          "Suis l’import de demandes en haut de src/App.tsx.",
+          "Dans src/donnees.ts, ajoute un objet au tableau reponse. Conserve les clés id, titre et statut."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Avant d’ajouter une ligne, suis le trajet de index.html jusqu’aux deux titres affichés. Où intervient la fonction map ?",
+      "Ajoute une demande ouverte « Prise réseau » d’identifiant 3. Note les commandes de lancement et les fichiers traversés dans PRISE-EN-MAIN.md.",
+      "Trois demandes apparaissent, le test passe et npm run build crée dist/."
+    ],
+    "references": [
+      {
+        "title": "Mozilla, MDN Curriculum",
+        "url": "https://developer.mozilla.org/en-US/curriculum/"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.delivery",
+      "expectation": "Lire les commandes d’un dépôt et vérifier un changement avec un test."
+    }
+  ]
+}

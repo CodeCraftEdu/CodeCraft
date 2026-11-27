@@ -1,0 +1,133 @@
+{
+  "domainId": "web",
+  "title": "Corriger la reprise au clavier",
+  "type": "lesson",
+  "objective": "Garde le motif saisi après une panne.",
+  "skillIds": ["js.delivery"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+        "Les libellés nomment les contrôles, le statut rapporte l’échec et le champ contient encore le texte de l’utilisateur. L’écriture textContent affiche même les chevrons d’un titre comme texte."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J47 (.zip)",
+          "path": "resources/web/javascript/j47.zip",
+          "filename": "j47.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Sur une fermeture refusée puis une panne, où est le focus et que reste-t-il du motif ?",
+          "hints": ["Inspecte le chemin où la case panne est cochée."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Parcours toute la fiche au clavier, répare la perte de saisie et réussis à la seconde tentative. Observe le titre Port <nord>.",
+          "hints": [
+            "Inspecte le chemin où la case panne est cochée.",
+            "Garde le contenu du formulaire jusqu’au succès."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "L’échec revient avant toute modification des données. La fiche reste ouverte et le motif prêt à être soumis.",
+            "Un motif vide est signalé ; après panne le motif saisi reste intact et le retour conserve port."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Un motif vide est signalé ; après panne le motif saisi reste intact et le retour conserve port."
+  ],
+  "teacherGuide": {
+    "objective": "Garde le motif saisi après une panne.",
+    "entryDiagnosis": [
+      "Sur une fermeture refusée puis une panne, où est le focus et que reste-t-il du motif ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-parcours-clavier",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-parcours-clavier",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Un motif vide est signalé ; après panne le motif saisi reste intact et le retour conserve port.",
+        "answer": "L’échec revient avant toute modification des données. La fiche reste ouverte et le motif prêt à être soumis."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+    ],
+    "discoverySpeech": [
+      "Les libellés nomment les contrôles, le statut rapporte l’échec et le champ contient encore le texte de l’utilisateur. L’écriture textContent affiche même les chevrons d’un titre comme texte."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-parcours-clavier",
+        "blockId": "depart"
+      },
+      "comments": [
+        "Observer séparément le clavier, le balisage du statut et l’annonce réellement entendue."
+      ]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Une sauvegarde refusée efface la saisie.",
+        "helps": [
+          "Inspecte le chemin où la case panne est cochée.",
+          "Garde le contenu du formulaire jusqu’au succès."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Sur une fermeture refusée puis une panne, où est le focus et que reste-t-il du motif ?",
+      "Parcours toute la fiche au clavier, répare la perte de saisie et réussis à la seconde tentative. Observe le titre Port <nord>.",
+      "Un motif vide est signalé ; après panne le motif saisi reste intact et le retour conserve port."
+    ],
+    "references": [
+      {
+        "title": "W3C WAI, premières vérifications",
+        "url": "https://www.w3.org/WAI/test-evaluate/easy-checks/"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.delivery",
+      "expectation": "Filtrer les demandes, ouvrir une fiche et modifier son statut."
+    }
+  ]
+}

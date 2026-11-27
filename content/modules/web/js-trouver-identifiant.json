@@ -1,0 +1,131 @@
+{
+  "domainId": "web",
+  "title": "Retrouver un lieu par identifiant",
+  "type": "lesson",
+  "objective": "Distingue deux fiches du même nom grâce à leur identifiant.",
+  "skillIds": ["js.catalogue"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+        "Un identifiant reste attaché à une fiche. La méthode `find()` renvoie le premier objet dont le prédicat est vrai. La flèche sépare le paramètre de l’expression renvoyée."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J16 (.zip)",
+          "path": "resources/web/javascript/j16.zip",
+          "filename": "j16.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Pourquoi le départ retrouve-t-il le premier phare même quand tu demandes l04 ?",
+          "hints": ["Repère la valeur qui distingue les deux phares."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Cherche par identifiant. Vérifie l04, un identifiant absent et l01 après avoir déplacé la première fiche en dernier.",
+          "hints": [
+            "Repère la valeur qui distingue les deux phares.",
+            "Compare la propriété id au paramètre reçu."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Avec le titre identique, la première correspondance gagne. Le test par identifiant retrouve le phare demandé quelle que soit sa position.",
+            "l04 est le phare de Ville ; l99 donne undefined. l01 reste celui du Littoral après le déplacement."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "l04 est le phare de Ville ; l99 donne undefined. l01 reste celui du Littoral après le déplacement."
+  ],
+  "teacherGuide": {
+    "objective": "Distingue deux fiches du même nom grâce à leur identifiant.",
+    "entryDiagnosis": [
+      "Pourquoi le départ retrouve-t-il le premier phare même quand tu demandes l04 ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-trouver-identifiant",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-trouver-identifiant",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? l04 est le phare de Ville ; l99 donne undefined. l01 reste celui du Littoral après le déplacement.",
+        "answer": "Avec le titre identique, la première correspondance gagne. Le test par identifiant retrouve le phare demandé quelle que soit sa position."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+    ],
+    "discoverySpeech": [
+      "Un identifiant reste attaché à une fiche. La méthode `find()` renvoie le premier objet dont le prédicat est vrai. La flèche sépare le paramètre de l’expression renvoyée."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-trouver-identifiant",
+        "blockId": "depart"
+      },
+      "comments": ["Faire changer le titre sans modifier la clé."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Deux lieux homonymes ouvrent la même fiche.",
+        "helps": [
+          "Repère la valeur qui distingue les deux phares.",
+          "Compare la propriété id au paramètre reçu."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Pourquoi le départ retrouve-t-il le premier phare même quand tu demandes l04 ?",
+      "Cherche par identifiant. Vérifie l04, un identifiant absent et l01 après avoir déplacé la première fiche en dernier.",
+      "l04 est le phare de Ville ; l99 donne undefined. l01 reste celui du Littoral après le déplacement."
+    ],
+    "references": [
+      {
+        "title": "JavaScript.info, méthodes de tableau",
+        "url": "https://fr.javascript.info/array-methods"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.catalogue",
+      "expectation": "Écrire une fonction qui renvoie vrai ou faux pour une fiche."
+    }
+  ]
+}

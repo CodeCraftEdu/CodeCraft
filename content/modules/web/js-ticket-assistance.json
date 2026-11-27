@@ -1,0 +1,129 @@
+{
+  "domainId": "web",
+  "title": "Projet : traiter un ticket après livraison",
+  "type": "project",
+  "objective": "Livre une modification et réponds à une revue.",
+  "skillIds": ["js.delivery"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison.",
+        "Le ticket fourni porte sur un comportement visible après la clôture. La correction conserve le contenu sous forme de texte et adapte le test à la nouvelle règle."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J50 (.zip)",
+          "path": "resources/web/javascript/j50.zip",
+          "filename": "j50.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Quel libellé doit rester identique sur une demande ouverte ?",
+          "hints": ["Observe la construction du texte du bouton."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Ouvre ticket.md, prépare ton exemple de résultat, modifie le rendu et le test. Réponds au commentaire simulé dans ta notice ; avec un pair, consigne son retour réel. Rejoue la recette sur ta version.",
+          "hints": [
+            "Observe la construction du texte du bouton.",
+            "Ajoute le motif seulement lorsque le statut vaut Close."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le motif fait partie du texte du bouton après clôture. Le test utilise des chevrons pour vérifier leur affichage et le filtre reste appliqué après sauvegarde.",
+            "Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève."
+  ],
+  "teacherGuide": {
+    "objective": "Livre une modification et réponds à une revue.",
+    "entryDiagnosis": ["Quel libellé doit rester identique sur une demande ouverte ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-ticket-assistance",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-ticket-assistance",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève.",
+        "answer": "Le motif fait partie du texte du bouton après clôture. Le test utilise des chevrons pour vérifier leur affichage et le filtre reste appliqué après sauvegarde."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison."
+    ],
+    "discoverySpeech": [
+      "Le ticket fourni porte sur un comportement visible après la clôture. La correction conserve le contenu sous forme de texte et adapte le test à la nouvelle règle."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-ticket-assistance",
+        "blockId": "depart"
+      },
+      "comments": ["Faire choisir un motif inédit et demander une limite de la sauvegarde."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le motif disparaît du bouton après clôture.",
+        "helps": [
+          "Observe la construction du texte du bouton.",
+          "Ajoute le motif seulement lorsque le statut vaut Close."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Quel libellé doit rester identique sur une demande ouverte ?",
+      "Ouvre ticket.md, prépare ton exemple de résultat, modifie le rendu et le test. Réponds au commentaire simulé dans ta notice ; avec un pair, consigne son retour réel. Rejoue la recette sur ta version.",
+      "Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève."
+    ],
+    "references": [
+      {
+        "title": "GitHub, faire relire une modification",
+        "url": "https://docs.github.com/fr/get-started/using-github/github-flow"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.delivery",
+      "expectation": "Retrouver le point d’entrée et les commandes de la version livrée."
+    }
+  ]
+}

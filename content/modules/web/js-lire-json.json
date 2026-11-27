@@ -1,0 +1,121 @@
+{
+  "domainId": "web",
+  "title": "Passer du texte JSON aux objets",
+  "type": "lesson",
+  "objective": "Affiche le nom du premier lieu à partir du texte JSON.",
+  "skillIds": ["js.remote-data"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+        "JSON représente ici une liste. JSON.parse transforme sa chaîne de caractères en tableau. Les noms des propriétés et les chaînes utilisent des guillemets doubles."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J27 (.zip)",
+          "path": "resources/web/javascript/j27.zip",
+          "filename": "j27.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Que vaut texte[0] avant la transformation ?",
+          "hints": ["Observe typeof texte."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Complète la conversion. Modifie le nom dans la chaîne et retrouve-le sur la page.",
+          "hints": ["Observe typeof texte.", "Utilise JSON.parse avant de lire la première fiche."]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le premier caractère est un crochet. Après conversion, la première entrée est un objet avec la propriété nom.",
+            "Le nom affiché suit la donnée modifiée."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Le nom affiché suit la donnée modifiée."],
+  "teacherGuide": {
+    "objective": "Affiche le nom du premier lieu à partir du texte JSON.",
+    "entryDiagnosis": ["Que vaut texte[0] avant la transformation ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-lire-json",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-lire-json",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Le nom affiché suit la donnée modifiée.",
+        "answer": "Le premier caractère est un crochet. Après conversion, la première entrée est un objet avec la propriété nom."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+    ],
+    "discoverySpeech": [
+      "JSON représente ici une liste. JSON.parse transforme sa chaîne de caractères en tableau. Les noms des propriétés et les chaînes utilisent des guillemets doubles."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-lire-json",
+        "blockId": "depart"
+      },
+      "comments": ["Demander de distinguer caractère, objet et propriété."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "La première entrée est affichée comme un caractère.",
+        "helps": ["Observe typeof texte.", "Utilise JSON.parse avant de lire la première fiche."]
+      }
+    ],
+    "quickConductor": [
+      "Que vaut texte[0] avant la transformation ?",
+      "Complète la conversion. Modifie le nom dans la chaîne et retrouve-le sur la page.",
+      "Le nom affiché suit la donnée modifiée."
+    ],
+    "references": [
+      {
+        "title": "MDN, promesses",
+        "url": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Using_promises"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.objects",
+      "expectation": "Lire les propriétés d’une fiche et parcourir un tableau."
+    }
+  ]
+}

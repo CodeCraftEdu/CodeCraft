@@ -70,11 +70,30 @@
       "items": [
         {
           "id": "retirer",
-          "text": "Ajoute un bouton « Retirer la mise en avant » avec son propre `id`. Associe-le à une fonction qui retire la classe avec `carte.classList.remove('mise-en-avant')`."
+          "text": "Ajoute un bouton « Retirer la mise en avant » avec son propre `id`. Associe-le à une fonction qui retire la classe avec `carte.classList.remove('mise-en-avant')`.",
+          "hints": [
+            "Observe les deux classes présentes après activation.",
+            "Utilise classList.remove avec le seul nom de la classe ajoutée."
+          ]
         },
         {
           "id": "verifier",
           "text": "Alterne entre les deux boutons, puis essaie avec Tab et Entrée. Vérifie dans l’inspecteur que la classe `carte` reste présente."
+        }
+      ]
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Avec id=\"retirer\" sur le second bouton, document.querySelector('#retirer').addEventListener('click', () => carte.classList.remove('mise-en-avant')) retire le contour. La classe carte continue d’appliquer le style commun."
+          ]
         }
       ]
     }

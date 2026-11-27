@@ -1,0 +1,129 @@
+{
+  "domainId": "web",
+  "title": "Garder un état privé",
+  "type": "lesson",
+  "objective": "Crée deux collections indépendantes.",
+  "skillIds": ["js.modules-tests"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+        "Une fermeture permet aux méthodes de retrouver une variable du contexte où elles ont été créées. Un Set garde chaque identifiant une seule fois."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J35 (.zip)",
+          "path": "resources/web/javascript/j35.zip",
+          "filename": "j35.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Prévois le résultat du test de deux bibliothèques avec le Set créé hors de la fonction.",
+          "hints": ["Compte les exécutions de new Set."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Déplace la création du Set dans creerFavoris et transmets les identifiants initiaux. Relance le test d’indépendance.",
+          "hints": [
+            "Compte les exécutions de new Set.",
+            "Chaque appel à creerFavoris doit créer son propre ensemble."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Les méthodes d’une collection partagent le Set de leur appel. Une seconde collection reçoit une autre mémoire.",
+            "L’ajout de a dans la première conserve une seconde liste vide."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["L’ajout de a dans la première conserve une seconde liste vide."],
+  "teacherGuide": {
+    "objective": "Crée deux collections indépendantes.",
+    "entryDiagnosis": [
+      "Prévois le résultat du test de deux bibliothèques avec le Set créé hors de la fonction."
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-etat-prive",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-etat-prive",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? L’ajout de a dans la première conserve une seconde liste vide.",
+        "answer": "Les méthodes d’une collection partagent le Set de leur appel. Une seconde collection reçoit une autre mémoire."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+    ],
+    "discoverySpeech": [
+      "Une fermeture permet aux méthodes de retrouver une variable du contexte où elles ont été créées. Un Set garde chaque identifiant une seule fois."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-etat-prive",
+        "blockId": "depart"
+      },
+      "comments": ["Faire comparer deux appels successifs."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Une bibliothèque vide contient les favoris de l’autre.",
+        "helps": [
+          "Compte les exécutions de new Set.",
+          "Chaque appel à creerFavoris doit créer son propre ensemble."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Prévois le résultat du test de deux bibliothèques avec le Set créé hors de la fonction.",
+      "Déplace la création du Set dans creerFavoris et transmets les identifiants initiaux. Relance le test d’indépendance.",
+      "L’ajout de a dans la première conserve une seconde liste vide."
+    ],
+    "references": [
+      {
+        "title": "JavaScript.info, fermetures",
+        "url": "https://fr.javascript.info/closure"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.modules-tests",
+      "expectation": "Importer une fonction dans un autre module."
+    }
+  ]
+}

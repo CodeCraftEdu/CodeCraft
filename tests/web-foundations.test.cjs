@@ -51,7 +51,7 @@ test('consignes Web sans renvoi vers les anciens liens de pied de page', () => {
 test('Diagnostic Web retiré : catalogue sans liens morts et anciennes adresses vers le domaine', () => {
   assert.equal(data.modules['diagnostic-web'], undefined);
   assert.equal(data.domains.web.diagnosticModuleIds.length, 0);
-  assert.equal(Object.values(data.modules).filter((m) => m.domainId === 'web').length, 38);
+  assert.equal(Object.values(data.modules).filter((m) => m.domainId === 'web').length, 81);
   assert.equal(data.aliases.rattrapage, 'domaine/web');
   assert.equal(data.aliases['module/diagnostic-web'], 'domaine/web');
   assert(!JSON.stringify(data.pathways).includes('diagnostic-web'));
@@ -173,7 +173,7 @@ test('cartes : préparation distincte de maîtrise, une propriété testée à l
 test('revue HTML : trois contenus partagés, critères observables et guides résolus', () => {
   assert.equal(
     Object.values(data.modules).filter((module) => module.domainId !== 'robotique').length,
-    116,
+    159,
   );
   for (const id of ids) {
     const module = data.modules[id];

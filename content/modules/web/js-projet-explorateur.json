@@ -1,0 +1,131 @@
+{
+  "domainId": "web",
+  "title": "Projet : explorer un service de lieux",
+  "type": "project",
+  "objective": "Livre une recherche capable de reprendre après un échec.",
+  "skillIds": ["js.remote-data"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
+        "Le statut transitoire distingue le chargement d’une recherche terminée avec zéro ligne. La région role=status reçoit le bilan sans déplacer le focus."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J33 (.zip)",
+          "path": "resources/web/javascript/j33.zip",
+          "filename": "j33.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Avec une recherche vide puis zzz, quelles réponses vois-tu dans Réseau ?",
+          "hints": ["Calcule le nombre après la transformation."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Dans `script.js`, affiche le statut final après un chargement réussi. Personnalise les deux lieux dans `lieux.json`, puis suis les essais de `verification.md` dans le dossier extrait.",
+          "hints": [
+            "Calcule le nombre après la transformation.",
+            "Garde la même région de statut pour chaque essai."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Le statut dépend de la longueur seulement après une lecture réussie. Une liste vide est un succès de la requête.",
+            "Une recherche à vide donne deux lignes, zzz zéro, la reprise réaffiche les lignes ; le focus reste au formulaire."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Une recherche à vide donne deux lignes, zzz zéro, la reprise réaffiche les lignes ; le focus reste au formulaire."
+  ],
+  "teacherGuide": {
+    "objective": "Livre une recherche capable de reprendre après un échec.",
+    "entryDiagnosis": ["Avec une recherche vide puis zzz, quelles réponses vois-tu dans Réseau ?"],
+    "accompaniedActivity": {
+      "moduleId": "js-projet-explorateur",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-projet-explorateur",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Une recherche à vide donne deux lignes, zzz zéro, la reprise réaffiche les lignes ; le focus reste au formulaire.",
+        "answer": "Le statut dépend de la longueur seulement après une lecture réussie. Une liste vide est un succès de la requête."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+    ],
+    "discoverySpeech": [
+      "Le statut transitoire distingue le chargement d’une recherche terminée avec zéro ligne. La région role=status reçoit le bilan sans déplacer le focus."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-projet-explorateur",
+        "blockId": "depart"
+      },
+      "comments": [
+        "Faire rejouer un échec et consigner la différence entre balisage inspecté et annonce entendue."
+      ]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Une erreur de chargement laisse à l’écran d’anciens résultats.",
+        "helps": [
+          "Calcule le nombre après la transformation.",
+          "Garde la même région de statut pour chaque essai."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Avec une recherche vide puis zzz, quelles réponses vois-tu dans Réseau ?",
+      "Dans `script.js`, affiche le statut final après un chargement réussi. Personnalise les deux lieux dans `lieux.json`, puis suis les essais de `verification.md` dans le dossier extrait.",
+      "Une recherche à vide donne deux lignes, zzz zéro, la reprise réaffiche les lignes ; le focus reste au formulaire."
+    ],
+    "references": [
+      {
+        "title": "W3C WAI, messages de statut",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.remote-data",
+      "expectation": "Construire la requête depuis une saisie et vérifier les champs des fiches."
+    }
+  ]
+}

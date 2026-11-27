@@ -1,0 +1,133 @@
+{
+  "domainId": "web",
+  "title": "Projet : livrer et reprendre une bibliothèque",
+  "type": "project",
+  "objective": "Livre ta bibliothèque puis adapte une seconde base depuis sa notice.",
+  "skillIds": ["js.modules-tests"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+        "Le ZIP comprend deux projets indépendants. Commence dans depart ; ensuite ouvre bibliotheque-inconnue en suivant son propre README, avec une collection aux champs différents."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J42 (.zip)",
+          "path": "resources/web/javascript/j42.zip",
+          "filename": "j42.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Quelle partie du premier projet doit changer pour que le favori survive au rechargement ?",
+          "hints": ["Trouve la frontière entre vue et stockage, puis entre source et vue."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Livre le README, les tests et la persistance. En solo, adapte la seconde base et teste sa première fiche. Compare avec reprise-corrigee. Avec un pair, échangez les notices et intégrez un retour concret.",
+          "hints": [
+            "Trouve la frontière entre vue et stockage, puis entre source et vue.",
+            "Relie sauver au clic. Dans la seconde base, convertis isbn et libelle en id et titre."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Les deux reprises touchent des frontières différentes. La sauvegarde rend le premier projet durable ; un adaptateur traduit les fiches du second.",
+            "Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9."
+  ],
+  "teacherGuide": {
+    "objective": "Livre ta bibliothèque puis adapte une seconde base depuis sa notice.",
+    "entryDiagnosis": [
+      "Quelle partie du premier projet doit changer pour que le favori survive au rechargement ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-projet-bibliotheque",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-projet-bibliotheque",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9.",
+        "answer": "Les deux reprises touchent des frontières différentes. La sauvegarde rend le premier projet durable ; un adaptateur traduit les fiches du second."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+    ],
+    "discoverySpeech": [
+      "Le ZIP comprend deux projets indépendants. Commence dans depart ; ensuite ouvre bibliotheque-inconnue en suivant son propre README, avec une collection aux champs différents."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-projet-bibliotheque",
+        "blockId": "depart"
+      },
+      "comments": [
+        "Échanger les dépôts ou utiliser la seconde base fournie. Faire noter le degré d’aide."
+      ]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Le second catalogue affiche des titres vides.",
+        "helps": [
+          "Trouve la frontière entre vue et stockage, puis entre source et vue.",
+          "Relie sauver au clic. Dans la seconde base, convertis isbn et libelle en id et titre."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Quelle partie du premier projet doit changer pour que le favori survive au rechargement ?",
+      "Livre le README, les tests et la persistance. En solo, adapte la seconde base et teste sa première fiche. Compare avec reprise-corrigee. Avec un pair, échangez les notices et intégrez un retour concret.",
+      "Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9."
+    ],
+    "references": [
+      {
+        "title": "Odin, Library",
+        "url": "https://www.theodinproject.com/lessons/javascript-library"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.modules-tests",
+      "expectation": "Protéger la correction d’une règle avec un test de régression."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "domainId": "web",
+  "title": "Contribuer sur un ticket inédit",
+  "type": "project",
+  "objective": "Reprendre une autre base, traiter le ticket de réservation puis défendre la correction.",
+  "skillIds": ["js.frontend"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
+        "Le dépôt de prêt possède son propre modèle. La capacité et l’unicité des inscriptions sont deux règles distinctes. L’ordre des vérifications détermine le message affiché."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de P5 (.zip)",
+          "path": "resources/web/javascript/p5.zip",
+          "filename": "p5.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Sur la copie initiale, tente de réserver sous «  lINA  ». Qui occupe la dernière place ? Lis `tests/pret.test.ts` et repère le cas du doublon qu’il reste à ajouter.",
+          "hints": [
+            "Les tests fournis vérifient une inscription réussie et une liste pleine. Quel résultat faut-il attendre si Lina s’inscrit deux fois ?"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Lis TICKET-B17.md. Écris le test du doublon, fais-le échouer puis corrige src/pret.ts. Rejoue sur une liste pleine. Réponds au commentaire de RETOUR-SIMULE.md avec le diff et les preuves.",
+          "hints": [
+            "Compare les noms après trim et passage en minuscules. Garde la graphie d’origine dans les données.",
+            "Teste le doublon avant la capacité pour donner le message convenu. Vérifie aussi que la liste source conserve une seule entrée."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "La règle repère le lecteur déjà inscrit quelle que soit la casse. Un autre lecteur peut utiliser la place restante. Le test de priorité protège la réponse au commentaire de revue.",
+            "La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation."
+  ],
+  "teacherGuide": {
+    "objective": "Reprendre une autre base, traiter le ticket de réservation puis défendre la correction.",
+    "entryDiagnosis": [
+      "Sur la copie initiale, tente de réserver sous «  lINA  ». Qui occupe la dernière place ? Lis `tests/pret.test.ts` et repère le cas du doublon qu’il reste à ajouter."
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-atelier-contribution",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-atelier-contribution",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation.",
+        "answer": "La règle repère le lecteur déjà inscrit quelle que soit la casse. Un autre lecteur peut utiliser la place restante. Le test de priorité protège la réponse au commentaire de revue."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+    ],
+    "discoverySpeech": [
+      "Le dépôt de prêt possède son propre modèle. La capacité et l’unicité des inscriptions sont deux règles distinctes. L’ordre des vérifications détermine le message affiché."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-atelier-contribution",
+        "blockId": "depart"
+      },
+      "comments": [
+        "Faire découvrir les fichiers à l’élève. Proposer un vrai retour sur le diff ou utiliser le commentaire préparé en le signalant comme simulé."
+      ]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Un doublon est signalé comme une liste pleine.",
+        "helps": [
+          "Compare les noms après trim et passage en minuscules. Garde la graphie d’origine dans les données.",
+          "Teste le doublon avant la capacité pour donner le message convenu. Vérifie aussi que la liste source conserve une seule entrée."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Sur la copie initiale, tente de réserver sous «  lINA  ». Qui occupe la dernière place ? Lis `tests/pret.test.ts` et repère le cas du doublon qu’il reste à ajouter.",
+      "Lis TICKET-B17.md. Écris le test du doublon, fais-le échouer puis corrige src/pret.ts. Rejoue sur une liste pleine. Réponds au commentaire de RETOUR-SIMULE.md avec le diff et les preuves.",
+      "La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation."
+    ],
+    "references": [
+      {
+        "title": "GitHub, GitHub flow",
+        "url": "https://docs.github.com/fr/get-started/using-github/github-flow"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.frontend",
+      "expectation": "Reproduire puis tester un cas limite dans une règle métier."
+    }
+  ]
+}

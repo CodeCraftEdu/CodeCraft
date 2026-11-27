@@ -81,11 +81,30 @@
       "items": [
         {
           "id": "adapter",
-          "text": "Demande combien de côtés a un carré. Adapte le libellé dans `index.html`, le deuxième argument de l’appel dans `verifier()` et le message de réussite. Garde la définition de `estCorrecte()` telle quelle."
+          "text": "Demande combien de côtés a un carré. Adapte le libellé dans `index.html`, le deuxième argument de l’appel dans `verifier()` et le message de réussite. Garde la définition de `estCorrecte()` telle quelle.",
+          "hints": [
+            "Cherche où la fonction reçoit une réponse attendue.",
+            "Change la deuxième valeur passée à estCorrecte dans verifier."
+          ]
         },
         {
           "id": "verifier",
           "text": "Vérifie que 4 donne le message de réussite et que 6 invite à réessayer."
+        }
+      ]
+    },
+    {
+      "id": "correction-defi",
+      "type": "details",
+      "title": "Comparer avec une solution",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "solution",
+          "title": "Résultat du défi",
+          "paragraphs": [
+            "Pour le carré, utilise estCorrecte(reponse, 4). Le paramètre attendue vaut alors 4. La même fonction renvoie true pour 4 et false pour 6. Adapte le libellé et le texte de réussite au carré."
+          ]
         }
       ]
     }

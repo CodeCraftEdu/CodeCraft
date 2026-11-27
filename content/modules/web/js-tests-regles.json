@@ -1,0 +1,129 @@
+{
+  "domainId": "web",
+  "title": "Automatiser les tests des favoris",
+  "type": "lesson",
+  "objective": "Écris un test qui protège le retrait d’un seul favori.",
+  "skillIds": ["js.modules-tests"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
+        "Lance `node --test` pour exécuter les fichiers `*.test.js`. Dans `favoris.test.js`, un test vérifie déjà que retirer `a` de `['a', 'b']` laisse `['b']`. Tu vas ajouter un autre cas, celui où l’identifiant demandé est absent."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J39 (.zip)",
+          "path": "resources/web/javascript/j39.zip",
+          "filename": "j39.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Pourquoi un test avec un seul livre manquerait-il une suppression de tous les livres ?",
+          "hints": ["Vérifie node --version. Ouvre le test des règles."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Lance node --test dans depart, lis le cas qui échoue et corrige le retrait. Ajoute ensuite un test où tu retires un identifiant absent d’une collection de deux livres.",
+          "hints": [
+            "Vérifie node --version. Ouvre le test des règles.",
+            "Pour le nouveau test, crée les favoris `['a', 'b']`, retire `z` et vérifie que la liste contient encore `a` et `b`."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "clear vide l’ensemble. delete(id) retire la seule valeur demandée. Un test à deux livres distingue les comportements.",
+            "Le test ajouté passe après correction et échoue si clear revient."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": ["Le test ajouté passe après correction et échoue si clear revient."],
+  "teacherGuide": {
+    "objective": "Écris un test qui protège le retrait d’un seul favori.",
+    "entryDiagnosis": [
+      "Pourquoi un test avec un seul livre manquerait-il une suppression de tous les livres ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-tests-regles",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-tests-regles",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Le test ajouté passe après correction et échoue si clear revient.",
+        "answer": "clear vide l’ensemble. delete(id) retire la seule valeur demandée. Un test à deux livres distingue les comportements."
+      }
+    ],
+    "preparation": [
+      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+    ],
+    "discoverySpeech": [
+      "Lance `node --test` pour exécuter les fichiers `*.test.js`. Dans `favoris.test.js`, un test vérifie déjà que retirer `a` de `['a', 'b']` laisse `['b']`. Tu vas ajouter un autre cas, celui où l’identifiant demandé est absent."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-tests-regles",
+        "blockId": "depart"
+      },
+      "comments": ["Demander le cas minimal qui révèle le défaut."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Retirer un favori vide toute la collection.",
+        "helps": [
+          "Vérifie node --version. Ouvre le test des règles.",
+          "Pour le nouveau test, crée les favoris `['a', 'b']`, retire `z` et vérifie que la liste contient encore `a` et `b`."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Pourquoi un test avec un seul livre manquerait-il une suppression de tous les livres ?",
+      "Lance node --test dans depart, lis le cas qui échoue et corrige le retrait. Ajoute ensuite un test où tu retires un identifiant absent d’une collection de deux livres.",
+      "Le test ajouté passe après correction et échoue si clear revient."
+    ],
+    "references": [
+      {
+        "title": "Node.js, découvrir le lanceur de tests",
+        "url": "https://nodejs.org/learn/test-runner/introduction"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.quiz-state",
+      "expectation": "Écrire une assertion pour une règle de calcul."
+    }
+  ]
+}

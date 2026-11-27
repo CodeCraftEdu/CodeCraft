@@ -1,0 +1,131 @@
+{
+  "domainId": "web",
+  "title": "Ignorer une réponse devenue ancienne",
+  "type": "lesson",
+  "objective": "Protège les résultats et le message de la dernière recherche.",
+  "skillIds": ["js.delivery"],
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Point de départ",
+      "paragraphs": [
+        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
+        "Une recherche reçoit un numéro croissant. Le service simulé répond lentement à atlas et rapidement à port. L’ordre de réception peut différer de l’ordre des saisies."
+      ],
+      "downloads": [
+        {
+          "label": "Télécharger les fichiers de J45 (.zip)",
+          "path": "resources/web/javascript/j45.zip",
+          "filename": "j45.zip"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "essai",
+      "title": "Prévoir et vérifier",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Colle atlas puis immédiatement port. Quelle recherche gagne après une seconde ?",
+          "hints": ["Attribue le numéro avant await."]
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "À toi de jouer",
+      "items": [
+        {
+          "id": "essai",
+          "text": "Compare le numéro reçu avec celui de la dernière saisie avant chaque affichage. Rejoue avec la panne de la recherche lente activée.",
+          "hints": [
+            "Attribue le numéro avant await.",
+            "Applique la même garde au succès et dans catch."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "id": "correction",
+      "title": "Comparer avec la correction",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "explication",
+          "title": "Pourquoi cela fonctionne",
+          "paragraphs": [
+            "Une réponse périmée quitte la fonction avant de toucher le DOM, y compris si elle arrive dans catch.",
+            "Dans les deux courses, port garde ses deux résultats et le statut correspondant."
+          ]
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Dans les deux courses, port garde ses deux résultats et le statut correspondant."
+  ],
+  "teacherGuide": {
+    "objective": "Protège les résultats et le message de la dernière recherche.",
+    "entryDiagnosis": [
+      "Colle atlas puis immédiatement port. Quelle recherche gagne après une seconde ?"
+    ],
+    "accompaniedActivity": {
+      "moduleId": "js-requetes-concurrentes",
+      "blockId": "essai"
+    },
+    "independentActivity": {
+      "moduleId": "js-requetes-concurrentes",
+      "blockId": "mission"
+    },
+    "questions": [
+      {
+        "question": "Comment obtiens-tu le résultat suivant ? Dans les deux courses, port garde ses deux résultats et le statut correspondant.",
+        "answer": "Une réponse périmée quitte la fonction avant de toucher le DOM, y compris si elle arrive dans catch."
+      }
+    ],
+    "preparation": [
+      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+    ],
+    "discoverySpeech": [
+      "Une recherche reçoit un numéro croissant. Le service simulé répond lentement à atlas et rapidement à port. L’ordre de réception peut différer de l’ordre des saisies."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "js-requetes-concurrentes",
+        "blockId": "depart"
+      },
+      "comments": ["Déclencher les deux saisies à la console si la frappe est trop lente."]
+    },
+    "commonErrors": [
+      {
+        "symptom": "Un ancien résultat remplace la dernière recherche.",
+        "helps": [
+          "Attribue le numéro avant await.",
+          "Applique la même garde au succès et dans catch."
+        ]
+      }
+    ],
+    "quickConductor": [
+      "Colle atlas puis immédiatement port. Quelle recherche gagne après une seconde ?",
+      "Compare le numéro reçu avec celui de la dernière saisie avant chaque affichage. Rejoue avec la panne de la recherche lente activée.",
+      "Dans les deux courses, port garde ses deux résultats et le statut correspondant."
+    ],
+    "references": [
+      {
+        "title": "MDN, annuler une requête Fetch",
+        "url": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch"
+      }
+    ]
+  },
+  "prerequisiteSkills": [
+    {
+      "skillId": "js.delivery",
+      "expectation": "Prédire l’ordre de deux traitements différés."
+    }
+  ]
+}
