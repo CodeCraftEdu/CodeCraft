@@ -26,6 +26,9 @@ module.exports = async function recipeBookScenario({ navigate, evaluate, wait, c
   const mobileScript = '.recipe-book__script-page[aria-hidden=false] .recipe-book__body';
   const next = '.recipe-book__toolbar button:nth-child(3)';
 
+  await call('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+  });
   await resize(1280, false);
   await navigate('index.html', '#domaine/jeux-video', data.domains['jeux-video'].title);
   assert.deepEqual(
@@ -72,6 +75,7 @@ module.exports = async function recipeBookScenario({ navigate, evaluate, wait, c
       data.domains['jeux-video'].title,
     );
     await page(0);
+    assert.equal(await evaluate('document.querySelector(".recipe-book__stage").hidden'), false);
     assert.equal(await evaluate('document.querySelector("main h1").textContent'), book.title);
     assert.equal(await evaluate('document.querySelector(".recipe-book").dataset.book'), book.id);
     await click('.recipe-book__cover button');
