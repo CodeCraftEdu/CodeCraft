@@ -1,0 +1,166 @@
+.student-library__icon--mail::before,
+.student-library__icon--mail::after {
+  content: '';
+  position: absolute;
+}
+.student-library__icon--mail::before {
+  inset: 4px 1px;
+  border: 2px solid;
+  border-radius: 3px;
+}
+.student-library__icon--mail::after {
+  width: 11px;
+  height: 11px;
+  top: 2px;
+  left: 50%;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.student-library__content.contact-page {
+  width: min(100%, 1100px);
+  align-self: center;
+  padding-block: clamp(24px, 5vw, 72px);
+  font-size: 1rem;
+  line-height: 1.55;
+  filter: drop-shadow(0 3px 0 #50366038) drop-shadow(0 8px 16px #3925440d);
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  background: #fffdf6;
+  clip-path: polygon(
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 calc(100% - 16px),
+    0 16px
+  );
+}
+.contact-intro,
+.contact-form {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 46px);
+}
+.contact-intro {
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, #342443fa 0%, #342443f1 25%, #342443d7 41%, #34244347 74%, #34244320),
+    url('../../../assets/ia/contact-jeux.webp') center bottom / cover no-repeat #342443;
+  color: #fff8eb;
+  padding-bottom: 0;
+  overflow-wrap: anywhere;
+}
+.contact-intro::after {
+  content: '';
+  display: block;
+  margin-top: auto;
+  margin-inline: calc(-1 * clamp(24px, 3vw, 46px));
+  aspect-ratio: 1.5;
+}
+.contact-intro h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.contact-intro p {
+  color: #ecdfef;
+  margin: 1rem 0;
+}
+.contact-email {
+  align-self: start;
+  max-width: 100%;
+  color: #ffd1ab;
+  text-underline-offset: 4px;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.contact-form label {
+  font-weight: 600;
+}
+.contact-form :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  padding: 11px 14px;
+  border: 1px solid #91859c;
+  border-radius: 5px;
+  color: inherit;
+  background: #fff;
+}
+.contact-form :is(input, textarea)::placeholder {
+  color: #71657a;
+}
+.contact-form :is(input, textarea, button):focus-visible {
+  outline: 3px solid #377368;
+  outline-offset: 2px;
+}
+.contact-form textarea {
+  resize: vertical;
+  min-height: 8em;
+  flex-grow: 1;
+}
+.contact-form input {
+  margin-bottom: 12px;
+}
+.contact-form p {
+  margin: 6px 0;
+  color: #5c5066;
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+}
+.contact-form p:empty {
+  display: none;
+}
+.contact-form button {
+  align-self: start;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* La page donne déjà les coordonnées. Garder le paysage et la signature. */
+body:has(.contact-page) .site-footer__grid {
+  display: none;
+}
+body:has(.contact-page) .site-footer__bottom {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+@media (max-width: 1100px) {
+  .contact-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-intro {
+    padding-bottom: 24px;
+    background:
+      linear-gradient(105deg, #342443fa, #342443e3 min(60%, 390px), #34244355),
+      url('../../../assets/ia/contact-mobile.webp') center / cover no-repeat #342443;
+  }
+  .contact-intro p {
+    max-width: 38ch;
+  }
+  .contact-intro::after {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-intro {
+    background-image:
+      linear-gradient(145deg, #342443fa, #342443df 63%, #34244399),
+      url('../../../assets/ia/contact-mobile.webp');
+  }
+}

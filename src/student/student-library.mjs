@@ -124,6 +124,10 @@ export function createLibrarySidebar({
     );
     menu.append(entry);
   }
+  const contact = link('Contact', '#contact', 'student-library__nav-link');
+  contact.prepend(decorative(element, 'student-library__icon student-library__icon--mail'));
+  if (active === 'contact') contact.setAttribute('aria-current', 'page');
+  menu.append(contact);
   sidebar.append(menu);
   return sidebar;
 }

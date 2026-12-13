@@ -201,7 +201,7 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
     assert.equal(await evaluate('document.querySelectorAll("footer").length'), 1);
     assert.equal(
       await evaluate('document.querySelector(".site-footer__contact").getAttribute("href")'),
-      'mailto:admin.codecraft@gmail.com',
+      '#contact',
     );
     assert.equal(
       await evaluate('document.querySelector(".site-footer__email").textContent.trim()'),
@@ -223,6 +223,29 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
       );
       await screenshot('scratch-footer');
     }
+    await evaluate('document.querySelector(".site-footer__contact").focus()');
+    await key('Enter', 13);
+    await wait('Boolean(document.querySelector(".contact-form"))');
+    assert.equal(
+      await evaluate('document.querySelector("#contact-subject").value'),
+      width === 1280 ? data.modules['scratch-boucles'].title : '',
+    );
+    assert.equal(
+      await evaluate('document.querySelector(".contact-email").getAttribute("href")'),
+      'mailto:admin.codecraft@gmail.com',
+    );
+    assert.equal(
+      await evaluate('document.querySelector(".student-library__menu [aria-current]").textContent'),
+      'Contact',
+    );
+    assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+    await evaluate('window.scrollTo({top:0, behavior:"instant"})');
+    await screenshot('contact-' + width);
+    await evaluate('document.querySelector("#contact-subject").focus()');
+    await key('Tab', 9);
+    assert.equal(await evaluate('document.activeElement.id'), 'contact-message');
+    await key('Tab', 9);
+    assert(await evaluate('document.activeElement.matches(".contact-form button")'));
   }
   await call('Emulation.clearDeviceMetricsOverride');
   if (scope.includes('python-affichage')) {
@@ -327,7 +350,7 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
       await evaluate(
         `Array.from(document.querySelectorAll('.student-library__menu a'), link => link.getAttribute('href'))`,
       ),
-      ['#', ...Object.keys(data.domains).map(routes.domainEntryUrl)],
+      ['#', ...Object.keys(data.domains).map(routes.domainEntryUrl), '#contact'],
     );
     assert.equal(
       await evaluate(

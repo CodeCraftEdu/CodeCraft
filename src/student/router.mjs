@@ -1,4 +1,5 @@
 import { createCourseNavigation, createCourseOverview } from './course-navigation.mjs';
+import { createContactPage } from './contact.mjs';
 import { createSupportPanel } from './support.mjs';
 import { createAiSources } from './ai-support.mjs';
 import { createRecipeBook } from './recipe-book.mjs';
@@ -476,6 +477,8 @@ export function createRouter({
         ),
         footer.querySelector('.site-footer__actions').cloneNode(true),
       );
+      copy.querySelector('.site-footer__contact').href =
+        '#contact?module=' + encodeURIComponent(id);
       const action =
         navigation.querySelector('.module-navigation__next') || link('', domainUrl(item.domainId));
       action.className = 'course-footer__action module-navigation__next';
@@ -524,7 +527,11 @@ export function createRouter({
       const segments = route.split('/').map(decodeURIComponent);
       const [kind, id] = segments;
       if (!route) renderHome();
-      else if (segments.length !== 2) notFound();
+      else if (route === 'contact') {
+        start('Contact');
+        const lesson = own(data.modules, query.get('module'));
+        mountLibrary(createContactPage(lesson?.title), 'contact');
+      } else if (segments.length !== 2) notFound();
       else if (kind === 'domaine' && own(data.domains, id)) renderDomain(id);
       else if (kind === 'parcours' && own(data.pathways, id))
         renderPathway(id, query.get('livre'), query);
