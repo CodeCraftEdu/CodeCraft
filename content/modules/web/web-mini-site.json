@@ -65,101 +65,13 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "reprise",
-      "title": "Avant le projet",
-      "text": "Ce projet se réalise avec de vrais fichiers locaux. Si les liens entre pages ne sont pas encore clairs, reprends Relier plusieurs pages puis reviens ici. Si seule une autre notion bloque, retrouve sa leçon depuis le parcours dans le fil d’Ariane sans tout recommencer. Ni Flexbox ni publication ne sont nécessaires.",
-      "moduleLink": {
-        "text": "Relier plusieurs pages",
-        "moduleId": "html-multipage"
-      }
-    },
-    {
       "type": "lesson",
       "id": "intention",
-      "title": "1 : Un petit site, pas deux copies de la même page",
+      "title": "Ton objectif",
       "paragraphs": [
-        "Choisis un thème libre et non personnel : par exemple un petit musée de formes, un lieu imaginaire ou un carnet d’idées. Ne publie aucune identité, adresse, photo personnelle ou donnée d’élève.",
-        "L’accueil présente le thème et indique où aller. La seconde page apporte un contenu différent. Deux pages suffisent ; une troisième est un bonus facultatif.",
-        "Le résultat doit fonctionner depuis n’importe quelle page, garder des styles cohérents et afficher au moins une image. Le projet réutilise les notions apprises : le but est de décider, vérifier et expliquer, pas d’ajouter des effets.",
-        "Travaille dans une copie de tes fichiers ou un nouveau dossier pour garder tes réalisations précédentes. Utilise ton éditeur de texte et ton navigateur."
-      ]
-    },
-    {
-      "type": "checklist",
-      "id": "cahier-charges",
-      "title": "Cahier des charges",
-      "items": [
-        {
-          "id": "exigence-1",
-          "text": "Deux fichiers HTML complets dans le même dossier, avec un accueil `index.html` et une seconde page au nom simple choisi."
-        },
-        {
-          "id": "exigence-2",
-          "text": "Un title distinct pour chaque onglet et un h1 qui annonce le contenu de chaque page."
-        },
-        {
-          "id": "exigence-3",
-          "text": "Au moins un paragraphe pertinent sur chaque page, avec des contenus différents."
-        },
-        {
-          "id": "exigence-4",
-          "text": "Une navigation nav présente sur les deux pages, avec les mêmes destinations et le même ordre ; un retour Accueil fonctionne depuis la seconde page."
-        },
-        {
-          "id": "exigence-5",
-          "text": "Un seul fichier `style.css` commun, relié dans head de chaque document ; des classes réutilisées pour des rôles comparables."
-        },
-        {
-          "id": "exigence-6",
-          "text": "Un style lisible et cohérent : texte/fond contrastés, taille/interligne et espace intérieur choisis."
-        },
-        {
-          "id": "exigence-7",
-          "text": "Au moins une image présente dans le dossier images, affichée avec un alt adapté et sans déformation."
-        },
-        {
-          "id": "exigence-8",
-          "text": "Une vérification de toutes les destinations, de la feuille commune et des images, depuis chaque page et à une largeur plus étroite."
-        },
-        {
-          "id": "exigence-9",
-          "text": "Une modification de style commun et une réparation expliquées ; une troisième page reste facultative."
-        }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "dossier",
-      "title": "2 : Préparer l’organisation",
-      "paragraphs": [
-        "Tu peux garder `index.html` et `idees.html` de l’exercice précédent, dans une copie. L’arbre ci-dessous est un exemple d’organisation : adapte le nom de ta seconde page et celui de l’image.",
-        "Les deux HTML et `style.css` restent voisins. Les dessins sont rangés dans images. Conserver cette organisation limite les nouveaux chemins à comprendre : chaque HTML peut utiliser href=\"`style.css`\" et src=\"`images/carre-bleu.png`\".",
-        "Vérifie les extensions et les noms exacts. On ne place pas les deux pages HTML dans `style.css` ; ce fichier reçoit seulement les règles CSS. Pas besoin de serveur ni de mise en ligne pour ces liens et fichiers."
+        "Crée un site de deux pages sur un thème, par exemple un musée de formes ou un lieu imaginaire. L’accueil présente le sujet et la seconde page apporte un contenu différent. Garde tes informations et photos personnelles hors du projet.",
+        "Les deux pages se relient par le même menu et partagent une feuille CSS. Dans la démonstration, observe comment une seule règle peut changer les deux titres."
       ],
-      "code": "mon-mini-site/\n├── index.html\n├── idees.html\n├── style.css\n└── images/\n    └── carre-bleu.png"
-    },
-    {
-      "type": "lesson",
-      "id": "liaison",
-      "title": "3 : Une feuille pour les deux documents",
-      "paragraphs": [
-        "Dans head de CHAQUE page, relie le même fichier `style.css`. Cette ligne est un rappel de Relier une feuille de style ; elle n’est pas un lien cliquable à placer dans le menu.",
-        "Si tu pars d’une copie qui utilisait un autre fichier CSS, garde une copie de sauvegarde puis remplace son ancienne liaison par celle vers la feuille commune. Ne conserve pas une deuxième feuille ou un ancien bloc style qui masquerait tes essais."
-      ],
-      "code": "<link rel=\"stylesheet\" href=\"style.css\">"
-    },
-    {
-      "type": "lesson",
-      "id": "partage",
-      "title": "Un petit essai pour prouver le partage",
-      "paragraphs": [
-        "Avant la réalisation complète, donne class=\"titre\" au h1 de chacune des deux pages et ajoute cette règle dans l’unique `style.css`. Ouvre les deux documents : leurs titres doivent être bleu marine.",
-        "Change navy en darkgreen uniquement dans `style.css`, enregistre puis actualise CHACUNE des pages. Si les deux titres changent, tu as une preuve que cette règle commune agit sur les deux.",
-        "Le fichier commun est relu lors du chargement ou de l’actualisation de chaque page ; une page déjà ouverte ne se met pas à jour toute seule pendant la saisie.",
-        "CSS partage les règles d’apparence, pas le contenu HTML. Modifier le menu dans un fichier ne modifie donc pas automatiquement l’autre. Ne crée pas `style-accueil.css` et `style-idees.css` pour reproduire les mêmes règles."
-      ],
-      "code": ".titre {\n  color: navy;\n}",
       "demonstration": {
         "type": "web-comparison",
         "title": "Une règle commune, deux pages",
@@ -184,208 +96,171 @@
       }
     },
     {
-      "type": "tasks",
-      "id": "preparer",
-      "title": "Préparer avant de remplir les pages",
-      "intro": "Tu peux réutiliser le cadre complet du cours précédent, mais pas conserver deux contenus identiques.",
-      "items": [
-        {
-          "id": "message",
-          "text": "Écris le rôle de chaque page : ce que l’accueil présente et ce que la seconde page apporte. Choisis les mots du menu."
-        },
-        {
-          "id": "fichiers",
-          "text": "Crée ou copie tes deux HTML, puis crée `style.css` et le dossier images. Vérifie que tu travailles dans la bonne copie."
-        },
-        {
-          "id": "menus",
-          "text": "Teste d’abord les liens entre les deux pages sans te préoccuper des couleurs. Les menus doivent être utilisables depuis une ouverture directe."
-        },
-        {
-          "id": "css-partage",
-          "text": "Réalise le petit essai de couleur commune ci-dessus. Si une page ne change pas, vérifie sa liaison et la classe de son titre avant de recopier la règle ailleurs."
-        }
-      ]
-    },
-    {
       "type": "lesson",
-      "id": "ressource-intro",
-      "title": "Une image disponible pour ton site local",
+      "id": "preparer",
+      "title": "Préparer · Dans VS Code",
       "paragraphs": [
-        "Tu peux utiliser le carré fourni pour un thème de formes ou le remplacer par un fichier d’exercice déjà disponible. Aucun téléchargement d’image personnelle ni recherche Internet n’est requis.",
-        "Dans la ressource ci-dessous, choisis Télécharger l’image et place `carre-bleu.png` dans ton dossier images. Le chemin de l’image sera `images/carre-bleu.png`.",
-        "Dans le HTML de la page illustrée, utilise une balise img avec src=\"`images/carre-bleu.png`\", une classe pour son style et un alt que tu rédiges pour décrire le dessin. Réutilise les réglages de proportions du cours Dimensions.",
-        "Si la même image sert sur deux pages voisines, les deux src peuvent viser le même fichier : inutile de le dupliquer. Ne déplace pas les ressources d’un autre projet ; copie-les ou télécharge-les dans celui-ci."
-      ]
-    },
-    {
-      "type": "reference",
-      "id": "source-image",
-      "moduleId": "html-images",
-      "blockId": "ressource-carre"
-    },
-    {
-      "type": "tasks",
-      "id": "realisation",
-      "title": "4 : Réaliser ton mini-site",
-      "intro": "Essaie avant d’ouvrir les aides. Les cours restent accessibles ; aucune solution complète du projet n’est fournie.",
-      "items": [
-        {
-          "id": "contenus",
-          "text": "Rédige les deux pages : title et h1 distincts, puis un contenu qui correspond au rôle choisi. Dans chaque nav, garde les mêmes textes de liens et destinations.",
-          "hints": [
-            "Sépare les mots de la page et les noms des fichiers.",
-            "Un visiteur doit comprendre la destination avant de cliquer.",
-            "Le title est dans head ; le h1 et les liens sont dans body.",
-            "Reprends le cadre du cours multipage si nécessaire, puis écris des contenus différents et reteste le menu."
-          ]
-        },
-        {
-          "id": "styles",
-          "text": "Dans `style.css`, règle la présentation commune de tes titres et paragraphes avec des classes cohérentes. Choisis une lecture facile ; noir sur blanc convient.",
-          "hints": [
-            "Choisis un nom de classe par rôle utile.",
-            "Compare les classes présentes dans les deux HTML.",
-            "Une règle peut servir dans plusieurs pages si chaque page charge le fichier.",
-            "Reprends l’essai .titre et applique le même raisonnement aux paragraphes ; évite de recopier une règle identique pour chaque page."
-          ]
-        },
-        {
-          "id": "image",
-          "text": "Ajoute ton image sur au moins une page. Rédige alt, vérifie le chemin et conserve ses proportions en adaptant sa largeur.",
-          "hints": [
-            "Vérifie d’abord que l’image se charge.",
-            "Le chemin est lu depuis le fichier HTML.",
-            "Une image chargée mais écrasée est un problème de dimensions, pas de src.",
-            "Utilise Images pour la source/alt, ou Dimensions pour `width` et `height` auto ; ne cache pas le problème avec une hauteur choisie au hasard."
-          ]
-        },
-        {
-          "id": "espace",
-          "text": "Aère les contenus et teste une largeur plus étroite. Tu peux réutiliser une carte ou un conteneur déjà construit ; aucune nouvelle mise en page n’est imposée.",
-          "hints": [
-            "Localise l’espace manquant.",
-            "L’air entre lignes et l’air autour du contenu ne se règlent pas de la même façon.",
-            "Un conteneur trop large peut dépasser même si son image lui obéit.",
-            "Reprends Lisibilité, Boîtes ou Dimensions selon le seul point fragile."
-          ]
-        },
-        {
-          "id": "identite",
-          "text": "Vérifie que les pages se reconnaissent comme un même site sans avoir le même texte. Des couleurs, classes et liens cohérents suffisent."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "verifier",
-      "title": "5 : Vérifier comme un visiteur",
-      "intro": "Enregistre tous les fichiers. Tester seulement `index.html` ne suffit pas.",
-      "items": [
-        {
-          "id": "toutes-destinations",
-          "text": "Depuis `index.html`, clique sur chaque lien ; recommence depuis la seconde page. Vérifie le nom du fichier, le titre visible et le contenu atteint."
-        },
-        {
-          "id": "entree-directe",
-          "text": "Ouvre la seconde page directement depuis le dossier, puis retrouve l’accueil par son menu, sans utiliser Retour."
-        },
-        {
-          "id": "preuve-css",
-          "text": "Change temporairement une couleur ou un réglage de texte dans une règle commune, sans modifier les HTML. Actualise chaque page et explique pourquoi le résultat change aux deux endroits."
-        },
-        {
-          "id": "controle-images",
-          "text": "Sur chaque page illustrée, vérifie que l’image charge, garde sa forme et possède un alt pertinent. Un texte alternatif ne dispense pas de réparer une image absente."
-        },
-        {
-          "id": "largeur",
-          "text": "Compare les deux pages à environ 760 pixels, puis à 390 pixels avec la fenêtre ou le mode responsive de l’inspecteur. À 390 pixels, lis les textes et suis le menu jusqu’à l’autre page. Vérifie que rien ne dépasse sur les côtés. Si une image dépasse, commence par vérifier sa largeur dans la feuille CSS commune, puis refais le test sur les deux pages."
-        },
-        {
-          "id": "transfert",
-          "text": "Sans agrandir les lettres, donne davantage d’air entre les lignes des paragraphes sur les DEUX pages en changeant une seule déclaration commune. Explique où tu as travaillé."
-        },
-        {
-          "id": "presenter",
-          "text": "Présente le rôle des pages, un trajet de navigation et une décision CSS. Dis ce que tu as réalisé seul, avec modèle ou avec aide. Si tu es en cours, montre ton résultat au professeur ; sinon utilise ces vérifications pour choisir une reprise."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "consolider",
-      "title": "Consolidation : Trois causes à ne pas mélanger",
-      "intro": "Fais ces essais dans une copie du dossier. Répare chaque panne avant la suivante.",
-      "items": [
-        {
-          "id": "lien-casse",
-          "text": "Dans le menu de l’accueil, remplace temporairement le href de la seconde page par `absent.html`. Observe le lien cassé, puis corrige uniquement la destination.",
-          "hints": [
-            "Le texte cliquable peut être correct malgré une mauvaise adresse.",
-            "Compare href au nom réel du second fichier.",
-            "Ne renomme pas le title pour réparer un chemin.",
-            "Rétablis le vrai nom dans href, enregistre puis rouvre l’accueil et teste le lien."
-          ]
-        },
-        {
-          "id": "feuille-absente",
-          "text": "Dans head de la seconde page seulement, remplace href=\"`style.css`\" par href=\"`absent.css`\". Observe que cette page perd les règles de la feuille, alors que l’accueil les garde. Répare la liaison.",
-          "hints": [
-            "La navigation peut fonctionner même sans le style.",
-            "Compare les deux link.",
-            "La feuille existe ; une page demande un autre nom.",
-            "Rétablis href=\"`style.css`\", enregistre puis actualise cette page. Ne duplique pas le CSS dans le HTML."
-          ]
-        },
-        {
-          "id": "classe-absente",
-          "text": "Avec les bonnes liaisons, change temporairement class=\"titre\" en class=\"autre\" sur un seul h1. Le reste du style doit encore agir : explique puis corrige la classe.",
-          "hints": [
-            "La feuille peut être chargée même si un titre n’est pas ciblé.",
-            "Compare sélecteur et attribut class.",
-            "Regarde si les paragraphes gardent leur style.",
-            "Remets la classe attendue ou adapte consciemment une règle ; une nouvelle copie du fichier CSS ne résoudrait pas le ciblage."
-          ]
-        },
-        {
-          "id": "image-absente",
-          "text": "Si seule une image manque, vérifie son src et son fichier plutôt que les liens du menu ou link. Explique le rôle des trois adresses."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "bonus-detail",
-      "title": "Bonus facultatif : Une troisième page cohérente",
+        "Ouvre une copie de ton dossier de navigation. Garde les deux fichiers HTML côte à côte, crée `style.css` et prépare le dossier `images`."
+      ],
+      "activityLink": {
+        "label": "Retrouver le modèle de navigation",
+        "moduleId": "html-multipage",
+        "blockId": "depart"
+      },
       "blocks": [
         {
-          "type": "tasks",
-          "id": "bonus",
-          "title": "Prolonger le même site",
-          "intro": "Seulement si tu peux déjà expliquer et modifier les deux pages.",
-          "items": [
+          "type": "lesson",
+          "id": "dossier",
+          "title": "Organisation du dossier",
+          "paragraphs": [],
+          "code": "mon-mini-site/\n├── index.html\n├── idees.html\n├── style.css\n└── images/\n    └── carre-bleu.png"
+        },
+        {
+          "type": "lesson",
+          "id": "liaison",
+          "title": "Le lien vers la feuille commune",
+          "paragraphs": [
+            "Ajoute cette ligne dans <head> de chaque page. Si une page reliait déjà une autre feuille, remplace son ancienne liaison."
+          ],
+          "code": "<link rel=\"stylesheet\" href=\"style.css\">",
+          "filename": "index.html"
+        },
+        {
+          "type": "lesson",
+          "id": "partage",
+          "title": "Essaie une règle sur les deux pages",
+          "paragraphs": [
+            "Ajoute `class=\"titre\"` au <h1> de chaque page, puis écris la règle ci-dessous dans `style.css`. Ouvre les deux pages : les titres deviennent bleu marine."
+          ],
+          "code": ".titre {\n  color: navy;\n}",
+          "filename": "style.css"
+        },
+        {
+          "type": "details",
+          "id": "aide-image",
+          "title": "Récupérer une image pour le site",
+          "blocks": [
             {
-              "id": "troisieme",
-              "text": "Crée une troisième page dans le même dossier, avec un title, un h1 et un contenu propres. Réutilise le cadre et la feuille commune ; une copie de HTML doit être adaptée."
+              "type": "lesson",
+              "id": "ressource-intro",
+              "title": "Range le dessin dans ton dossier",
+              "paragraphs": [
+                "Utilise une image de tes exercices ou télécharge le carré bleu ci-dessous. Dans le dossier `images`, son chemin sera `images/carre-bleu.png` depuis les deux pages."
+              ]
             },
             {
-              "id": "menus-trois",
-              "text": "Ajoute sa destination dans les trois menus, dans le même ordre. Garde le lien Accueil et les destinations précédentes."
-            },
-            {
-              "id": "controle-trois",
-              "text": "Teste tous les liens depuis chacune des trois pages et prouve qu’une modification de `style.css` atteint les trois après actualisation. Ne crée pas une feuille CSS supplémentaire."
+              "type": "reference",
+              "id": "source-image",
+              "moduleId": "html-images",
+              "blockId": "ressource-carre"
             }
           ]
         }
       ]
     },
     {
-      "type": "callout",
-      "id": "suite",
-      "title": "Après ce jalon",
-      "text": "Conserve ton dossier avec les fichiers HTML, CSS et les images. Tu pourras reprendre ce mini-site pour ajouter des interactions."
+      "type": "tasks",
+      "id": "realisation",
+      "title": "Faire seul · Dans le même projet",
+      "items": [
+        {
+          "id": "contenus",
+          "text": "Donne à chaque page son propre titre d’onglet, son titre visible et au moins un paragraphe. Garde les mêmes liens, dans le même ordre, dans les deux menus."
+        },
+        {
+          "id": "styles",
+          "text": "Règle l’apparence des titres et des paragraphes dans la feuille commune. Choisis des couleurs contrastées, une taille lisible et des espaces autour du contenu.",
+          "hint": "Réutilise une classe commune pour les paragraphes dans les deux fichiers, comme tu l’as fait pour les titres."
+        },
+        {
+          "id": "image",
+          "text": "Illustre au moins une page. Ajoute un texte alternatif et vérifie que l’image garde sa forme quand la fenêtre rétrécit.",
+          "hint": "Utilise le chemin de l’image dans `src`, décris le dessin dans `alt` et essaie `max-width: 100%; height: auto;` sur l’image."
+        }
+      ],
+      "intro": "Garde le cadre de tes fichiers et personnalise les contenus et le style.",
+      "blocks": [
+        {
+          "type": "tasks",
+          "id": "verifier",
+          "title": "Parcours ton site et modifie une règle",
+          "items": [
+            {
+              "id": "entree-directe",
+              "text": "Ouvre la seconde page directement. Reviens à l’accueil avec le menu, puis teste toutes les destinations depuis les deux pages."
+            },
+            {
+              "id": "largeur",
+              "text": "Rétrécis la fenêtre vers 390 pixels. Lis les textes, suis les liens et vérifie que les deux pages tiennent sans défilement horizontal."
+            },
+            {
+              "id": "transfert",
+              "text": "Espace davantage les lignes des paragraphes sur les deux pages en changeant une seule déclaration CSS. Enregistre et actualise les deux pages.",
+              "hint": "Modifie `line-height` dans la règle de la classe commune des paragraphes."
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Chaque page contient son propre menu. Les deux pages partagent leurs règles de présentation grâce à la même feuille CSS. Garde le dossier pour la suite."
+          ]
+        },
+        {
+          "type": "details",
+          "id": "aide-site",
+          "title": "Une page, un style ou une image manque",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "consolider",
+              "title": "Choisis la piste selon le problème",
+              "items": [
+                {
+                  "id": "lien-casse",
+                  "text": "Si un lien mène à une page introuvable, compare son `href` au nom du fichier."
+                },
+                {
+                  "id": "feuille-absente",
+                  "text": "Si toute la présentation manque sur une page, vérifie sa balise <link> dans <head>."
+                },
+                {
+                  "id": "classe-absente",
+                  "text": "Si seul un titre a perdu sa couleur, compare son attribut `class` au sélecteur de la règle CSS."
+                },
+                {
+                  "id": "image-absente",
+                  "text": "Si seul le dessin manque, vérifie `src` et l’emplacement du fichier."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "bonus-detail",
+          "title": "Ajouter une troisième page",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Prolonge le même site",
+              "items": [
+                {
+                  "id": "troisieme",
+                  "text": "Crée une troisième page avec un contenu différent et relie la même feuille de style."
+                },
+                {
+                  "id": "menus-trois",
+                  "text": "Ajoute sa destination au menu de chaque page. Teste les liens et vérifie qu’une modification de `style.css` apparaît sur les trois après actualisation."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "masteryCriteria": [
@@ -785,5 +660,7 @@
         "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files"
       }
     ]
-  }
+  },
+  "showTool": false,
+  "prerequisitesInContent": true
 }

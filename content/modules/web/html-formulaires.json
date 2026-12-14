@@ -15,38 +15,73 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "Choisis un nom fictif",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Dans une copie de ta page HTML, ajoute ce formulaire dans le `<body>`. Enregistre le fichier et ouvre-le dans ton navigateur.",
-        "Le `for` du libellé reprend exactement l’`id` du champ. Clique sur « Nom du robot » pour placer le curseur dans le champ.",
-        "Le `name` donne un nom à la valeur envoyée. Ici, le formulaire rouvre la même page. Après l’envoi, regarde l’adresse du navigateur. Elle contient la valeur saisie, alors utilise un nom fictif."
-      ],
-      "code": "<form method=\"get\">\n  <label for=\"nom-robot\">Nom du robot</label>\n  <input id=\"nom-robot\" name=\"robot\" type=\"text\" required>\n  <button type=\"submit\">Envoyer</button>\n</form>"
+        "<form> regroupe des champs et un bouton d’envoi. Pour associer un libellé <label> à son champ <input>, donne la même valeur à `for` et à `id`. Un clic sur le libellé place alors le curseur dans le champ.",
+        "`required` rend le champ obligatoire. `name` est le nom donné à la valeur dans l’envoi.",
+        "Dans ce modèle, `method=\"get\"` fait apparaître les valeurs envoyées dans l’adresse. Utilise uniquement des valeurs fictives et garde tes données personnelles pour toi."
+      ]
     },
     {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Essaie au clavier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Dans VS Code, ouvre une copie de ta page. Ajoute le modèle dans <body>, enregistre le fichier et ouvre-le dans le navigateur."
+      ],
+      "blocks": [
         {
-          "id": "verifier-vide",
-          "text": "Place le curseur dans le champ, puis appuie sur Tab pour atteindre le bouton et sur Entrée pour l’activer. Observe ce que le navigateur indique si le champ est vide. C’est l’effet de `required`."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans index.html",
+          "paragraphs": [
+            "Après l’envoi, ce formulaire rouvre la même page. Lis l’adresse du navigateur pour retrouver le résultat."
+          ],
+          "code": "<form method=\"get\">\n  <label for=\"nom-robot\">Nom du robot</label>\n  <input id=\"nom-robot\" name=\"robot\" type=\"text\" required>\n  <button type=\"submit\">Envoyer</button>\n</form>",
+          "filename": "index.html"
         },
         {
-          "id": "verifier-envoi",
-          "text": "Saisis « Bip », puis envoie le formulaire. Repère `robot=Bip` dans l’adresse."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Teste le libellé, puis l’envoi",
+          "items": [
+            {
+              "id": "verifier-vide",
+              "text": "Clique sur « Nom du robot ». Laisse le champ vide, appuie sur Tab pour atteindre « Envoyer », puis sur Entrée. Observe ce que signale le navigateur."
+            },
+            {
+              "id": "verifier-envoi",
+              "text": "Saisis « Bip », puis envoie le formulaire. Repère `robot=Bip` dans l’adresse."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Ajoute un champ",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "ajouter-couleur",
-          "text": "Ajoute un champ « Couleur du robot » avant le bouton. Choisis un nouvel `id` et un nouveau `name`. Clique sur son libellé, puis envoie deux valeurs fictives et retrouve-les dans l’adresse."
+          "text": "Place le champ « Couleur du robot » et son libellé avant le bouton. Choisis un nouvel `id` et un nouveau `name`.",
+          "hint": "Ajoute `<label for=\"couleur-robot\">Couleur du robot</label>` puis `<input id=\"couleur-robot\" name=\"couleur\" type=\"text\">`."
+        },
+        {
+          "id": "tester-couleur",
+          "text": "Clique sur le nouveau libellé pour vérifier qu’il active le bon champ. Envoie deux valeurs fictives et retrouve-les dans l’adresse."
+        }
+      ],
+      "intro": "Garde le nom du robot et ajoute un champ pour sa couleur.",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "`for` doit correspondre à l’`id` du champ. `name` identifie la valeur envoyée avec le formulaire."
+          ]
         }
       ]
     }
@@ -64,18 +99,30 @@
       "Le libellé donne son nom au champ dans la page. L’attribut name nomme la valeur lors de l’envoi."
     ],
     "example": {
-      "target": { "moduleId": "html-formulaires", "blockId": "exemple" },
+      "target": {
+        "moduleId": "html-formulaires",
+        "blockId": "exemple"
+      },
       "comments": ["Montrer le lien entre for et id, puis observer la valeur dans l’adresse."]
     },
     "questions": [
-      { "question": "À quoi doit correspondre for ?", "answer": "À l’id du champ associé." },
+      {
+        "question": "À quoi doit correspondre for ?",
+        "answer": "À l’id du champ associé."
+      },
       {
         "question": "Où retrouve-t-on name ?",
         "answer": "Dans l’adresse après l’envoi de ce formulaire GET."
       }
     ],
-    "accompaniedActivity": { "moduleId": "html-formulaires", "blockId": "guide" },
-    "independentActivity": { "moduleId": "html-formulaires", "blockId": "defi" },
+    "accompaniedActivity": {
+      "moduleId": "html-formulaires",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "html-formulaires",
+      "blockId": "defi"
+    },
     "commonErrors": [
       {
         "symptom": "Cliquer sur le libellé ne place pas le curseur dans le champ.",

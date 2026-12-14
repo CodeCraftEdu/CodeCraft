@@ -30,22 +30,12 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Enregistre les essais précédents et crée `resultat.py`. Il faut distinguer définition, appel et paramètres ; sinon, reprends Définir et appeler une fonction. Les exemples utilisent des nombres fixes.",
-      "moduleLink": {
-        "moduleId": "python-fonctions",
-        "text": "Définir et appeler une fonction"
-      }
-    },
-    {
       "type": "lesson",
       "id": "exemple",
-      "title": "1 - Renvoyer puis utiliser",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "`return` renvoie une valeur à l'endroit qui a appelé la fonction et termine cet appel. Ici, l'appel `ajouter_bonus(3)` renvoie 5 : `points` conserve cette valeur, puis le programme l'affiche et l'utilise dans une addition.",
-        "`bonus` est créé dans le corps. Le résultat est renvoyé, pas la variable elle-même. Un `return` n'arrête pas tout le fichier : les lignes après l'appel continuent."
+        "`return` termine l’appel et renvoie une valeur à la ligne qui a appelé la fonction. Ici, `points` reçoit `5`. La ligne suivante peut afficher ce nombre ou s’en servir dans un autre calcul.",
+        "Repère les deux affichages. Le second utilise encore le résultat sans rappeler la fonction."
       ],
       "code": "def ajouter_bonus(nombre):\n    bonus = 2\n    return nombre + bonus\n\npoints = ajouter_bonus(3)\nprint(points)\nprint(points + 1)",
       "filename": "resultat.py",
@@ -53,107 +43,159 @@
     },
     {
       "type": "lesson",
-      "id": "afficher-ou-retourner",
-      "title": "2 - Afficher ne suffit pas à renvoyer",
+      "id": "preparer",
+      "title": "Essayer avec le modèle · Dans Thonny",
       "paragraphs": [
-        "Dans `afficher_resultat.py`, compare cette fonction au premier modèle. `print` montre 5, mais la fonction ne contient pas `return`. Son résultat renvoyé est `None`, qui indique ici l'absence de valeur utile renvoyée. `resultat` conserve `None`, pas 5.",
-        "Prévois les deux affichages : 5 puis `None`. Pour conserver un nombre, remplace le `print` du corps par `return nombre + 2` ; le `print` extérieur affichera alors 5. Ce n'est pas une conversion de `None`."
+        "Crée `resultat.py` et lance le modèle. Que garderait la variable si la fonction affichait le nombre au lieu de le renvoyer ?"
       ],
-      "code": "def montrer_bonus(nombre):\n    print(nombre + 2)\n\nresultat = montrer_bonus(3)\nprint(resultat)",
-      "filename": "afficher_resultat.py",
-      "consoleOutput": "5\nNone"
-    },
-    {
-      "type": "lesson",
-      "id": "local",
-      "title": "3 - Des noms locaux à chaque appel",
-      "paragraphs": [
-        "Dans `noms_locaux.py`, nombre reçoit 4 lors de l'appel. `resultat_local` est créé dans le corps : ces noms sont locaux à cet appel. La valeur renvoyée est conservée à l'extérieur dans `resultat_exterieur`. Les affichages donnent 8 puis 100.",
-        "Dans une copie `diagnostic_local.py`, ajoute `print(resultat_local)` après les affichages : `NameError` est attendu car ce nom n'a pas été défini à l'extérieur. Le résultat utilisable est déjà dans `resultat_exterieur` ; utilise ce nom pour corriger. Relance le fichier entier dans une console propre.",
-        "Reviens à `noms_locaux.py`. Après avoir expliqué les noms distincts, renomme `valeur_exterieure` en nombre sur sa ligne de définition et dans le dernier `print`, sans changer la fonction. Prévois puis vérifie 8 et 100 : le paramètre nombre reçoit 4, mais la variable extérieure nombre garde 100. Un même nom peut désigner deux variables différentes selon l'endroit."
-      ],
-      "code": "valeur_exterieure = 100\n\ndef doubler(nombre):\n    resultat_local = nombre + nombre\n    return resultat_local\n\nresultat_exterieur = doubler(4)\nprint(resultat_exterieur)\nprint(valeur_exterieure)",
-      "filename": "noms_locaux.py",
-      "consoleOutput": "8\n100"
-    },
-    {
-      "type": "lesson",
-      "id": "deux-issues",
-      "title": "4 - Un résultat dans les deux issues",
-      "paragraphs": [
-        "Dans `point_fixe.py`, la fonction compare deux textes fournis à ses paramètres. Chaque branche renvoie un entier : 1 si les textes sont égaux, 0 sinon. Les textes sont donnés directement aux appels, sans saisie.",
-        "Le `return` choisi termine l'appel ; les `print` extérieurs montrent les valeurs renvoyées. Sans `return` dans une issue, cet appel renverrait `None`. Les trois appels vérifient juste, faux et vide."
-      ],
-      "code": "def attribuer_point(reponse, attendue):\n    if reponse == attendue:\n        return 1\n    else:\n        return 0\n\nprint(attribuer_point(\"tour\", \"tour\"))\nprint(attribuer_point(\"lune\", \"tour\"))\nprint(attribuer_point(\"\", \"tour\"))",
-      "filename": "point_fixe.py",
-      "consoleOutput": "1\n0\n0"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Vérifie les résultats",
-      "intro": "Réutilise les fichiers de découverte ; garde les diagnostics dans des copies.",
-      "items": [
+      "blocks": [
         {
-          "id": "deux-resultats",
-          "text": "Dans `resultat.py`, conserve deux appels pour 3 puis 0 dans deux variables différentes. Prévois puis affiche leurs valeurs et leur somme.",
-          "hint": "Chaque appel renvoie un résultat indépendant : 5 puis 2."
+          "type": "lesson",
+          "id": "afficher-ou-retourner",
+          "title": "Afficher ne suffit pas à renvoyer",
+          "paragraphs": [
+            "Dans `resultat.py`, remplace le premier essai par celui-ci. Le premier `print` montre `5`. La fonction finit sans `return` explicite, donc `resultat` reçoit `None`.",
+            "Que verras-tu si tu remplaces uniquement `print(nombre + 2)` dans le corps par `return nombre + 2` ? Essaie en gardant le dernier affichage."
+          ],
+          "code": "def montrer_bonus(nombre):\n    print(nombre + 2)\n\nresultat = montrer_bonus(3)\nprint(resultat)",
+          "filename": "resultat.py",
+          "consoleOutput": "5\nNone"
         },
         {
-          "id": "comparer-print-return",
-          "text": "Dans une copie d'`afficher_resultat.py`, remplace le `print` du corps par `return`. Compare les affichages et ce qui est conservé.",
-          "hint": "Le `print` extérieur doit rester ; le résultat n'est plus `None`."
+          "type": "lesson",
+          "id": "deux-issues",
+          "title": "Un résultat dans les deux issues",
+          "paragraphs": [
+            "Crée `point_fixe.py` avec le modèle ci-dessous. Les paramètres `reponse` et `attendue` sont locaux à la fonction. Chaque appel renvoie un nombre utilisable à l’extérieur.",
+            "Lis les trois résultats. Si les deux textes sont vides, quel nombre prévois-tu ?"
+          ],
+          "code": "def attribuer_point(reponse, attendue):\n    if reponse == attendue:\n        return 1\n    else:\n        return 0\n\nprint(attribuer_point(\"tour\", \"tour\"))\nprint(attribuer_point(\"lune\", \"tour\"))\nprint(attribuer_point(\"\", \"tour\"))",
+          "filename": "point_fixe.py",
+          "consoleOutput": "1\n0\n0"
         },
         {
-          "id": "tester-issues",
-          "text": "Change les textes des appels dans `point_fixe.py` et teste deux textes égaux, différents et vides. Explique les valeurs renvoyées.",
-          "hint": "Deux textes vides sont égaux ; le cas vide comparé à tour reste faux."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Vérifie les résultats",
+          "intro": "Utilise les deux fonctions que tu viens de tester.",
+          "items": [
+            {
+              "id": "deux-resultats",
+              "text": "Dans `resultat.py` avec `return`, conserve les résultats pour 3 et 0 dans deux variables. Affiche leur somme.",
+              "hint": "Utilise `a = montrer_bonus(3)` puis `b = montrer_bonus(0)`. Avec `print(a + b)`, tu obtiens 7."
+            },
+            {
+              "id": "comparer-print-return",
+              "text": "Pourquoi la somme fonctionne-t-elle maintenant ?",
+              "hint": "Avec `print` seul dans le corps, chaque appel renvoyait `None`. Avec `return`, tu peux additionner les deux nombres."
+            },
+            {
+              "id": "tester-issues",
+              "text": "Teste les deux textes vides dans `point_fixe.py`. Compare avec une réponse vide face à `\"tour\"`.",
+              "hint": "`attribuer_point(\"\", \"\")` donne 1 car les textes sont égaux. `attribuer_point(\"\", \"tour\")` donne 0."
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "developper-local",
+          "title": "Pour approfondir · Deux variables du même nom",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "local",
+              "title": "Des noms locaux à chaque appel",
+              "paragraphs": [
+                "Dans `noms_locaux.py`, `nombre` et `resultat_local` existent pendant l’appel. La variable `resultat_exterieur` reçoit le résultat.",
+                "Ajoute `print(resultat_local)` tout en bas. Relance après Arrêter / redémarrer. Explique la `NameError` puis retire cette ligne.",
+                "Renomme `valeur_exterieure` en `nombre` dans la première et la dernière ligne, sans changer la fonction. Vérifie que tu lis encore `8` puis `100`."
+              ],
+              "code": "valeur_exterieure = 100\n\ndef doubler(nombre):\n    resultat_local = nombre + nombre\n    return resultat_local\n\nresultat_exterieur = doubler(4)\nprint(resultat_exterieur)\nprint(valeur_exterieure)",
+              "filename": "noms_locaux.py",
+              "consoleOutput": "8\n100"
+            }
+          ]
         }
-      ]
+      ],
+      "activityLink": {
+        "moduleId": "python-fonctions",
+        "label": "Définir et appeler une fonction"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "À toi - créer et réutiliser des résultats",
-      "intro": "Crée `mon_calcul.py` sans recopier tout le premier fichier. Puis crée `mon_point.py` pour appliquer une règle personnelle.",
+      "title": "Faire seul · Dans Thonny",
+      "intro": "Crée `mon_point.py`. Ta fonction décidera si une réponse rapporte un point. Garde-la pour le quiz.",
       "items": [
         {
-          "id": "calcul-personnel",
-          "text": "Définis une fonction qui ajoute ton bonus fixe à un nombre reçu. Renvoie le résultat sans l'afficher dans le corps ; conserve deux appels et affiche leur somme.",
-          "hint": "Les affichages et les variables de résultats sont hors de la fonction."
-        },
-        {
-          "id": "tester-zero",
-          "text": "Prévois et teste un nombre positif puis zéro. Explique le rôle de l'entrée et de la valeur renvoyée.",
-          "hint": "Zéro reste une entrée valide ; on ne le confond pas avec un appel absent."
-        },
-        {
-          "id": "modifier-bonus",
-          "text": "Enregistre puis crée `mon_calcul_variante.py` avec Enregistrer sous, avec un autre bonus. Prévois les deux résultats et leur somme. Montre les noms définis dans le corps et ceux définis à l'extérieur, puis explique comment le résultat passe de l'un à l'autre.",
-          "hint": "Le bonus local est recréé pour chaque appel ; garde la version de départ."
-        },
-        {
           "id": "regle-personnelle",
-          "text": "Dans `mon_point.py`, crée une fonction à deux paramètres : une proposition textuelle et une réponse attendue. Choisis tes propres mots. Renvoie 1 si les textes sont égaux, 0 sinon, sans afficher dans la fonction. Conserve puis affiche les résultats de trois appels : égal, différent et vide face à une réponse attendue non vide.",
-          "hint": "Prévois 1, 0 et 0 ; la comparaison utilise les paramètres, pas un mot fixé dans le corps."
+          "text": "Dans `mon_point.py`, écris une fonction à deux paramètres. Renvoie 1 si les textes sont égaux, 0 sinon. Choisis un mot attendu non vide. Teste un texte égal, différent et vide. Garde les trois résultats dans des variables et affiche-les hors de la fonction.",
+          "hint": "Compare les paramètres avec `==`. Les deux branches renvoient un entier. Avec un mot attendu non vide, tu dois lire 1, 0 puis 0."
         },
         {
           "id": "transfert-regle",
-          "text": "Change uniquement la réponse attendue dans les appels, sans modifier la définition. Prévois puis teste la nouvelle réponse, l'ancienne et vide. Explique pourquoi chaque branche doit renvoyer un nombre.",
-          "hint": "Le nouveau mot est accepté ; l'ancien, s'il est différent, est refusé. Le résultat se conserve hors du corps."
+          "text": "Change le mot attendu dans les appels sans modifier la définition. Teste le nouveau mot, l’ancien et la réponse vide. Enregistre pour le quiz.",
+          "hint": "Si le nouveau mot est `\"porte\"`, seul `\"porte\"` rapporte 1. Les deux autres essais donnent 0."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - préparer du texte",
-      "intro": "Si `strip` et `lower` sont compris, utilise une copie `preparation.py`.",
-      "items": [
+      ],
+      "blocks": [
         {
-          "id": "retour-texte",
-          "text": "Définis une fonction à un paramètre qui prépare un texte avec `strip` puis `lower` et renvoie le résultat. Garde le texte original et affiche original/résultat pour \"  TOUR  \" puis vide.",
-          "hint": "Conserve les transformations en deux étapes ; la fonction ne demande pas `input`."
+          "type": "details",
+          "id": "developper-calcul-bonus",
+          "title": "Variante · Changer le bonus de deux appels",
+          "blocks": [
+            {
+              "type": "tasks",
+              "title": "Un bonus par appel",
+              "id": "calcul-bonus",
+              "items": [
+                {
+                  "id": "calcul-personnel",
+                  "text": "Rouvre `resultat.py`. Choisis un bonus fixe et écris ta propre fonction de calcul. Utilise-la pour les deux appels.",
+                  "hint": "Renvoie la somme du paramètre et du bonus avec `return`. Affiche la somme des deux résultats hors de la fonction."
+                },
+                {
+                  "id": "tester-zero",
+                  "text": "Prédis puis vérifie la somme pour 3 et 0.",
+                  "hint": "Avec un bonus de 4, tu additionnes 7 et 4. Le total vaut 11."
+                },
+                {
+                  "id": "modifier-bonus",
+                  "text": "Augmente ton bonus de 1. De combien la somme va-t-elle augmenter ? Relance pour vérifier.",
+                  "hint": "Chaque appel gagne 1. La somme de deux résultats augmente donc de 2."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "title": "Bonus · Renvoyer un texte préparé",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Préparer du texte",
+              "intro": "Si `strip` et `lower` sont compris, utilise une copie `preparation.py`.",
+              "items": [
+                {
+                  "id": "retour-texte",
+                  "text": "Définis une fonction à un paramètre qui prépare un texte avec `strip` puis `lower` et renvoie le résultat. Garde le texte original et affiche original/résultat pour \"  TOUR  \" puis vide.",
+                  "hint": "Conserve les transformations en deux étapes ; la fonction ne demande pas `input`."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "`print` écrit dans la console. `return` fournit une valeur au programme. Pour pouvoir additionner les points, chaque branche doit renvoyer un nombre."
+          ]
         }
       ]
     }
@@ -161,8 +203,8 @@
   "masteryCriteria": [
     "Distinguer un affichage `print` du résultat renvoyé par `return`, y compris `None` sans retour utile.",
     "Conserver deux résultats et les réutiliser hors de la fonction.",
-    "Identifier les paramètres et noms locaux, retrouver le résultat conservé à l'extérieur et expliquer la comparaison de deux noms identiques.",
-    "Créer et tester personnellement une fonction à deux issues, puis modifier un calcul et une réponse attendue avec prévision."
+    "Identifier les paramètres locaux et le résultat conservé à l’extérieur. En approfondissement, distinguer deux variables de même nom.",
+    "Créer et tester une fonction à deux issues puis changer la réponse attendue. En variante, prévoir l’effet d’un autre bonus."
   ],
   "consolidation": [
     {
@@ -219,7 +261,7 @@
       "Suivre les deux issues de if/else."
     ],
     "preparation": [
-      "Créer les fichiers annoncés dans Thonny ; sauvegarder le travail précédent et conserver les variantes importantes avec Enregistrer sous.",
+      "Préparer resultat.py puis point_fixe.py. Garder mon_point.py pour le quiz. Réserver noms_locaux.py à l’approfondissement.",
       "Relancer le fichier entier : ne pas dépendre des définitions ou variables restées dans une ancienne console.",
       "Observer une prédiction avant de montrer l'indice ; distinguer aide aux fichiers/clavier et aide au raisonnement."
     ],
@@ -238,7 +280,7 @@
       "comments": [
         "Prédire la valeur renvoyée, l'affichage puis le calcul extérieur.",
         "Comparer print et return sans présenter None comme un résultat numérique.",
-        "Montrer les noms distincts et le résultat conservé avant de comparer un même nom dans deux endroits. Isoler le NameError dans une copie."
+        "Montrer les noms distincts et le résultat conservé avant de comparer un même nom dans deux endroits. Réserver la NameError à l’approfondissement et rétablir le fichier après le test."
       ]
     },
     "questions": [
@@ -279,7 +321,7 @@
     },
     "differentiation": [
       "Reprendre une seule notion fragile sans exiger un bonus ni un projet antérieur entièrement terminé.",
-      "Commencer avec des noms distincts et une affectation explicite du retour ; comparer les noms identiques seulement après explication. Réserver les copies aux diagnostics et variantes.",
+      "Commencer avec des noms distincts et une affectation explicite du retour ; comparer les noms identiques seulement après explication. Utiliser le modèle de comparaison pour distinguer les paramètres locaux et les résultats conservés.",
       "Distinguer réussite autonome, avec modèle ou avec aide ; ne pas conclure à la maîtrise sur le seul rendu."
     ],
     "commonErrors": [
@@ -314,9 +356,9 @@
     "notes": "Le suivi reste manuel : ni ouverture ni case cochée ne valide un acquis. Observer conservation et réutilisation des résultats, noms locaux et deux issues avec retour explicite. Pas de saisie ou global dans le socle ; le bonus texte est facultatif.",
     "quickConductor": [
       "Vérifier les prérequis et sauvegarder.",
-      "Lire un exemple ou le cahier des charges.",
-      "Prédire puis tester les deux issues ou plusieurs appels.",
-      "Faire créer le calcul personnel puis une règle textuelle à deux issues, sans dicter le corps ; observer leurs modifications et tests.",
+      "Dans resultat.py, avant de remplacer print par return, demander quel affichage restera et ce que la variable recevra.",
+      "Tester deux appels numériques et leur somme puis comparer les cas de réponse vide.",
+      "Faire créer la fonction à deux issues dans mon_point.py. Proposer le changement du bonus numérique en variante.",
       "Noter les tests, explications et aides ; choisir manuellement une reprise."
     ],
     "references": [
@@ -325,5 +367,6 @@
         "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
       }
     ]
-  }
+  },
+  "showTool": false
 }

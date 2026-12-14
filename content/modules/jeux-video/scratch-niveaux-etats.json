@@ -26,371 +26,79 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "comprendre",
-      "title": "Le niveau et l’état répondent à deux questions",
+      "id": "scratch-lecture",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Niveau indique quelle étape du jeu est en cours. Etat indique ce que le jeu autorise : préparation, en jeu ou gagné. Ce sont deux variables pour tous les sprites.",
-        "Une boucle repose souvent la même question. Si elle envoie victoire à chaque passage, la pile qui reçoit ce message peut redémarrer avant d’avoir fini. Change d’abord l’état pour que la condition devienne fausse."
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "niveau",
-      "title": "Passer au niveau suivant une seule fois",
-      "paragraphs": [
-        "Dans la boucle qui surveille une partie en jeu, vérifie à la fois niveau = 1 et score > 2. Le seuil de trois points est atteint lorsque score dépasse 2.",
-        "Mettre niveau à 2 rend niveau = 1 faux dès le passage suivant. Le message niveau2 peut ensuite demander un nouveau décor, une cible différente ou un autre réglage.",
-        "Dans notre exemple, Cible reçoit niveau2 : elle prend le costume niveau2 et une taille de 70 %. Le score est conservé."
+        "Cible rétrécit puis la partie se termine. Comment distinguer un clic au deuxième niveau d’un clic après la victoire ?"
       ],
-      "shortSteps": [
-        "Au drapeau, mets niveau à 1. Dans la boucle de surveillance, place le test ci-dessous.",
-        "Glisse niveau et score depuis Variables dans les comparaisons. Écris 1 et 2 dans les autres cases.",
-        "Quand le score atteint trois points, mets niveau à 2, puis envoie niveau2."
-      ],
-      "visualScript": {
-        "caption": "Dans la surveillance : une transition de niveau",
-        "blocks": [
-          {
-            "category": "control",
-            "label": "Contrôle",
-            "parts": [
-              "si ",
-              {
-                "condition": [
-                  {
-                    "condition": [
-                      {
-                        "reporter": "niveau",
-                        "category": "variables"
-                      },
-                      " = ",
-                      {
-                        "value": "1"
-                      }
-                    ],
-                    "operator": true
-                  },
-                  " et ",
-                  {
-                    "condition": [
-                      {
-                        "reporter": "score",
-                        "category": "variables"
-                      },
-                      " > ",
-                      {
-                        "value": "2"
-                      }
-                    ],
-                    "operator": true
-                  }
-                ],
-                "operator": true
-              },
-              " alors"
-            ],
-            "children": [
-              {
-                "category": "variables",
-                "label": "Variables",
-                "parts": [
-                  "mettre ",
-                  {
-                    "choice": "niveau"
-                  },
-                  " à ",
-                  {
-                    "value": "2"
-                  }
-                ]
-              },
-              {
-                "category": "events",
-                "label": "Événements",
-                "parts": [
-                  "envoyer à tous ",
-                  {
-                    "choice": "niveau2"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "victoire",
-      "title": "Bloquer la partie avant le message final",
-      "paragraphs": [
-        "La condition associe etat = en jeu et score > 5. Dès six points, mettre etat à gagné ferme la partie avant l’envoi de victoire.",
-        "La boucle trouve ensuite etat = en jeu faux : elle n’envoie plus victoire. La pile de réception peut terminer son message de deux secondes, puis exécuter stop tout.",
-        "Stop tout intervient après les deux secondes d’affichage. Le changement d’état permet aux autres piles de refuser leurs actions pendant cette attente."
-      ],
-      "shortSteps": [
-        "Crée la variable etat pour tous les sprites. Au drapeau, mets etat à en jeu avant la boucle de surveillance.",
-        "Dans cette boucle, place le test ci-dessous. Glisse etat et score depuis Variables dans les comparaisons ; écris en jeu et 5 dans les autres cases.",
-        "Passe etat à gagné avant d’envoyer victoire. La pile qui reçoit le message affiche Gagné !, puis arrête les scripts.",
-        "Dans les piles du jeu, autorise les points, déplacements et dégâts seulement si etat vaut en jeu."
-      ],
-      "visualScript": {
-        "caption": "Décider une fois, puis afficher",
-        "stacks": [
-          {
-            "caption": "Dans la surveillance",
-            "blocks": [
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "si ",
-                  {
-                    "condition": [
-                      {
-                        "condition": [
-                          {
-                            "reporter": "etat",
-                            "category": "variables"
-                          },
-                          " = ",
-                          {
-                            "value": "en jeu"
-                          }
-                        ],
-                        "operator": true
-                      },
-                      " et ",
-                      {
-                        "condition": [
-                          {
-                            "reporter": "score",
-                            "category": "variables"
-                          },
-                          " > ",
-                          {
-                            "value": "5"
-                          }
-                        ],
-                        "operator": true
-                      }
-                    ],
-                    "operator": true
-                  },
-                  " alors"
-                ],
-                "children": [
-                  {
-                    "category": "variables",
-                    "label": "Variables",
-                    "parts": [
-                      "mettre ",
-                      {
-                        "choice": "etat"
-                      },
-                      " à ",
-                      {
-                        "value": "gagné"
-                      }
-                    ]
-                  },
-                  {
-                    "category": "events",
-                    "label": "Événements",
-                    "parts": [
-                      "envoyer à tous ",
-                      {
-                        "choice": "victoire"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "caption": "Dans Cible : afficher la victoire",
-            "blocks": [
-              {
-                "category": "events",
-                "label": "Événements",
-                "parts": [
-                  "quand je reçois ",
-                  {
-                    "choice": "victoire"
-                  }
-                ]
-              },
-              {
-                "category": "looks",
-                "label": "Apparence",
-                "parts": [
-                  "dire ",
-                  {
-                    "value": "Gagné !"
-                  },
-                  " pendant ",
-                  {
-                    "value": "2"
-                  },
-                  " secondes"
-                ]
-              },
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "stop ",
-                  {
-                    "choice": "tout"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "activityLink": {
-        "moduleId": "scratch-niveaux-etats",
-        "blockId": "actions",
-        "label": "Voir les blocs pour autoriser les actions"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "actions",
-      "title": "Autoriser les points seulement pendant la partie",
-      "paragraphs": [
-        "Encadre ajouter 1 à score avec si etat = en jeu. Un clic pendant Gagné ! ne donne plus de point, même si stop tout n’a pas encore été exécuté.",
-        "Dans un autre jeu, utilise cette même condition dans les piles qui déplacent un personnage, retirent des vies ou créent des clones. Une variable ne les arrête pas toute seule : leurs actions doivent la consulter.",
-        "Après une attente, vérifie de nouveau l’état avant une action : la partie peut s’être terminée pendant la pause."
-      ],
-      "shortSteps": [
-        "Dans la pile du clic, vérifie l’état avant d’ajouter un point.",
-        "Glisse etat depuis Variables dans la comparaison =. Écris en jeu dans l’autre case."
-      ],
-      "visualScript": {
-        "caption": "Cible : un clic autorisé",
-        "blocks": [
-          {
-            "category": "events",
-            "label": "Événements",
-            "parts": ["quand ce sprite est cliqué"]
-          },
-          {
-            "category": "control",
-            "label": "Contrôle",
-            "parts": [
-              "si ",
-              {
-                "condition": [
-                  {
-                    "reporter": "etat",
-                    "category": "variables"
-                  },
-                  " = ",
-                  {
-                    "value": "en jeu"
-                  }
-                ],
-                "operator": true
-              },
-              " alors"
-            ],
-            "children": [
-              {
-                "category": "variables",
-                "label": "Variables",
-                "parts": [
-                  "ajouter ",
-                  {
-                    "value": "1"
-                  },
-                  " à ",
-                  {
-                    "choice": "score"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "type": "details",
-      "id": "depannage",
-      "title": "Si le niveau ou la victoire se répète",
       "blocks": [
         {
           "type": "lesson",
-          "id": "verifier",
-          "title": "Où regarder",
+          "id": "comprendre",
+          "title": "Le niveau et l’état répondent à deux questions",
           "paragraphs": [
-            "La victoire recommence sans atteindre stop tout ? Place mettre etat à gagné avant envoyer victoire, et vérifie etat = en jeu dans la surveillance.",
-            "Le niveau 2 est annoncé en boucle ? Vérifie niveau = 1 dans sa condition et place mettre niveau à 2 avant le message.",
-            "Les points continuent pendant le message ? Place le test d’état dans la pile qui ajoute les points, autour de cette action.",
-            "Le redémarrage garde le niveau ou le petit costume ? Rassemble les valeurs de départ, le costume et la taille avant mettre etat à en jeu.",
-            "L’état semble correct mais la condition ne réagit pas ? Glisse la variable etat depuis Variables dans la comparaison. Écris en jeu dans l’autre case, avec le même espace."
+            "Niveau indique quelle étape du jeu est en cours. Etat indique ce que le jeu autorise : préparation, en jeu ou gagné. Ce sont deux variables pour tous les sprites.",
+            "Une boucle repose souvent la même question. Si elle envoie victoire à chaque passage, la pile qui reçoit ce message peut redémarrer avant d’avoir fini. Change d’abord l’état pour que la condition devienne fausse."
           ]
         }
       ]
     },
     {
-      "type": "details",
-      "id": "atelier",
-      "title": "Pour pratiquer : deux niveaux de clics",
+      "type": "lesson",
+      "id": "scratch-pratique",
+      "title": "Essayer avec le modèle · Dans Scratch",
+      "paragraphs": [
+        "Sauvegarde ton projet ouvert. Pars de la base en ligne ou charge le fichier de départ .sb3 depuis Fichier. Garde une seule pile de surveillance sur Cible."
+      ],
       "blocks": [
         {
           "type": "lesson",
           "id": "preparer",
           "title": "Une cible, trois variables",
           "paragraphs": [
-            "Ouvre le projet de départ puis Voir à l’intérieur. Cible possède deux costumes et aucun script. Les variables score, niveau et etat existent pour tous les sprites.",
-            "Au départ, score vaut 0 et niveau vaut 1. Trois points ouvrent le niveau 2 ; six points terminent la partie. Le score continue de compter au changement de niveau.",
-            "Construis la pile de surveillance ci-dessous, la pile du clic montrée plus haut et les deux réceptions. La référence complète permet de comparer ton travail.",
-            "Pour travailler avec un fichier, télécharge le départ ci-dessous et charge-le depuis le menu Fichier de Scratch. Sauvegarde ton projet actuel avant de le remplacer."
+            "Sélectionne Cible. Ses deux costumes et les variables score, niveau et etat sont prêts. Toutes les piles de ce modèle vont sur Cible."
           ],
           "downloads": [
             {
               "label": "Télécharger le départ (.sb3)",
               "path": "assets/scratch/niveaux-etats-depart.sb3",
               "filename": "niveaux-etats-depart.sb3"
-            },
+            }
+          ],
+          "blocks": [
             {
-              "label": "Télécharger l’exemple (.sb3)",
-              "path": "assets/scratch/niveaux-etats-reference.sb3",
-              "filename": "niveaux-etats-reference.sb3"
+              "type": "details",
+              "id": "atelier",
+              "title": "Comparer avec l’exemple après ton essai",
+              "blocks": [
+                {
+                  "type": "lesson",
+                  "id": "reference-complete",
+                  "title": "Le projet terminé",
+                  "paragraphs": [
+                    "Compare les piles avec les tiennes. Sauvegarde ta version avant de charger cet exemple."
+                  ],
+                  "downloads": [
+                    {
+                      "label": "Télécharger l’exemple (.sb3)",
+                      "path": "assets/scratch/niveaux-etats-reference.sb3",
+                      "filename": "niveaux-etats-reference.sb3"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
         {
           "type": "lesson",
           "id": "construction",
-          "title": "Construire et tester progressivement",
+          "title": "Au drapeau, prépare Cible",
           "paragraphs": [
-            "Commence par les blocs de départ, avant répéter indéfiniment. Au drapeau, vérifie score = 0, niveau = 1 et la grande cible orange.",
-            "Ajoute la pile du clic, la boucle et le test de niveau avec sa réception. Après trois clics, la cible devient bleue et plus petite ; le clic suivant ne relance pas le changement.",
-            "Ajoute ensuite le test de victoire avant celui du niveau, comme dans le modèle complet. À six points, Gagné ! apparaît et les clics pendant le message ne donnent plus de point."
-          ]
-        },
-        {
-          "type": "lesson",
-          "id": "modele",
-          "title": "Préparer puis surveiller la partie",
-          "paragraphs": [
-            "Crée les messages niveau2 et victoire depuis les menus des blocs Événements. Utilise exactement ces noms dans les envois et les réceptions.",
-            "La pile commence en préparation. Elle retrouve les valeurs et l’apparence de départ, puis ouvre les actions avec en jeu. Une seule pile de drapeau prépare et surveille la partie.",
-            "Dans la boucle, le test de victoire passe en premier. Le test de niveau vérifie encore l’état : si la victoire vient d’être décidée, il ne lance pas de nouvelle transition."
-          ],
-          "shortSteps": [
-            "Au drapeau, prépare les variables et l’apparence.",
-            "Passe ensuite l’état à en jeu.",
-            "Dans la boucle, surveille la victoire, puis le changement de niveau.",
-            "Glisse etat, score et niveau depuis Variables dans les comparaisons. Les autres cases contiennent les valeurs à écrire."
+            "L’état préparation bloque les clics pendant la remise à zéro. Le dernier bloc autorise le jeu."
           ],
           "visualScript": {
-            "caption": "Cible : départ et surveillance",
+            "caption": "Cible · Début de la pile au drapeau",
             "blocks": [
               {
                 "category": "events",
@@ -489,7 +197,91 @@
                     "value": "en jeu"
                   }
                 ]
+              }
+            ]
+          },
+          "shortSteps": [
+            "Sur Cible, assemble ce début de pile. Laisse vide la case du bloc dire pour effacer la bulle précédente.",
+            "Clique sur le drapeau. Tu dois voir la grande cible orange, le score à 0, le niveau à 1 et etat à en jeu."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "actions",
+          "title": "Autoriser les points seulement pendant la partie",
+          "paragraphs": [
+            "Encadre ajouter 1 à score avec si etat = en jeu. Un clic pendant Gagné ! ne donne plus de point, même si stop tout n’a pas encore été exécuté.",
+            "Dans un autre jeu, utilise cette même condition dans les piles qui déplacent un personnage, retirent des vies ou créent des clones. Une variable ne les arrête pas toute seule : leurs actions doivent la consulter.",
+            "Après une attente, vérifie de nouveau l’état avant une action : la partie peut s’être terminée pendant la pause."
+          ],
+          "shortSteps": [
+            "Sur Cible, crée une pile séparée pour les clics. Glisse etat dans la comparaison et écris en jeu à droite.",
+            "Au drapeau, clique deux fois. Vérifie 1 puis 2. Relance pour revenir à zéro."
+          ],
+          "visualScript": {
+            "caption": "Cible : un clic autorisé",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": ["quand ce sprite est cliqué"]
               },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "etat",
+                        "category": "variables"
+                      },
+                      " = ",
+                      {
+                        "value": "en jeu"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "1"
+                      },
+                      " à ",
+                      {
+                        "choice": "score"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "niveau",
+          "title": "Passer au niveau suivant une seule fois",
+          "paragraphs": [
+            "Dans la boucle qui surveille une partie en jeu, vérifie à la fois niveau = 1 et score > 2. Le seuil de trois points est atteint lorsque score dépasse 2.",
+            "Mettre niveau à 2 rend niveau = 1 faux dès le passage suivant. Le message niveau2 peut ensuite demander un nouveau décor, une cible différente ou un autre réglage.",
+            "Dans notre exemple, Cible reçoit niveau2 : elle prend le costume niveau2 et une taille de 70 %. Le score est conservé."
+          ],
+          "shortSteps": [
+            "Accroche cette boucle sous « mettre etat à en jeu ». Crée le message niveau2 dans le menu du bloc « envoyer à tous ».",
+            "Dans le test de niveau, emboîte deux blocs « et ». Réunis d’abord niveau = 1 et score > 2, puis ajoute la condition etat = en jeu autour de cette paire."
+          ],
+          "visualScript": {
+            "caption": "Cible · Suite de la pile au drapeau",
+            "blocks": [
               {
                 "category": "control",
                 "label": "Contrôle",
@@ -516,53 +308,6 @@
                       " alors"
                     ],
                     "children": [
-                      {
-                        "category": "control",
-                        "label": "Contrôle",
-                        "parts": [
-                          "si ",
-                          {
-                            "condition": [
-                              {
-                                "reporter": "score",
-                                "category": "variables"
-                              },
-                              " > ",
-                              {
-                                "value": "5"
-                              }
-                            ],
-                            "operator": true
-                          },
-                          " alors"
-                        ],
-                        "children": [
-                          {
-                            "category": "variables",
-                            "label": "Variables",
-                            "parts": [
-                              "mettre ",
-                              {
-                                "choice": "etat"
-                              },
-                              " à ",
-                              {
-                                "value": "gagné"
-                              }
-                            ]
-                          },
-                          {
-                            "category": "events",
-                            "label": "Événements",
-                            "parts": [
-                              "envoyer à tous ",
-                              {
-                                "choice": "victoire"
-                              }
-                            ]
-                          }
-                        ]
-                      },
                       {
                         "category": "control",
                         "label": "Contrôle",
@@ -658,40 +403,518 @@
         {
           "type": "lesson",
           "id": "receptions",
-          "title": "Réagir aux messages",
+          "title": "À la réception de niveau2, réduis Cible",
           "paragraphs": [
-            "Dans Cible, ajoute quand je reçois niveau2 → basculer sur le costume niveau2 → mettre la taille à 70 % de la taille initiale.",
-            "Ajoute aussi la pile quand je reçois victoire montrée plus haut : dire Gagné ! pendant 2 secondes → stop tout. La surveillance a déjà changé l’état ; la réception se charge de l’affichage."
-          ]
+            "La surveillance passe au niveau 2 avant l’envoi. Au tour suivant, niveau = 1 est faux. Le costume change une seule fois."
+          ],
+          "shortSteps": [
+            "Sur Cible, crée une pile séparée. Sélectionne le message niveau2, puis le costume qui porte le même nom.",
+            "Relance. Au troisième clic, la cible devient bleue et plus petite. Au quatrième, le score passe à 4 et la cible reste petite."
+          ],
+          "visualScript": {
+            "caption": "Cible · Réception du changement de niveau",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand je reçois ",
+                  {
+                    "choice": "niveau2"
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "basculer sur le costume ",
+                  {
+                    "choice": "niveau2"
+                  }
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": [
+                  "mettre la taille à ",
+                  {
+                    "value": "70"
+                  },
+                  " % de la taille initiale"
+                ]
+              }
+            ]
+          }
         },
         {
-          "type": "tasks",
-          "id": "guide",
-          "title": "Observer chaque passage",
-          "items": [
+          "type": "lesson",
+          "id": "victoire",
+          "title": "Bloquer la partie avant le message final",
+          "paragraphs": [
+            "La condition associe etat = en jeu et score > 5. Dès six points, mettre etat à gagné ferme la partie avant l’envoi de victoire.",
+            "La boucle trouve ensuite etat = en jeu faux : elle n’envoie plus victoire. La pile de réception peut terminer son message de deux secondes, puis exécuter stop tout.",
+            "Stop tout intervient après les deux secondes d’affichage. Le changement d’état permet aux autres piles de refuser leurs actions pendant cette attente."
+          ],
+          "shortSteps": [
+            "Garde le départ avant la boucle. Dans le premier « si etat = en jeu », insère le test score > 5 juste avant le test de niveau. Crée le message victoire dans le menu de l’envoi.",
+            "Sur Cible, ajoute la pile de réception séparée. Relance et clique six fois. Pendant la bulle, clique encore. Le score doit rester à 6.",
+            "Relance pendant la bulle. Le score doit revenir à 0 et la grande cible orange doit réapparaître."
+          ],
+          "visualScript": {
+            "caption": "Décider une fois, puis afficher",
+            "stacks": [
+              {
+                "caption": "À insérer dans le premier « si etat = en jeu »",
+                "blocks": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": "score",
+                            "category": "variables"
+                          },
+                          " > ",
+                          {
+                            "value": "5"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "mettre ",
+                          {
+                            "choice": "etat"
+                          },
+                          " à ",
+                          {
+                            "value": "gagné"
+                          }
+                        ]
+                      },
+                      {
+                        "category": "events",
+                        "label": "Événements",
+                        "parts": [
+                          "envoyer à tous ",
+                          {
+                            "choice": "victoire"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "caption": "Dans Cible : afficher la victoire",
+                "blocks": [
+                  {
+                    "category": "events",
+                    "label": "Événements",
+                    "parts": [
+                      "quand je reçois ",
+                      {
+                        "choice": "victoire"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "dire ",
+                      {
+                        "value": "Gagné !"
+                      },
+                      " pendant ",
+                      {
+                        "value": "2"
+                      },
+                      " secondes"
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "stop ",
+                      {
+                        "choice": "tout"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "activityLink": {
+            "moduleId": "scratch-niveaux-etats",
+            "blockId": "actions",
+            "label": "Voir les blocs pour autoriser les actions"
+          }
+        },
+        {
+          "id": "pile-complete",
+          "type": "details",
+          "title": "Comparer ma pile au drapeau avec le modèle complet",
+          "blocks": [
             {
-              "id": "depart",
-              "text": "Lance le drapeau. Vérifie score = 0, niveau = 1, etat = en jeu et la grande cible orange."
-            },
-            {
-              "id": "niveau",
-              "text": "Clique trois fois. Vérifie niveau = 2, score = 3 et la petite cible bleue. Un nouveau clic ne doit pas relancer ce changement."
-            },
-            {
-              "id": "fin",
-              "text": "Atteins six points. Clique encore pendant Gagné ! : le score reste à 6 et etat vaut gagné.",
-              "hint": "La pile du clic consulte etat avant chaque point."
-            },
-            {
-              "id": "stop",
-              "text": "Attends la fin du message. Les piles sont arrêtées : la réception a atteint stop tout."
-            },
-            {
-              "id": "reprise",
-              "text": "Relance pendant le message final, puis après l’arrêt. Chaque départ doit retrouver zéro point, le niveau 1 et la grande cible orange."
+              "type": "lesson",
+              "id": "modele",
+              "title": "Cible · La pile au drapeau terminée",
+              "paragraphs": [
+                "Crée les messages niveau2 et victoire depuis les menus des blocs Événements. Utilise exactement ces noms dans les envois et les réceptions.",
+                "La pile commence en préparation. Elle retrouve les valeurs et l’apparence de départ, puis ouvre les actions avec en jeu. Une seule pile de drapeau prépare et surveille la partie.",
+                "Dans la boucle, le test de victoire passe en premier. Le test de niveau vérifie encore l’état : si la victoire vient d’être décidée, il ne lance pas de nouvelle transition."
+              ],
+              "shortSteps": [
+                "Compare cette pile à celle que tu as construite. La victoire passe avant le changement de niveau.",
+                "Garde aussi les trois piles séparées pour le clic, niveau2 et victoire."
+              ],
+              "visualScript": {
+                "caption": "Cible : départ et surveillance",
+                "blocks": [
+                  {
+                    "category": "events",
+                    "label": "Événements",
+                    "parts": [
+                      "quand le ",
+                      {
+                        "flag": true
+                      },
+                      " est cliqué"
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "etat"
+                      },
+                      " à ",
+                      {
+                        "value": "préparation"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "score"
+                      },
+                      " à ",
+                      {
+                        "value": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "niveau"
+                      },
+                      " à ",
+                      {
+                        "value": "1"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "basculer sur le costume ",
+                      {
+                        "choice": "niveau1"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "mettre la taille à ",
+                      {
+                        "value": "100"
+                      },
+                      " % de la taille initiale"
+                    ]
+                  },
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "dire ",
+                      {
+                        "value": ""
+                      }
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "etat"
+                      },
+                      " à ",
+                      {
+                        "value": "en jeu"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": ["répéter indéfiniment"],
+                    "children": [
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              {
+                                "reporter": "etat",
+                                "category": "variables"
+                              },
+                              " = ",
+                              {
+                                "value": "en jeu"
+                              }
+                            ],
+                            "operator": true
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "control",
+                            "label": "Contrôle",
+                            "parts": [
+                              "si ",
+                              {
+                                "condition": [
+                                  {
+                                    "reporter": "score",
+                                    "category": "variables"
+                                  },
+                                  " > ",
+                                  {
+                                    "value": "5"
+                                  }
+                                ],
+                                "operator": true
+                              },
+                              " alors"
+                            ],
+                            "children": [
+                              {
+                                "category": "variables",
+                                "label": "Variables",
+                                "parts": [
+                                  "mettre ",
+                                  {
+                                    "choice": "etat"
+                                  },
+                                  " à ",
+                                  {
+                                    "value": "gagné"
+                                  }
+                                ]
+                              },
+                              {
+                                "category": "events",
+                                "label": "Événements",
+                                "parts": [
+                                  "envoyer à tous ",
+                                  {
+                                    "choice": "victoire"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "category": "control",
+                            "label": "Contrôle",
+                            "parts": [
+                              "si ",
+                              {
+                                "condition": [
+                                  {
+                                    "condition": [
+                                      {
+                                        "reporter": "etat",
+                                        "category": "variables"
+                                      },
+                                      " = ",
+                                      {
+                                        "value": "en jeu"
+                                      }
+                                    ],
+                                    "operator": true
+                                  },
+                                  " et ",
+                                  {
+                                    "condition": [
+                                      {
+                                        "condition": [
+                                          {
+                                            "reporter": "niveau",
+                                            "category": "variables"
+                                          },
+                                          " = ",
+                                          {
+                                            "value": "1"
+                                          }
+                                        ],
+                                        "operator": true
+                                      },
+                                      " et ",
+                                      {
+                                        "condition": [
+                                          {
+                                            "reporter": "score",
+                                            "category": "variables"
+                                          },
+                                          " > ",
+                                          {
+                                            "value": "2"
+                                          }
+                                        ],
+                                        "operator": true
+                                      }
+                                    ],
+                                    "operator": true
+                                  }
+                                ],
+                                "operator": true
+                              },
+                              " alors"
+                            ],
+                            "children": [
+                              {
+                                "category": "variables",
+                                "label": "Variables",
+                                "parts": [
+                                  "mettre ",
+                                  {
+                                    "choice": "niveau"
+                                  },
+                                  " à ",
+                                  {
+                                    "value": "2"
+                                  }
+                                ]
+                              },
+                              {
+                                "category": "events",
+                                "label": "Événements",
+                                "parts": [
+                                  "envoyer à tous ",
+                                  {
+                                    "choice": "niveau2"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
             }
           ]
         },
+        {
+          "id": "controle-niveaux",
+          "type": "details",
+          "title": "Rejouer les cinq tests de la partie",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "guide",
+              "title": "Observer chaque passage",
+              "items": [
+                {
+                  "id": "depart",
+                  "text": "Lance le drapeau. Vérifie score = 0, niveau = 1, etat = en jeu et la grande cible orange."
+                },
+                {
+                  "id": "niveau",
+                  "text": "Clique trois fois. Vérifie niveau = 2, score = 3 et la petite cible bleue. Un nouveau clic ne doit pas relancer ce changement."
+                },
+                {
+                  "id": "fin",
+                  "text": "Atteins six points. Clique encore pendant Gagné ! : le score reste à 6 et etat vaut gagné.",
+                  "hint": "La pile du clic consulte etat avant chaque point."
+                },
+                {
+                  "id": "stop",
+                  "text": "Attends la fin du message. Les piles sont arrêtées : la réception a atteint stop tout."
+                },
+                {
+                  "id": "reprise",
+                  "text": "Relance pendant le message final, puis après l’arrêt. Chaque départ doit retrouver zéro point, le niveau 1 et la grande cible orange."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "depannage",
+          "title": "Si le niveau ou la victoire se répète",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "verifier",
+              "title": "Où regarder",
+              "paragraphs": [
+                "La victoire recommence sans atteindre stop tout ? Place mettre etat à gagné avant envoyer victoire, et vérifie etat = en jeu dans la surveillance.",
+                "Le niveau 2 est annoncé en boucle ? Vérifie niveau = 1 dans sa condition et place mettre niveau à 2 avant le message.",
+                "Les points continuent pendant le message ? Place le test d’état dans la pile qui ajoute les points, autour de cette action.",
+                "Le redémarrage garde le niveau ou le petit costume ? Rassemble les valeurs de départ, le costume et la taille avant mettre etat à en jeu.",
+                "L’état semble correct mais la condition ne réagit pas ? Glisse la variable etat depuis Variables dans la comparaison. Écris en jeu dans l’autre case, avec le même espace."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "scratch-autonomie",
+      "title": "Faire seul · Dans Scratch",
+      "paragraphs": [
+        "Choisis deux nouveaux seuils. Note le clic attendu pour le changement de costume et celui qui termine la partie."
+      ],
+      "blocks": [
         {
           "type": "tasks",
           "id": "autonomie",
@@ -714,6 +937,14 @@
               "id": "conserver",
               "text": "Sauvegarde ta version sur ton ordinateur, importe-la et vérifie les seuils et un nouveau départ."
             }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Le niveau indique quelle étape tu joues. L’état indique si tes clics comptent encore. Bloquer les points avant le message de victoire protège le résultat."
           ]
         }
       ]
@@ -749,9 +980,10 @@
       "Faire distinguer envoyer un message et recevoir ce message."
     ],
     "preparation": [
-      "Pendant un atelier accompagné, ouvrir niveau, victoire ou actions selon le problème, puis revenir au projet des élèves. L’activité repliée est indépendante et n’ajoute pas de travail obligatoire à la séance.",
+      "Pendant un atelier accompagné, ouvrir niveau, victoire ou actions selon le problème, puis revenir au projet des élèves. Le départ se trouve dans la deuxième étape. Réserver la référence repliée à la comparaison après l’essai.",
       "Pour une séance autonome, ouvrir le départ partagé ou importer le fichier .sb3 : Cible sans scripts, deux costumes et trois variables globales.",
-      "Prévoir des clics pendant le message final et des relances avant et après stop tout."
+      "Prévoir des clics pendant le message final et des relances avant et après stop tout.",
+      "Faire ajouter la victoire dans le premier si de la boucle, avant le test de niveau. Le modèle complet replié sert à comparer les emboîtements avec la référence .sb3. Pour transférer cette règle à un autre jeu, protéger aussi les déplacements et les dégâts."
     ],
     "why": "Un message déclenche des piles ; une variable rend explicite la décision et les actions encore autorisées.",
     "discoverySpeech": [
@@ -846,5 +1078,6 @@
       }
     ]
   },
-  "scratchProjectId": "niveaux-etats"
+  "scratchProjectId": "niveaux-etats",
+  "prerequisitesInContent": true
 }

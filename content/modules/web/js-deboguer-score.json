@@ -8,59 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
-        "Dans Sources, place un point d’arrêt sur la première affectation du score. Valide 3 puis avance instruction par instruction en observant partie.score."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J24 (.zip)",
-          "path": "resources/web/javascript/j24.zip",
-          "filename": "j24.zip"
-        }
+        "Le quiz accorde deux points pour une seule bonne réponse. Pour trouver où le deuxième point apparaît, tu peux suspendre le script avec un point d’arrêt.",
+        "Le navigateur s’arrête juste avant d’exécuter la ligne choisie. En avançant ligne par ligne, tu peux comparer la valeur de `partie.score` avant et après chaque instruction."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive. Suis le début de `Git.md` pour copier `depart` dans ton dossier de travail et enregistrer cette version avec Git. Ouvre la copie dans VS Code et son fichier `index.html` dans le navigateur."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Après ton essai, compare ton code avec `correction/script.js` dans l’archive."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J24 (.zip)",
+              "path": "resources/web/javascript/j24.zip",
+              "filename": "j24.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "À quelle instruction le score passe-t-il de 1 à 2 ?",
-          "hints": ["Suis les écritures, pas seulement la valeur affichée."]
+          "title": "Suis le score dans le débogueur",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre les outils de développement, puis Sources ou Débogueur. Dans `script.js`, clique sur le numéro de la ligne `partie.score = calculerScore(partie.score, juste);` dans `avancer()`. Valide 3 pour le triangle."
+            },
+            {
+              "id": "observer1",
+              "text": "À l’arrêt, lis `partie.score` dans la console. Avance avec F10 et relis la valeur après chaque ligne. Repère où elle passe de 0 à 1, puis de 1 à 2. Retire le point d’arrêt et reprends l’exécution."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Suis `Git.md` pour enregistrer le départ dans ton dépôt d’exercice avant de modifier le script. Supprime l’écriture en trop, refais la partie et vérifie avec `git diff -- script.js` quelle ligne a disparu.",
-          "hints": [
-            "Suis les écritures, pas seulement la valeur affichée.",
-            "Conserve l’appel à la règle de calcul testée."
-          ]
+          "text": "Supprime l’instruction en trop dans `script.js`. Enregistre, recharge et joue 3, 4, 5. Tu dois obtenir 3 sur 3.",
+          "hint": "Garde l’appel à `calculerScore()` qui a déjà attribué le point. Retire la ligne `if (juste) partie.score += 1;`."
+        },
+        {
+          "id": "diff",
+          "text": "Recommence avec 3, 0, 5. Vérifie que le bilan donne 2 sur 3. Dans le terminal de la copie, vérifie aussi que seule la ligne en trop a disparu.",
+          "hint": "Exécute `git diff -- script.js`. La ligne précédée de `-` montre la seconde addition supprimée."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Garde une seule mise à jour du score.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "La règle avait déjà ajouté le point. Une seconde incrémentation dans le même appel doublait le résultat.",
-            "Trois bonnes réponses donnent 3/3 ; une erreur rapporte zéro."
+            "Un point d’arrêt permet de repérer la première instruction qui produit une valeur inattendue. Ici, la règle de calcul était correcte, puis le même point était ajouté une deuxième fois."
           ]
         }
       ]
@@ -80,15 +98,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Trois bonnes réponses donnent 3/3 ; une erreur rapporte zéro.",
-        "answer": "La règle avait déjà ajouté le point. Une seconde incrémentation dans le même appel doublait le résultat."
+        "question": "À quelle instruction le score passe-t-il de 1 à 2 ?",
+        "answer": "Un point d’arrêt permet de repérer la première instruction qui produit une valeur inattendue. Ici, la règle de calcul était correcte, puis le même point était ajouté une deuxième fois."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+      "Extrais l’archive. Suis le début de `Git.md` pour copier `depart` dans ton dossier de travail et enregistrer cette version avec Git. Ouvre la copie dans VS Code et son fichier `index.html` dans le navigateur."
     ],
     "discoverySpeech": [
-      "Dans Sources, place un point d’arrêt sur la première affectation du score. Valide 3 puis avance instruction par instruction en observant partie.score."
+      "Le quiz accorde deux points pour une seule bonne réponse. Pour trouver où le deuxième point apparaît, tu peux suspendre le script avec un point d’arrêt.",
+      "Le navigateur s’arrête juste avant d’exécuter la ligne choisie. En avançant ligne par ligne, tu peux comparer la valeur de `partie.score` avant et après chaque instruction."
     ],
     "example": {
       "target": {
@@ -107,9 +126,9 @@
       }
     ],
     "quickConductor": [
-      "À quelle instruction le score passe-t-il de 1 à 2 ?",
-      "Suis `Git.md` pour enregistrer le départ dans ton dépôt d’exercice avant de modifier le script. Supprime l’écriture en trop, refais la partie et vérifie avec `git diff -- script.js` quelle ligne a disparu.",
-      "Trois bonnes réponses donnent 3/3 ; une erreur rapporte zéro."
+      "Ouvre les outils de développement, puis Sources ou Débogueur. Dans `script.js`, clique sur le numéro de la ligne `partie.score = calculerScore(partie.score, juste);` dans `avancer()`. Valide 3 pour le triangle.",
+      "Garde une seule mise à jour du score.",
+      "Recommence avec 3, 0, 5. Vérifie que le bilan donne 2 sur 3. Dans le terminal de la copie, vérifie aussi que seule la ligne en trop a disparu."
     ],
     "references": [
       {
@@ -123,5 +142,6 @@
       "skillId": "js.quiz-state",
       "expectation": "Suivre une soumission depuis le formulaire jusqu’au bilan."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

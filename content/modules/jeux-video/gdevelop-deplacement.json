@@ -15,20 +15,11 @@
   "prerequisitesInContent": true,
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Rouvre le projet de Mon premier projet GDevelop, avec Personnage visible, et enregistre. Place son départ loin des bords. Un comportement est un fonctionnement fourni par GDevelop : tu vas l’ajouter au personnage, sans écrire encore tes propres événements. Si tu as déjà ajouté des jetons ou un message, garde-les ; nous ne changeons que Personnage."
-    },
-    {
       "type": "lesson",
-      "id": "exemple",
-      "title": "1 - Donner des commandes au personnage",
+      "id": "gdevelop-lecture",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Ouvre l’éditeur de l’objet Personnage, puis sa partie comportements. Ajoute le comportement de déplacement vu du dessus (Top-Down Movement). Le professeur peut t’aider à retrouver ce choix si les libellés diffèrent ; n’ajoute pas un déplacement de plateformes ou un moteur physique.",
-        "Garde les contrôles standards aux flèches et désactive la rotation de l’objet pour que son image reste droite. Avec une aide si nécessaire, désactive aussi les diagonales : nous essayons d’abord une direction à la fois. Laisse les autres paramètres au réglage de départ accompagné ; tu n’as pas à apprendre toute la liste avant de jouer.",
-        "Prévois ce qui se passera si tu maintiens la flèche droite puis la relâches. Lance un aperçu neuf, clique dedans pour lui donner le clavier, fais un court trajet à droite puis reviens à gauche. Essaie ensuite haut et bas séparément, en relâchant entre les essais. Laisse le personnage s’arrêter avant de repartir ; ne l’amène pas au bord.",
-        "Montre où le comportement est ajouté. Les flèches fonctionnent grâce au pilotage qu’il fournit, même si tu n’as ajouté aucun événement de déplacement. Ce n’est pas la même chose que déplacer le personnage à la souris dans l’éditeur : ici, tu le pilotes pendant l’aperçu."
+        "Dans la scène, tu déplaces le pion à la souris pour choisir son départ. Pour le piloter pendant le jeu, tu peux ajouter un comportement à Personnage. Un comportement est une fonction que GDevelop fournit déjà."
       ],
       "illustration": {
         "src": "images/gdevelop-deplacement.svg",
@@ -39,59 +30,110 @@
     },
     {
       "type": "lesson",
-      "id": "vitesse",
-      "title": "2 - Une vitesse qui te convient",
+      "id": "gdevelop-pratique",
+      "title": "Essayer avec le modèle · Dans GDevelop",
       "paragraphs": [
-        "Ferme l’aperçu et retrouve la vitesse maximale dans le comportement de Personnage. C’est une limite de rapidité, pas une position. Le départ et l’arrêt peuvent être progressifs : pour cette leçon, garde les réglages d’accélération et de décélération accompagnés, sans les changer pendant la comparaison.",
-        "Avec le professeur, essaie deux vitesses positives sur le même petit trajet horizontal, depuis le même départ central. 120 puis 240 sont des valeurs de départ à confirmer dans votre version, pas des valeurs à recopier obligatoirement. Avant le second essai, prévois ce qui changera : ne modifie que la vitesse maximale, puis relance un aperçu neuf.",
-        "Compare ce que tu observes et essaie de t’arrêter près de la même zone. Plus rapide peut faciliter l’exploration ; moins rapide peut faciliter la précision. Si tu ne vois aucune différence, demande une aide pour choisir deux réglages comparables : n’invente pas un résultat. Doubler une limite ne veut pas dire que chaque petit trajet sera immédiatement deux fois plus rapide.",
-        "Un aperçu neuf repart du placement préparé dans la scène. Si le personnage est sorti de l’écran, ferme l’aperçu et relance depuis un départ central avec des essais plus courts. Nous n’avons pas encore construit de murs qui le bloquent."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Adaptation guidée - viser plus facilement",
-      "items": [
+        "Tu vas essayer les quatre flèches, puis chercher une vitesse qui te permet de t’arrêter près d’un repère."
+      ],
+      "blocks": [
         {
-          "id": "gd04-reglage",
-          "text": "Avec le réglage rapide essayé, tu voudrais explorer une conduite plus lente pour viser un endroit. Garde les mêmes commandes et la même orientation. Trouve le réglage à modifier, prévois son effet, puis essaie ton choix.",
-          "hint": "Cherche ce qui influence la rapidité : la vitesse maximale vue dans l’exemple. Choisis une valeur positive plus basse ; ne change ni l’angle, ni l’accélération, ni la place de départ."
+          "type": "lesson",
+          "id": "preparer",
+          "title": "Retrouve ton personnage",
+          "paragraphs": [
+            "Rouvre `jeu.json` dans GDevelop et ouvre la scène Jeu. Place Personnage au centre du cadre et enregistre. Si tu as déjà des jetons ou un message, laisse-les en place."
+          ]
         },
         {
-          "id": "gd04-verifier",
-          "text": "Repars du même placement et vise le même endroit. Explique la différence réellement observée. Conserve ton réglage ou ajuste-le puis reteste, et enregistre ton choix.",
-          "hint": "Un seul paramètre change à la fois. Tu n’as pas à revenir à une valeur prescrite : indique quel réglage t’aide et ce que tu as vérifié."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Pilote avec les flèches",
+          "paragraphs": [
+            "Ouvre l’éditeur de l’objet Personnage. Dans ses comportements, ajoute le déplacement vu du dessus (Top-Down Movement).",
+            "Garde les commandes par défaut au clavier. Désactive la rotation de l’objet et les diagonales pour que le pion reste droit et se déplace dans quatre directions. Valide.",
+            "Prévois ce que fera le pion quand tu relâcheras la flèche droite. Lance l’aperçu et clique dedans pour activer le clavier. Va un peu à droite, relâche et observe l’arrêt. Reviens à gauche. Essaie ensuite haut et bas séparément.",
+            "Le pion peut ralentir avant de s’arrêter. Le comportement lit les flèches pour toi, même si tu n’as créé aucun événement de déplacement."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "vitesse",
+          "title": "Compare deux vitesses",
+          "paragraphs": [
+            "Ferme l’aperçu. Dans le comportement de Personnage, repère la vitesse maximale. C’est la limite que le pion peut atteindre en accélérant.",
+            "Choisis un repère à droite du centre, loin du bord. Essaie une vitesse maximale de 120, par exemple. Valide, lance l’aperçu et essaie de t’arrêter au repère."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Refais le même trajet",
+          "items": [
+            {
+              "id": "gd04-reglage",
+              "text": "Ferme l’aperçu. Change seulement la vitesse maximale, par exemple de 120 à 240. Prévois ce qui va changer. Relance l’aperçu depuis le même départ et vise le même repère.",
+              "hint": "Garde l’accélération et la décélération identiques. Dans chaque aperçu, pars du centre et utilise la flèche droite."
+            },
+            {
+              "id": "gd04-verifier",
+              "text": "Avec quel réglage as-tu réussi à t’arrêter le plus près du repère ? Si tu ne vois pas de différence, refais les deux essais sur un trajet un peu plus long, loin du bord.",
+              "hint": "Sur un trajet très court, le pion peut encore accélérer quand tu relâches la touche. Il n’a alors pas atteint sa vitesse maximale."
+            }
+          ]
         }
       ]
     },
     {
-      "type": "tasks",
-      "id": "autonomie",
-      "title": "À toi - un aller et un retour",
-      "intro": "La scène peut rester vide : aucune cible à créer, aucun décor ni coordonnées à calculer. Choisis une zone à l’œil ou indique-la sur un croquis.",
-      "items": [
+      "type": "lesson",
+      "id": "gdevelop-autonomie",
+      "title": "Faire seul · Dans GDevelop",
+      "paragraphs": [
+        "Choisis une zone à rejoindre en deux directions, loin des bords. Un endroit que tu repères à l’œil suffit."
+      ],
+      "blocks": [
         {
-          "id": "gd04-trajet",
-          "text": "Place le départ au centre dans l’éditeur. Choisis une zone loin des bords, par exemple un peu plus haut et à droite. Annonce un trajet avec un changement de direction, rejoins la zone puis reviens près du centre. Relâche les flèches pour t’arrêter à l’aller et au retour.",
-          "hint": "Une direction à la fois suffit : tu peux aller à droite puis en haut, et revenir par le trajet inverse. Vise une zone, pas un pixel exact ; relance un aperçu neuf si tu sors du cadre."
+          "type": "tasks",
+          "id": "autonomie",
+          "title": "Fais un aller-retour",
+          "items": [
+            {
+              "id": "gd04-trajet",
+              "text": "Depuis le centre, annonce un trajet avec un changement de direction. Rejoins ta zone, relâche les flèches pour t’arrêter, puis reviens près du centre.",
+              "hint": "Pour atteindre une zone en haut à droite, va d’abord vers le haut puis vers la droite. Inverse le trajet pour revenir."
+            },
+            {
+              "id": "gd04-choix",
+              "text": "Choisis la vitesse qui te convient et explique pourquoi. Si tu la modifies, refais le trajet. Enregistre, ferme le projet et rouvre `jeu.json`. Vérifie la vitesse enregistrée puis teste les flèches dans l’aperçu.",
+              "hint": "Pour viser plus facilement, essaie une vitesse maximale plus basse. Vérifie la valeur dans les comportements de Personnage."
+            }
+          ]
         },
         {
-          "id": "gd04-choix",
-          "text": "Choisis une vitesse adaptée à ton trajet et explique pourquoi. Si elle ne te convient pas, change seulement ce réglage et reteste. Enregistre, ferme puis rouvre le projet une fois : vérifie que les flèches et ta vitesse sont conservées.",
-          "hint": "Garde `jeu.json` et images ensemble. L’aperçu ne sauvegarde pas la dernière position jouée comme nouveau départ : tu retrouves le placement de la scène et les réglages enregistrés."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - essayer les diagonales",
-      "items": [
+          "type": "details",
+          "id": "option",
+          "title": "Bonus · Essayer les diagonales",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Compare les deux trajets",
+              "items": [
+                {
+                  "id": "gd04-diagonales",
+                  "text": "Sur une copie complète de ton dossier, active les diagonales. Garde la même vitesse et la même rotation. Appuie en même temps sur les flèches haut et droite. Compare avec ton trajet en deux temps.",
+                  "hint": "Enregistre et ferme le projet avant de copier le dossier avec ses images. Ouvre `jeu.json` dans la copie pour faire l’essai."
+                }
+              ]
+            }
+          ]
+        },
         {
-          "id": "gd04-diagonales",
-          "text": "Sur une copie complète de ton dossier, active les diagonales dans le comportement, sans changer la rotation ni la vitesse. Essaie deux flèches voisines ensemble. Compare à la version à quatre directions et explique laquelle tu choisirais ; garde l’original intact.",
-          "hint": "Droite et haut ensemble permettent d’essayer une diagonale. Compare les deux versions avant de conclure : ne change qu’une option, sans ajouter de touches personnalisées ni d’événement."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Le comportement de déplacement relie les flèches au personnage. La vitesse maximale limite sa rapidité. Quand tu relances l’aperçu, le pion repart de sa place dans la scène."
+          ]
         }
       ]
     }
@@ -154,7 +196,7 @@
       },
       "comments": [
         "Ajouter le comportement sur le personnage initial immobile. Accompagner quatre directions sans rotation ; obtenir un résultat pilotable avant les paramètres détaillés.",
-        "Vitesse comparée ensuite dans le bloc Une vitesse qui te convient : mêmes départ/trajet, une seule valeur modifiée. Ne pas transformer accélération/décélération en cours de physique.",
+        "Faire choisir un repère visuel. Conserver le même départ et le même trajet pour les deux essais. Si le pion reste en phase d’accélération, allonger le trajet ou choisir deux limites plus basses.",
         "L’adaptation guidée n’est pas un modèle partiel : le modèle fonctionne, l’élève choisit un changement. Ne pas refaire la démonstration intégrale ni inventer une difficulté de précision si elle n’est pas observée."
       ]
     },
@@ -233,10 +275,10 @@
     ],
     "notes": "Suivi manuel et aides relevées séparément : pointer le comportement, prévoir, adapter puis expliquer le trajet. Une case cochée ou une capture du site ne valide ni le moteur ni un acquis. La recette moteur reste en attente. Garder source et images ; aucune reconstruction complète ou répétition de sauvegardes pour remplir la leçon.",
     "quickConductor": [
-      "Retrouver le projet et accompagner l’ajout du comportement.",
-      "Prévoir puis piloter quatre directions avant les paramètres détaillés.",
-      "Comparer deux vitesses testées, adapter un réglage et expliquer le résultat.",
-      "Choisir centre → zone → centre, retester le choix et vérifier une réouverture."
+      "Rouvrir le projet de la première leçon. Aider à retrouver le comportement si nécessaire.",
+      "Faire prévoir l’arrêt, essayer les quatre directions et comparer deux vitesses vers le même repère.",
+      "Laisser choisir une zone, un trajet et une vitesse. Déplacer ensuite la zone à viser et demander si le même réglage convient.",
+      "Faire rouvrir le projet et vérifier le réglage et les flèches. Distinguer l’aide à trouver le champ du choix de la valeur."
     ],
     "references": [
       {

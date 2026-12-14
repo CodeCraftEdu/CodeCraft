@@ -8,59 +8,101 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison.",
-        "Playwright ouvre le navigateur et repère les éléments par leur rôle ou leur libellé. Une assertion attend un état observable. Le service de l’exercice contrôle l’ordre des réponses et la panne."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J48 (.zip)",
-          "path": "resources/web/javascript/j48.zip",
-          "filename": "j48.zip"
-        }
+        "Un test de bout en bout reproduit un parcours dans le navigateur. Playwright retrouve les contrôles par leur rôle ou leur libellé, effectue les actions et vérifie le résultat à l’écran.",
+        "Le scénario de clôture vérifie déjà le message d’échec et le statut final. Pour prouver que le formulaire garde le motif, il faut aussi lire le champ entre la panne et la nouvelle tentative."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre `depart` dans VS Code et lis `README.md`. Utilise Python 3, Node.js 22.13 ou plus récent et Chrome. Dans le terminal de `depart`, lance `npm ci` puis `npm test`. Les tests détectent Python 3 et démarrent leur serveur sur le port 8048. Laisse ce port libre."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": ["Le test corrigé se trouve dans `correction/tests/assistance.spec.js`."],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J48 (.zip)",
+              "path": "resources/web/javascript/j48.zip",
+              "filename": "j48.zip"
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "aide-npm",
+          "title": "À quoi servent les commandes npm ?",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "terminal-npm",
+              "title": "Prépare le test du navigateur",
+              "paragraphs": [
+                "Dans le terminal de `depart`, vérifie que `npm --version` affiche un numéro. npm est fourni avec le programme d’installation de Node.js. Si la commande est inconnue, rouvre VS Code après l’installation.",
+                "Vérifie que `package-lock.json` est dans le dossier ouvert. Avec une connexion Internet, lance `npm ci` pour installer les outils aux versions prévues. Attends que le terminal te laisse saisir une nouvelle commande.",
+                "Lance `npm test` pour exécuter les deux scénarios dans Chrome. Les deux réussissent au départ. Après chaque modification du test, relance seulement `npm test`."
+              ],
+              "externalLink": {
+                "label": "Télécharger Node.js avec npm",
+                "url": "https://nodejs.org/fr/download"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "À quel moment du scénario le motif pourrait-il être perdu ?",
-          "hints": ["Place le contrôle entre échec et deuxième validation."]
+          "title": "Repère la vérification manquante",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre `tests/assistance.spec.js`. Suis le premier scénario depuis la saisie de « Accès rétabli » jusqu’au second enregistrement. Retrouve le commentaire juste après la vérification du message d’échec."
+            },
+            {
+              "id": "observer1",
+              "text": "Les deux tests passent au départ. Quelle vérification permettrait de savoir exactement ce que contient le champ à cet instant ?"
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Lance le test fourni, ajoute l’assertion manquante, provoque la régression de J47 puis répare-la.",
-          "hints": [
-            "Place le contrôle entre échec et deuxième validation.",
-            "Sur le champ Motif, attends la valeur saisie."
-          ]
+          "text": "Remplace le commentaire par une assertion sur la valeur du champ. Enregistre puis relance `npm test`. Les deux scénarios doivent passer.",
+          "hint": "Écris `await expect(page.getByLabel('Motif', { exact: true })).toHaveValue('Accès rétabli');` avant le clic suivant. L’assertion porte sur la valeur du champ."
+        },
+        {
+          "id": "regression",
+          "text": "Dans `script.js`, reproduis temporairement le défaut de J47. Vide le motif quand la sauvegarde échoue. Relance les tests et retrouve la différence entre la valeur attendue et la valeur reçue.",
+          "hint": "Dans le bloc de panne, ajoute `element('motif').value = '';` avant le `return`. Le test doit échouer sur `toHaveValue` avec une chaîne vide."
+        },
+        {
+          "id": "reparer",
+          "text": "Retire la ligne temporaire, garde la nouvelle assertion et relance `npm test`. Vérifie que la clôture et les recherches concurrentes passent ensemble.",
+          "hint": "Le rapport doit indiquer deux tests réussis. Si le premier échoue encore, vérifie le texte saisi et la place de l’assertion."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Ajoute cette vérification et prouve qu’elle repère la perte de saisie.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "La vérification cible le contenu conservé avant la reprise, donc une saisie effacée est détectée même si un autre état semble correct.",
-            "Les deux scénarios passent dans un dossier fraîchement extrait."
+            "Une assertion utile indique précisément quelle étape du parcours a échoué. En réintroduisant brièvement le défaut, tu vérifies que le test le détecte."
           ]
         }
       ]
@@ -69,7 +111,7 @@
   "masteryCriteria": ["Les deux scénarios passent dans un dossier fraîchement extrait."],
   "teacherGuide": {
     "objective": "Écris une assertion sur un résultat visible par l’utilisateur.",
-    "entryDiagnosis": ["À quel moment du scénario le motif pourrait-il être perdu ?"],
+    "entryDiagnosis": ["Quel résultat faut-il lire entre la panne et la nouvelle validation ?"],
     "accompaniedActivity": {
       "moduleId": "js-test-navigateur",
       "blockId": "essai"
@@ -80,15 +122,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Les deux scénarios passent dans un dossier fraîchement extrait.",
-        "answer": "La vérification cible le contenu conservé avant la reprise, donc une saisie effacée est détectée même si un autre état semble correct."
+        "question": "Quel résultat faut-il lire entre la panne et la nouvelle validation ?",
+        "answer": "Une assertion utile indique précisément quelle étape du parcours a échoué. En réintroduisant brièvement le défaut, tu vérifies que le test le détecte."
       }
     ],
     "preparation": [
-      "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison."
+      "Extrais l’archive. Ouvre `depart` dans VS Code et lis `README.md`. Utilise Python 3, Node.js 22.13 ou plus récent et Chrome. Dans le terminal de `depart`, lance `npm ci` puis `npm test`. Les tests détectent Python 3 et démarrent leur serveur sur le port 8048. Laisse ce port libre."
     ],
     "discoverySpeech": [
-      "Playwright ouvre le navigateur et repère les éléments par leur rôle ou leur libellé. Une assertion attend un état observable. Le service de l’exercice contrôle l’ordre des réponses et la panne."
+      "Un test de bout en bout reproduit un parcours dans le navigateur. Playwright retrouve les contrôles par leur rôle ou leur libellé, effectue les actions et vérifie le résultat à l’écran.",
+      "Le scénario de clôture vérifie déjà le message d’échec et le statut final. Pour prouver que le formulaire garde le motif, il faut aussi lire le champ entre la panne et la nouvelle tentative."
     ],
     "example": {
       "target": {
@@ -107,9 +150,9 @@
       }
     ],
     "quickConductor": [
-      "À quel moment du scénario le motif pourrait-il être perdu ?",
-      "Lance le test fourni, ajoute l’assertion manquante, provoque la régression de J47 puis répare-la.",
-      "Les deux scénarios passent dans un dossier fraîchement extrait."
+      "Ouvre `tests/assistance.spec.js`. Suis le premier scénario depuis la saisie de « Accès rétabli » jusqu’au second enregistrement. Retrouve le commentaire juste après la vérification du message d’échec.",
+      "Ajoute cette vérification et prouve qu’elle repère la perte de saisie.",
+      "Retire la ligne temporaire, garde la nouvelle assertion et relance `npm test`. Vérifie que la clôture et les recherches concurrentes passent ensemble."
     ],
     "references": [
       {
@@ -123,5 +166,6 @@
       "skillId": "js.delivery",
       "expectation": "Rejouer au clavier une clôture refusée puis réussie."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

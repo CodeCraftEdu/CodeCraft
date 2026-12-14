@@ -50,124 +50,143 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir conserver une réponse textuelle, comparer avec == et construire `if`/`elif`/`else`. Sinon, reprends Plusieurs possibilités. Enregistre tes essais et crée `aventure.py` sans effacer les autres fichiers. Choisis un univers fictif : aucun renseignement personnel n’est nécessaire.",
-      "moduleLink": {
-        "moduleId": "python-elif",
-        "text": "Revoir plusieurs issues"
-      }
-    },
-    {
       "type": "lesson",
       "id": "plan",
-      "title": "1 - Une scène, trois destinations",
+      "title": "Ta mission",
       "paragraphs": [
-        "Imagine un accueil, un pseudo fictif et trois lieux accessibles depuis la même scène. Choisis des mots simples à saisir, par exemple tour, jardin et grotte. Prévois un message différent pour chaque destination.",
-        "Le programme pose une seule question de destination, puis raconte une issue. Ce n’est pas encore une aventure à plusieurs décisions successives : pas de boucle ou de conditions imbriquées nécessaires.",
-        "Prévois aussi ce qui s’affiche si le mot ne correspond à aucun lieu. Le programme doit expliquer les choix possibles et se terminer ; il ne repose pas automatiquement la question."
+        "Crée une scène où le joueur choisit entre trois lieux. Chaque lieu déclenche un événement différent. Pour tout autre mot, indique quels lieux existent.",
+        "Imagine les trois événements et une phrase qui termine toutes les routes, même quand le lieu est inconnu."
       ]
     },
     {
       "type": "lesson",
-      "id": "texte",
-      "title": "2 - Un choix textuel exact",
+      "id": "preparer",
+      "title": "Préparer dans Thonny",
       "paragraphs": [
-        "Pour du texte, compare la réponse à un mot entre guillemets avec ==. Ne convertis pas le lieu avec `int` : ce n’est pas un nombre.",
-        "La comparaison est exacte : tour, Tour et tour suivi d’un espace sont trois textes différents. Écris les mots acceptés dans la question pour guider la saisie. Ce projet ne corrige pas automatiquement les majuscules ou les espaces.",
-        "Tu peux ajouter deux `elif` après le premier `if`, puis un `else` pour le mot inconnu. Comme dans le module précédent, les en-têtes sont alignés et les messages de branche sont indentés."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Préparation accompagnée - une destination",
-      "items": [
+        "Crée `aventure.py` pour tester une première destination. Écris les instructions dans l’éditeur et donne le lieu dans la console."
+      ],
+      "blocks": [
         {
-          "id": "une-question",
-          "text": "Affiche un accueil et demande un lieu en annonçant tour comme choix accepté. Conserve la réponse dans une variable.",
-          "hint": "Utilise `print` pour l’accueil, puis une variable affectée au résultat de `input`. Ne mets pas la réponse dans le fichier."
+          "type": "lesson",
+          "id": "texte",
+          "title": "Un choix textuel exact",
+          "paragraphs": [
+            "`input` fournit déjà du texte. Ne convertis pas le lieu en nombre. Compare la réponse à `\"tour\"` avec `==`. La majuscule de `Tour` ou un espace en plus changent le mot."
+          ]
         },
         {
-          "id": "une-issue",
-          "text": "Avec `if`/`else`, affiche un événement si la réponse est exactement tour, sinon un message indiquant que le lieu est inconnu.",
-          "hint": "Compare ta variable à \"tour\" avec ==. Le `else` ne doit pas faire entrer dans un lieu non choisi."
-        },
-        {
-          "id": "deux-essais",
-          "text": "Prédis puis teste tour et lune. Explique quelle branche a été choisie.",
-          "hint": "Un essai reconnaît le lieu ; l’autre utilise `else`. Relance pour chaque réponse."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Une destination",
+          "items": [
+            {
+              "id": "une-question",
+              "text": "Affiche ton accueil et demande un lieu en proposant `tour`.",
+              "hint": "Avec `lieu = input(\"Où vas-tu ? Essaie tour : \")`, la réponse reste disponible dans `lieu`."
+            },
+            {
+              "id": "une-issue",
+              "text": "Si le joueur tape `tour`, affiche un événement. Dans les autres cas, signale un lieu inconnu.",
+              "hint": "Teste `if lieu == \"tour\":`. Place le message de refus sous `else:`."
+            },
+            {
+              "id": "deux-essais",
+              "text": "Teste `tour` et `lune` puis enregistre `aventure.py`. Quel essai déclenche le refus ?",
+              "hint": "Seul `tour` est accepté. Vérifie que le refus est décalé sous `else:`."
+            }
+          ],
+          "intro": "Crée une version courte. Avec `tour`, tu obtiens un événement. Avec `lune`, le jeu doit signaler un lieu inconnu."
         }
-      ]
+      ],
+      "activityLink": {
+        "moduleId": "python-elif",
+        "label": "Revoir plusieurs issues"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "3 - Construis ton aventure",
-      "intro": "Enregistre le premier essai, puis crée `mon_aventure.py` pour ton projet personnel. Utilise tes propres lieux et messages ; essaie avant les indices.",
+      "title": "Construire ton projet",
+      "intro": "Rouvre `aventure.py`. Quand `tour` et `lune` donnent deux messages différents, utilise Enregistrer sous pour créer `mon_aventure.py`. Continue dans cette copie.",
       "items": [
         {
           "id": "accueil-pseudo",
-          "text": "Affiche un accueil, demande un pseudo fictif et réutilise-le dans un message. Garde cette réponse distincte du choix de destination.",
-          "hint": "Deux informations nécessitent deux noms de variables différents. `print` peut afficher un texte et une variable séparés par une virgule."
+          "text": "Avant le choix du lieu, demande un pseudo fictif et utilise-le dans un message.",
+          "hint": "Garde `pseudo` pour le nom du joueur et `lieu` pour la destination."
         },
         {
           "id": "trois-lieux",
-          "text": "Annonce trois mots acceptés et demande la destination. Construis une chaîne `if`/`elif`/`elif`/`else` : un événement propre à chaque lieu, puis un message utile pour tout autre mot.",
-          "hint": "Trois comparaisons exactes avec == ; `else` conseille les mots acceptés. Une seule issue doit s’afficher par essai."
+          "text": "Annonce trois lieux dans la question. Garde le premier `if` et ajoute deux `elif` avant `else`. Prévois un événement par lieu et rappelle les choix si le mot est inconnu.",
+          "hint": "Ajoute par exemple `elif lieu == \"foret\":`, puis décale son message. Aligne chaque `elif` sur `if`."
         },
         {
           "id": "fin-commune",
-          "text": "Ajoute un message de fin qui s’affiche après le choix, quelle que soit la destination.",
-          "hint": "Aligne ce `print` avec `if`, pas avec les messages des branches."
+          "text": "Termine toutes les routes par la même phrase.",
+          "hint": "Aligne le dernier `print` sur `if` pour l’afficher même après une destination inconnue."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "verification",
-      "title": "4 - Vérifie chaque route",
-      "items": [
+      ],
+      "blocks": [
         {
-          "id": "quatre-routes",
-          "text": "Prédis puis teste les trois mots acceptés et un mot inconnu. Note pour chaque essai le mot saisi et l’unique événement attendu. Vérifie aussi le message de fin.",
-          "hint": "Ne teste pas seulement ton lieu préféré. Utilise un nouveau pseudo pour vérifier qu’il vient réellement de la saisie."
+          "type": "tasks",
+          "id": "verification",
+          "title": "Vérifie chaque route",
+          "items": [
+            {
+              "id": "quatre-routes",
+              "text": "Teste les trois lieux et un mot inconnu. Pour chaque partie, vérifie un seul événement ou refus, puis la phrase de fin.",
+              "hint": "Ne teste pas seulement ton lieu préféré. Utilise un nouveau pseudo pour vérifier qu’il vient réellement de la saisie."
+            },
+            {
+              "id": "casse-espace",
+              "text": "Avec un lieu écrit en minuscules, essaie une majuscule puis un espace en plus. Pourquoi ces deux réponses sont-elles refusées ?",
+              "hint": "L’égalité textuelle est exacte : on n’utilise ici aucun traitement automatique des réponses."
+            },
+            {
+              "id": "modifier-route",
+              "text": "Renomme un lieu dans la question, la comparaison et le rappel des choix affiché par `else`. Teste le nouveau mot, l’ancien, les deux lieux inchangés et un mot inconnu.",
+              "hint": "L’ancien mot devient inconnu ; les autres routes doivent continuer à fonctionner. Le message de `else` doit annoncer les choix à jour, sans l’ancien mot."
+            },
+            {
+              "id": "retrouver-projet",
+              "text": "Enregistre et rouvre `mon_aventure.py`. Rejoue une route en changeant de pseudo.",
+              "hint": "Le fichier conserve les instructions, pas les réponses de la précédente exécution. Toutes les variables nécessaires doivent être définies dans le fichier."
+            }
+          ]
         },
         {
-          "id": "casse-espace",
-          "text": "Teste un mot accepté avec une majuscule, puis avec un espace ajouté. Vérifie que le message pour lieu inconnu s’affiche et explique pourquoi.",
-          "hint": "L’égalité textuelle est exacte : on n’utilise ici aucun traitement automatique des réponses."
+          "type": "details",
+          "title": "Bonus · Ouvrir une nouvelle route",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Une destination supplémentaire",
+              "items": [
+                {
+                  "id": "quatrieme-lieu",
+                  "text": "Ajoute une quatrième destination annoncée dans la question et une branche `elif` avant `else`. Teste les quatre destinations et un mot inconnu.",
+                  "hint": "Garde `else` en dernier : il reste réservé à toute réponse non reconnue. Pas de nouvelle notion nécessaire."
+                }
+              ]
+            }
+          ]
         },
         {
-          "id": "modifier-route",
-          "text": "Renomme une destination : change le mot dans la question, dans la comparaison et dans tout rappel des choix affiché par `else`. Teste le nouveau mot, l’ancien, les deux autres destinations et un mot inconnu.",
-          "hint": "L’ancien mot devient inconnu ; les autres routes doivent continuer à fonctionner. Le message de `else` doit annoncer les choix à jour, sans l’ancien mot."
+          "type": "callout",
+          "id": "suite",
+          "title": "Pour la suite",
+          "text": "Pour rejouer, tu relances encore tout le fichier. Une boucle te permettra de répéter une partie du programme."
         },
         {
-          "id": "retrouver-projet",
-          "text": "Enregistre, ferme et rouvre le fichier. Relance-le et explique l’origine de chaque réponse et le choix des branches.",
-          "hint": "Le fichier conserve les instructions, pas les réponses de la précédente exécution. Toutes les variables nécessaires doivent être définies dans le fichier."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Une seule chaîne choisit l’événement. Pour finir toutes les routes par le même message, écris-le après les branches, sans indentation."
+          ]
         }
       ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - une destination supplémentaire",
-      "items": [
-        {
-          "id": "quatrieme-lieu",
-          "text": "Ajoute une quatrième destination annoncée dans la question et une branche `elif` avant `else`. Teste les quatre destinations et un mot inconnu.",
-          "hint": "Garde `else` en dernier : il reste réservé à toute réponse non reconnue. Pas de nouvelle notion nécessaire."
-        }
-      ]
-    },
-    {
-      "type": "callout",
-      "id": "suite",
-      "title": "Pour la suite",
-      "text": "Explique les routes de ton aventure et essaie de modifier un choix. Ensuite, tu découvriras comment répéter des actions avec des boucles."
     }
   ],
   "masteryCriteria": [
@@ -296,7 +315,7 @@
     "quickConductor": [
       "Diagnostiquer comparaison textuelle et elif.",
       "Préparer les trois lieux et l’issue inconnue.",
-      "Accompagner une route si nécessaire.",
+      "Reprendre aventure.py avec tour et lune, puis créer mon_aventure.py avec Enregistrer sous. Faire étendre le choix existant.",
       "Construire et tester la scène personnelle.",
       "Modifier une route et le rappel de else, tester aussi un mot inconnu, puis rouvrir le fichier et choisir une reprise ou un bonus."
     ],
@@ -310,5 +329,6 @@
         "url": "https://docs.python.org/fr/3/library/functions.html#input"
       }
     ]
-  }
+  },
+  "showTool": false
 }

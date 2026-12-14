@@ -212,9 +212,9 @@ test('inventaire Scratch partagé : démonstrations distinctes des bases élève
   assert.equal(projects['chat-cible'].starterUrl, 'https://scratch.mit.edu/projects/1388027652/');
   assert.equal(projects.labyrinthe.starterUrl, 'https://scratch.mit.edu/projects/1388027832/');
   assert.equal(projects['carte-animee'].starterUrl, 'https://scratch.mit.edu/projects/1388027889/');
-  const preparation = data.modules['scratch-reactions'].blocks.find(
-    (block) => block.id === 'preparer',
-  );
+  const preparation = ui
+    .blocks(data.modules['scratch-reactions'].blocks)
+    .find((block) => block.id === 'preparer');
   assert(preparation.paragraphs.some((text) => text.includes('n’ajoute pas de deuxième cible')));
 });
 
@@ -265,7 +265,7 @@ test('catalogue Scratch : contenus réels, prérequis explicites et aucun acquis
 });
 
 test('lot 1 Scratch : préserver les essais et isoler les activités indépendantes', () => {
-  const block = (id, activity) => data.modules[id].blocks.find((b) => b.id === activity);
+  const block = (id, activity) => ui.blocks(data.modules[id].blocks).find((b) => b.id === activity);
   const actions = data.modules['scratch-actions'];
   const pilotage = data.modules['scratch-pilotage'];
   const loops = data.modules['scratch-boucles'];
@@ -297,13 +297,15 @@ test('lot 1 Scratch : préserver les essais et isoler les activités indépendan
 });
 
 test('lot 2 revu : base préservée, contact vertical, blocs nommés et règles isolées', () => {
-  const block = (id, activity) => data.modules[id].blocks.find((b) => b.id === activity);
+  const block = (id, activity) => ui.blocks(data.modules[id].blocks).find((b) => b.id === activity);
   const reactions = data.modules['scratch-reactions'];
   const variables = data.modules['scratch-variables'];
   const ending = data.modules['scratch-fin-partie'];
   const project = data.modules['scratch-mini-jeu'];
   assert(
-    block('scratch-reactions', 'preparer').paragraphs[0].startsWith('Sauvegarde ton projet actuel'),
+    block('scratch-reactions', 'scratch-pratique').paragraphs[0].startsWith(
+      'Sauvegarde ton projet actuel',
+    ),
   );
   assert(!JSON.stringify(reactions.teacherGuide).includes('Retirer les anciennes commandes'));
   const vertical = block('scratch-reactions', 'bonus').items.find((i) => i.id === 'nouvelle-cible');
@@ -350,11 +352,31 @@ test('projet personnel Scratch : choix limité, base réutilisée et aucune exte
   assert(!prereqs.includes('scratch.messages'));
   assert(!prereqs.includes('scratch.custom-blocks'));
   assert(!prereqs.includes('scratch.time'));
-  assert(m.blocks.find((b) => b.id === 'choix-clics').text.includes('Prérequis supplémentaire'));
-  assert(m.blocks.find((b) => b.id === 'choix-labyrinthe').text.includes('seulement si'));
-  assert.equal(m.blocks.find((b) => b.id === 'exemple').code, undefined);
-  assert(m.blocks.find((b) => b.id === 'verification').items.some((i) => i.id === 'deux-parties'));
-  assert(m.blocks.find((b) => b.id === 'autonomie').items.some((i) => i.id === 'justifier'));
+  assert(
+    ui
+      .blocks(m.blocks)
+      .find((b) => b.id === 'choix-clics')
+      .text.includes('Prérequis supplémentaire'),
+  );
+  assert(
+    ui
+      .blocks(m.blocks)
+      .find((b) => b.id === 'choix-labyrinthe')
+      .text.includes('seulement si'),
+  );
+  assert.equal(ui.blocks(m.blocks).find((b) => b.id === 'exemple').code, undefined);
+  assert(
+    ui
+      .blocks(m.blocks)
+      .find((b) => b.id === 'verification')
+      .items.some((i) => i.id === 'deux-parties'),
+  );
+  assert(
+    ui
+      .blocks(m.blocks)
+      .find((b) => b.id === 'autonomie')
+      .items.some((i) => i.id === 'justifier'),
+  );
   assert(
     m.bonusActivities
       .filter((r) => r.moduleId !== 'scratch-projet-personnel')
@@ -371,7 +393,7 @@ test('projet personnel Scratch : choix limité, base réutilisée et aucune exte
 
 test('débogage Scratch : erreurs reproductibles, corrections et reprise', () => {
   const m = data.modules['scratch-debogage'];
-  const blocks = m.blocks.find((b) => b.id === 'exemple').visualScript.blocks;
+  const blocks = ui.blocks(m.blocks).find((b) => b.id === 'exemple').visualScript.blocks;
   assert.equal(blocks[1].parts[0], 'ajouter ');
   assert.equal(blocks[2].parts[0], 'aller à x: ');
   const move = Number(blocks[1].parts[1].value);
@@ -385,7 +407,7 @@ test('débogage Scratch : erreurs reproductibles, corrections et reprise', () =>
     const repaired = origin + move;
     assert.equal(repaired, 40);
   }
-  const click = m.blocks.find((b) => b.id === 'score').visualScript.stacks[1].blocks;
+  const click = ui.blocks(m.blocks).find((b) => b.id === 'score').visualScript.stacks[1].blocks;
   assert.equal(click[1].parts[1].choice, 'score');
   assert.equal(click[1].parts[3].value, '0');
   assert.equal(click[2].parts[3].choice, 'score');
@@ -398,8 +420,8 @@ test('débogage Scratch : erreurs reproductibles, corrections et reprise', () =>
   }
   assert.equal(wrong, 1);
   assert.equal(repaired, 3);
-  const condition = m.blocks.find((b) => b.id === 'seuil').visualScript.blocks[0].parts[1]
-    .condition;
+  const condition = ui.blocks(m.blocks).find((b) => b.id === 'seuil').visualScript.blocks[0]
+    .parts[1].condition;
   assert.equal(condition[1], ' > ');
   const threshold = Number(condition[2].value);
   assert.deepEqual(
@@ -413,7 +435,13 @@ test('débogage Scratch : erreurs reproductibles, corrections et reprise', () =>
   repaired = 0; // drapeau puis nouveau clic
   repaired += gain;
   assert.equal(repaired, 1);
-  assert(m.blocks.find((b) => b.id === 'autonomie').items.every((i) => !i.syntax));
+  assert(
+    ui
+      .blocks(m.blocks)
+      .filter((b) => ['test-score', 'test-seuil'].includes(b.id))
+      .flatMap((b) => b.items)
+      .every((i) => !i.syntax),
+  );
   assert(
     data.modules['scratch-temps-difficulte'].nextSteps.some(
       (r) => r.moduleId === 'scratch-debogage',
@@ -424,7 +452,7 @@ test('débogage Scratch : erreurs reproductibles, corrections et reprise', () =>
 
 test('lot 5 Scratch : clones finis, positions et suppression distincte du modèle', () => {
   const m = data.modules['scratch-clones'];
-  const stacks = m.blocks.find((b) => b.id === 'exemple').visualScript.stacks;
+  const stacks = ui.blocks(m.blocks).find((b) => b.id === 'exemple').visualScript.stacks;
   const factory = stacks[0].blocks;
   assert.equal(factory[1].parts[0], 'cacher');
   const loop = factory[3];
@@ -456,7 +484,7 @@ test('lot 5 Scratch : clones finis, positions et suppression distincte du modèl
 
 test('lot 5 Scratch : points interdits à la limite, temps initialisé et reprise', () => {
   const m = data.modules['scratch-temps-difficulte'];
-  const stacks = m.blocks.find((b) => b.id === 'exemple').visualScript.stacks;
+  const stacks = ui.blocks(m.blocks).find((b) => b.id === 'exemple').visualScript.stacks;
   const start = stacks[0].blocks;
   assert.equal(start[1].parts[1].choice, 'score');
   assert.equal(start[1].parts[3].value, '0');
@@ -480,7 +508,12 @@ test('lot 5 Scratch : points interdits à la limite, temps initialisé et repris
   score = Number(start[1].parts[3].value); // nouveau drapeau
   assert.equal(score, 0);
   assert.equal(5 < 4, false); // bonus après 5 s dans une partie de 4 s
-  assert(m.blocks.find((b) => b.id === 'autonomie').items.some((i) => i.text.includes('50 %')));
+  assert(
+    ui
+      .blocks(m.blocks)
+      .find((b) => b.id === 'autonomie')
+      .items.some((i) => i.text.includes('50 %')),
+  );
 });
 
 test('lot 3 Scratch : conditions de fin atteignables, arrêt et reprise explicites', () => {
@@ -493,7 +526,7 @@ test('lot 3 Scratch : conditions de fin atteignables, arrêt et reprise explicit
     data.modules['scratch-variables'].nextSteps.some((r) => r.moduleId === 'scratch-fin-partie'),
   );
   assert(m.nextSteps.some((r) => r.moduleId === 'scratch-mini-jeu'));
-  const additions = m.blocks.find((b) => b.id === 'exemple').visualScript.blocks;
+  const additions = ui.blocks(m.blocks).find((b) => b.id === 'exemple').visualScript.blocks;
   assert.equal(additions.length, 2);
   assert(additions.every((b) => b.parts[1].operator));
   assert.equal(additions[0].parts[1].condition[1], ' = ');
@@ -524,7 +557,7 @@ test('lot 3 Scratch : conditions de fin atteignables, arrêt et reprise explicit
   assert.equal(ending({ score: 0, 'abscisse x': -180 }), -1);
   assert.equal(ending(start()), -1); // redémarrage après défaite
   assert.equal(ending({ score: 4, 'abscisse x': -100 }), -1); // seuil 3 sauté : bonus
-  assert(project.blocks.find((b) => b.id === 'verification').items.length >= 5);
+  assert(ui.blocks(project.blocks).find((b) => b.id === 'verification').items.length >= 5);
   assert.equal(data.site.scratchLanguageHelp, undefined);
 });
 
@@ -532,7 +565,7 @@ test('lot 4 Scratch : signal attendu, recettes réutilisées et paramètre facul
   const coordination = data.modules['scratch-coordination'];
   const custom = data.modules['scratch-blocs-personnalises'];
   assert.equal(coordination.scratchProjectId, 'carte-animee');
-  const stacks = coordination.blocks.find((b) => b.id === 'exemple').visualScript.stacks;
+  const stacks = ui.blocks(coordination.blocks).find((b) => b.id === 'exemple').visualScript.stacks;
   assert.equal(stacks.length, 2);
   assert.equal(stacks[0].blocks[2].parts[1].choice, stacks[1].blocks[0].parts[1].choice);
   assert.equal(stacks[0].blocks[2].parts[2], ' et attendre');
@@ -545,7 +578,7 @@ test('lot 4 Scratch : signal attendu, recettes réutilisées et paramètre facul
   assert.equal(first + response, 4); // troisième réplique après la réception
   assert.equal(4 + response, 6); // si la première réplique dure quatre secondes
   assert(!stacks.flatMap((s) => s.blocks).some((b) => b.children)); // pas de réception infinie
-  const example = custom.blocks.find((b) => b.id === 'exemple').visualScript.stacks;
+  const example = ui.blocks(custom.blocks).find((b) => b.id === 'exemple').visualScript.stacks;
   assert.equal(example[0].blocks[0].category, 'custom');
   assert.equal(example[0].blocks[0].parts[0], 'définir retour au départ');
   assert.equal(example[1].blocks.filter((b) => b.category === 'custom').length, 2);
@@ -576,7 +609,7 @@ test('lot 4 Scratch : signal attendu, recettes réutilisées et paramètre facul
   }
 });
 
-test('Flexbox : six démonstrations ciblées, sans nouveau module ni progression', () => {
+test('Flexbox : trois démonstrations par leçon, de la disposition au retour à la ligne', () => {
   const demos = Object.entries(data.modules).flatMap(([id, m]) =>
     ui
       .blocks(m.blocks)
@@ -584,7 +617,10 @@ test('Flexbox : six démonstrations ciblées, sans nouveau module ni progression
       .map((b) => ({ id, block: b })),
   );
   assert.equal(demos.length, 6);
-  assert(demos.every((d) => d.id === 'css-flexbox'));
+  assert.deepEqual(
+    Array.from(demos, (d) => d.id),
+    [...Array(3).fill('css-flexbox'), ...Array(3).fill('css-flexbox-alignement')],
+  );
   assert.equal(demos[0].id, 'css-flexbox');
   assert.equal(demos[0].block.id, 'cours');
   const demo = demos[0].block.demonstration;
@@ -597,7 +633,7 @@ test('Flexbox : six démonstrations ciblées, sans nouveau module ni progression
   for (const key of ['title', 'intro', 'controlLabel', 'previewLabel', 'codeLabel', 'note'])
     assert(demo[key].trim());
   assert(demo.options.every((o) => o.label && o.feedback));
-  assert.equal(demos[0].block.code, '.cartes {\n  display: flex;\n}');
+  assert(demos[0].block.paragraphs.some((p) => p.includes('`display: flex`')));
   assert.deepEqual(
     Array.from(demos.slice(1), (d) => d.block.demonstration.property),
     ['flex-direction', 'gap', 'justify-content', 'align-items', 'flex-wrap'],
@@ -611,15 +647,16 @@ test('Flexbox : six démonstrations ciblées, sans nouveau module ni progression
 
 test('lot 2 Scratch : imbrication, conditions et score placés dans le bon contexte', () => {
   const example = (id) =>
-    data.modules[id].blocks.find((b) => b.id === 'exemple').visualScript.blocks;
+    ui.blocks(data.modules[id].blocks).find((b) => b.id === 'exemple').visualScript.blocks;
   const repeated = example('scratch-boucles');
   assert.equal(repeated[1].parts[1].value, '4');
   assert.equal(repeated[1].children[0].parts[1].value, '20');
   assert.equal(4 * 20, 80);
   assert.equal(repeated[2].category, 'looks'); // message après la boucle
   assert.equal(repeated[1].children.length, 2);
-  const continuous = data.modules['scratch-boucles'].blocks.find((b) => b.id === 'continue')
-    .visualScript.blocks;
+  const continuous = ui
+    .blocks(data.modules['scratch-boucles'].blocks)
+    .find((b) => b.id === 'continue').visualScript.blocks;
   assert.equal(continuous[1].parts[0], 'répéter indéfiniment');
   assert.equal(continuous[1].children.length, 2);
   const reactions = example('scratch-reactions');
@@ -669,16 +706,20 @@ test('Scratch visuel : quatre exemples, modèles texte conservés, coordonnées 
     'Événements : quand le drapeau vert est cliqué\n  Mouvement : avancer de 10 pas',
   );
   assert(scripts.every((s) => s.b.shortSteps.length === 3 && s.b.paragraphs.length));
-  const sequence = data.modules['scratch-actions'].blocks.find((b) => b.id === 'exemple');
+  const sequence = ui
+    .blocks(data.modules['scratch-actions'].blocks)
+    .find((b) => b.id === 'exemple');
   assert.deepEqual(
     Array.from(sequence.visualScript.blocks, (b) => b.category),
     ['events', 'looks', 'motion', 'control', 'motion', 'looks'],
   );
-  const position = data.modules['scratch-pilotage'].blocks.find((b) => b.id === 'position');
+  const position = ui
+    .blocks(data.modules['scratch-pilotage'].blocks)
+    .find((b) => b.id === 'scratch-lecture');
   assert(position.coordinateDiagram.down.includes('diminue'));
   assert(position.coordinateDiagram.up.includes('augmente'));
-  const keys = data.modules['scratch-pilotage'].blocks.find((b) => b.id === 'exemple').visualScript
-    .stacks;
+  const keys = ui.blocks(data.modules['scratch-pilotage'].blocks).find((b) => b.id === 'exemple')
+    .visualScript.stacks;
   assert.equal(keys.length, 4);
   assert.deepEqual(
     Array.from(keys, (s) => s.blocks[1].parts[1].value),
@@ -764,7 +805,7 @@ test('lots pédagogiques : modules uniques, noyau HTML conservé et extensions f
   assert.equal(
     Object.values(data.modules).filter((m) => m.domainId !== 'python' && m.domainId !== 'robotique')
       .length,
-    139,
+    142,
   );
   assert.equal(
     Object.keys(data.skills).filter(
@@ -776,7 +817,7 @@ test('lots pédagogiques : modules uniques, noyau HTML conservé et extensions f
     Object.values(data.modules).filter(
       (m) => m.domainId !== 'python' && m.domainId !== 'robotique' && m.teacherGuide,
     ).length,
-    120,
+    121,
   );
   assert.equal(data.modules['html-mini-page'].type, 'challenge');
   assert.equal(data.modules['web-affiche-numerique'].type, 'project');
@@ -793,17 +834,17 @@ test('lots pédagogiques : modules uniques, noyau HTML conservé et extensions f
   assert.equal(
     JSON.stringify(requirements.map((i) => i.text)),
     JSON.stringify([
-      'Un titre principal h1.',
-      'Deux sous-titres h2 pour deux parties de même importance.',
-      'Au moins 3 paragraphes.',
-      'Une liste.',
-      '2 liens.',
-      '2 images.',
+      'Écris un titre principal <h1> qui annonce le sujet.',
+      'Ajoute deux sous-titres <h2> pour deux parties de même importance.',
+      'Écris au moins trois paragraphes et retrouve chacun dans l’aperçu.',
+      'Ajoute une liste et vérifie dans le code que les <li> sont à l’intérieur du <ul>.',
+      'Ajoute deux liens. Clique sur chacun et compare l’adresse obtenue à celle prévue.',
+      'Ajoute deux images. Vérifie qu’elles s’affichent et que chaque texte alternatif décrit le bon dessin.',
     ]),
   );
-  const discoveryLink = data.modules['css-classes-couleurs'].blocks.find(
-    (b) => b.id === 'reprise-css',
-  ).moduleLink;
+  const discoveryLink = ui
+    .blocks(data.modules['css-classes-couleurs'].blocks)
+    .find((b) => b.id === 'reprise-css').moduleLink;
   assert.equal(discoveryLink.moduleId, 'css-decouverte');
   assert(
     data.modules['css-decouverte'].nextSteps.some((ref) => ref.moduleId === 'css-classes-couleurs'),
@@ -827,7 +868,9 @@ test('lots pédagogiques : modules uniques, noyau HTML conservé et extensions f
       'bonusActivities',
       'nextSteps',
     ])
-      assert(m[key].length, id + ': ' + key);
+      if (id === 'css-decouverte' && key === 'bonusActivities')
+        assert(m.teacherGuide.notes.some((note) => note.includes('Deux ambiances')));
+      else assert(m[key].length, id + ': ' + key);
     for (const ref of m.nextSteps)
       assert(ref.prerequisiteSkills?.length, id + ': prérequis de suite explicites');
     const ids = ui.blocks(m.blocks).flatMap((b) => (b.items || []).map((i) => i.id));
@@ -1148,14 +1191,16 @@ test('lot multipage : cours local, projet partagé et prérequis sans Flexbox ob
       }
     assert(!m.resources);
   }
-  assert(course.blocks.find((b) => b.id === 'accueil').code.includes('href="decouvertes.html"'));
-  assert(course.blocks.find((b) => b.id === 'seconde').code.includes('href="index.html"'));
-  assert(project.blocks.find((b) => b.id === 'liaison').code.includes('href="style.css"'));
+  const courseBlocks = ui.blocks(course.blocks);
+  const projectBlocks = ui.blocks(project.blocks);
+  assert(courseBlocks.find((b) => b.id === 'accueil').code.includes('href="decouvertes.html"'));
+  assert(courseBlocks.find((b) => b.id === 'seconde').code.includes('href="index.html"'));
+  assert(projectBlocks.find((b) => b.id === 'liaison').code.includes('href="style.css"'));
   assert(
-    !project.blocks.some((b) => b.code?.includes('<!doctype')),
+    !projectBlocks.some((b) => b.code?.includes('<!doctype')),
     'pas de solution intégrale du projet',
   );
-  assert.equal(project.blocks.find((b) => b.type === 'reference').moduleId, 'html-images');
+  assert.equal(projectBlocks.find((b) => b.type === 'reference').moduleId, 'html-images');
 });
 
 test('Scratch revue 9–12 : conservation des projets, comparaisons et prérequis', () => {
@@ -1166,13 +1211,16 @@ test('Scratch revue 9–12 : conservation des projets, comparaisons et prérequi
     'scratch-temps-difficulte',
   ]) {
     const m = data.modules[id];
-    const preparation = m.blocks.find((b) => b.id === 'preparer').paragraphs.join(' ');
+    const preparation = ui
+      .blocks(m.blocks)
+      .find((b) => b.id === 'preparer')
+      .paragraphs.join(' ');
     assert(preparation.includes('Sauvegarde ton travail précédent'));
     assert(preparation.includes('Fichier → Nouveau'));
     assert(m.teacherGuide.preparation.some((s) => s.includes('sauvegarder le travail précédent')));
   }
   const coordination = data.modules['scratch-coordination'];
-  const exchange = coordination.blocks.find((b) => b.id === 'autonomie');
+  const exchange = ui.blocks(coordination.blocks).find((b) => b.id === 'autonomie');
   assert(exchange.intro.includes('projet distinct'));
   assert(exchange.intro.includes('ne supprime pas les piles'));
   assert(
@@ -1185,7 +1233,7 @@ test('Scratch revue 9–12 : conservation des projets, comparaisons et prérequi
     coordination.nextSteps[0].prerequisiteSkills.some((p) => p.skillId === 'scratch.coordinates'),
   );
   const custom = data.modules['scratch-blocs-personnalises'];
-  const tasks = custom.blocks.find((b) => b.id === 'autonomie').items;
+  const tasks = ui.blocks(custom.blocks).find((b) => b.id === 'autonomie').items;
   assert(
     tasks
       .find((t) => t.id === 'appels')
@@ -1221,26 +1269,33 @@ test('Scratch revue 13–14 : sauvegarde préalable et enquêtes comparables', (
   const debugging = data.modules['scratch-debogage'];
   const personal = data.modules['scratch-projet-personnel'];
   for (const [module, blockId] of [
-    [debugging, 'methode'],
-    [personal, 'exemple'],
+    [debugging, 'scratch-pratique'],
+    [personal, 'scratch-pratique'],
   ]) {
-    const text = module.blocks.find((b) => b.id === blockId).paragraphs.join(' ');
+    const text = ui
+      .blocks(module.blocks)
+      .find((b) => b.id === blockId)
+      .paragraphs.join(' ');
     assert(text.includes('Sauvegarde ton travail actuel'));
     assert(text.includes('Fichier → Nouveau'));
     assert(module.teacherGuide.preparation[0].includes('sauvegarder le travail actuel'));
   }
-  const scoreText = debugging.blocks.find((b) => b.id === 'score').paragraphs.join(' ');
+  const scoreText = ui
+    .blocks(debugging.blocks)
+    .find((b) => b.id === 'score')
+    .paragraphs.join(' ');
   assert(scoreText.includes('avant de passer au seuil'));
   assert(scoreText.includes('Garde ce même projet'));
-  const threshold = debugging.blocks.find((b) => b.id === 'seuil');
+  const threshold = ui.blocks(debugging.blocks).find((b) => b.id === 'seuil');
   assert(
     threshold.paragraphs
       .join(' ')
       .includes('Avant chaque test, lance le drapeau et vérifie score = 0'),
   );
   assert(threshold.code.includes('score > 3'), 'le modèle incorrect reste un problème à résoudre');
-  const task = debugging.blocks
-    .find((b) => b.id === 'autonomie')
+  const task = ui
+    .blocks(debugging.blocks)
+    .find((b) => b.id === 'test-seuil')
     .items.find((t) => t.id === 'seuil-trois');
   assert(task.text.includes('Avant chaque test, lance le drapeau et vérifie score = 0'));
   const comments = debugging.teacherGuide.example.comments.join(' ');
@@ -1273,4 +1328,26 @@ test('navigation multipage : les acquis liens et chemins ne sont jamais reporté
   const saved = model.parse(model.serialize(copy), data).document;
   assert.equal(model.getProgress(saved, 's', 'html.navigation').status, 'in-progress');
   assert.equal(saved.frameworkProgress.length, 0);
+});
+
+test('Scratch : le fichier de référence reste distinct de la variante au passage suivant', () => {
+  for (const [from, to, name] of [
+    ['reactions', 'variables', 'chat-contact'],
+    ['variables', 'fin-partie', 'chat-score'],
+    ['fin-partie', 'mini-jeu', 'chat-partie'],
+    ['mission-clones', 'mission-messages', 'mission-04'],
+    ['mission-messages', 'mission-etats', 'mission-05'],
+    ['mission-etats', 'mission-tests', 'mission-06'],
+  ]) {
+    function visible(blocks) {
+      return blocks
+        .filter((b) => b.type !== 'details')
+        .map(({ blocks = [], ...rest }) => JSON.stringify(rest) + visible(blocks))
+        .join(' ');
+    }
+    const before = visible(data.modules['scratch-' + from].blocks);
+    const after = visible(data.modules['scratch-' + to].blocks);
+    assert.ok(before.includes(name + '.sb3') && before.includes(name + '-essai.sb3'), from);
+    assert.ok(after.includes(name + '.sb3'), to);
+  }
 });

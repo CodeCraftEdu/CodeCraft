@@ -13,40 +13,11 @@
   "prerequisitesInContent": true,
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Ouvre GDevelop en français et garde CodeCraft à côté. Aujourd’hui, tu vas placer un personnage dans une petite pièce, puis enregistrer ton projet."
-    },
-    {
       "type": "lesson",
-      "id": "kit",
-      "title": "1 - Ton matériel de départ",
+      "id": "gdevelop-lecture",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Télécharge puis extrais le kit dans ton dossier de travail, avec le professeur si nécessaire. Appelle le dossier mon-premier-jeu. Ne travaille pas dans le ZIP : les images doivent être accessibles dans le dossier extrait.",
-        "Le kit fournit le personnage et les futurs objets à trouver, pas un jeu terminé. Garde le dossier images avec ton projet ; la notice explique les fichiers si tu en as besoin."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger le kit de départ (ZIP)",
-          "path": "resources/gdevelop/kit-depart.zip",
-          "filename": "kit-codecraft-gdevelop.zip"
-        },
-        {
-          "label": "Télécharger la notice du kit",
-          "path": "resources/gdevelop/kit/NOTICE.txt",
-          "filename": "NOTICE.txt"
-        }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "exemple",
-      "title": "2 - Du projet à l’aperçu",
-      "paragraphs": [
-        "Crée un projet vide enregistré localement dans mon-premier-jeu, à côté du dossier images, puis une scène nommée Jeu. Le professeur peut t’aider à trouver ces commandes si l’interface diffère ; ne choisis ni modèle de jeu ni création de compte. Le fichier de travail proposé s’appelle `jeu.json`.",
-        "Ajoute un objet Sprite nommé Personnage. Dans son éditeur, crée une animation contenant une seule image : `images/personnage.png`. Ici, « animation » est le rangement de l’image dans GDevelop ; nous n’animons pas encore le pion.",
-        "Glisse un exemplaire de Personnage dans le cadre visible de Jeu, sans le coller au bord. Prévois ce que montrera l’aperçu, puis lance-le. Le pion visible et immobile est le résultat attendu. Ferme l’aperçu : tu retrouves la scène que tu peux modifier."
+        "Imagine une petite pièce avec un pion. Dans la scène, tu choisis où le pion commence. Dans l’aperçu, tu vois la pièce comme le joueur la verra. Pour changer le départ, tu reviens dans la scène."
       ],
       "illustration": {
         "src": "images/gdevelop-projet.svg",
@@ -56,48 +27,122 @@
       }
     },
     {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé - voir puis retrouver",
-      "items": [
+      "type": "lesson",
+      "id": "gdevelop-pratique",
+      "title": "Essayer avec le modèle · Dans GDevelop",
+      "paragraphs": [
+        "Tu vas placer un pion au centre de la scène, puis changer son point de départ."
+      ],
+      "blocks": [
         {
-          "id": "gd01-visible",
-          "text": "Avec le professeur, place le personnage et lance l’aperçu. Montre où tu prépares sa position et où tu observes le résultat.",
-          "hint": "Si la liste contient Personnage mais que l’aperçu est vide, reviens à la scène et glisse un exemplaire de cet objet à l’intérieur du cadre visible."
+          "type": "lesson",
+          "id": "preparer",
+          "title": "Ouvre GDevelop",
+          "paragraphs": [
+            "Ouvre l’application de bureau en français. Garde CodeCraft à côté pour suivre les étapes."
+          ]
         },
         {
-          "id": "gd01-position",
-          "text": "Avant de déplacer le pion dans l’éditeur, annonce où il apparaîtra. Ferme l’aperçu, change sa position, relance un aperçu neuf et compare à ta prévision.",
-          "hint": "Une fenêtre d’aperçu déjà ouverte n’est pas ton éditeur. Ferme-la puis relance un nouvel aperçu après la modification."
+          "type": "lesson",
+          "id": "kit",
+          "title": "Récupère les images",
+          "paragraphs": [
+            "Télécharge le kit et extrais tout le ZIP dans un dossier neuf. Repère le dossier qui contient `images` et renomme-le `mon-premier-jeu`. Si ce nom existe déjà, choisis-en un autre pour garder ton ancien projet intact.",
+            "Dans `images`, retrouve `personnage.png`. Les deux jetons serviront plus tard. Tu vas créer toi-même le fichier du jeu."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger le kit de départ (ZIP)",
+              "path": "resources/gdevelop/kit-depart.zip",
+              "filename": "kit-codecraft-gdevelop.zip"
+            },
+            {
+              "label": "Télécharger la notice du kit",
+              "path": "resources/gdevelop/kit/NOTICE.txt",
+              "filename": "NOTICE.txt"
+            }
+          ]
         },
         {
-          "id": "gd01-reouvrir",
-          "text": "Enregistre cette position. Montre le dossier et le fichier que tu devras ouvrir pour retrouver ton travail ; garde les images à côté.",
-          "hint": "Utilise Fichier → Enregistrer, puis l’ouverture d’un projet local. Ne déplace pas `jeu.json` seul : laisse le dossier images à côté."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Crée la scène et le personnage",
+          "paragraphs": [
+            "Dans GDevelop, crée un projet vide. Choisis la sauvegarde sur ton ordinateur et enregistre le projet sous le nom `jeu.json` dans `mon-premier-jeu`, à côté du dossier `images`.",
+            "Crée une scène nommée Jeu ou renomme la première scène si elle existe déjà. Ouvre Jeu et ajoute un objet de type Sprite nommé Personnage.",
+            "Dans l’éditeur du Sprite, ajoute une animation et importe une seule image, `images/personnage.png`. Valide. Personnage apparaît dans la liste des objets."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "De la scène à l’aperçu",
+          "items": [
+            {
+              "id": "gd01-visible",
+              "text": "Glisse Personnage depuis la liste jusqu’au centre du cadre de la scène. Lance l’aperçu. Tu dois voir le pion immobile au centre.",
+              "hint": "Si la scène est vide, vérifie que tu as placé un exemplaire du pion dans le cadre visible."
+            },
+            {
+              "id": "gd01-position",
+              "text": "Ferme l’aperçu. Déplace ce même pion vers la gauche dans la scène. Où apparaîtra-t-il au prochain lancement ? Relance l’aperçu pour vérifier.",
+              "hint": "Le pion doit apparaître à gauche dès le départ. Ferme l’ancien aperçu pour voir la nouvelle position."
+            },
+            {
+              "id": "gd01-reouvrir",
+              "text": "Ferme l’aperçu et enregistre. Retrouve `jeu.json` et le dossier `images` côte à côte sur ton ordinateur. Garde-les ensemble.",
+              "hint": "Ouvre le dossier extrait du kit. C’est là que tu dois retrouver ton projet, en dehors du ZIP."
+            }
+          ]
         }
       ]
     },
     {
-      "type": "tasks",
-      "id": "autonomie",
-      "title": "À toi - une position choisie",
-      "items": [
+      "type": "lesson",
+      "id": "gdevelop-autonomie",
+      "title": "Faire seul · Dans GDevelop",
+      "paragraphs": [
+        "Choisis un nouveau point de départ dans le cadre, assez loin des bords pour pouvoir te déplacer à la prochaine leçon."
+      ],
+      "blocks": [
         {
-          "id": "gd01-autonome",
-          "text": "Choisis le point de départ de ton explorateur dans le cadre visible. Prévois son emplacement, modifie la scène puis enregistre. Ferme le projet et rouvre le bon fichier : vérifie dans un aperçu neuf la position ET l’image conservées.",
-          "hint": "Travaille toujours sur `jeu.json` dans ton dossier. Une image manquante ou une ancienne position est un problème à observer, pas une raison de tout recréer."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - garder une copie",
-      "items": [
+          "type": "tasks",
+          "id": "autonomie",
+          "title": "Retrouve ton départ après fermeture",
+          "items": [
+            {
+              "id": "gd01-autonome",
+              "text": "Place le pion à l’endroit choisi et enregistre. Ferme le projet, puis rouvre `jeu.json` dans GDevelop. Lance l’aperçu. Retrouves-tu la même image au bon endroit ?",
+              "hint": "Si tu retrouves l’ancienne position, vérifie quel fichier tu as rouvert. Si l’image manque, cherche `personnage.png` dans le dossier `images` de ce projet."
+            }
+          ]
+        },
         {
-          "id": "gd01-copie",
-          "text": "Après sauvegarde et fermeture, copie tout le dossier mon-premier-jeu sous un autre nom. Ouvre `jeu.json` de la copie et teste l’image. Garde l’original intact.",
-          "hint": "La copie doit contenir `jeu.json` ET images. Le titre de la fenêtre peut être identique : vérifie le chemin du fichier ouvert avant de modifier la copie."
+          "type": "details",
+          "id": "option",
+          "title": "Bonus · Garder une copie du projet",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Vérifie la copie",
+              "items": [
+                {
+                  "id": "gd01-copie",
+                  "text": "Enregistre et ferme le projet. Copie tout le dossier sous un autre nom. Ouvre le fichier `jeu.json` de la copie et vérifie que le pion apparaît dans l’aperçu. Garde l’original pour la prochaine leçon.",
+                  "hint": "La copie doit contenir le dossier `images` et le fichier `jeu.json`."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "La scène fixe la position de départ. L’aperçu sert à la tester. Pour reprendre ton jeu, ouvre `jeu.json` dans GDevelop et garde le dossier `images` avec lui."
+          ]
         }
       ]
     }
@@ -136,8 +181,8 @@
   "teacherGuide": {
     "objective": "Obtenir un premier résultat visible puis prouver la réouverture d’un projet local, sans confondre aperçu et source.",
     "entryDiagnosis": [
-      "Faire montrer un projet Scratch sauvegardé et expliquer la différence entre modifier et lancer. Une aide locale suffit si la sauvegarde n’est pas autonome.",
-      "Ne pas exiger les quatorze modules Scratch : score, clones et messages ne sont pas nécessaires ici."
+      "Demander où l’élève modifierait une scène et comment il testerait le résultat. S’il connaît Scratch, le laisser faire le rapprochement avec le drapeau vert.",
+      "Repérer séparément le besoin d’aide pour retrouver un dossier et la compréhension de la différence entre scène et aperçu."
     ],
     "preparation": [
       "Recette dans GDevelop encore à effectuer : relever version et menus français, vérifier création vide locale sans compte, import et réouverture. Les tests CodeCraft ne valident pas le moteur.",
@@ -219,10 +264,10 @@
     ],
     "notes": "Distinguer aide fichiers/lecture/interface, réalisation avec modèle et décision autonome. Une réouverture probante suffit ici, pas plusieurs cycles identiques. La suite GD04 ajoute le déplacement fourni par un comportement ; ne pas le préinstaller sans explication dans cette première leçon.",
     "quickConductor": [
-      "Préparer/accompagner le dossier sans visite exhaustive.",
-      "Placer un personnage, prévoir et regarder l’aperçu.",
-      "Changer sa place, prévoir et comparer.",
-      "Laisser choisir le départ, sauvegarder et effectuer une réouverture probante."
+      "Faire repérer la scène et l’aperçu sur le schéma.",
+      "Aider à extraire les images et à créer le projet local si nécessaire.",
+      "Faire placer le pion au centre puis à gauche. Demander une prévision avant le deuxième aperçu.",
+      "Laisser choisir un autre départ et rouvrir le projet. Vérifier l’image et la position, puis conserver ce dossier pour le déplacement."
     ],
     "references": [
       {

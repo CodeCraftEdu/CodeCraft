@@ -2,17 +2,25 @@
   "domainId": "web",
   "title": "Contribuer sur un ticket inédit",
   "type": "project",
-  "objective": "Reprendre une autre base, traiter le ticket de réservation puis défendre la correction.",
+  "objective": "Corrige les réservations en double, affiche les places restantes avec React et présente ta modification.",
   "skillIds": ["js.frontend"],
   "showTool": false,
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "objectif",
+      "title": "Ta mission",
       "paragraphs": [
-        "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
-        "Le dépôt de prêt possède son propre modèle. La capacité et l’unicité des inscriptions sont deux règles distinctes. L’ordre des vérifications détermine le message affiché."
+        "Le ticket B-17 concerne le prêt de l’Atlas. Lina a réservé une place sur deux. Si elle saisit son nom avec des espaces ou d’autres majuscules, la seconde place doit rester disponible pour quelqu’un d’autre.",
+        "Les lecteurs veulent savoir s’il reste de la place avant de saisir leur nom. Ajoute cette information à l’écran et vérifie qu’elle reste juste après chaque tentative."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Préparer le projet · Dans VS Code",
+      "paragraphs": [
+        "Lis `TICKET-B17.md` et `RETOUR-SIMULE.md` à la racine de l’archive. Travaille dans une copie de `depart`. Garde la version initiale pour comparer les changements. Dans VS Code, utilise Node.js 24. Lance `npm ci` puis `npm run dev` et ouvre l’adresse indiquée. Garde un second terminal dans ta copie pour les tests."
       ],
       "downloads": [
         {
@@ -20,18 +28,21 @@
           "path": "resources/web/javascript/p5.zip",
           "filename": "p5.zip"
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      ],
+      "blocks": [
         {
+          "type": "tasks",
           "id": "essai",
-          "text": "Sur la copie initiale, tente de réserver sous «  lINA  ». Qui occupe la dernière place ? Lis `tests/pret.test.ts` et repère le cas du doublon qu’il reste à ajouter.",
-          "hints": [
-            "Les tests fournis vérifient une inscription réussie et une liste pleine. Quel résultat faut-il attendre si Lina s’inscrit deux fois ?"
+          "title": "Reproduis le doublon",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans « Lecteur », saisis `lINA` avec deux espaces de chaque côté et valide avec Entrée. Relève le compteur et les deux noms affichés. Recharge pour revenir à une seule réservation."
+            },
+            {
+              "id": "observer1",
+              "text": "Lance `npm test`. Dans `tests/pret.test.ts`, repère les deux cas déjà vérifiés. Lis ensuite `src/pret.ts`. Quelle règle manque entre le contrôle du nom vide et celui de la capacité ?"
+            }
           ]
         }
       ]
@@ -39,42 +50,73 @@
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Construire le projet",
       "items": [
         {
           "id": "essai",
-          "text": "Lis TICKET-B17.md. Écris le test du doublon, fais-le échouer puis corrige src/pret.ts. Rejoue sur une liste pleine. Réponds au commentaire de RETOUR-SIMULE.md avec le diff et les preuves.",
-          "hints": [
-            "Compare les noms après trim et passage en minuscules. Garde la graphie d’origine dans les données.",
-            "Teste le doublon avant la capacité pour donner le message convenu. Vérifie aussi que la liste source conserve une seule entrée."
-          ]
+          "text": "Ajoute un test qui attend « Déjà inscrit. » quand Lina essaie une seconde fois avec une casse différente et des espaces. Exécute `npm test` avant de modifier la règle. Le nouveau test doit échouer.",
+          "hint": "Dans `tests/pret.test.ts`, ajoute `test('refuse le doublon', () => assert.throws(() => reserver(base, '  lINA  '), /Déjà inscrit/));`. La version de départ accepte cette réservation."
+        },
+        {
+          "id": "priorite",
+          "text": "La liste est pleine et Lina insiste. En solo, applique la priorité donnée dans le ticket. Avec un relecteur, fais préciser ce cas. Ajoute un test distinct pour la réponse attendue.",
+          "hint": "Dans un deuxième test, utilise `assert.throws(() => reserver({ ...base, places: 1 }, 'LINA'), /Déjà inscrit/);`. Pour un autre lecteur, la même liste doit donner « Liste complète. »."
+        },
+        {
+          "id": "regle",
+          "text": "Corrige `reserver()`. Conserve l’orthographe de la première inscription et garde le contrôle du nom vide. Relance les tests.",
+          "hint": "Après `trim()` et le refus du nom vide, place `if (pret.lecteurs.some(n => n.toLowerCase() === lecteur.toLowerCase())) throw new Error('Déjà inscrit.');` avant le test de capacité. La méthode `some()` réussit dès qu’un nom correspond."
+        },
+        {
+          "id": "source",
+          "text": "Après une réservation réussie pour Noé, vérifie dans un test que la liste d’origine contient toujours Lina seule.",
+          "hint": "Ajoute `test('préserve la liste', () => { reserver(base, 'Noé'); assert.deepEqual(base.lecteurs, ['Lina']); });`. La fonction doit construire une nouvelle liste."
+        },
+        {
+          "id": "disponibilite",
+          "text": "Crée un composant React avec des propriétés typées pour afficher les places restantes près du compteur. Choisis les données à lui transmettre. Au départ, on doit lire « 1 place libre ». Après la réservation de Noé, on doit lire « Complet ». Garde le formulaire utilisable.",
+          "hint": "Dans `src/App.tsx`, passe `pret` au composant. Importe le type `Pret` depuis `./pret` et calcule `pret.places - pret.lecteurs.length` à chaque rendu. Prévois un texte pour zéro, un et plusieurs."
+        },
+        {
+          "id": "demo",
+          "text": "Au clavier, essaie Lina, Noé, puis Lina et un nouveau nom. Vérifie le message et les places restantes après chaque essai. Passe ensuite la capacité à 3 et recharge. Vérifie le pluriel puis rétablis 2. Lance `npm test` et `npm run build`.",
+          "hint": "Le doublon laisse une place libre. Après Noé, les deux refus laissent « Complet » à l’écran. Avec trois places et Lina seule, tu dois voir « 2 places libres »."
+        },
+        {
+          "id": "revue",
+          "text": "Dans `REVUE.md`, joins tes changements, le résultat des tests et un essai du composant. Justifie ton choix de données et précise une limite. Réponds au commentaire simulé ou distingue-le du retour réel de ton relecteur.",
+          "hint": "Cite le test sur la liste pleine et explique l’ordre des contrôles. Compare tes fichiers à la copie initiale dans VS Code ou utilise `git diff` dans ton dépôt d’exercice. Deux personnes portant le même nom restent difficiles à distinguer."
         }
-      ]
+      ],
+      "intro": "Dans ta copie, traite d’abord la règle de réservation, puis son affichage. Garde une preuve pour chaque partie de ta revue."
     },
     {
       "type": "details",
       "id": "correction",
-      "title": "Comparer avec la correction",
+      "title": "Correction expliquée",
       "blocks": [
         {
           "type": "lesson",
           "id": "explication",
           "title": "Pourquoi cela fonctionne",
           "paragraphs": [
-            "La règle repère le lecteur déjà inscrit quelle que soit la casse. Un autre lecteur peut utiliser la place restante. Le test de priorité protège la réponse au commentaire de revue.",
-            "La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation."
+            "Compare `src/pret.ts`, `src/App.tsx` et les tests avec `correction`. La règle retire les espaces extérieurs et compare les noms en minuscules. La première inscription conserve son orthographe.",
+            "Le test du doublon précède celui de la capacité. Sur une liste pleine, une personne déjà inscrite apprend que sa réservation existe. Une nouvelle personne apprend que la liste est complète.",
+            "Dans `src/App.tsx`, le composant `Disponibilite` reçoit le prêt et calcule les places libres. Un refus change seulement le message. Une réservation modifie la liste, donc React recalcule la disponibilité. Un deuxième compteur à synchroniser serait inutile.",
+            "La nouvelle réservation crée un tableau distinct. Le contrôle de `base.lecteurs` permet de vérifier que la liste de départ reste intacte. Ctrl+C arrête le serveur."
           ]
         }
       ]
     }
   ],
   "masteryCriteria": [
-    "La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation."
+    "La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation.",
+    "La disponibilité dépend du prêt courant, reste exacte après un refus et s’adapte à une capacité de trois places. L’élève explique les données transmises au composant."
   ],
   "teacherGuide": {
-    "objective": "Reprendre une autre base, traiter le ticket de réservation puis défendre la correction.",
+    "objective": "Corrige les réservations en double, affiche les places restantes avec React et présente ta modification.",
     "entryDiagnosis": [
-      "Sur la copie initiale, tente de réserver sous «  lINA  ». Qui occupe la dernière place ? Lis `tests/pret.test.ts` et repère le cas du doublon qu’il reste à ajouter."
+      "Pourquoi deux personnes peuvent-elles obtenir des messages différents sur une même liste pleine ?"
     ],
     "accompaniedActivity": {
       "moduleId": "js-atelier-contribution",
@@ -86,15 +128,20 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation.",
-        "answer": "La règle repère le lecteur déjà inscrit quelle que soit la casse. Un autre lecteur peut utiliser la place restante. Le test de priorité protège la réponse au commentaire de revue."
+        "question": "Pourquoi deux personnes peuvent-elles obtenir des messages différents sur une même liste pleine ?",
+        "answer": "La règle vérifie le doublon avant la capacité. Quand toutes les places sont prises, Lina reçoit « Déjà inscrit. » et un nouveau lecteur reçoit « Liste complète. ». Un test par cas rend cet ordre explicite."
+      },
+      {
+        "question": "Qu’est-ce qui change à l’écran lorsqu’une tentative échoue ?",
+        "answer": "Le message indique le refus. La liste reste identique, donc le nombre de places libres aussi. La disponibilité se déduit du prêt à chaque rendu."
       }
     ],
     "preparation": [
-      "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+      "Lis `TICKET-B17.md` et `RETOUR-SIMULE.md` à la racine de l’archive. Travaille dans une copie de `depart`. Garde la version initiale pour comparer les changements. Dans VS Code, utilise Node.js 24. Lance `npm ci` puis `npm run dev` et ouvre l’adresse indiquée. Garde un second terminal dans ta copie pour les tests."
     ],
     "discoverySpeech": [
-      "Le dépôt de prêt possède son propre modèle. La capacité et l’unicité des inscriptions sont deux règles distinctes. L’ordre des vérifications détermine le message affiché."
+      "Le ticket B-17 concerne le prêt de l’Atlas. Lina a réservé une place sur deux. Si elle saisit son nom avec des espaces ou d’autres majuscules, la seconde place doit rester disponible pour quelqu’un d’autre.",
+      "Les lecteurs veulent savoir s’il reste de la place avant de saisir leur nom. Ajoute cette information à l’écran et vérifie qu’elle reste juste après chaque tentative."
     ],
     "example": {
       "target": {
@@ -112,12 +159,19 @@
           "Compare les noms après trim et passage en minuscules. Garde la graphie d’origine dans les données.",
           "Teste le doublon avant la capacité pour donner le message convenu. Vérifie aussi que la liste source conserve une seule entrée."
         ]
+      },
+      {
+        "symptom": "La disponibilité diminue après un refus.",
+        "helps": [
+          "Comparer la liste des lecteurs avant et après le refus.",
+          "Déduire les places libres du prêt actuel dans le composant."
+        ]
       }
     ],
     "quickConductor": [
-      "Sur la copie initiale, tente de réserver sous «  lINA  ». Qui occupe la dernière place ? Lis `tests/pret.test.ts` et repère le cas du doublon qu’il reste à ajouter.",
-      "Lis TICKET-B17.md. Écris le test du doublon, fais-le échouer puis corrige src/pret.ts. Rejoue sur une liste pleine. Réponds au commentaire de RETOUR-SIMULE.md avec le diff et les preuves.",
-      "La démo refuse «  lINA  », accepte Noé et laisse l’entrée Lina intacte. Les tests passent et REVUE.md relie le besoin à un cas d’acceptation."
+      "Faire reproduire le doublon avant de lire le code et demander quelle règle tester en premier.",
+      "Demander quelles données le composant doit recevoir. Laisser choisir entre le prêt complet et les nombres utiles.",
+      "Changer la capacité, provoquer un doublon puis une réussite. Faire expliquer la différence entre un test de règle et une preuve à l’écran."
     ],
     "references": [
       {
@@ -131,5 +185,6 @@
       "skillId": "js.frontend",
       "expectation": "Reproduire puis tester un cas limite dans une règle métier."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

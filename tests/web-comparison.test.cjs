@@ -8,6 +8,8 @@ const context = { window: {} };
 runScripts(['generated/catalog.js'], context);
 const data = context.window.CODECRAFT_DATA;
 const { studentDom } = require('./helpers/student-dom.cjs');
+const flattenBlocks = (blocks) =>
+  blocks.flatMap((block) => [block, ...flattenBlocks(block.blocks || [])]);
 
 test('aperçus srcdoc : origine des images explicite et scripts toujours bloqués', (t) => {
   const dom = studentDom();
@@ -33,7 +35,7 @@ const examples = data.pathways['web-debutants'].moduleIds
   }))
   .filter((e) => e.demo);
 const foundationExamples = data.pathways['web-fondations'].moduleIds.flatMap((id) =>
-  data.modules[id].blocks
+  flattenBlocks(data.modules[id].blocks)
     .filter((b) => b.demonstration?.type === 'web-comparison')
     .map((b) => ({ id, demo: b.demonstration })),
 );
@@ -122,7 +124,7 @@ test('Web : chaque version synchronise code, aperçu isolé et retour ; remise a
     assert.equal(frame.srcdoc, initial);
   }
 });
-test('Web : aucun comparateur de conseils sur les projets autonomes, consignes et checklists conservées', () => {
+test('Web : aucun comparateur de conseils sur les projets autonomes et vérifications présentes', () => {
   for (const id of [
     'html-revision',
     'html-mini-page',
@@ -132,15 +134,25 @@ test('Web : aucun comparateur de conseils sur les projets autonomes, consignes e
     const blocks = data.modules[id].blocks;
     assert(!blocks.some((b) => b.demonstration), id);
     assert(
-      blocks.some((b) => b.type === 'tasks'),
+      flattenBlocks(blocks).some((b) => b.type === 'tasks'),
       id,
     );
-    assert(
-      blocks.some(
-        (b) => ['tasks', 'checklist'].includes(b.type) && /vérifi|teste|cahier/i.test(b.title),
-      ),
-      id,
-    );
+    if (id === 'web-carte-personnelle') {
+      const practice = blocks.find((b) => b.id === 'realisation');
+      assert.match(practice.items.find((item) => item.id === 'dimensionner').text, /Rétrécis/);
+    } else if (id === 'html-mini-page-fondations') {
+      const practice = blocks.find((b) => b.id === 'defi');
+      assert.match(
+        practice.blocks.find((b) => b.id === 'verification').items[0].text,
+        /nouvelle puce/,
+      );
+    } else if (id === 'html-revision') {
+      const practice = blocks.find((b) => b.id === 'consigne');
+      assert.match(practice.blocks.find((b) => b.id === 'pause').items[0].text, /Compare l’aperçu/);
+    } else if (id === 'html-mini-page') {
+      const practice = blocks.find((b) => b.id === 'exigences');
+      assert.match(practice.items.find((item) => item.id === 'images').text, /Vérifie/);
+    }
   }
   assert(!data.modules['html-mini-page-fondations'].blocks.some((b) => b.id === 'repere-visuel'));
   for (const { demo } of [...examples, ...foundationExamples])
@@ -244,11 +256,12 @@ test('Web : code avant aperçu, coloration sans altérer le texte et hauteur ada
 
 test('Fondations : comparaisons concrètes conservées, pas de checklist déguisée en interaction', () => {
   assert.equal(new Set(foundationExamples.map((e) => e.id)).size, 7);
-  assert.equal(foundationExamples.filter((e) => e.id === 'css-decouverte').length, 2);
-  assert.match(
-    foundationExamples.find((e) => e.id === 'web-affiche-numerique').demo.note,
-    /pas une affiche finale/,
+  assert.equal(foundationExamples.filter((e) => e.id === 'css-decouverte').length, 1);
+  const model = flattenBlocks(data.modules['web-affiche-numerique'].blocks).find(
+    (block) => block.id === 'exemple',
   );
+  assert.equal(model.type, 'details');
+  assert.equal(model.blocks.find((block) => block.demonstration).demonstration.variants.length, 2);
 });
 
 test('Mini-page Fondations : la courte suggestion facultative reste une simple note', () => {

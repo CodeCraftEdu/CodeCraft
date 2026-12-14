@@ -30,115 +30,135 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir créer un fichier, afficher un message et conserver puis réutiliser une réponse dans une variable. Sinon, reprends Poser une question. Enregistre les exercices précédents puis crée `conversation.py` : ne les efface pas. Choisis un thème et des réponses fictifs, sans renseignement personnel.",
-      "moduleLink": {
-        "moduleId": "python-saisie",
-        "text": "Revoir la saisie"
-      }
+      "type": "lesson",
+      "id": "plan",
+      "title": "Ta mission",
+      "paragraphs": [
+        "Imagine un dialogue qui accueille la personne, lui pose trois questions et reprend ses trois réponses dans les messages de fin.",
+        "Par exemple, avec `Nova`, `Mars` et `dessiner`, la dernière phrase pourrait être « Nova part sur Mars pour dessiner ». Invente ton propre thème et utilise des réponses fictives."
+      ]
     },
     {
       "type": "lesson",
-      "id": "plan",
-      "title": "1 - Prépare ton petit dialogue",
+      "id": "preparer",
+      "title": "Préparer dans Thonny",
       "paragraphs": [
-        "Imagine un message d’accueil, trois questions et les phrases finales qui utiliseront les réponses. Par exemple : choisir un pseudo fictif, un lieu imaginaire et une activité. Tu peux inventer un autre thème.",
-        "Tout le monde suit le même ordre de questions : pas de choix conditionnel, calcul ni boucle dans ce projet. Le programme est interactif parce que ses messages utilisent les réponses saisies.",
-        "Écris d’abord une version avec une question. Teste-la, puis ajoute une question à la fois. Une version courte qui fonctionne est un bon point de départ."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Préparation accompagnée - une première réponse",
-      "intro": "Si nécessaire, commence ici avant d’assembler le projet. Les indices sont des rappels séparés, pas une solution complète.",
-      "items": [
+        "Crée `conversation.py` dans ton dossier Thonny. Garde tes autres fichiers, ne les efface pas."
+      ],
+      "blocks": [
         {
-          "id": "accueil-minimal",
-          "text": "Affiche ton message d’accueil.",
-          "hint": "Utilise `print` avec ton texte entre guillemets et entre parenthèses."
-        },
-        {
-          "id": "question-minimale",
-          "text": "Pose une première question et conserve sa réponse.",
-          "hint": "Choisis un nom de variable, puis = et `input` avec ta question entre guillemets et parenthèses."
-        },
-        {
-          "id": "reponse-minimale",
-          "text": "Affiche un message qui utilise cette réponse, puis teste avec deux réponses différentes.",
-          "hint": "Dans `print`, sépare ton texte et le nom de la variable par une virgule. Le nom de variable n’est pas entre guillemets."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Une première réponse",
+          "intro": "Commence par une question. Quand tu changes la réponse dans la console, le message final doit changer aussi.",
+          "items": [
+            {
+              "id": "accueil-minimal",
+              "text": "Affiche un message d’accueil qui présente ton thème.",
+              "hint": "Par exemple, écris `print(\"Bienvenue à bord !\")`."
+            },
+            {
+              "id": "question-minimale",
+              "text": "Demande un pseudo fictif et conserve la réponse.",
+              "hint": "Essaie `pseudo = input(\"Quel est ton pseudo ? \")`."
+            },
+            {
+              "id": "reponse-minimale",
+              "text": "Salue la personne avec son pseudo. Lance deux fois le programme avec deux pseudos différents puis enregistre `conversation.py`.",
+              "hint": "Avec `print(\"Bonjour\", pseudo)`, tu dois voir le pseudo de chaque essai."
+            }
+          ]
         }
-      ]
+      ],
+      "activityLink": {
+        "moduleId": "python-saisie",
+        "label": "Revoir la saisie"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "2 - Construis ta conversation",
-      "intro": "Continue dans `conversation.py`. Essaie avant les indices ; ajoute une question à la fois, sans supprimer tes exercices sauvegardés.",
+      "title": "Construire ton projet",
+      "intro": "Reprends `conversation.py`. Si le bon pseudo apparaît quand tu relances le fichier, ta première question est prête.",
       "items": [
         {
           "id": "accueil-projet",
-          "text": "Affiche un message d’accueil adapté à ton thème.",
-          "hint": "Ce message peut être du texte fixe ; les réponses ne sont pas encore connues."
+          "text": "Garde l’accueil et la première question. Déplace la ligne qui utilise le pseudo à la fin du dialogue.",
+          "hint": "Place les deux nouvelles questions entre la première question et le message qui utilise le pseudo."
         },
         {
           "id": "trois-questions",
-          "text": "Pose au moins trois questions et garde leurs réponses dans trois variables différentes.",
-          "hint": "Une ligne avec `input` pour chaque question. Le programme attend chaque réponse avant de passer à la suivante. Garde des noms différents pour ne pas remplacer une réponse précédente."
+          "text": "Ajoute deux questions avant les messages finaux. Utilise un nom différent pour chaque réponse.",
+          "hint": "Avec `pseudo`, `lieu` et `activite`, une nouvelle saisie ne remplace pas la précédente."
         },
         {
           "id": "trois-reponses",
-          "text": "Après les questions, réutilise chacune des trois réponses dans tes messages finaux.",
-          "hint": "Tu peux faire plusieurs `print`. Vérifie que chaque nom de variable est réellement utilisé, pas recopié entre guillemets."
+          "text": "Utilise les trois réponses après la dernière question.",
+          "hint": "Tu peux afficher plusieurs lignes ou réunir les réponses avec `print(pseudo, \"part à\", lieu, \"pour\", activite)`."
         },
         {
           "id": "sauvegarder-projet",
-          "text": "Enregistre `conversation.py` dans ton dossier de programmes.",
+          "text": "Enregistre `conversation.py`. Les trois questions doivent précéder les messages qui réutilisent les réponses.",
           "hint": "Conserve les fichiers des modules précédents. Une modification doit être enregistrée pour rester après fermeture."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "verification",
-      "title": "3 - Vérifie ton travail",
-      "items": [
+      ],
+      "blocks": [
         {
-          "id": "tester-deux-dialogues",
-          "text": "Arrête / redémarre, puis exécute deux fois avec trois réponses différentes. Les messages finaux doivent utiliser les réponses du nouvel essai.",
-          "hint": "Ne remplace pas les réponses par du texte fixé dans le code. Le fichier doit définir toutes ses variables sans ancien essai en console."
+          "type": "tasks",
+          "id": "verification",
+          "title": "Deux dialogues à comparer",
+          "items": [
+            {
+              "id": "tester-deux-dialogues",
+              "text": "Clique sur Arrêter / redémarrer. Lance deux dialogues en changeant seulement la deuxième réponse. Seule cette information doit changer dans les messages finaux.",
+              "hint": "Essaie Nova, Mars, dessiner puis Nova, Vénus, dessiner. Seul le lieu doit changer dans le résultat."
+            },
+            {
+              "id": "retrouver-dialogue",
+              "text": "Après enregistrement, ferme puis rouvre le fichier et teste-le à nouveau.",
+              "hint": "Retrouve `conversation.py` dans ton dossier ; tes anciennes réponses ne sont pas une sauvegarde de ton programme."
+            },
+            {
+              "id": "expliquer-dialogue",
+              "text": "Montre la variable qui a gardé la deuxième réponse. Avec Enregistrer sous, crée `conversation_modifiee.py`. Dans la copie, renomme cette variable partout et relance.",
+              "hint": "Choisis un nom distinct des deux autres. Change le nom à gauche de = et dans chaque `print` qui l’utilise. La question peut rester identique ; conserve `conversation.py`."
+            }
+          ]
         },
         {
-          "id": "retrouver-dialogue",
-          "text": "Après enregistrement, ferme puis rouvre le fichier et teste-le à nouveau.",
-          "hint": "Retrouve `conversation.py` dans ton dossier ; tes anciennes réponses ne sont pas une sauvegarde de ton programme."
+          "type": "details",
+          "title": "Bonus · Prolonger le dialogue",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Enrichir sans nouvelle notion",
+              "items": [
+                {
+                  "id": "quatrieme-question",
+                  "text": "Ajoute une quatrième question et utilise sa réponse dans un nouveau message final.",
+                  "hint": "Une nouvelle variable, un `input` et un `print` : aucune condition ou boucle n’est nécessaire."
+                }
+              ]
+            }
+          ]
         },
         {
-          "id": "expliquer-dialogue",
-          "text": "Explique où le programme attend et quelle variable conserve chaque réponse. Enregistre, puis utilise Enregistrer sous pour créer `conversation_modifiee.py`. Dans cette copie, renomme une variable et tous ses usages ; teste avec de nouvelles réponses.",
-          "hint": "Choisis un nom distinct des deux autres. Change le nom à gauche de = et dans chaque `print` qui l’utilise. La question peut rester identique ; conserve `conversation.py`."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - enrichir sans nouvelle notion",
-      "items": [
+          "type": "callout",
+          "id": "suite",
+          "title": "Et après ?",
+          "text": "Pour la suite, repère la ligne qui lit la réponse au clavier. Tu vas apprendre à calculer avec une réponse écrite en chiffres."
+        },
         {
-          "id": "quatrieme-question",
-          "text": "Ajoute une quatrième question et utilise sa réponse dans un nouveau message final.",
-          "hint": "Une nouvelle variable, un `input` et un `print` : aucune condition ou boucle n’est nécessaire."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Chaque réponse a son propre nom. Les messages finaux lisent ces variables dans l’ordre que tu choisis."
+          ]
         }
       ]
-    },
-    {
-      "type": "callout",
-      "id": "suite",
-      "title": "Et après ?",
-      "text": "Si tu sais expliquer et modifier ta conversation avec peu ou pas d’aide, tu peux passer aux nombres et calculs. Sinon, reprends une question ou une variable. Terminer le projet ne valide pas automatiquement tes compétences ; en cours, choisis la suite avec le professeur."
     }
   ],
   "masteryCriteria": [
@@ -272,8 +292,8 @@
     "quickConductor": [
       "Vérifier les premières notions et proposer une reprise ciblée.",
       "Faire choisir un thème fictif et un plan.",
-      "Tester une question puis ajouter les autres.",
-      "Tester deux dialogues après redémarrage.",
+      "Reprendre le fichier au premier pseudo réutilisé. Faire placer les nouvelles saisies avant le message final.",
+      "Relancer deux fois en changeant uniquement la deuxième réponse. Demander quel message doit changer.",
       "Faire renommer une variable et ses usages dans conversation_modifiee.py ; vérifier le transfert avant de choisir la suite."
     ],
     "references": [
@@ -286,5 +306,6 @@
         "url": "https://thonny.org/"
       }
     ]
-  }
+  },
+  "showTool": false
 }

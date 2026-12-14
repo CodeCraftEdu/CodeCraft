@@ -18,26 +18,12 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "1 : Du contenu à un fichier complet",
-      "paragraphs": [
-        "Tu as déjà assemblé une petite page avec un titre et du texte. Tu vas maintenant créer son cadre complet dans un fichier : le résultat sera une page visible dans le navigateur avec un nom dans son onglet.",
-        "Dans CodePen, tu as écrit le contenu de la page. Ici, tu vas créer un fichier HTML complet et l’ouvrir dans ton navigateur.",
-        "Pour les essais, ouvre VS Code ou ton éditeur de texte, puis garde un navigateur à côté.",
-        "Écris toi-même le code, puis enregistre le fichier pour observer le résultat."
-      ]
-    },
-    {
-      "type": "lesson",
       "id": "comprendre",
-      "title": "Les principaux éléments du document",
+      "title": "Comprendre · À observer dans CodeCraft",
       "paragraphs": [
-        "<!doctype html> se place au début du fichier et indique au navigateur qu’il s’agit d’un document HTML moderne.",
-        "<html> entoure le document. L’attribut `lang=\"fr\"` indique que sa langue principale est le français.",
-        "<head> rassemble les informations destinées au navigateur. <body> contient le contenu visible de la page.",
-        "<title>, dans <head>, donne son nom à l’onglet du navigateur. <h1>, dans <body>, affiche le titre principal de la page. Le titre de l’onglet et celui de la page peuvent être différents : chacun se modifie séparément.",
-        "<meta charset=\"utf-8\"> permet au navigateur de lire correctement les caractères, notamment les accents.",
-        "Les espaces au début des lignes rendent le code plus facile à lire. Les balises délimitent les éléments du document."
+        "Dans CodePen, tu as écrit le contenu de la page. Ici, tu vas créer un fichier HTML complet et l’ouvrir dans ton navigateur.",
+        "<!doctype html> indique au navigateur que le fichier est un document HTML moderne. <html> entoure le document et `lang=\"fr\"` indique sa langue. La ligne <meta charset=\"utf-8\"> permet de lire correctement les accents.",
+        "<head> contient les informations pour le navigateur. <body> contient ce qui apparaît sur la page. Dans la comparaison, change le <title> pour observer l’onglet, puis le <h1> pour observer le titre visible."
       ],
       "demonstration": {
         "type": "web-comparison",
@@ -75,140 +61,122 @@
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "Le fichier index.html de départ",
+      "id": "depart",
+      "title": "Essayer avec le modèle · Dans VS Code",
       "paragraphs": [
-        "Lis d’abord le code : prédis le texte de l’onglet et le titre visible. Copie ensuite ce document entier dans le fichier de l’exercice."
+        "Crée un dossier `atelier-web` pour l’exercice. Dans VS Code, choisis « Fichier → Ouvrir le dossier » et sélectionne-le.",
+        "Crée `index.html` dans le dossier ouvert. Avant d’écrire le code du modèle, prédis le nom de l’onglet et le titre visible."
       ],
-      "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Mon carnet</title>\n</head>\n<body>\n  <h1>Ma page locale</h1>\n  <p>Je construis un document HTML.</p>\n</body>\n</html>"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé : Créer, enregistrer, observer",
-      "intro": "Utilise un nouveau dossier pour ne pas écraser une page existante.",
-      "items": [
+      "blocks": [
         {
-          "id": "creer-dossier",
-          "text": "Crée un dossier nommé atelier-web. Dans VS Code, utilise Fichier → Ouvrir le dossier, puis choisis ce dossier."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans index.html",
+          "paragraphs": [],
+          "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Mon carnet</title>\n</head>\n<body>\n  <h1>Ma page locale</h1>\n  <p>Je construis un document HTML.</p>\n</body>\n</html>"
         },
         {
-          "id": "creer-fichier",
-          "text": "Dans la liste de fichiers de VS Code, crée `index.html`, colle le document de départ puis enregistre avec Ctrl+S (Cmd+S sur Mac).",
-          "hints": [
-            "Regarde le nom du fichier dans la liste, pas seulement le titre du navigateur.",
-            "Le fichier doit se terminer par .html, pas par .html.txt.",
-            "Compare `index.html` avec le nom demandé.",
-            "Si nécessaire, renomme le fichier avec son extension complète ; conserve son contenu, puis enregistre."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Ouvre la page et modifie ses titres",
+          "items": [
+            {
+              "id": "creer-fichier",
+              "text": "Enregistre le fichier avec Ctrl+S (Cmd+S sur Mac). Vérifie que son nom se termine bien par `.html`."
+            },
+            {
+              "id": "ouvrir-fichier",
+              "text": "Depuis l’explorateur de fichiers, ouvre `index.html` dans ton navigateur. Compare le nom de l’onglet et le titre visible à ta prédiction.",
+              "hint": "Si le fichier s’ouvre dans VS Code, fais clic droit sur le fichier puis « Ouvrir avec » et choisis ton navigateur."
+            },
+            {
+              "id": "modifier-onglet",
+              "text": "Dans <title>, remplace « Mon carnet » par « Carnet des idées ». Enregistre et actualise la page. Seul l’onglet change."
+            },
+            {
+              "id": "modifier-page",
+              "text": "Dans <h1>, remplace « Ma page locale » par « Mes découvertes ». Enregistre et actualise. Le titre visible change et l’onglet garde son nom."
+            }
           ]
-        },
-        {
-          "id": "ouvrir-fichier",
-          "text": "Ouvre `index.html` dans Chrome ou Edge depuis l’explorateur de fichiers : clic droit → Ouvrir avec → ton navigateur si le double-clic ouvre l’éditeur. Vérifie l’onglet et le h1."
-        },
-        {
-          "id": "modifier-onglet",
-          "text": "Remplace uniquement Mon carnet dans title par Carnet des idées. Enregistre, puis actualise le navigateur. Le titre visible a-t-il changé ?"
-        },
-        {
-          "id": "modifier-page",
-          "text": "Remplace ensuite uniquement Ma page locale dans h1 par Mes découvertes. Enregistre et actualise. Vérifie que le nom de l’onglet reste Carnet des idées."
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "Mission autonome : Deux titres, deux rôles",
-      "intro": "Pars d’une copie de ton cadre, ou remplace seulement le contenu de body par ta petite page déjà réalisée. Ne place pas un second document complet dans body.",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "mission-onglet",
-          "text": "Choisis un nom court pour l’onglet et un titre visible différent sur le même sujet. Place chacun au bon endroit.",
-          "hints": [
-            "Cherche la partie qui contient les informations du document et celle du contenu visible.",
-            "title et h1 n’ont pas le même rôle.",
-            "Compare <head> et <body> dans l’exemple.",
-            "Place title dans head et h1 dans body. Enregistre et vérifie les deux endroits du navigateur."
-          ]
+          "text": "Choisis deux textes différents sur le même sujet pour l’onglet et le titre visible.",
+          "hint": "Écris le nom de l’onglet entre <title> et </title>, et le titre visible entre <h1> et </h1>."
         },
         {
           "id": "mission-texte",
-          "text": "Ajoute deux paragraphes dans le contenu visible sans modifier le nom de l’onglet."
+          "text": "Ajoute deux paragraphes dans <body>. Enregistre et actualise pour les retrouver dans la page."
         },
         {
           "id": "mission-transfert",
-          "text": "Sans regarder le modèle, change seulement le nom de l’onglet. Explique pourquoi les mots de ta page sont restés identiques."
+          "text": "Change à nouveau le nom de l’onglet. Actualise, puis explique pourquoi les textes de la page sont restés identiques."
         }
-      ]
-    },
-    {
-      "type": "checklist",
-      "id": "verification",
-      "title": "Vérifie ton document",
-      "items": [
-        {
-          "id": "verifier-cadre",
-          "text": "Le document possède un head et un body dans html."
-        },
-        {
-          "id": "verifier-titres",
-          "text": "Le nom de l’onglet vient de title ; le titre visible vient de h1."
-        },
-        {
-          "id": "verifier-contenu",
-          "text": "Les paragraphes sont dans body et les balises qui entourent du contenu sont fermées."
-        },
-        {
-          "id": "verifier-fichier",
-          "text": "J’ai enregistré le bon fichier et actualisé la page ouverte dans le navigateur."
-        }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "panne",
-      "title": "Consolidation : Les titres ont été inversés",
-      "paragraphs": [
-        "Le code ci-dessous est lisible par le navigateur, mais il ne répond pas à la demande : l’onglet doit annoncer Carnet et la page doit afficher Les volcans. Corrige les deux textes sans déplacer les balises ni réécrire le document."
       ],
-      "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Les volcans</title>\n</head>\n<body>\n  <h1>Carnet</h1>\n  <p>Des montagnes particulières.</p>\n</body>\n</html>"
-    },
-    {
-      "type": "tasks",
-      "id": "reparer",
-      "title": "Explique ta correction",
-      "intro": "Cherche avant de révéler une aide.",
-      "items": [
+      "intro": "Garde ton fichier ouvert. Transforme le modèle en une page sur un sujet de ton choix.",
+      "blocks": [
         {
-          "id": "corriger-titres",
-          "text": "Corrige l’extrait pour obtenir l’onglet Carnet et le titre visible Les volcans.",
-          "hints": [
-            "Regarde title et h1.",
-            "Le texte de l’onglet ne vient pas de h1.",
-            "Compare avec le premier document.",
-            "Écris Carnet entre title et /title, puis Les volcans entre h1 et /h1. Enregistre et actualise."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "<title> dans <head> nomme l’onglet. <h1> dans <body> donne le titre principal affiché dans la page."
           ]
         },
         {
-          "id": "corriger-fichier",
-          "text": "Si aucun changement n’apparaît, vérifie l’enregistrement, le fichier ouvert et l’actualisation avant de changer d’autres balises."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus : Ajouter une rubrique",
-      "intro": "Facultatif : si tu sais utiliser un h2 et un paragraphe, ajoute une rubrique au contenu visible. Sinon, reprends les niveaux de titres avant ce bonus.",
-      "items": [
-        {
-          "id": "bonus-rubrique",
-          "text": "Ajoute un sous-titre h2 et un paragraphe dans body, sans toucher au head."
+          "type": "details",
+          "id": "aide-titres",
+          "title": "Les titres sont inversés",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "panne",
+              "title": "Deux textes à remettre à leur place",
+              "paragraphs": [],
+              "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Les volcans</title>\n</head>\n<body>\n  <h1>Carnet</h1>\n  <p>Des montagnes particulières.</p>\n</body>\n</html>"
+            },
+            {
+              "type": "tasks",
+              "id": "reparer",
+              "title": "Corrige les deux textes",
+              "items": [
+                {
+                  "id": "corriger-titres",
+                  "text": "Obtiens « Carnet » dans l’onglet et « Les volcans » sur la page.",
+                  "hint": "Écris « Carnet » dans <title> et « Les volcans » dans <h1>."
+                },
+                {
+                  "id": "corriger-fichier",
+                  "text": "Si rien ne change, vérifie que tu as enregistré le fichier ouvert dans le navigateur, puis actualise la page."
+                }
+              ]
+            }
+          ]
         },
         {
-          "id": "bonus-expliquer",
-          "text": "Montre où commence et où se termine le contenu de body, puis explique ce qui reste dans head."
+          "type": "details",
+          "id": "aide-rubrique",
+          "title": "Ajouter une rubrique",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Enrichis le contenu visible",
+              "items": [
+                {
+                  "id": "bonus-rubrique",
+                  "text": "Ajoute dans <body> un sous-titre <h2> et un paragraphe sur un autre aspect de ton sujet. Actualise et retrouve-les dans la page."
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -393,5 +361,7 @@
         "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files"
       }
     ]
-  }
+  },
+  "showTool": false,
+  "prerequisitesInContent": true
 }

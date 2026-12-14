@@ -342,7 +342,10 @@ export function createRouter({
       toolLink.rel = 'noopener noreferrer';
     }
     const scratchProject = pedagogy.scratchProject(item);
-    if (scratchProject) article.append(scratchProject);
+    const practice = item.blocks.find(
+      (block) => block.id === 'scratch-pratique' || block.id === 'gdevelop-pratique',
+    );
+    if (scratchProject && !practice) article.append(scratchProject);
     item.blocks.forEach((block) => {
       if (block === preparationBlock) return;
       if (aiChapter && block.id === 'sources') {
@@ -350,9 +353,30 @@ export function createRouter({
         return;
       }
       const rendered = createBlock(block, id);
+      if (block === practice) {
+        const firstStep = rendered.querySelector(':scope > [data-activity-id]');
+        const reference = rendered.querySelector('[data-activity-id="reference-complete"]');
+        if (toolLink) {
+          if (reference) reference.append(toolLink);
+          else rendered.insertBefore(toolLink, firstStep);
+        }
+        if (scratchProject) {
+          scratchProject.className = 'lesson-step-part';
+          const heading = scratchProject.querySelector('h2');
+          heading.replaceWith(element('h3', 'subheading', heading.textContent));
+          if (id === 'scratch-pilotage' || id === 'scratch-projet-personnel') {
+            const alternative = element('details', 'hint');
+            alternative.append(
+              element('summary', '', 'Utiliser la base Chat et Cible (facultatif)'),
+              scratchProject,
+            );
+            rendered.insertBefore(alternative, firstStep);
+          } else rendered.insertBefore(scratchProject, firstStep);
+        }
+      }
       article.append(rendered);
     });
-    if (toolLink) {
+    if (toolLink && !practice) {
       if (preparation) {
         const illustration = preparation.querySelector('.lesson-illustration');
         if (illustration) illustration.before(toolLink);
@@ -360,7 +384,7 @@ export function createRouter({
       } else article.querySelector('.lesson-intro').after(toolLink);
     }
     let criteria;
-    if (item.masteryCriteria?.length) {
+    if (item.masteryCriteria?.length && !article.querySelector('[data-activity-id="bilan"]')) {
       criteria = element('section', 'lesson-checkpoint');
       criteria.setAttribute('aria-labelledby', 'lesson-checkpoint-title');
       criteria.dataset.activityId = 'bilan';
@@ -525,6 +549,18 @@ export function createRouter({
       const route = separator < 0 ? hash : hash.slice(0, separator);
       const query = new URLSearchParams(separator < 0 ? '' : hash.slice(separator + 1));
       const segments = route.split('/').map(decodeURIComponent);
+      // Les liens d’activité partagés avant la séparation des deux leçons Flexbox.
+      if (route === 'module/css-flexbox' && query.has('activite')) {
+        const ref = { blockId: query.get('activite'), itemId: query.get('tache') };
+        const next = 'css-flexbox-alignement';
+        if (
+          !pedagogy.target({ moduleId: segments[1], ...ref }) &&
+          pedagogy.target({ moduleId: next, ...ref })
+        ) {
+          segments[1] = next;
+          history.replaceState(null, '', '#module/' + next + '?' + query);
+        }
+      }
       const [kind, id] = segments;
       if (!route) renderHome();
       else if (route === 'contact') {

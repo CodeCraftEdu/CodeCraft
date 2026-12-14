@@ -8,59 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
-        "Un identifiant reste attaché à une fiche. La méthode `find()` renvoie le premier objet dont le prédicat est vrai. La flèche sépare le paramètre de l’expression renvoyée."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J16 (.zip)",
-          "path": "resources/web/javascript/j16.zip",
-          "filename": "j16.zip"
-        }
+        "Deux lieux portent maintenant le titre « Phare ». Leur identifiant `id` permet de les distinguer. Le phare du littoral porte `'l01'` et celui de la ville `'l04'`.",
+        "La méthode `find()` renvoie la première fiche qui réussit le test. Si aucune ne correspond, elle renvoie `undefined`. Dans `lieu => lieu.titre === 'Phare'`, la flèche sépare le paramètre de la fonction du test dont elle renvoie le résultat."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Ouvre `index.html` dans ton navigateur et affiche la console. Travaille dans `script.js`. Enregistre et recharge la page après chaque modification."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Le dossier `depart` contient ta version de travail. Après tes essais, tu peux la comparer avec `correction/script.js`."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J16 (.zip)",
+              "path": "resources/web/javascript/j16.zip",
+              "filename": "j16.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Pourquoi le départ retrouve-t-il le premier phare même quand tu demandes l04 ?",
-          "hints": ["Repère la valeur qui distingue les deux phares."]
+          "title": "Repère les deux phares",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans `lieux`, cherche la catégorie de `'l04'`. Compare-la à la fiche affichée par `retrouver('l04')`. Pourquoi obtiens-tu « Littoral » au lieu de « Ville » ?"
+            },
+            {
+              "id": "absent",
+              "text": "Observe aussi `retrouver('l99')`. Le même phare apparaît alors que cet identifiant est absent. Repère le test de `find()`. Il compare seulement les titres et ignore le paramètre `id`."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Cherche par identifiant. Vérifie l04, un identifiant absent et l01 après avoir déplacé la première fiche en dernier.",
-          "hints": [
-            "Repère la valeur qui distingue les deux phares.",
-            "Compare la propriété id au paramètre reçu."
-          ]
+          "text": "Change le test dans `retrouver(id)`. Le premier appel doit renvoyer le Phare de la catégorie « Ville » et le second doit donner `undefined`.",
+          "hint": "Écris `return lieux.find(lieu => lieu.id === id);`. À gauche de `===`, tu lis l’identifiant de la fiche. À droite, tu utilises celui reçu par la fonction."
+        },
+        {
+          "id": "ordre",
+          "text": "Déplace la fiche `'l01'` à la fin du tableau. Vérifie que `retrouver('l01')` donne toujours le phare du littoral et que `retrouver('l04')` trouve toujours celui de la ville.",
+          "hint": "Déplace l’objet entier en gardant une virgule entre les fiches. Recharge puis saisis `retrouver('l01').categorie` dans la console. Tu dois lire « Littoral »."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Fais en sorte que la fonction retrouve exactement la fiche demandée.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Avec le titre identique, la première correspondance gagne. Le test par identifiant retrouve le phare demandé quelle que soit sa position.",
-            "l04 est le phare de Ville ; l99 donne undefined. l01 reste celui du Littoral après le déplacement."
+            "Un indice indique une position qui peut changer. Un identifiant unique reste attaché à la fiche. Avec `find()`, pense aussi au cas où la recherche donne `undefined`."
           ]
         }
       ]
@@ -72,7 +90,7 @@
   "teacherGuide": {
     "objective": "Distingue deux fiches du même nom grâce à leur identifiant.",
     "entryDiagnosis": [
-      "Pourquoi le départ retrouve-t-il le premier phare même quand tu demandes l04 ?"
+      "Dans `lieux`, cherche la catégorie de `'l04'`. Compare-la à la fiche affichée par `retrouver('l04')`. Pourquoi obtiens-tu « Littoral » au lieu de « Ville » ?"
     ],
     "accompaniedActivity": {
       "moduleId": "js-trouver-identifiant",
@@ -84,15 +102,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? l04 est le phare de Ville ; l99 donne undefined. l01 reste celui du Littoral après le déplacement.",
-        "answer": "Avec le titre identique, la première correspondance gagne. Le test par identifiant retrouve le phare demandé quelle que soit sa position."
+        "question": "Pourquoi le test sur le titre donne-t-il le mauvais phare quand on change l’ordre ?",
+        "answer": "Les deux titres sont identiques et `find()` s’arrête au premier succès. L’identifiant désigne une seule fiche, même après un déplacement."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+      "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Ouvre `index.html` dans ton navigateur et affiche la console. Travaille dans `script.js`. Enregistre et recharge la page après chaque modification."
     ],
     "discoverySpeech": [
-      "Un identifiant reste attaché à une fiche. La méthode `find()` renvoie le premier objet dont le prédicat est vrai. La flèche sépare le paramètre de l’expression renvoyée."
+      "Deux lieux portent maintenant le titre « Phare ». Leur identifiant `id` permet de les distinguer. Le phare du littoral porte `'l01'` et celui de la ville `'l04'`.",
+      "La méthode `find()` renvoie la première fiche qui réussit le test. Si aucune ne correspond, elle renvoie `undefined`. Dans `lieu => lieu.titre === 'Phare'`, la flèche sépare le paramètre de la fonction du test dont elle renvoie le résultat."
     ],
     "example": {
       "target": {
@@ -111,9 +130,9 @@
       }
     ],
     "quickConductor": [
-      "Pourquoi le départ retrouve-t-il le premier phare même quand tu demandes l04 ?",
-      "Cherche par identifiant. Vérifie l04, un identifiant absent et l01 après avoir déplacé la première fiche en dernier.",
-      "l04 est le phare de Ville ; l99 donne undefined. l01 reste celui du Littoral après le déplacement."
+      "Repère les deux phares.",
+      "Fais en sorte que la fonction retrouve exactement la fiche demandée.",
+      "Les deux titres sont identiques et `find()` s’arrête au premier succès. L’identifiant désigne une seule fiche, même après un déplacement."
     ],
     "references": [
       {
@@ -127,5 +146,6 @@
       "skillId": "js.catalogue",
       "expectation": "Écrire une fonction qui renvoie vrai ou faux pour une fiche."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

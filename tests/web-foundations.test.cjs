@@ -6,7 +6,7 @@ runScripts(['generated/catalog.js', 'pedagogy.js'], context);
 const data = context.window.CODECRAFT_DATA,
   ui = context.window.CodeCraftPedagogy;
 const ids = ['html-titres-paragraphes', 'html-listes', 'html-liens'];
-const block = (id, name) => data.modules[id].blocks.find((b) => b.id === name);
+const block = (id, name) => ui.blocks(data.modules[id].blocks).find((b) => b.id === name);
 
 const reviewIds = ['html-mini-page-fondations', 'html-revision', 'web-projet-cartes'];
 
@@ -18,23 +18,29 @@ test('cohérence des transitions Web et conservation des essais', () => {
     'web-projet-cartes',
     'html-parent-enfants',
     'css-flexbox',
+    'css-flexbox-alignement',
     'web-collection-cartes',
     'css-adaptation-ecrans',
   ]);
+  const cssModules = data.pathways['web-css'].moduleIds;
+  const poster = cssModules.indexOf('web-affiche-numerique');
+  assert.equal(cssModules[poster + 1], 'css-quiz-classes');
+  assert.equal(cssModules[poster + 2], 'css-feuille-style');
+  assert.deepEqual(Array.from(cssModules.slice(-3)), [
+    'css-dimensions-images',
+    'css-quiz-espacements-dimensions',
+    'web-carte-personnelle',
+  ]);
   assert.match(
-    JSON.stringify(block('web-affiche-numerique', 'suite')),
-    /Structure d’un document HTML/,
+    JSON.stringify(block('html-parent-enfants', 'essayer')),
+    /Dans VS Code, ouvre une copie de ta page/,
   );
   assert.match(
-    JSON.stringify(block('html-parent-enfants', 'codepen')),
-    /garde ton projet précédent intact/,
-  );
-  assert.match(
-    JSON.stringify(block('css-flexbox', 'apparence')),
-    /au moins trois cartes.*deux fichiers texte.*copie du projet/,
+    block('css-flexbox', 'essayer').paragraphs.join(' '),
+    /copie du projet.*Garde trois cartes/,
   );
   assert.match(data.pathways['web-debutants'].objective, /mini-site local/);
-  assert.match(JSON.stringify(block('html-mini-page', 'exigences')), /Deux sous-titres h2/);
+  assert.match(JSON.stringify(block('html-mini-page', 'exigences')), /deux sous-titres <h2>/);
 });
 
 test('consignes Web sans renvoi vers les anciens liens de pied de page', () => {
@@ -51,7 +57,7 @@ test('consignes Web sans renvoi vers les anciens liens de pied de page', () => {
 test('Diagnostic Web retiré : catalogue sans liens morts et anciennes adresses vers le domaine', () => {
   assert.equal(data.modules['diagnostic-web'], undefined);
   assert.equal(data.domains.web.diagnosticModuleIds.length, 0);
-  assert.equal(Object.values(data.modules).filter((m) => m.domainId === 'web').length, 81);
+  assert.equal(Object.values(data.modules).filter((m) => m.domainId === 'web').length, 84);
   assert.equal(data.aliases.rattrapage, 'domaine/web');
   assert.equal(data.aliases['module/diagnostic-web'], 'domaine/web');
   assert(!JSON.stringify(data.pathways).includes('diagnostic-web'));
@@ -64,7 +70,8 @@ test('réinvestissement Web : trois guides, critères et références sans valid
     assert.equal(m.masteryCriteria.length, 4);
     assert(m.prerequisitesInContent);
     assert.equal(m.blocks.filter((b) => b.id === 'preparer').length, 1);
-    assert(block(id, 'preparer').text.includes('fichier'));
+    const preparation = block(id, 'preparer');
+    assert.match(preparation.text ?? preparation.paragraphs.join(' '), /fichier/);
     assert(guide.questions.length >= 6);
     assert.equal(guide.commonErrors.length, 3);
     for (const error of guide.commonErrors) assert.equal(error.helps.length, 4);
@@ -99,16 +106,13 @@ test('mini-page : périmètre conservé, code et aperçu comparés, modification
     'titre-principal,sous-titre,deux-paragraphes,liste',
   );
   assert(block(reviewIds[0], 'defi').intro.includes('sans recopier'));
-  const checks = block(reviewIds[0], 'verification').items;
-  for (const id of [
-    'titres-visibles',
-    'paragraphes-presents',
-    'trois-elements',
-    'balises',
+  const practice = block(reviewIds[0], 'defi');
+  assert.match(practice.items.find((t) => t.id === 'deux-paragraphes').text, /<\/p>/);
+  assert.match(practice.items.find((t) => t.id === 'liste').text, /Compte les puces/);
+  assert.equal(
+    practice.blocks.find((b) => b.id === 'verification').items[0].id,
     'modifier-expliquer',
-  ])
-    assert(checks.some((t) => t.id === id));
-  assert(checks.find((t) => t.id === 'balises').text.includes('même si l’aperçu paraît correct'));
+  );
   assert.equal(m.bonus, undefined);
   assert(block(reviewIds[0], 'bonus').title.includes('facultatif'));
   assert(!m.prerequisiteSkills.some((p) => p.skillId.startsWith('css.')));
@@ -126,16 +130,14 @@ test('révision : hiérarchie, tests du lien et bonus réellement facultatifs', 
   ])
     assert(block(id, name));
   const headings = block(id, 'revision-html-titres-paragraphes').items[0];
-  assert.equal((headings.syntax.match(/<h2>/g) || []).length, 2);
-  assert(!headings.syntax.includes('<h3>'));
+  assert.match(headings.hint, /<h1>.*<h2>/);
+  assert(!headings.hint.includes('<h3>'));
   assert(headings.text.includes('même importance'));
   assert(block(id, 'revision-html-liens').items[0].text.includes('teste son ouverture'));
   assert(
-    block(id, 'pause')
-      .items.find((t) => t.id === 'tester-lien')
-      .text.includes('Si le test est bloqué'),
+    block(id, 'tester-lien').paragraphs.some((p) => p.includes('directement dans le navigateur')),
   );
-  assert(block(id, 'approfondissement').intro.includes('aucun bonus'));
+  assert.equal(block(id, 'bonus-revision').type, 'details');
   assert(
     block(id, 'approfondissement')
       .items.find((t) => t.id === 'bonus-hierarchie')
@@ -149,8 +151,8 @@ test('cartes : préparation distincte de maîtrise, une propriété testée à l
     m = data.modules[id];
   assert.equal(m.prerequisiteSkills.length, 0);
   assert(!m.skillIds.includes('css.flexbox'));
-  assert(block(id, 'projet').intro.includes('empilées'));
-  assert(block(id, 'preparer').text.includes('deux fichiers texte'));
+  assert.match(block(id, 'projet').paragraphs.join(' '), /empilées/);
+  assert.match(block(id, 'preparer').paragraphs.join(' '), /VS Code.*index\.html.*style\.css/);
   const html = ui.blocks(m.blocks).find((b) => b.id === 'base-html');
   const css = ui.blocks(m.blocks).find((b) => b.id === 'base-css');
   assert.equal((html.code.match(/class="carte"/g) || []).length, 3);
@@ -162,18 +164,20 @@ test('cartes : préparation distincte de maîtrise, une propriété testée à l
   assert(!css.code.includes('display: flex'));
   assert(css.paragraphs.some((p) => p.includes('écran tactile')));
   const tests = block(id, 'pause').items;
-  assert(tests.find((t) => t.id === 'tester-padding').text.includes('rétablis 20px'));
-  assert(tests.find((t) => t.id === 'tester-margin').text.includes('rétablis 10px'));
-  assert(tests.find((t) => t.id === 'adapter-carte').text.includes('Sans recopier toute la base'));
+  assert.match(tests.find((t) => t.id === 'tester-padding').text, /seulement.*Remets la valeur/);
+  assert.match(tests.find((t) => t.id === 'tester-margin').text, /seulement.*Remets la valeur/);
+  assert.match(
+    tests.find((t) => t.id === 'adapter-carte').text,
+    /quatrième carte dans le même groupe/,
+  );
   assert.equal(m.teacherGuide.independentActivity.itemId, 'adapter-carte');
   assert(m.teacherGuide.example.comments.some((p) => p.includes('pas évalués ici')));
-  for (const task of block(id, 'verification').items) assert(!task.text.startsWith("J'ai"));
 });
 
 test('revue HTML : trois contenus partagés, critères observables et guides résolus', () => {
   assert.equal(
     Object.values(data.modules).filter((module) => module.domainId !== 'robotique').length,
-    159,
+    162,
   );
   for (const id of ids) {
     const module = data.modules[id];
@@ -227,25 +231,31 @@ test('revue HTML : repères historiques conservés et balises des exemples équi
   const levels = block(ids[0], 'niveaux-titres');
   assert.equal((levels.code.match(/<h2>/g) || []).length, 2);
   assert(!levels.code.includes('<h3>'));
-  assert(levels.paragraphs.some((p) => p.includes('pas pour obtenir un texte plus grand')));
+  assert(
+    block(ids[0], 'cours').paragraphs.some((p) => p.includes('Choisis le niveau selon la place')),
+  );
   assert(
     block(ids[0], 'autonome')
       .items.find((t) => t.id === 'sous-titres-autonomes')
-      .text.includes('deux titres h2'),
+      .text.includes('deux titres <h2>'),
   );
 });
 
 test('revue HTML : essais conservés, transfert et vérification du code explicites', () => {
   for (const id of ids) {
-    assert(block(id, 'preparer').text.includes('fichier texte'));
-    assert(block(id, 'preparer').text.includes('zone HTML'));
-    assert(!block(id, 'preparer').text.includes('ne suppose pas'));
+    const preparation = block(id, 'preparer');
+    assert(preparation.paragraphs.some((p) => p.includes('fichier texte')));
+    assert(preparation.paragraphs.some((p) => p.includes('panneau HTML')));
+    assert.equal(preparation.externalLink.url, 'https://codepen.io/pen');
   }
   const title = data.modules[ids[0]];
   assert(!title.bonus.includes('Efface'));
   assert(title.bonus.includes('sans regarder les exemples'));
-  assert(block(ids[0], 'cours').paragraphs.some((p) => p.includes('le navigateur peut réparer')));
-  assert(block(ids[1], 'guide').intro.includes('sans effacer'));
+  assert.match(
+    block(ids[0], 'autonome').items.find((t) => t.id === 'verifier-structure').text,
+    /navigateur peut réparer/,
+  );
+  assert(block(ids[1], 'guide').intro.includes('Garde tes titres'));
   assert(
     block(ids[1], 'guide')
       .items.find((t) => t.id === 'quatrieme-li')
@@ -259,11 +269,11 @@ test('revue HTML : texte et destination séparés, liens testés et limites rés
   const course = block(ids[2], 'cours'),
     tasks = block(ids[2], 'exercices');
   assert(course.paragraphs.some((p) => p.includes('adresse complète')));
-  assert(course.paragraphs.some((p) => p.includes('pas forcément une erreur HTML')));
+  assert.match(block(ids[2], 'depannage').paragraphs.join(' '), /vérifier si le site répond/);
   assert(tasks.items.find((t) => t.id === 'texte-lien').text.includes('la destination reste'));
   assert(tasks.items.find((t) => t.id === 'adresse-lien').text.includes('vérifie l’adresse'));
   assert(block(ids[2], 'autonome').items.some((t) => t.id === 'expliquer-lien'));
-  const example = course.code.match(/href="([^"]+)"/)[1];
+  const example = block(ids[2], 'preparer').code.match(/href="([^"]+)"/)[1];
   assert.equal(new URL(example).protocol, 'https:');
   assert(
     data.modules[ids[2]].masteryCriteria.some((p) =>

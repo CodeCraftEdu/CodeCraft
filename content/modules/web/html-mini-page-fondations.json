@@ -6,64 +6,63 @@
   "skillIds": ["html.headings", "html.text", "html.lists"],
   "blocks": [
     {
+      "type": "lesson",
       "id": "preparer",
-      "type": "callout",
-      "tone": "neutral",
-      "title": "Avant de commencer",
-      "text": "Réutilise les titres, paragraphes et listes déjà travaillés. Garde ton ancien code dans un fichier texte, puis ouvre un nouvel essai dans la zone HTML de CodePen."
-    },
-    {
-      "id": "defi",
-      "type": "tasks",
-      "title": "Crée ta mini-page sans modèle",
-      "intro": "Choisis un nouveau sujet et construis ta page sans recopier une page complète. Les exigences ci-dessous sont ton cahier des charges, pas un modèle. Après un premier essai, ouvre seulement l’indice utile et garde une trace de l’aide reçue.",
-      "items": [
-        {
-          "id": "titre-principal",
-          "text": "Crée un h1 pour le titre principal de ta page.",
-          "hint": "Place ton titre entre la balise ouvrante h1 et sa balise fermante."
-        },
-        {
-          "id": "sous-titre",
-          "text": "Ajoute un h2 pour annoncer une partie de ta page ; choisis-le pour son rôle, pas pour sa taille.",
-          "hint": "Un sous-titre utilise ici h2. Pense à ouvrir puis à fermer cette balise."
-        },
-        {
-          "id": "deux-paragraphes",
-          "text": "Écris deux paragraphes sur ton sujet.",
-          "hint": "Chaque paragraphe a sa propre balise p ouvrante et fermante."
-        },
-        {
-          "id": "liste",
-          "text": "Crée une liste contenant au moins trois éléments.",
-          "hint": "La liste utilise ul. À l’intérieur, chaque élément utilise li. Vérifie que tes trois éléments sont bien dans la même liste."
-        }
+      "title": "Ton objectif",
+      "externalLink": {
+        "label": "Ouvrir un Pen",
+        "url": "https://codepen.io/pen"
+      },
+      "paragraphs": [
+        "Crée une mini-page sur un nouveau sujet avec un titre, un sous-titre, deux paragraphes et une liste à puces. Garde ton ancien code dans un fichier texte avant de commencer dans un nouveau Pen."
       ]
     },
     {
-      "id": "verification",
-      "type": "checklist",
-      "title": "Vérifie ton travail",
+      "type": "tasks",
+      "id": "defi",
+      "title": "Faire seul · Dans CodePen",
       "items": [
         {
-          "id": "titres-visibles",
-          "text": "Dans le code, je repère h1 pour le titre principal et h2 pour une partie ; leur texte annonce le contenu."
+          "id": "titre-principal",
+          "text": "Crée le titre principal de ta page.",
+          "hint": "Écris `<h1>Mon sujet</h1>` et remplace le texte."
         },
         {
-          "id": "paragraphes-presents",
-          "text": "Je vois deux paragraphes dans l’aperçu et deux éléments p distincts dans le code."
+          "id": "sous-titre",
+          "text": "Ajoute un sous-titre qui annonce une partie de ta page.",
+          "hint": "Utilise `<h2>Ma première partie</h2>`."
         },
         {
-          "id": "trois-elements",
-          "text": "Je compte au moins trois éléments dans l’aperçu et autant de li à l’intérieur de ul."
+          "id": "deux-paragraphes",
+          "text": "Écris deux paragraphes sur ton sujet. Vérifie qu’ils apparaissent séparément et que chacun est fermé par </p>.",
+          "hint": "Écris deux éléments <p> complets."
         },
         {
-          "id": "balises",
-          "text": "Je vérifie les ouvertures et fermetures dans le code, même si l’aperçu paraît correct."
+          "id": "liste",
+          "text": "Crée une liste d’au moins trois éléments. Compte les puces et retrouve autant de <li> à l’intérieur du <ul>.",
+          "hint": "Place chaque élément entre <li> et </li>, puis termine la liste par </ul>."
+        }
+      ],
+      "intro": "Travaille dans le panneau HTML. Construis chaque élément de ta page sans recopier une page complète.",
+      "blocks": [
+        {
+          "type": "tasks",
+          "id": "verification",
+          "title": "Fais évoluer ta page",
+          "items": [
+            {
+              "id": "modifier-expliquer",
+              "text": "Réécris un paragraphe et ajoute un élément à ta liste. Dans l’aperçu, retrouve le nouveau texte et la nouvelle puce. Dans le code, relis l’ouverture et la fermeture des balises."
+            }
+          ]
         },
         {
-          "id": "modifier-expliquer",
-          "text": "Je change un paragraphe et ajoute un li avant /ul sans perdre les éléments précédents ; j’explique les changements."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Les titres organisent le sujet, les paragraphes développent les idées et la liste rassemble des éléments courts."
+          ]
         }
       ]
     },
@@ -229,5 +228,6 @@
         "url": "https://html.spec.whatwg.org/multipage/grouping-content.html#the-ul-element"
       }
     ]
-  }
+  },
+  "showTool": false
 }

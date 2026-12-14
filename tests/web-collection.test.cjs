@@ -16,6 +16,7 @@ test('collection : projet Avancés suivi de la leçon sur les petits écrans', (
     'web-projet-cartes',
     'html-parent-enfants',
     'css-flexbox',
+    'css-flexbox-alignement',
     id,
     'css-adaptation-ecrans',
   ]);
@@ -25,10 +26,10 @@ test('collection : projet Avancés suivi de la leçon sur les petits écrans', (
   assert(ui.url({ moduleId: id }, 'web-avances').includes('parcours=web-avances'));
   assert.equal(
     data.modules['css-flexbox'].blocks.find((b) => b.id === 'mission').title,
-    'Mise en pratique : Organiser une collection',
+    'Faire seul · Dans le même projet',
   );
   assert(
-    data.modules['css-flexbox'].blocks
+    data.modules['css-flexbox-alignement'].blocks
       .find((b) => b.id === 'mission')
       .items.some((t) => t.id === 'mission-wrap'),
   );
@@ -41,23 +42,24 @@ test('collection : périmètre observable et transfert sans nouvelle recette', (
     'css.flexbox',
   ]);
   assert.equal(project.masteryCriteria.length, 4);
-  assert(block('preparer').text.includes('deux fichiers texte'));
-  assert(block('projet').paragraphs.some((p) => p.includes('quatre cartes sont déjà présentes')));
-  assert(block('realisation').intro.includes('aucun modèle complet'));
+  assert.match(block('preparer').title, /VS Code/);
+  assert.match(block('preparer').paragraphs.join(' '), /copie.*page et sa feuille de style/);
+  assert(block('preparer').paragraphs.some((p) => p.includes('déjà quatre cartes')));
+  assert.match(block('realisation').intro, /après chaque modification/);
   assert(
     block('verification')
       .items.find((t) => t.id === 'tester-largeurs')
-      .text.includes('Aucun nombre exact'),
+      .text.includes('ordre reste le même'),
   );
   assert(
     block('verification')
       .items.find((t) => t.id === 'ajouter-carte')
-      .text.includes('sans lui créer une règle CSS individuelle'),
+      .text.includes('Réutilise la classe commune'),
   );
   assert(
     block('verification')
       .items.find((t) => t.id === 'allonger-texte')
-      .text.includes('Ne masque pas'),
+      .text.includes('tout le paragraphe'),
   );
   assert(block('transfert').intro.includes('copie'));
   assert(
@@ -92,7 +94,7 @@ test('collection : guide, références et identifiants résolus sans acquis auto
     .flatMap((b) => (b.items || []).map((t) => t.id))
     .filter(Boolean);
   assert.equal(taskIds.length, new Set(taskIds).size);
-  for (const b of project.blocks.filter((b) => b.moduleLink)) {
+  for (const b of ui.blocks(project.blocks).filter((b) => b.moduleLink)) {
     assert(data.modules[b.moduleLink.moduleId]);
     assert(b.text.includes(b.moduleLink.text));
   }

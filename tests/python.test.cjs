@@ -29,7 +29,64 @@ const ids = [
   'python-retour',
   'python-quiz',
 ];
-const block = (id, name) => data.modules[id].blocks.find((b) => b.id === name);
+const block = (id, name) => ui.blocks(data.modules[id].blocks).find((b) => b.id === name);
+
+test('Python : trois étapes, aide directe et bilan dans la dernière carte', () => {
+  for (const id of ids) {
+    const m = data.modules[id];
+    const project = m.type === 'project';
+    assert.deepEqual(
+      Array.from(m.blocks, (b) => b.title),
+      project
+        ? ['Ta mission', 'Préparer dans Thonny', 'Construire ton projet']
+        : [
+            'Comprendre · À lire dans CodeCraft',
+            'Essayer avec le modèle · Dans Thonny',
+            'Faire seul · Dans Thonny',
+          ],
+      id,
+    );
+    const [read, practice, solo] = m.blocks;
+    assert.equal(read.type, 'lesson');
+    assert.equal(practice.id, 'preparer');
+    assert.equal(practice.type, 'lesson');
+    if (id === 'python-thonny') assert.equal(practice.externalLink.url, m.tool.url);
+    else assert(ui.target(practice.activityLink), id);
+    assert(solo.id === 'autonomie' || solo.blocks.some((b) => b.id === 'autonomie'), id);
+    assert.equal(solo.blocks.at(-1).id, 'bilan');
+    assert.equal(ui.blocks(m.blocks).filter((b) => b.id === 'bilan').length, 1);
+    for (const task of ui.blocks(m.blocks).flatMap((b) => b.items || [])) {
+      assert(task.hint?.trim() && !task.hints, id + '/' + task.id);
+    }
+  }
+});
+
+test('Python : au plus trois fichiers sur le chemin principal de chaque module', () => {
+  function mainSteps(blocks) {
+    return blocks
+      .filter((b) => b.type !== 'details')
+      .flatMap((b) => [b, ...mainSteps(b.blocks || [])]);
+  }
+  for (const id of ids) {
+    const steps = mainSteps(data.modules[id].blocks);
+    const names = new Set();
+    for (const b of steps) {
+      const text = [
+        b.intro,
+        b.text,
+        ...(b.paragraphs || []),
+        ...(b.items || []).map((i) => i.text),
+      ].join(' ');
+      for (const file of text.match(/\b\w+\.py\b/g) || []) {
+        // random.py est précisément le nom de fichier à éviter pour le tirage.
+        if (file !== 'random.py') names.add(file);
+      }
+      if (b.filename) names.add(b.filename);
+    }
+    assert(names.size > 0 && names.size <= 3, id + ' : ' + [...names].join(', '));
+    assert(steps.some((b) => b.id === 'guide') && steps.some((b) => b.id === 'autonomie'), id);
+  }
+});
 
 test('Python : les exemples partagent le cadre éditeur et les résultats sont directement visibles', () => {
   const { studentDom } = require('./helpers/student-dom.cjs');
@@ -132,8 +189,7 @@ test('Python revue 1–4 : autonomie fichiers, essais conservés et introduction
   for (const id of ids.slice(0, 4)) {
     const m = data.modules[id];
     assert.equal(m.prerequisitesInContent, true);
-    assert.equal(m.blocks.filter((b) => b.title === 'Avant de commencer').length, 1);
-    assert(m.blocks.every((b) => !b.title.includes('—')));
+    assert(ui.blocks(m.blocks).every((b) => !b.title.includes('—')));
     assert(!/Stop\/Restart|View →|File →/.test(JSON.stringify(m)));
   }
   const createFile = block('python-thonny', 'autonomie').items.find(
@@ -150,7 +206,8 @@ test('Python revue 1–4 : autonomie fichiers, essais conservés et introduction
   assert(replacement.text.includes('Enregistre `variables.py`'));
   assert(replacement.text.includes('crée `remplacement.py`'));
   assert(replacement.text.includes('Garde le premier fichier'));
-  assert(!block('python-variables', 'preparer').text.includes('Pour chaque test'));
+  assert.equal(block('python-variables', 'changer').filename, 'remplacement.py');
+  assert(!block('python-variables', 'preparer').paragraphs.join(' ').includes('Pour chaque test'));
   assert(block('python-variables', 'autonomie').items.some((i) => i.id === 'test-propre'));
 });
 
@@ -164,7 +221,7 @@ test('Python : vingt contenus réels, aucun module futur vide', () => {
     const m = data.modules[id];
     assert.equal(m.domainId, 'python');
     assert.equal(m.tool.url, 'https://thonny.org/');
-    assert(m.blocks.length >= 5);
+    assert(ui.blocks(m.blocks).length >= 5);
     assert(m.masteryCriteria.length >= 3);
     for (const prerequisite of m.prerequisiteSkills) {
       assert(learned.has(prerequisite.skillId), `${id}: prérequis non enseigné`);
@@ -263,9 +320,7 @@ test('Python lot 2 : introduction fusionnée, format explicite et transfert dist
   for (const id of ids.slice(5, 8)) {
     const m = data.modules[id];
     assert.equal(m.prerequisitesInContent, true);
-    assert.equal(m.blocks.filter((b) => b.title === 'Avant de commencer').length, 1);
-    assert(m.blocks.every((b) => !b.title.includes('—')));
-    assert(block(id, 'preparer').text.includes('Il faut savoir'));
+    assert(ui.blocks(m.blocks).every((b) => !b.title.includes('—')));
     assert(block(id, 'autonomie').intro.includes('.py'));
   }
   assert(block('python-calculs', 'conversion').paragraphs.some((p) => p.includes('ValueError')));
@@ -295,14 +350,11 @@ test('Python revue 5–8 : socle allégé, diagnostic autonome et fichiers conse
   assert(extra.blocks.some((b) => b.id === 'priorites'));
   assert(extra.blocks.some((b) => b.id === 'ecriture-courte'));
   assert(!block('python-calculs', 'guide').items.some((i) => i.id === 'operateurs'));
-  for (const [id, file] of [
-    ['exemple', 'diagnostic_nom.py'],
-    ['syntaxe', 'diagnostic_syntaxe.py'],
-    ['conversion', 'diagnostic_conversion.py'],
-    ['resultat', 'diagnostic_resultat.py'],
-  ]) {
-    assert(block('python-erreurs', id).paragraphs.some((p) => p.includes(file)));
+  for (const id of ['exemple', 'syntaxe', 'resultat', 'conversion']) {
+    assert.equal(block('python-erreurs', id).filename, 'diagnostic.py');
   }
+  assert.equal(block('python-erreurs', 'preparer').blocks.at(-1).id, 'conversion');
+  assert.equal(block('python-erreurs', 'mission').filename, 'correction.py');
   assert.equal(
     block('python-erreurs', 'mission').code,
     'print(10 - 3)\nmessage = "Bonjour"\nprint(mesage)',
@@ -351,7 +403,9 @@ test('Python lot 3 : plusieurs issues, frontières et projet sans notions caché
     execute(block('python-elif', 'independants').code),
     'Grand passage\nPetit passage\n',
   );
-  assert(block('python-elif', 'ordre').paragraphs.join(' ').includes('ordre_conditions.py'));
+  for (const id of ['ordre', 'independants']) {
+    assert.equal(block('python-elif', id).filename, 'comparaison.py');
+  }
   assert(
     !block('python-elif', 'ordre').paragraphs.join(' ').includes('premier test >= 5 est déjà vrai'),
   );
@@ -360,33 +414,23 @@ test('Python lot 3 : plusieurs issues, frontières et projet sans notions caché
       .items.find((i) => i.id === 'corriger-ordre')
       .hint.includes('premier test >= 5 est déjà vrai'),
   );
-  assert(
-    block('python-elif', 'independants')
-      .paragraphs.join(' ')
-      .includes('conditions_independantes.py'),
-  );
   assert(block('python-elif', 'saisie').paragraphs[0].includes('Rouvre `possibilites.py`'));
-  assert(block('python-elif', 'saisie').paragraphs[0].includes('possibilites_saisie.py'));
-  assert(block('python-elif', 'autonomie').intro.includes('Enregistre `possibilites_saisie.py`'));
-  for (const filename of [
-    'possibilites.py',
-    'ordre_conditions.py',
-    'conditions_independantes.py',
-    'possibilites_saisie.py',
-  ]) {
+  assert.equal(block('python-elif', 'saisie').filename, block('python-elif', 'exemple').filename);
+  assert(block('python-elif', 'autonomie').intro.includes('Enregistre `possibilites.py`'));
+  for (const filename of ['possibilites.py', 'comparaison.py', 'coffres.py']) {
     assert(data.modules['python-elif'].teacherGuide.preparation.join(' ').includes(filename));
   }
   for (const id of ids.slice(8, 10)) {
     assert.equal(data.modules[id].prerequisitesInContent, true);
-    assert.equal(data.modules[id].blocks.filter((b) => b.title === 'Avant de commencer').length, 1);
+    assert.equal(ui.blocks(data.modules[id].blocks).filter((b) => b.id === 'preparer').length, 1);
     assert(block(id, 'autonomie').intro.includes('.py'));
-    assert(data.modules[id].blocks.every((b) => !b.title.includes('—')));
+    assert(ui.blocks(data.modules[id].blocks).every((b) => !b.title.includes('—')));
   }
   const adventure = data.modules['python-aventure'];
   assert.equal(adventure.type, 'project');
   assert(!adventure.skillIds.includes('python.conversion'));
   assert(
-    adventure.blocks.every((b) => !b.code),
+    ui.blocks(adventure.blocks).every((b) => !b.code),
     'Pas de solution complète publiée',
   );
   assert(block('python-aventure', 'texte').paragraphs.some((p) => p.includes('Ne convertis pas')));
@@ -440,10 +484,9 @@ test('Python lot 4 : bornes, arrêt et accumulation avec transfert distinct', ()
   for (const id of ids.slice(10, 13)) {
     const m = data.modules[id];
     assert.equal(m.prerequisitesInContent, true);
-    assert.equal(m.blocks.filter((b) => b.title === 'Avant de commencer').length, 1);
-    assert(m.blocks.every((b) => !b.title.includes('—')));
+    assert(ui.blocks(m.blocks).every((b) => !b.title.includes('—')));
     assert(block(id, 'autonomie').intro.includes('.py'));
-    for (const b of m.blocks.filter((b) => b.code)) {
+    for (const b of ui.blocks(m.blocks).filter((b) => b.code)) {
       assert(!/while True|\bbreak\b|\bcontinue\b|\bimport\b|\bdef\b|\btry\b|\+=/.test(b.code));
     }
   }
@@ -498,8 +541,8 @@ test('Python lot 4 : bornes, arrêt et accumulation avec transfert distinct', ()
   for (const start of [6, 7])
     assert.equal(execute(changedBound.replace('tour = 1', `tour = ${start}`)), 'Fin\n');
   assert(
-    block('python-while', 'autonomie').items.some(
-      (i) => i.id === 'borne-personnelle' && i.text.includes('borne_personnelle.py'),
+    block('python-while', 'cinq-tours').items.some(
+      (i) => i.id === 'borne-personnelle' && i.text.includes('while_tours.py'),
     ),
   );
   const counter = data.modules['python-compteurs'];
@@ -578,10 +621,14 @@ test('Python lot 5 : tirage conservé, projet déterministe et essais sans déca
   assert(!project.skillIds.includes('python.for'));
   for (const id of ids.slice(13, 15)) {
     assert.equal(data.modules[id].prerequisitesInContent, true);
-    assert.equal(data.modules[id].blocks.filter((b) => b.title === 'Avant de commencer').length, 1);
-    assert(data.modules[id].blocks.every((b) => !b.title.includes('—')));
+    assert.equal(ui.blocks(data.modules[id].blocks).filter((b) => b.id === 'preparer').length, 1);
+    assert(ui.blocks(data.modules[id].blocks).every((b) => !b.title.includes('—')));
   }
-  assert(block('python-hasard', 'preparer').text.includes('Ne nomme pas ton fichier `random.py`'));
+  assert(
+    block('python-hasard', 'preparer')
+      .paragraphs.join(' ')
+      .includes('Ne nomme pas ton fichier `random.py`'),
+  );
   assert(
     block('python-nombre-mystere', 'structure').paragraphs.some((p) =>
       p.includes('Retire la branche Trouvé'),
@@ -593,11 +640,19 @@ test('Python lot 5 : tirage conservé, projet déterministe et essais sans déca
       .text.includes('Choisis toi-même'),
   );
   assert.equal(
-    project.blocks.filter((b) => b.code).length,
+    ui.blocks(project.blocks).filter((b) => b.code).length,
     1,
     'Seul le petit exemple != est publié, pas le jeu complet',
   );
   assert.equal(execute(block('python-nombre-mystere', 'difference').code).stdout, 'True\nFalse\n');
+  const testSecret = block('python-nombre-mystere', 'autonomie').items.find(
+    (t) => t.id === 'tests-personnels',
+  );
+  assert.match(testSecret.hint, /7. seul.*1 essai.*5.*9.*troisième essai.*3, 7.*10, 7.*2 essais/);
+  assert.match(
+    block('python-nombre-mystere', 'autonomie').items[0].hint,
+    /random\.randint\(1, 12\)/,
+  );
   const first = block('python-hasard', 'exemple').code;
   assert.equal(execute(first.replace('randint(1, 6)', 'randint(4, 4)')).stdout, 'Nombre : 4\n');
   const bounds = execute(
@@ -655,6 +710,9 @@ test('Python lot 5 : tirage conservé, projet déterministe et essais sans déca
   const personal = game.replaceAll('1 à 10', '1 à 12').replace('secret = 6', 'secret = 7');
   for (const [input, count] of [
     ['7\n', 1],
+    ['5\n9\n7\n', 3],
+    ['3\n7\n', 2],
+    ['10\n7\n', 2],
     ['2\n7\n', 2],
     ['11\n7\n', 2],
     ['2\n11\n7\n', 3],
@@ -706,8 +764,7 @@ test('Python lot 6 : listes, texte, cas vides et transfert de casse', () => {
   for (const id of ids.slice(15, 17)) {
     const m = data.modules[id];
     assert.equal(m.prerequisitesInContent, true);
-    assert.equal(m.blocks.filter((b) => b.title === 'Avant de commencer').length, 1);
-    assert(m.blocks.every((b) => !b.title.includes('—')));
+    assert(ui.blocks(m.blocks).every((b) => !b.title.includes('—')));
     assert(
       !m.prerequisiteSkills.some((p) => ['python.random', 'python.while'].includes(p.skillId)),
     );
@@ -740,7 +797,7 @@ test('Python lot 6 : listes, texte, cas vides et transfert de casse', () => {
   assert(
     block('python-listes', 'guide')
       .items.find((i) => i.id === 'parcours-ajout')
-      .text.includes('Dans `parcours_liste.py`'),
+      .text.includes('Dans `inventaire.py`'),
   );
   // Solutions de contrôle originales, réservées aux tests, pas publiées dans l'autonomie.
   const collection =
@@ -793,7 +850,8 @@ test('Python lot 6 : listes, texte, cas vides et transfert de casse', () => {
       execute(sensitive, input + '\n').stdout.endsWith((accepted ? 'Accepté' : 'Refusé') + '\n'),
     );
   const transfer = block('python-texte', 'transfert').items[0];
-  assert(transfer.text.includes('mon_mot_casse.py'));
+  assert(transfer.text.includes('mon_mot.py'));
+  assert(transfer.text.includes('règle de départ'));
   assert(transfer.text.includes('par `normalisee = sans_bords`'));
   assert(transfer.text.includes('Actualise la question'));
   assert.equal(
@@ -963,7 +1021,7 @@ test('Python : manipulation explicite et aucune validation ni écriture privée 
     ),
   );
   assert.equal(data.modules['python-thonny'].prerequisitesInContent, true);
-  assert(!block('python-thonny', 'preparer').text.includes('adulte'));
+  assert(!block('python-thonny', 'preparer').paragraphs.join(' ').includes('adulte'));
   assert(data.modules['python-thonny'].blocks.every((b) => !b.title.includes('—')));
   assert(block('python-saisie', 'exemple').paragraphs.some((p) => p.includes('virgule')));
   assert(
@@ -971,7 +1029,9 @@ test('Python : manipulation explicite et aucune validation ni écriture privée 
       p.includes('même si tu réponds avec des chiffres'),
     ),
   );
-  assert(block('python-conversation', 'preparer').text.includes('ne les efface pas'));
+  assert(
+    block('python-conversation', 'preparer').paragraphs.join(' ').includes('ne les efface pas'),
+  );
   const doc = model.create('Test fictif');
   const before = model.serialize(doc);
   for (const id of ids) {

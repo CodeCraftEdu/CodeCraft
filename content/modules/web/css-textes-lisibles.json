@@ -25,35 +25,13 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "reprise",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir relier une classe HTML à une règle CSS. Si tu hésites, reprends Classes et couleurs CSS puis utilise Retour dans le navigateur. La couleur n’est pas l’objectif ici : conserve un texte sombre sur un fond clair.",
-      "moduleLink": {
-        "text": "Classes et couleurs CSS",
-        "moduleId": "css-classes-couleurs"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "depart",
-      "title": "1 : Aider à lire, pas seulement décorer",
-      "paragraphs": [
-        "Résultat attendu : un titre bien repérable et deux paragraphes faciles à lire. Tu modifieras un réglage à la fois et expliqueras la différence.",
-        "Ouvre un nouveau Pen : le code HTML va dans HTML, les règles dans CSS. Ne copie pas les noms des panneaux dans le code. En local, utilise une copie de ton projet avec sa feuille CSS déjà reliée : extrait HTML dans body, règles dans le fichier CSS. Si cette liaison est nouvelle pour toi, retrouve Relier une feuille de style depuis le parcours dans le fil d’Ariane.",
-        "Compare les effets en gardant les mêmes mots pendant les premiers essais."
-      ]
-    },
-    {
       "type": "lesson",
       "id": "notions",
-      "title": "2 : Quatre réglages différents",
+      "title": "Comprendre · À observer dans CodeCraft",
       "paragraphs": [
-        "`font-family` choisit la famille de caractères. sans-serif demande une police sans empattements disponible sur l’appareil ; serif en demande une avec de petites terminaisons. Le dessin exact peut varier selon l’ordinateur. Aucun téléchargement de police n’est nécessaire.",
-        "`font-size` règle la taille des caractères. Ici px signifie pixel CSS, une unité de taille à l’écran : 18px donne des lettres plus grandes que 12px. N’ajoute pas d’espace entre 18 et px.",
-        "`line-height` règle la hauteur des lignes. Avec 1.5 sans unité, chaque ligne occupe une hauteur égale à 1,5 fois la taille du texte : à 18px cela fait 27px. Cela aère les lignes à l’intérieur d’un même paragraphe, pas l’espace entre deux paragraphes.",
-        "`text-align` aligne le texte dans la largeur disponible de son élément : left à gauche, center au centre, right à droite. Centrer les mots ne centre pas la boîte qui les contient.",
-        "Pour du français, un paragraphe long aligné à gauche est un bon point de départ. Un titre court peut être centré. Les nombres de l’exemple sont des choix à comparer, pas une règle universelle de bonne lecture."
+        "Compare les deux aperçus. Les lettres gardent la même taille et les lignes s’écartent.",
+        "`font-size` règle la taille des caractères. `line-height` règle la hauteur des lignes. Avec `font-size: 18px` et `line-height: 1.5`, chaque ligne fait 27 pixels CSS de haut.",
+        "`font-family` choisit la famille de caractères. `text-align` aligne le texte dans sa boîte. Par exemple, `text-align: center` centre les mots."
       ],
       "demonstration": {
         "type": "web-comparison",
@@ -80,169 +58,134 @@
     },
     {
       "type": "lesson",
-      "id": "html",
-      "title": "HTML : Deux classes, deux rôles",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans CodePen",
       "paragraphs": [
-        "Les deux paragraphes partagent lecture : une règle pourra améliorer les deux. Le titre garde sa classe titre."
+        "Colle chaque extrait dans son panneau. Les deux paragraphes partagent la classe `lecture`."
       ],
-      "code": "<h1 class=\"titre\">Le carnet des découvertes</h1>\n<p class=\"lecture\">Observer demande de prendre son temps. Je regarde les formes, je compare les détails et je note ce qui change. Puis je relis mes observations pour pouvoir les expliquer avec mes propres mots.</p>\n<p class=\"lecture\">Un petit détail peut donner une nouvelle idée. Je garde une phrase claire pour raconter ce que j’ai remarqué et une autre pour poser ma prochaine question.</p>"
-    },
-    {
-      "type": "lesson",
-      "id": "css",
-      "title": "CSS : Un point de départ lisible",
-      "paragraphs": [
-        "Copie les règles, puis observe avant de modifier. N’ajoute pas de balises <style> dans le panneau CSS ou le fichier CSS.",
-        "Ces propriétés peuvent se transmettre d’un parent à ses enfants : on parle d’héritage. Ici on les place directement sur les éléments ciblés pour voir les essais simplement ; changer .lecture ne doit pas changer le h1."
-      ],
-      "code": ".titre {\n  font-family: sans-serif;\n  font-size: 28px;\n  line-height: 1.2;\n  text-align: center;\n}\n.lecture {\n  font-family: sans-serif;\n  font-size: 18px;\n  line-height: 1.5;\n  text-align: left;\n}"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé : Comparer un réglage à la fois",
-      "intro": "Après chaque essai, observe puis rétablis le réglage indiqué.",
-      "items": [
+      "blocks": [
         {
-          "id": "taille",
-          "text": "Dans .lecture seulement, compare `font-size`: 12px puis 18px. Garde 18px. Décris ce qui change et ce qui reste identique."
+          "type": "lesson",
+          "id": "html",
+          "title": "Panneau HTML",
+          "paragraphs": [],
+          "code": "<h1 class=\"titre\">Le carnet des découvertes</h1>\n<p class=\"lecture\">Observer demande de prendre son temps. Je regarde les formes, je compare les détails et je note ce qui change. Puis je relis mes observations pour pouvoir les expliquer avec mes propres mots.</p>\n<p class=\"lecture\">Un petit détail peut donner une nouvelle idée. Je garde une phrase claire pour raconter ce que j’ai remarqué et une autre pour poser ma prochaine question.</p>",
+          "filename": "Panneau HTML"
         },
         {
-          "id": "lignes",
-          "text": "Réduis la largeur de l’aperçu CodePen ou de la fenêtre jusqu’à avoir au moins trois lignes dans un paragraphe. Compare `line-height`: 1 puis 1.5 ; garde 1.5.",
-          "hints": [
-            "Le réglage agit entre les lignes d’un même paragraphe.",
-            "Si tout tient sur une ligne, rétrécis l’aperçu plutôt que d’ajouter des <br>.",
-            "Ne change ni la taille ni les mots pendant cette comparaison.",
-            "Avec 18px, les hauteurs de ligne sont 18px puis 27px. Le second essai laisse davantage d’air entre les lignes."
+          "type": "lesson",
+          "id": "css",
+          "title": "Panneau CSS",
+          "paragraphs": [],
+          "code": ".titre {\n  font-family: sans-serif;\n  font-size: 28px;\n  line-height: 1.2;\n  text-align: center;\n}\n.lecture {\n  font-family: sans-serif;\n  font-size: 18px;\n  line-height: 1.5;\n  text-align: left;\n}",
+          "filename": "Panneau CSS"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Compare un réglage à la fois",
+          "items": [
+            {
+              "id": "taille",
+              "text": "Dans `.lecture`, passe de `18px` à `12px` et observe la taille des lettres. Remets `18px`."
+            },
+            {
+              "id": "lignes",
+              "text": "Rétrécis l’aperçu pour que le texte passe sur plusieurs lignes. Compare `line-height: 1` et `line-height: 1.5`. Garde `1.5`."
+            },
+            {
+              "id": "famille",
+              "text": "Compare `serif` et `sans-serif` dans `.lecture`. Observe la forme des lettres."
+            },
+            {
+              "id": "alignement",
+              "text": "Dans `.titre`, essaie `text-align: left`, puis `center`. Les paragraphes restent alignés à gauche."
+            }
           ]
-        },
-        {
-          "id": "famille",
-          "text": "Compare serif puis sans-serif dans .lecture. Choisis celle que tu trouves la plus lisible et justifie sans parler de taille."
-        },
-        {
-          "id": "alignement",
-          "text": "Dans .titre, compare left, center et right. Remets center. Vérifie que les paragraphes gardent leur alignement à gauche."
         }
-      ]
+      ],
+      "externalLink": {
+        "label": "Ouvrir un Pen",
+        "url": "https://codepen.io/pen"
+      }
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "Mission autonome : Une note facile à lire",
-      "intro": "Écris tes propres textes : un titre et deux paragraphes de plusieurs phrases. Essaie avant les indices.",
+      "title": "Faire seul · Dans le même projet",
+      "intro": "Transforme le carnet en une note sur le sujet de ton choix. Écris un titre et deux paragraphes. Garde leurs classes.",
       "items": [
         {
-          "id": "nouveaux-textes",
-          "text": "Conserve les deux classes ou crée de nouveaux noms cohérents dans HTML et CSS. N’invente pas de nouvelle propriété."
-        },
-        {
           "id": "regler",
-          "text": "Rends le titre plus grand que les paragraphes. Choisis une famille, puis un interligne qui laisse respirer les lignes des paragraphes.",
-          "hints": [
-            "Sépare les choix du titre et des paragraphes.",
-            "Vérifie que les deux paragraphes ont la même classe.",
-            "Taille des lettres et hauteur des lignes sont deux réglages différents.",
-            "Exemple de choix possible : titre 28px, paragraphes 18px et `line-height`: 1.5 ; ces valeurs ne sont pas la seule solution."
-          ]
+          "text": "Agrandis le titre et choisis son alignement. Garde les paragraphes à gauche.",
+          "hint": "Modifie `font-size` et `text-align` dans `.titre`."
         },
         {
           "id": "sans-nom",
-          "text": "Sans changer la taille des lettres, donne davantage d’air entre les lignes des deux paragraphes, mais pas du titre. Explique quel réglage tu as choisi et pourquoi.",
-          "hints": [
-            "Repère ce qui sépare les lignes dans un paragraphe.",
-            "La taille des lettres doit rester constante.",
-            "Compare `font-size` et `line-height`.",
-            "Modifie seulement `line-height` dans .lecture, par exemple de 1.5 à 1.7 ; ne change pas `font-size` ni .titre."
-          ]
+          "text": "Espace davantage les lignes des paragraphes en gardant la même taille de caractères.",
+          "hint": "Augmente `line-height` dans `.lecture`, par exemple de `1.5` à `1.7`."
         },
         {
           "id": "lecture",
-          "text": "Garde les paragraphes alignés à gauche ; choisis l’alignement du titre. Ajoute un troisième paragraphe de même style sans écrire de nouvelle règle CSS."
-        },
-        {
-          "id": "verifier-largeur",
-          "text": "Compare l’aperçu large et étroit. Lis quelques phrases : tous les textes restent présents, sans forcer une minuscule taille pour les faire tenir."
+          "text": "Ajoute un troisième paragraphe qui prend le même style. Rétrécis l’aperçu et lis quelques lignes pour vérifier ton choix.",
+          "hint": "Écris `<p class=\"lecture\">Ton texte</p>` en HTML."
         }
-      ]
-    },
-    {
-      "type": "checklist",
-      "id": "verification",
-      "title": "Vérifie ton travail",
-      "items": [
-        {
-          "id": "verifier-1",
-          "text": "Je distingue taille des lettres et hauteur des lignes."
-        },
-        {
-          "id": "verifier-2",
-          "text": "Un changement de .lecture atteint tous les paragraphes de cette classe, pas le titre."
-        },
-        {
-          "id": "verifier-3",
-          "text": "Je sais expliquer pourquoi j’ai choisi ces réglages après comparaison."
-        },
-        {
-          "id": "verifier-4",
-          "text": "Mon titre reste repérable et mes paragraphes restent lisibles dans un aperçu plus étroit."
-        },
-        {
-          "id": "verifier-5",
-          "text": "Je ne confonds pas aligner le texte et placer sa boîte."
-        }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "panne",
-      "title": "Consolidation : Pourquoi les lignes sont-elles serrées ?",
-      "paragraphs": [
-        "Dans une copie, remplace seulement la règle .lecture par celle-ci. Les deux déclarations sont valides : c’est le choix des valeurs qu’il faut discuter."
       ],
-      "code": ".lecture {\n  font-family: sans-serif;\n  font-size: 24px;\n  line-height: 0.8;\n  text-align: left;\n}"
-    },
-    {
-      "type": "tasks",
-      "id": "reparer",
-      "title": "Réparer sans tout changer",
-      "intro": "Fais tenir un paragraphe sur plusieurs lignes.",
-      "items": [
+      "blocks": [
         {
-          "id": "interligne",
-          "text": "Conserve la taille 24px et augmente seulement l’espace entre les lignes. Explique pourquoi agrandir encore les lettres n’est pas la bonne première réparation.",
-          "hints": [
-            "Lis la propriété qui parle des lignes.",
-            "0.8 donne une ligne moins haute que la taille du texte.",
-            "À taille constante, compare 0.8 puis 1.5.",
-            "Garde `font-size`: 24px et essaie `line-height`: 1.5. Les lettres ont la même taille, mais les lignes ont plus de place."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "`font-size` règle la taille des lettres. `line-height` règle la hauteur des lignes. Une règle sur `.lecture` s’applique à tous les paragraphes de cette classe."
           ]
         },
         {
-          "id": "expliquer",
-          "text": "Explique la différence entre une déclaration invalide et un réglage valide mais difficile à lire."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "bonus-detail",
-      "title": "Bonus facultatif : Deux ambiances, même lecture",
-      "blocks": [
-        {
-          "type": "tasks",
-          "id": "bonus",
-          "title": "Deux versions sans nouvelles propriétés",
-          "intro": "Si tu expliques les quatre réglages, fais une copie de ton Pen ou de ton projet.",
-          "items": [
+          "type": "details",
+          "id": "aide-interligne",
+          "title": "Les lignes sont serrées",
+          "blocks": [
             {
-              "id": "comparer",
-              "text": "Garde les mêmes textes. Dans une version, utilise serif et un titre à gauche ; dans l’autre, sans-serif et un titre centré. Garde des paragraphes suffisamment grands, aérés et alignés à gauche."
+              "type": "lesson",
+              "id": "panne",
+              "title": "Une règle à corriger",
+              "paragraphs": ["Dans un Pen à part, remplace la règle `.lecture` par celle-ci."],
+              "code": ".lecture {\n  font-family: sans-serif;\n  font-size: 24px;\n  line-height: 0.8;\n  text-align: left;\n}"
             },
             {
-              "id": "argumenter-bonus",
-              "text": "Compare les deux versions à largeur identique. Justifie ton choix de lecture plutôt que de déclarer qu’une police est toujours meilleure."
+              "type": "tasks",
+              "id": "reparer",
+              "title": "Espace les lignes",
+              "items": [
+                {
+                  "id": "interligne",
+                  "text": "Garde les lettres à `24px` et redonne de la place aux lignes.",
+                  "hint": "Remplace `line-height: 0.8` par `line-height: 1.5`. Les deux valeurs sont valides, mais la première serre les lignes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "bonus-detail",
+          "title": "Comparer deux ambiances de lecture",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Deux versions sans nouvelles propriétés",
+              "intro": "Si tu expliques les quatre réglages, fais une copie de ton Pen ou de ton projet.",
+              "items": [
+                {
+                  "id": "comparer",
+                  "text": "Garde les mêmes textes. Dans une version, utilise serif et un titre à gauche ; dans l’autre, sans-serif et un titre centré. Garde des paragraphes suffisamment grands, aérés et alignés à gauche."
+                },
+                {
+                  "id": "argumenter-bonus",
+                  "text": "Compare les deux versions à largeur identique. Justifie ton choix de lecture plutôt que de déclarer qu’une police est toujours meilleure."
+                }
+              ]
             }
           ]
         }
@@ -473,5 +416,7 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-align"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true,
+  "showTool": false
 }

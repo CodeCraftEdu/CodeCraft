@@ -1,0 +1,88 @@
+{
+  "domainId": "web",
+  "title": "Quiz · Classes et couleurs",
+  "type": "practice",
+  "objective": "Choisis une réponse pour voir son effet. Tu peux essayer chaque proposition.",
+  "skillIds": ["css.colors", "css.selectors"],
+  "prerequisitesInContent": true,
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "quiz",
+      "id": "cible",
+      "title": "Quel texte deviendra rouge ?",
+      "html": "<p>Bonjour</p>\n<p class=\"alerte\">Attention !</p>\n<p>Bienvenue</p>",
+      "css": ".alerte { color: red; }",
+      "choices": [
+        {
+          "label": "Les trois paragraphes",
+          "correct": false,
+          "feedback": "Le sélecteur `p` viserait les trois paragraphes. Ici, `.alerte` sélectionne seulement celui qui porte cette classe."
+        },
+        {
+          "label": "Seulement « Attention ! »",
+          "correct": true,
+          "feedback": "Le deuxième paragraphe est le seul à porter `class=\"alerte\"`. La règle `.alerte` colore ses lettres en rouge."
+        },
+        {
+          "label": "Seulement « Bonjour »",
+          "correct": false,
+          "feedback": "Regarde la balise qui ouvre le premier paragraphe. La classe `alerte` se trouve sur la ligne suivante."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "fond",
+      "title": "Comment donner un fond jaune au titre ?",
+      "intro": "Garde les lettres noires et le paragraphe sur fond blanc.",
+      "html": "<h1>Atelier dessin</h1>\n<p>Apporte tes crayons.</p>",
+      "choices": [
+        {
+          "css": "h1 { color: yellow; }",
+          "correct": false,
+          "feedback": "La propriété `color` rend les lettres jaunes. Pour changer le fond, utilise `background-color`."
+        },
+        {
+          "css": "p { background-color: yellow; }",
+          "correct": false,
+          "feedback": "Le fond du paragraphe devient jaune. Pour viser le titre, commence la règle par `h1`."
+        },
+        {
+          "css": "h1 { background-color: yellow; }",
+          "correct": true,
+          "feedback": "Le sélecteur `h1` cible le titre. La propriété `background-color` colore la zone derrière ses lettres."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "point",
+      "title": "Pourquoi « Bonjour » reste-t-il noir ?",
+      "html": "<p class=\"message\">Bonjour</p>",
+      "css": "message { color: blue; }",
+      "choices": [
+        {
+          "label": "Il manque un point devant `message` dans le CSS.",
+          "css": ".message { color: blue; }",
+          "correct": true,
+          "feedback": "Avec `.message`, la règle cible la classe et le texte devient bleu. En HTML, garde `class=\"message\"`."
+        },
+        {
+          "label": "Il manque une couleur de fond.",
+          "correct": false,
+          "feedback": "La propriété `color` suffit pour colorer les lettres. Regarde comment la règle désigne la classe."
+        },
+        {
+          "label": "Il faut remplacer « Bonjour » par « message ».",
+          "correct": false,
+          "feedback": "Le navigateur cherche la classe dans la balise ouvrante. Les mots du paragraphe peuvent rester identiques."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "Le sélecteur `p` vise tous les paragraphes. Le sélecteur `.alerte` vise les éléments de la classe `alerte`.",
+    "La propriété `color` change les lettres et `background-color` change le fond."
+  ]
+}

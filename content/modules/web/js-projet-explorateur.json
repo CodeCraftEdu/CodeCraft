@@ -8,11 +8,19 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "objectif",
+      "title": "Ta mission",
       "paragraphs": [
-        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
-        "Le statut transitoire distingue le chargement d’une recherche terminée avec zéro ligne. La région role=status reçoit le bilan sans déplacer le focus."
+        "Termine un explorateur de lieux. Pendant une recherche, le visiteur doit savoir que la réponse arrive. Ensuite, il doit voir combien de lieux correspondent, même quand il n’y en a aucun.",
+        "Si la recherche échoue, le message doit permettre de comprendre le problème et le formulaire doit rester prêt pour un nouvel essai."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Préparer le projet · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Dans le terminal de ce dossier, lance `python serveur.py` avec Python 3. Garde le terminal ouvert et va sur `http://127.0.0.1:8028/`. Après chaque modification du code, enregistre et recharge la page."
       ],
       "downloads": [
         {
@@ -20,47 +28,71 @@
           "path": "resources/web/javascript/j33.zip",
           "filename": "j33.zip"
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      ],
+      "blocks": [
         {
+          "type": "tasks",
           "id": "essai",
-          "text": "Avec une recherche vide puis zzz, quelles réponses vois-tu dans Réseau ?",
-          "hints": ["Calcule le nombre après la transformation."]
+          "title": "Observe deux recherches réussies",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans Réseau, suis deux recherches avec « Service local ». Laisse le champ vide, puis saisis `zzz`. Les deux requêtes répondent 200. Compare le nombre de fiches dans chaque réponse."
+            },
+            {
+              "id": "observer1",
+              "text": "Le texte « Recherche en cours… » reste affiché même après réception. Dans `script.js`, retrouve la zone `statut` et le commentaire à la fin du bloc `try`."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Construire le projet",
       "items": [
         {
           "id": "essai",
-          "text": "Dans `script.js`, affiche le statut final après un chargement réussi. Personnalise les deux lieux dans `lieux.json`, puis suis les essais de `verification.md` dans le dossier extrait.",
-          "hints": [
-            "Calcule le nombre après la transformation.",
-            "Garde la même région de statut pour chaque essai."
-          ]
+          "text": "Après l’affichage des lignes, indique le nombre de résultats. Une recherche vide doit afficher « Résultats : 2 ».",
+          "hint": "À la place du commentaire, commence par `statut.textContent = 'Résultats : ' + lignes.length;`. Garde cette mise à jour après la boucle."
+        },
+        {
+          "id": "vide",
+          "text": "Adapte le message pour `zzz`. La liste doit être vide et le texte doit indiquer « Aucun lieu trouvé. ».",
+          "hint": "Utilise `statut.textContent = lignes.length ? 'Résultats : ' + lignes.length : 'Aucun lieu trouvé.';`. Le cas zéro est traité même si la boucle ne crée aucune ligne."
+        },
+        {
+          "id": "donnees",
+          "text": "Dans `lieux.json`, personnalise les deux lieux. Garde les propriétés `nom` et `zone`. Relance une recherche vide et retrouve tes deux fiches.",
+          "hint": "Change les valeurs entre guillemets doubles et garde les deux objets dans le tableau. Le serveur relit ce fichier à chaque recherche."
+        },
+        {
+          "id": "erreurs",
+          "text": "Reproduis « Fichier absent », « JSON illisible » et « Champ manquant ». À chaque essai, vérifie que la liste précédente disparaît et relève le statut HTTP et le message.",
+          "hint": "Le fichier absent donne 404. Les deux autres réponses arrivent avec 200, mais la première est illisible et la seconde déclenche « Fiche incomplète »."
+        },
+        {
+          "id": "reprise",
+          "text": "Avec « Service local », simule une coupure dans Réseau puis rétablis la connexion. Pour chaque essai, active « Rechercher » avec Entrée depuis le bouton. Vérifie que le focus y reste et que les deux lieux reviennent.",
+          "hint": "Reste sur la page ouverte pendant la coupure. Rétablis le réseau avant de relancer. Mets à jour le texte de la zone `role=\"status\"` existante sans déplacer le focus."
         }
-      ]
+      ],
+      "intro": "Complète le message final puis utilise la grille de `verification.md` dans l’archive."
     },
     {
       "type": "details",
       "id": "correction",
-      "title": "Comparer avec la correction",
+      "title": "Correction expliquée",
       "blocks": [
         {
           "type": "lesson",
           "id": "explication",
           "title": "Pourquoi cela fonctionne",
           "paragraphs": [
-            "Le statut dépend de la longueur seulement après une lecture réussie. Une liste vide est un succès de la requête.",
-            "Une recherche à vide donne deux lignes, zzz zéro, la reprise réaffiche les lignes ; le focus reste au formulaire."
+            "Compare la fin de `rechercher()` avec `correction/script.js`. Le message de chargement précède la requête. La longueur de `lignes` décide du bilan seulement après une lecture réussie.",
+            "Une liste vide est une réponse valide. En cas d’erreur, `catch` remplace le message de chargement et le visiteur peut relancer la recherche.",
+            "Pour essayer le corrigé, arrête le serveur avec Ctrl+C puis lance `python serveur.py` depuis le dossier `correction`. Recharge la même adresse. Arrête le serveur avec Ctrl+C avant de changer d’exercice."
           ]
         }
       ]
@@ -71,7 +103,7 @@
   ],
   "teacherGuide": {
     "objective": "Livre une recherche capable de reprendre après un échec.",
-    "entryDiagnosis": ["Avec une recherche vide puis zzz, quelles réponses vois-tu dans Réseau ?"],
+    "entryDiagnosis": ["Comment distinguer un résultat vide, une attente et un échec ?"],
     "accompaniedActivity": {
       "moduleId": "js-projet-explorateur",
       "blockId": "essai"
@@ -82,15 +114,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Une recherche à vide donne deux lignes, zzz zéro, la reprise réaffiche les lignes ; le focus reste au formulaire.",
-        "answer": "Le statut dépend de la longueur seulement après une lecture réussie. Une liste vide est un succès de la requête."
+        "question": "Comment distinguer un résultat vide, une attente et un échec ?",
+        "answer": "« Recherche en cours… » apparaît avant la réponse. Un tableau valide de longueur zéro donne « Aucun lieu trouvé. ». Une erreur de requête ou de traitement passe dans `catch`."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+      "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Dans le terminal de ce dossier, lance `python serveur.py` avec Python 3. Garde le terminal ouvert et va sur `http://127.0.0.1:8028/`. Après chaque modification du code, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "Le statut transitoire distingue le chargement d’une recherche terminée avec zéro ligne. La région role=status reçoit le bilan sans déplacer le focus."
+      "Termine un explorateur de lieux. Pendant une recherche, le visiteur doit savoir que la réponse arrive. Ensuite, il doit voir combien de lieux correspondent, même quand il n’y en a aucun.",
+      "Si la recherche échoue, le message doit permettre de comprendre le problème et le formulaire doit rester prêt pour un nouvel essai."
     ],
     "example": {
       "target": {
@@ -111,9 +144,9 @@
       }
     ],
     "quickConductor": [
-      "Avec une recherche vide puis zzz, quelles réponses vois-tu dans Réseau ?",
-      "Dans `script.js`, affiche le statut final après un chargement réussi. Personnalise les deux lieux dans `lieux.json`, puis suis les essais de `verification.md` dans le dossier extrait.",
-      "Une recherche à vide donne deux lignes, zzz zéro, la reprise réaffiche les lignes ; le focus reste au formulaire."
+      "Dans Réseau, suis deux recherches avec « Service local ». Laisse le champ vide, puis saisis `zzz`. Les deux requêtes répondent 200. Compare le nombre de fiches dans chaque réponse.",
+      "Complète le message final puis utilise la grille de `verification.md` dans l’archive.",
+      "Avec « Service local », simule une coupure dans Réseau puis rétablis la connexion. Pour chaque essai, active « Rechercher » avec Entrée depuis le bouton. Vérifie que le focus y reste et que les deux lieux reviennent."
     ],
     "references": [
       {
@@ -127,5 +160,6 @@
       "skillId": "js.remote-data",
       "expectation": "Construire la requête depuis une saisie et vérifier les champs des fiches."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

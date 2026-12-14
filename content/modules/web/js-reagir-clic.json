@@ -14,72 +14,80 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "page",
-      "title": "Place le bouton sous le message",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Dans le `<body>` de ton fichier `index.html`, remplace le paragraphe qui porte l’identifiant `message` par les deux lignes ci-dessous.",
-        "`type=\"button\"` indique un bouton d’action qui ne soumet pas de formulaire. `role=\"status\"` permet à un lecteur d’écran d’annoncer le changement du message."
-      ],
-      "code": "<p id=\"message\" role=\"status\">Prêt à commencer ?</p>\n<button id=\"demarrer\" type=\"button\">Commencer</button>",
-      "filename": "index.html"
+        "Une fonction regroupe une action. Dans le modèle, `function afficherBienvenue()` déclare une fonction et `afficherBienvenue()` l’appellerait tout de suite.",
+        "Avec `addEventListener('click', afficherBienvenue)`, le navigateur reçoit la fonction. Il l’exécute quand le bouton est activé.",
+        "Un bouton HTML peut être activé à la souris, avec Entrée ou avec Espace. Le même événement déclenche l’action."
+      ]
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "Associe le bouton à une action",
-      "paragraphs": [
-        "Remplace le contenu de `script.js`. Repère les deux éléments sélectionnés et la ligne qui change le texte. Prévois à quel moment cette ligne s’exécute.",
-        "`function afficherBienvenue()` déclare la fonction. Son action est écrite entre les accolades. Un appel `afficherBienvenue()` exécuterait cette action tout de suite.",
-        "Dans `addEventListener('click', afficherBienvenue)`, on donne la fonction au navigateur sans l’appeler. Il l’exécute lorsque le bouton reçoit l’événement `click`."
-      ],
-      "code": "const message = document.querySelector('#message');\nconst bouton = document.querySelector('#demarrer');\n\nfunction afficherBienvenue() {\n  message.textContent = 'Bienvenue dans mon site !';\n}\n\nbouton.addEventListener('click', afficherBienvenue);",
-      "filename": "script.js"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Essaie la souris et le clavier",
-      "items": [
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": ["Garde tes deux fichiers et la liaison vers `script.js`."],
+      "blocks": [
         {
-          "id": "clic",
-          "text": "Enregistre les deux fichiers et recharge la page. Vérifie que le texte de départ s’affiche, puis clique sur « Commencer » et observe le nouveau texte."
+          "type": "lesson",
+          "id": "page",
+          "title": "Dans index.html",
+          "paragraphs": [
+            "Remplace le paragraphe `id=\"message\"` par ces deux lignes. `role=\"status\"` permet à un lecteur d’écran d’annoncer le nouveau message."
+          ],
+          "code": "<p id=\"message\" role=\"status\">Prêt à commencer ?</p>\n<button id=\"demarrer\" type=\"button\">Commencer</button>",
+          "filename": "index.html"
         },
         {
-          "id": "clavier",
-          "text": "Recharge la page. Atteins le bouton avec Tab. Repère le focus visible, puis active le bouton avec Entrée ou Espace et observe le même changement."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans script.js",
+          "paragraphs": [
+            "Remplace le contenu du script. Retrouve les deux éléments sélectionnés et la ligne qui modifie le paragraphe."
+          ],
+          "code": "const message = document.querySelector('#message');\nconst bouton = document.querySelector('#demarrer');\n\nfunction afficherBienvenue() {\n  message.textContent = 'Bienvenue dans mon site !';\n}\n\nbouton.addEventListener('click', afficherBienvenue);",
+          "filename": "script.js"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Teste la souris et le clavier",
+          "items": [
+            {
+              "id": "clic",
+              "text": "Enregistre les fichiers et actualise. Vérifie que le message de départ reste visible jusqu’au clic sur « Commencer »."
+            },
+            {
+              "id": "clavier",
+              "text": "Actualise de nouveau. Atteins « Commencer » avec Tab, repère le focus puis active le bouton avec Entrée ou Espace. Le même message apparaît."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Ajoute un bouton Recommencer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "retablir",
-          "text": "Ajoute un bouton « Recommencer » avec son propre `id`. Sélectionne-le dans `script.js`. Crée une fonction qui remet le texte initial et associe-la au clic du nouveau bouton.",
-          "hints": [
-            "Repère où le premier bouton reçoit son écouteur.",
-            "Donne au deuxième bouton l’id recommencer et associe une autre fonction à son clic."
-          ]
+          "text": "Ajoute un bouton « Recommencer » avec son propre identifiant. Crée une fonction qui remet le message initial et associe-la au bouton.",
+          "hint": "Donne au nouveau bouton `id=\"recommencer\"`. Dans la fonction `recommencer`, remets « Prêt à commencer ? » dans `message.textContent`, puis relie le bouton avec `document.querySelector('#recommencer').addEventListener('click', recommencer)`."
         },
         {
           "id": "transferer",
-          "text": "Vérifie que les deux boutons permettent d’aller et venir entre les deux textes. Reproduis ensuite une interaction de ce type dans une autre page en changeant l’identifiant ciblé et le message."
+          "text": "Essaie les deux boutons au clavier. Tu dois pouvoir passer d’un message à l’autre. Réutilise ensuite le même principe sur une autre page, avec un autre identifiant et un autre message."
         }
-      ]
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Garde le bouton « Commencer ». Tu vas ajouter une deuxième action.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Dans la fonction recommencer, affecte à message.textContent le texte initial du paragraphe. Relie-la avec document.querySelector('#recommencer').addEventListener('click', recommencer). Chaque bouton déclenche sa propre action."
+            "Donne la fonction sans parenthèses à `addEventListener` pour que le navigateur l’appelle au moment de l’événement."
           ]
         }
       ]
@@ -143,5 +151,6 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

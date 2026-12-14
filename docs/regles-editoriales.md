@@ -1,5 +1,13 @@
 # Textes élèves
 
+## Choix de l’éditeur dans le parcours Web
+
+Les premières leçons HTML se font dans CodePen. « Structure d’un document HTML » introduit VS Code et le travail sur fichiers, repris jusqu’à la fin de la partie HTML.
+
+Au début du CSS, utiliser CodePen pour « Découvrir le CSS », « Classes et couleurs CSS » et « Mon affiche numérique ». Dans « Relier une feuille de style », l’élève crée et relie lui-même ses fichiers dans VS Code. Ensuite, garder VS Code pour les projets et CodePen pour les manipulations isolées, comme comparer deux bordures. Indiquer l’outil au moment de la pratique.
+
+## Règles communes
+
 Ces règles s’appliquent à tous les modules et parcours, y compris aux démonstrations et à leurs explications.
 
 Pour Minecraft, les manipulations et observations se font directement dans Code.org. Ne pas ajouter de grille, de dessin préparatoire, de simulation sur papier ou de carnet obligatoire. Si une illustration manque, signaler à l'utilisateur où une capture de Code.org serait utile. Voir [la règle actuelle du parcours](minecraft-codeorg.md).

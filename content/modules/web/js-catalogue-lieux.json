@@ -8,12 +8,20 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "objectif",
+      "title": "Ta mission",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre `depart/index.html` et vérifie que les quatre cartes s’affichent. Sélectionne « Ville » pour retrouver un seul Phare, puis reviens à « Toutes ». Ouvre `depart/script.js` et repère `afficher()` et `actualiser()`, reprises de J18. Pour suivre tes changements avec Git, enregistre cet état de départ en suivant `Git.txt`.",
-        "Essaie dans la console `'  pOrT  '.trim().toLowerCase()` puis `'port des pins'.includes('port')`. Ces opérations retirent les espaces extérieurs, harmonisent la casse et cherchent un fragment. Les accents gardent leur valeur.",
-        "Enregistre tes modifications puis recharge la page. Après tes essais, compare avec `correction/script.js`."
+        "Une association veut aider ses visiteurs à trouver un lieu. Son catalogue filtre déjà les cartes par catégorie. Ajoute une recherche qui fonctionne dès les premières lettres, même si le visiteur ajoute des espaces autour du mot ou utilise des majuscules.",
+        "Les visiteurs doivent pouvoir combiner les deux filtres et revenir à la liste complète en un clic. Si deux lieux portent le même nom, chacun garde sa carte."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Préparer le projet · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et copie le dossier `depart` dans ton espace de travail. Ouvre cette copie dans VS Code. Suis le début de `Git.txt` pour enregistrer ta version de départ avec Git.",
+        "Ouvre `index.html` dans le navigateur. Tu dois voir quatre cartes. Choisis « Ville » pour ne garder qu’un seul Phare, puis reviens à « Toutes ». Dans `script.js`, repère les deux fonctions de la leçon précédente. `actualiser()` sélectionne les lieux et `afficher()` dessine les cartes."
       ],
       "downloads": [
         {
@@ -21,19 +29,42 @@
           "path": "resources/web/javascript/j19.zip",
           "filename": "j19.zip"
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      ],
+      "blocks": [
         {
+          "type": "details",
+          "id": "aide-git",
+          "title": "Première fois avec Git ?",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "terminal-git",
+              "title": "Garde une copie de départ",
+              "paragraphs": [
+                "Dans VS Code, ouvre « Terminal → Nouveau terminal » dans ta copie de `depart`. Tape `git --version` puis appuie sur Entrée. Si la commande est inconnue, installe Git et rouvre VS Code.",
+                "Quand le numéro de version apparaît, suis la première partie de `Git.txt`, une ligne à la fois. Git prépare le dossier avec `git init`, sélectionne les fichiers avec `git add .` et enregistre leur état avec `git commit`.",
+                "Si Git demande ton identité, utilise les deux commandes locales de `Git.txt`, puis relance le commit. Avec `git log -1 --oneline`, tu dois retrouver « Save catalog starter »."
+              ],
+              "externalLink": {
+                "label": "Télécharger Git",
+                "url": "https://git-scm.com/downloads"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Dans `actualiser()`, ajoute une recherche fixe `pha` au filtre de catégorie. Recharge la page et vérifie que « Toutes » laisse les deux phares et que « Ville » laisse un seul Phare. Avec « Rivière », tu dois obtenir le message « Aucun lieu trouvé. »",
-          "hints": [
-            "Pour chaque fiche, pose deux questions. Son titre contient-il `pha` ? Sa catégorie est-elle acceptée ? Garde la fiche si les deux réponses sont vraies.",
-            "Dans le prédicat de `filter()`, combine le test de catégorie existant et `lieu.titre.toLowerCase().includes(terme)` avec `&&`."
+          "title": "Essaie la recherche dans la console",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans la console du navigateur, tape `'  pOrT  '.trim().toLowerCase()`. Tu obtiens `'port'`. La première méthode retire les espaces aux extrémités et la seconde passe le texte en minuscules."
+            },
+            {
+              "id": "fragment",
+              "text": "Prévois le résultat de `'port des pins'.includes('port')`, puis essaie. Tu obtiens `true` car le titre contient ce fragment. Essaie avec `'pont'` pour obtenir `false`. Les accents comptent aussi."
+            }
           ]
         }
       ]
@@ -41,31 +72,55 @@
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Construire le projet",
       "items": [
         {
           "id": "essai",
-          "text": "Remplace `pha` par la valeur du champ de recherche. Fais évoluer les résultats pendant la frappe et quand la catégorie change. Programme le bouton « Réinitialiser » pour retrouver toutes les cartes et remettre le focus dans le champ. Copie ensuite `verification/lieux.js` à la place du fichier `lieux.js` du projet et rejoue les neuf essais de `verification/essais.md`.",
-          "hints": [
-            "Lis la valeur de `#recherche` dans `actualiser()`, puis applique `trim()` et `toLowerCase()`. Relie l’événement `input` à `actualiser()` comme tu le fais déjà avec `change`.",
-            "Au clic sur « Réinitialiser », mets la valeur des deux contrôles à `''`, appelle `actualiser()`, puis redonne le focus au champ avec `focus()`."
-          ]
+          "text": "Dans `actualiser()`, entoure le test de catégorie de parenthèses comme dans l’exercice des deux phares. Ajoute `&&` puis vérifie si le titre en minuscules contient `'pha'`. Avec « Toutes », tu dois voir les deux phares.",
+          "hint": "Avant `afficher()`, écris `const terme = 'pha';`. Dans `filter()`, utilise `lieu => (!choix.value || lieu.categorie === choix.value) && lieu.titre.toLowerCase().includes(terme)`. Les parenthèses regroupent les choix de catégorie."
+        },
+        {
+          "id": "saisie",
+          "text": "Remplace la recherche fixe par le texte du champ. Saisis « PHA » avec des espaces autour, puis choisis « Ville » pour déclencher la recherche. Seul le Phare de la ville reste visible.",
+          "hint": "Avec les autres sélecteurs en haut du fichier, ajoute `const champ = document.querySelector('#recherche');`. Dans `actualiser()`, remplace la ligne du terme fixe par `const terme = champ.value.trim().toLowerCase();`."
+        },
+        {
+          "id": "filtres",
+          "text": "Garde la même saisie et passe à « Rivière ». Tu dois lire « Aucun lieu trouvé. ». Reviens à « Toutes » pour retrouver les deux phares.",
+          "hint": "Repars de `lieux.filter()` à chaque appel. Avec `&&`, une fiche doit respecter la catégorie et contenir le texte recherché. Le Pont est bien dans « Rivière », mais son titre ne contient pas `'pha'`."
+        },
+        {
+          "id": "frappe",
+          "text": "Fais réagir le catalogue pendant la frappe. Avec « Toutes », tape « pon ». Seul le Pont doit rester. Efface la recherche pour retrouver les quatre cartes.",
+          "hint": "À côté de l’écouteur `change` du sélecteur, ajoute `champ.addEventListener('input', actualiser);`. L’événement `input` se déclenche aussi quand tu effaces du texte."
+        },
+        {
+          "id": "reset",
+          "text": "Programme le bouton « Réinitialiser ». Après une recherche avec une catégorie, rejoins le bouton avec Tab et appuie sur Entrée. Les quatre cartes reviennent, la catégorie affiche « Toutes » et tu peux aussitôt écrire dans le champ.",
+          "hint": "Relie le clic sur `document.querySelector('#reset')` à une fonction qui exécute dans l’ordre `champ.value = '';`, `choix.value = '';`, `actualiser();` puis `champ.focus();`."
+        },
+        {
+          "id": "transfert",
+          "text": "Suis la suite de `Git.txt` pour enregistrer ton travail. Remplace le fichier `lieux.js` de ta copie par `verification/lieux.js`. Recharge la page et fais les neuf essais de `verification/essais.md` sans modifier le script de recherche.",
+          "hint": "Tu dois commencer avec cinq lieux. Si tu vois encore les quatre cartes de départ, vérifie que tu as remplacé `lieux.js` dans le même dossier que la page ouverte."
         }
-      ]
+      ],
+      "intro": "Travaille dans `script.js`. Après chaque modification, enregistre le fichier et recharge la page."
     },
     {
       "type": "details",
       "id": "correction",
-      "title": "Comparer avec la correction",
+      "title": "Correction expliquée",
       "blocks": [
         {
           "type": "lesson",
           "id": "explication",
           "title": "Pourquoi cela fonctionne",
           "paragraphs": [
-            "Avec `pha`, chaque phare satisfait le test du titre. Avec « Ville », seul le phare de cette catégorie satisfait aussi le deuxième test. `&&` exige que les deux tests soient vrais. À chaque changement, on repart de la liste entière pour pouvoir retrouver les fiches écartées.",
-            "Quand le champ est vide, `includes('')` est vrai pour chaque titre. La remise à zéro vide aussi le sélecteur. Les deux contrôles laissent alors passer toutes les fiches.",
-            "Avec les données de vérification, la recherche `port` dans « nature » affiche `l04`, puis `l04` et `l06` après l’ajout prévu en T09."
+            "Ouvre `correction/index.html` pour essayer la solution avec les quatre lieux de départ. Compare ensuite ta fonction `actualiser()` avec celle de `correction/script.js`.",
+            "Le script met le titre et la saisie en minuscules. Avec `pha`, les deux phares correspondent. Avec « Ville », un seul respecte aussi la catégorie. L’opérateur `&&` impose les deux conditions.",
+            "Si les cartes ne reviennent pas quand tu effaces la recherche, vérifie le tableau de départ. `actualiser()` repart de tous les lieux et `includes('')` accepte tous les titres. Le bouton vide aussi la catégorie, puis rend le focus au champ.",
+            "Au dernier essai, la recherche `port` dans « nature » trouve Port des Pins et Phare du Port. La nouvelle fiche apparaît parce que le filtre parcourt toutes les données à chaque recherche."
           ]
         }
       ]
@@ -77,7 +132,8 @@
   "teacherGuide": {
     "objective": "Livre un catalogue de lieux pour une association.",
     "entryDiagnosis": [
-      "À l’ouverture, combien de cartes vois-tu avec « Toutes » ? Quel titre reste visible avec « Ville » ?"
+      "À l’ouverture, combien de cartes vois-tu avec « Toutes » ? Quel titre reste visible avec « Ville » ?",
+      "Avec « Toutes », pourquoi faut-il regrouper les deux tests de catégorie avant d’ajouter `&&` et la recherche dans le titre ?"
     ],
     "accompaniedActivity": {
       "moduleId": "js-catalogue-lieux",
@@ -89,12 +145,13 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Avec les données de vérification, port et nature donnent l04 puis l04 et l06 après l’ajout prévu en T09.",
-        "answer": "Avec `pha`, chaque phare satisfait le test du titre. Avec « Ville », seul le phare de cette catégorie satisfait aussi le deuxième test. `&&` exige que les deux tests soient vrais. À chaque changement, on repart de la liste entière pour pouvoir retrouver les fiches écartées."
+        "question": "Pourquoi la recherche « port » dans « nature » donne-t-elle un lieu avant T09 et deux après ?",
+        "answer": "Au départ, seul Port des Pins satisfait les deux critères. La nouvelle fiche Phare du Port appartient aussi à « nature » et contient le fragment recherché. Le même filtre s’applique à chaque fiche."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre `depart/index.html` et vérifie que les quatre cartes s’affichent. Sélectionne « Ville » pour retrouver un seul Phare, puis reviens à « Toutes ». Ouvre `depart/script.js` et repère `afficher()` et `actualiser()`, reprises de J18. Pour suivre tes changements avec Git, enregistre cet état de départ en suivant `Git.txt`."
+      "Extrais l’archive et copie le dossier `depart` dans ton espace de travail. Ouvre cette copie dans VS Code. Suis le début de `Git.txt` pour enregistrer ta version de départ avec Git.",
+      "Ouvre `index.html` dans le navigateur. Tu dois voir quatre cartes. Choisis « Ville » pour ne garder qu’un seul Phare, puis reviens à « Toutes ». Dans `script.js`, repère les deux fonctions de la leçon précédente. `actualiser()` sélectionne les lieux et `afficher()` dessine les cartes."
     ],
     "discoverySpeech": [
       "Essaie dans la console `'  pOrT  '.trim().toLowerCase()` puis `'port des pins'.includes('port')`. Ces opérations retirent les espaces extérieurs, harmonisent la casse et cherchent un fragment. Les accents gardent leur valeur."
@@ -117,9 +174,9 @@
       }
     ],
     "quickConductor": [
-      "Dans `actualiser()`, ajoute une recherche fixe `pha` au filtre de catégorie. Recharge la page et vérifie que « Toutes » laisse les deux phares et que « Ville » laisse un seul Phare. Avec « Rivière », tu dois obtenir le message « Aucun lieu trouvé. »",
-      "Remplace `pha` par la valeur du champ de recherche. Fais évoluer les résultats pendant la frappe et quand la catégorie change. Programme le bouton « Réinitialiser » pour retrouver toutes les cartes et remettre le focus dans le champ. Copie ensuite `verification/lieux.js` à la place du fichier `lieux.js` du projet et rejoue les neuf essais de `verification/essais.md`.",
-      "Avec les données de vérification, la recherche `port` dans « nature » affiche `l04`, puis `l04` et `l06` après l’ajout prévu en T09."
+      "Faire prévoir le résultat des deux essais dans la console. Suivre ensuite les deux cartes Phare en changeant la catégorie.",
+      "Laisser l’élève relier la saisie et programmer la réinitialisation. Observer le retour du focus au clavier.",
+      "Enregistrer le changement avec Git, puis utiliser le jeu de vérification pour les neuf essais. Faire expliquer le résultat de T09."
     ],
     "references": [
       {
@@ -133,5 +190,6 @@
       "skillId": "js.catalogue",
       "expectation": "Relier une sélection de catégorie au rendu des cartes."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

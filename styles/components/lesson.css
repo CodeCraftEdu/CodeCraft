@@ -281,6 +281,51 @@ code,
   margin-top: 28px;
 }
 
+.quiz-answers {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.quiz-answer {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.quiz-answer:hover,
+.quiz-answer[aria-pressed='true'] {
+  border-color: var(--route-dark);
+  background: color-mix(in srgb, var(--route) 12%, var(--paper));
+}
+.quiz-answer[aria-pressed='true'] {
+  box-shadow: inset 4px 0 var(--route-dark);
+}
+.quiz-answers[data-result='retry'] .quiz-answer[aria-pressed='true'] {
+  background: var(--stop-bg);
+  border-color: var(--stop-line);
+  box-shadow: inset 4px 0 var(--stop-line);
+}
+.quiz-answer:focus-visible {
+  outline: 3px solid var(--route-dark);
+  outline-offset: 2px;
+}
+.quiz-feedback:empty {
+  margin: 0;
+}
+.quiz-preview {
+  width: 100%;
+  height: 116px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
 .schedule-list {
   margin: 0;
   padding: 0;

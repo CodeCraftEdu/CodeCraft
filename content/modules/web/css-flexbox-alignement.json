@@ -1,0 +1,410 @@
+{
+  "domainId": "web",
+  "title": "Aligner les cartes et gérer le retour à la ligne",
+  "type": "lesson",
+  "objective": "Centre les cartes sur les deux axes et fais-les passer à la ligne quand la place manque.",
+  "skillIds": ["css.flexbox"],
+  "blocks": [
+    {
+      "type": "lesson",
+      "id": "cours",
+      "title": "Comprendre · À observer dans CodeCraft",
+      "paragraphs": [
+        "Suis les cartes du regard de la première à la dernière. C’est le sens de l’axe principal. Avec `row`, il est horizontal. Avec `column`, il devient vertical.",
+        "`justify-content` répartit la place libre sur cet axe. `align-items` déplace les cartes sur l’autre axe. Quand les cartes manquent de place, observe ce que change `flex-wrap`."
+      ],
+      "blocks": [
+        {
+          "type": "details",
+          "id": "repartition-demo",
+          "title": "Répartir les cartes sur leur axe",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "repartition",
+              "title": "Observe le réglage",
+              "paragraphs": [
+                "`justify-content` répartit l’espace restant dans le sens où les cartes se suivent. Si le conteneur est déjà rempli, il reste peu de place à répartir."
+              ],
+              "demonstration": {
+                "type": "flex-property",
+                "property": "justify-content",
+                "title": "Répartis l’espace libre",
+                "intro": "Choisis une répartition. Observe l’espace libre au début, à la fin et entre les cartes : leur largeur ne change pas.",
+                "cards": ["A", "B", "C"],
+                "options": [
+                  {
+                    "value": "flex-start",
+                    "feedback": "Les cartes sont regroupées au début de l’axe principal."
+                  },
+                  {
+                    "value": "center",
+                    "feedback": "Le groupe est centré sur l’axe principal."
+                  },
+                  {
+                    "value": "flex-end",
+                    "feedback": "Les cartes sont regroupées à la fin de l’axe principal."
+                  },
+                  {
+                    "value": "space-between",
+                    "feedback": "L’espace libre est ajouté entre les cartes, pas aux extrémités."
+                  },
+                  {
+                    "value": "space-around",
+                    "feedback": "L’espace libre est réparti autour de chaque carte. Les parts aux bords sont plus petites que celles entre deux cartes."
+                  },
+                  {
+                    "value": "space-evenly",
+                    "feedback": "Les parts d’espace libre sont égales, bords compris. L’écart fixe de `gap` s’ajoute encore entre les cartes."
+                  }
+                ],
+                "note": "Seul justify-content change. La direction reste row et gap reste à 12px. Si l’aperçu est trop étroit, il reste moins d’espace à répartir."
+              }
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "alignement-demo",
+          "title": "Aligner sur l’autre axe",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "alignement",
+              "title": "Observe le réglage",
+              "paragraphs": [
+                "En ligne, `align-items` agit verticalement. En colonne, il agit horizontalement."
+              ],
+              "demonstration": {
+                "type": "flex-property",
+                "property": "align-items",
+                "title": "Aligne des cartes de tailles différentes",
+                "intro": "Ici, la direction reste `row`. Change l’alignement vertical et compare le haut et le bas des cartes.",
+                "cards": ["A", "B", "C"],
+                "options": [
+                  {
+                    "value": "flex-start",
+                    "feedback": "Les cartes partent du haut du conteneur, sur l’axe transversal."
+                  },
+                  {
+                    "value": "center",
+                    "feedback": "Chaque carte est centrée verticalement, même si leurs hauteurs diffèrent."
+                  },
+                  {
+                    "value": "flex-end",
+                    "feedback": "Le bas des cartes rejoint le bas du conteneur."
+                  },
+                  {
+                    "value": "stretch",
+                    "feedback": "Les cartes s’étirent sur la hauteur disponible : elles n’ont pas de hauteur fixe."
+                  }
+                ],
+                "note": "Seul align-items change. Les cartes ont des hauteurs minimales différentes pour rendre l’effet visible ; justify-content reste à flex-start."
+              }
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "retour-ligne-demo",
+          "title": "Autoriser le retour à la ligne",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "retour-ligne",
+              "title": "Observe le réglage",
+              "paragraphs": [
+                "Quand il manque de place, `flex-wrap: wrap` permet aux cartes de passer sur une autre ligne. Avec `nowrap`, elles restent toutes sur la même ligne."
+              ],
+              "demonstration": {
+                "type": "flex-property",
+                "property": "flex-wrap",
+                "title": "Quand toutes les cartes ne tiennent plus",
+                "intro": "Six cartes partagent un parent étroit. Compare une seule ligne qui déborde et plusieurs lignes dans le même espace.",
+                "cards": ["A", "B", "C", "D", "E", "F"],
+                "options": [
+                  {
+                    "value": "nowrap",
+                    "feedback": "Les six cartes restent sur une seule ligne et dépassent la bordure du parent. Fais défiler l’aperçu horizontalement pour voir la suite."
+                  },
+                  {
+                    "value": "wrap",
+                    "feedback": "Les cartes passent à la ligne pour rester dans le parent. À la largeur prévue, tu vois deux lignes de trois cartes."
+                  }
+                ],
+                "note": "Seul flex-wrap change. Ce petit exemple utilise un parent de 260px maximum, des cartes de 64px qui ne rétrécissent pas, gap: 12px et align-content: flex-start pour regrouper les lignes en haut. Ce ne sont pas les dimensions de ton exercice."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Ouvre ta page de trois cartes dans VS Code. Tu les as laissées en colonne. Dans `style.css`, remplace uniquement la règle `.cartes` par celle du modèle. Garde la règle `.carte` et ses 160 pixels de largeur."
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "id": "prerequis",
+          "tone": "neutral",
+          "title": "Retrouver les fichiers",
+          "moduleLink": {
+            "moduleId": "css-flexbox",
+            "text": "Disposer et espacer les cartes avec Flexbox"
+          },
+          "text": "Si tu as besoin du HTML et du CSS de départ, reprends la leçon Disposer et espacer les cartes avec Flexbox."
+        },
+        {
+          "type": "lesson",
+          "id": "apparence",
+          "title": "Dans style.css",
+          "paragraphs": [
+            "Élargis la fenêtre pour voir de la place à droite des trois cartes. La hauteur minimale du groupe laisse aussi de la place sous les cartes."
+          ],
+          "code": ".cartes {\n  display: flex;\n  flex-direction: row;\n  gap: 20px;\n  max-width: 900px;\n  min-height: 420px;\n  border: 2px dashed #52634a;\n  justify-content: flex-start;\n  align-items: flex-start;\n}"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Change un réglage à la fois",
+          "items": [
+            {
+              "id": "justify-center",
+              "text": "Passe à `justify-content: center`. Les trois cartes se déplacent ensemble vers le milieu de la ligne. Que deviennent les écarts de 20 pixels ?"
+            },
+            {
+              "id": "align-center",
+              "text": "Passe ensuite à `align-items: center`. Vérifie que les cartes descendent au milieu du cadre. Remets les deux réglages sur `flex-start`."
+            },
+            {
+              "id": "wrap",
+              "text": "Remplace `max-width: 900px` par `max-width: 400px`. La troisième carte déborde. Ajoute `flex-wrap: wrap` et observe où elle se place. Rétablis ensuite 900 pixels et enlève la ligne `flex-wrap`."
+            }
+          ],
+          "intro": "Ajoute les réglages dans la règle `.cartes`. Après chaque essai, enregistre la feuille et actualise la page."
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "mission",
+      "title": "Faire seul · Dans le même projet",
+      "items": [
+        {
+          "id": "mission-direction",
+          "text": "Mets les cartes en colonne, puis centre-les horizontalement. Montre quel réglage change la direction et lequel change leur place sur la largeur.",
+          "hint": "Dans `.cartes`, écris `flex-direction: column` et `align-items: center`. Le centrage horizontal se fait ici sur l’axe transversal."
+        },
+        {
+          "id": "mission-wrap",
+          "text": "Remets les cartes en ligne. Fais passer la troisième sur la ligne suivante quand le groupe mesure 400 pixels de large. Vérifie que les trois tiennent de nouveau sur une ligne en élargissant le groupe.",
+          "hint": "Avec `flex-direction: row` et `flex-wrap: wrap`, passe de `max-width: 400px` à `max-width: 900px`. Garde la fenêtre assez large."
+        },
+        {
+          "id": "expliquer-axes",
+          "text": "Chaque carte mesure 160 pixels. Quelle largeur faut-il à l’intérieur du groupe pour garder les trois côte à côte ? Teste ta réponse puis retire un pixel. Pour préparer la suite, rétablis `max-width: 900px` et enregistre `style.css`.",
+          "hint": "Compte deux écarts de 20 pixels entre les trois cartes. Essaie `max-width: 520px`, puis `519px`."
+        }
+      ],
+      "intro": "Pars des trois cartes en ligne dans le cadre large. Garde les écarts de 20 pixels.",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Quand la direction change, les deux axes changent aussi. `justify-content` agit sur l’axe principal, `align-items` sur l’autre. Avec `flex-wrap: wrap`, une carte qui manque de place passe sur la ligne suivante."
+          ]
+        },
+        {
+          "type": "details",
+          "id": "aide-flexbox",
+          "title": "Le centrage ne change rien",
+          "blocks": [
+            {
+              "id": "reparer",
+              "type": "lesson",
+              "title": "Vérifie la direction et la place disponible",
+              "paragraphs": [
+                "En colonne, essaie `align-items: center` pour centrer les cartes horizontalement. Si le cadre a la largeur d’une seule carte, élargis-le pour voir le déplacement."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "suite-six-cartes",
+          "title": "Comparer six cartes avec et sans retour à la ligne",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "reglages-observation",
+              "title": "Les dimensions de cet essai",
+              "paragraphs": [
+                "Dans une copie, remplace les valeurs correspondantes par celles du modèle. Donne au conteneur au moins 520 pixels de largeur intérieure pour comparer les deux réglages."
+              ],
+              "code": ".cartes {\n  display: flex;\n  width: 520px;\n  max-width: 100%;\n  flex-direction: row;\n  gap: 20px;\n  justify-content: flex-start;\n  align-items: flex-start;\n  flex-wrap: nowrap;\n}\n\n.carte {\n  box-sizing: border-box;\n  width: 160px;\n  min-width: 160px;\n}"
+            },
+            {
+              "type": "tasks",
+              "id": "defi",
+              "title": "Observe les lignes",
+              "items": [
+                {
+                  "id": "six-cartes",
+                  "text": "Duplique trois cartes pour en obtenir six. Observe d’abord le résultat avec `nowrap`."
+                },
+                {
+                  "id": "wrap",
+                  "text": "Passe à `wrap` et compare. Avec 520 pixels à l’intérieur du groupe, trois cartes de 160 pixels et deux écarts de 20 pixels tiennent par ligne."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "theme": "avances",
+  "prerequisiteSkills": [
+    {
+      "skillId": "css.flexbox",
+      "expectation": "Organiser les enfants directs du groupe avec display, flex-direction et gap."
+    }
+  ],
+  "masteryCriteria": [
+    "Centrer horizontalement des cartes en colonne et expliquer le choix de l’axe.",
+    "Prédire puis vérifier le passage de trois à deux cartes sur la première ligne entre 520 et 519 pixels."
+  ],
+  "consolidation": [
+    {
+      "moduleId": "css-flexbox",
+      "blockId": "axes",
+      "label": "Revoir la direction des cartes"
+    },
+    {
+      "moduleId": "css-flexbox-alignement",
+      "blockId": "reparer",
+      "label": "Retrouver le bon axe"
+    }
+  ],
+  "bonusActivities": [
+    {
+      "moduleId": "css-flexbox-alignement",
+      "blockId": "defi",
+      "label": "Étendre la collection"
+    }
+  ],
+  "nextSteps": [
+    {
+      "moduleId": "web-collection-cartes",
+      "label": "Créer et tester une collection personnelle",
+      "prerequisiteSkills": [
+        {
+          "skillId": "html.structure",
+          "expectation": "Repérer le parent des cartes."
+        },
+        {
+          "skillId": "css.selectors",
+          "expectation": "Relier la classe HTML au sélecteur CSS."
+        }
+      ]
+    }
+  ],
+  "teacherGuide": {
+    "objective": "Centre les cartes sur les deux axes et fais-les passer à la ligne quand la place manque.",
+    "entryDiagnosis": ["Avec trois cartes en colonne, où se trouve l’espace créé par gap ?"],
+    "preparation": [
+      "Ouvre ta page de trois cartes dans VS Code. Tu les as laissées en colonne. Dans `style.css`, remplace uniquement la règle `.cartes` par celle du modèle. Garde la règle `.carte` et ses 160 pixels de largeur."
+    ],
+    "why": "Une règle portée par le parent organise la collection et continue à agir lorsqu’on ajoute une carte. Les axes permettent de comprendre les réglages dans plusieurs dispositions.",
+    "discoverySpeech": [
+      "Suis les cartes du regard de la première à la dernière. C’est le sens de l’axe principal. Avec `row`, il est horizontal. Avec `column`, il devient vertical.",
+      "`justify-content` répartit la place libre sur cet axe. `align-items` déplace les cartes sur l’autre axe. Quand les cartes manquent de place, observe ce que change `flex-wrap`."
+    ],
+    "example": {
+      "target": {
+        "moduleId": "css-flexbox-alignement",
+        "blockId": "alignement"
+      },
+      "comments": ["Faire désigner l’axe principal avant de toucher au réglage."]
+    },
+    "questions": [
+      {
+        "question": "justify-content centre-t-il toujours horizontalement ?",
+        "answer": "Non. Il suit l’axe principal défini par flex-direction ; en column dans notre exemple, il agit verticalement."
+      },
+      {
+        "question": "Quel réglage centre horizontalement les cartes en column ?",
+        "answer": "align-items: center, car cet axe est alors transversal."
+      },
+      {
+        "question": "Pourquoi justify-content semble-t-il parfois ne rien changer ?",
+        "answer": "Il faut de l’espace libre à répartir ; vérifier aussi le bon parent et l’axe."
+      },
+      {
+        "question": "Pourquoi la collection change-t-elle à largeur réduite ?",
+        "answer": "La place disponible diminue ; avec wrap, les cartes qui ne tiennent plus peuvent passer à une autre ligne."
+      }
+    ],
+    "accompaniedActivity": {
+      "moduleId": "css-flexbox-alignement",
+      "blockId": "guide"
+    },
+    "independentActivity": {
+      "moduleId": "css-flexbox-alignement",
+      "blockId": "mission"
+    },
+    "differentiation": [
+      "Faire tracer les axes sur la capture si le centrage bloque. Proposer la comparaison avec six cartes si les deux axes sont compris."
+    ],
+    "commonErrors": [
+      {
+        "symptom": "Le centrage vise le mauvais axe.",
+        "helps": [
+          "Demander la valeur actuelle de flex-direction.",
+          "Faire nommer l’axe principal et l’axe transversal.",
+          "Comparer les essais row/column.",
+          "Choisir justify-content ou align-items, modifier seulement cette propriété puis observer."
+        ]
+      },
+      {
+        "symptom": "L’effet est invisible ou le retour à la ligne ne se produit pas.",
+        "helps": [
+          "Observer la place disponible et les dimensions.",
+          "Vérifier l’espace libre, nowrap/wrap et la largeur minimale fournie.",
+          "Comparer la largeur intérieure du groupe et la somme des largeurs et des écarts.",
+          "Réduire progressivement l’aperçu avec wrap actif ; si la carte elle-même est trop large, constater le débordement sans conclure que wrap suffit à tout résoudre."
+        ]
+      }
+    ],
+    "notes": [
+      "Pour tester le seuil de 520 pixels, prévoir une fenêtre plus large que le groupe. Les cartes ont une largeur minimale de 160 pixels, bordures comprises."
+    ],
+    "quickConductor": [
+      "Repérer les axes en ligne puis en colonne.",
+      "Comparer les deux centrages séparément.",
+      "Prédire et tester le retour à la ligne avec trois cartes de largeur connue."
+    ],
+    "references": [
+      {
+        "title": "MDN : Notions fondamentales de Flexbox",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts"
+      },
+      {
+        "title": "MDN : align-items",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-items"
+      },
+      {
+        "title": "MDN : Apprendre Flexbox",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+      }
+    ]
+  },
+  "showTool": false,
+  "prerequisitesInContent": true
+}

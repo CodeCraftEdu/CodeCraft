@@ -6,21 +6,14 @@
   "skillIds": ["html.headings", "html.text"],
   "blocks": [
     {
-      "id": "preparer",
-      "type": "callout",
-      "title": "Avant de commencer",
-      "text": "Ouvre CodePen et repère la zone HTML et l’aperçu. Écris dans HTML. Pour garder ton travail, copie ton code dans un fichier texte avant de fermer l’onglet ou de commencer un autre essai."
-    },
-    {
       "id": "cours",
       "type": "lesson",
-      "title": "Du texte entre des balises",
+      "title": "Comprendre · À observer dans CodeCraft",
       "paragraphs": [
-        "Dans <p>Bonjour</p>, <p> ouvre un paragraphe, Bonjour est son texte et </p> le ferme. Le slash / marque ici la fermeture ; le nom p reste le même.",
-        "Les balises donnent un rôle au texte. Dans cet exercice, h1 annonce le titre principal et p un paragraphe. L’aperçu affiche le contenu, pas les balises.",
-        "Une nouvelle ligne dans le code ne crée pas un deuxième paragraphe : il faut un autre élément p. Même si l’aperçu paraît correct, vérifie les balises dans le code : le navigateur peut réparer certaines erreurs."
+        "Dans `<p>Bonjour</p>`, <p> ouvre le paragraphe et </p> le ferme. Le navigateur affiche « Bonjour » dans l’aperçu.",
+        "Compare les trois versions. Deux paragraphes demandent deux éléments <p>. Pour donner au texte le rôle de titre principal, utilise <h1>.",
+        "Utilise <h2> pour les parties de même importance. Choisis le niveau selon la place du titre dans la page. Tu régleras son apparence avec CSS."
       ],
-      "code": "<h1>Mon site</h1>\n<p>Bienvenue sur ma page.</p>",
       "demonstration": {
         "type": "web-comparison",
         "title": "Du code au texte visible",
@@ -52,79 +45,81 @@
       }
     },
     {
-      "type": "tasks",
-      "title": "Exercice guidé : Titre et paragraphe",
-      "items": [
-        {
-          "id": "html-codepen",
-          "text": "Clique sur « Ouvrir CodePen », puis repère la zone HTML."
-        },
-        {
-          "id": "premier-h1",
-          "text": "Tape <h1>Mon site</h1>.",
-          "code": true
-        },
-        {
-          "id": "modifier-titre",
-          "text": "Change seulement le texte « Mon site ». Garde les balises <h1> et </h1>."
-        },
-        {
-          "id": "premier-p",
-          "text": "Ajoute <p>Bienvenue sur ma page.</p>.",
-          "code": true
-        },
-        {
-          "id": "modifier-p",
-          "text": "Change seulement le texte du paragraphe."
-        },
-        {
-          "id": "deuxieme-p",
-          "text": "Ajoute maintenant un deuxième paragraphe sans recopier l'exemple.",
-          "hint": "Un paragraphe commence par <p> et se termine par </p>.",
-          "syntax": "<p>Mon deuxième paragraphe</p>"
-        }
-      ],
-      "id": "guide"
-    },
-    {
-      "id": "niveaux-titres",
+      "id": "preparer",
       "type": "lesson",
-      "title": "Les niveaux de titres",
+      "title": "Essayer avec le modèle · Dans CodePen",
       "paragraphs": [
-        "Dans cette petite page, h1 est le titre principal. Les titres h2 annoncent ses grandes parties ; deux parties de même importance utilisent le même niveau.",
-        "Un h3 peut annoncer une sous-partie d’un h2. Les niveaux vont jusqu’à h6, mais tu n’as pas besoin de tous les utiliser ici.",
-        "Choisis le niveau pour l’organisation du contenu, pas pour obtenir un texte plus grand ou plus petit. La présentation sera travaillée avec CSS."
+        "Ouvre un Pen et écris ce modèle dans le panneau HTML. Regarde le résultat dans l’aperçu.",
+        "Pour garder ton code avant de fermer le Pen ou de commencer un autre essai, copie-le dans un fichier texte."
       ],
-      "code": "<h1>Mes loisirs</h1>\n<h2>Jeux</h2>\n<p>J’aime les jeux de réflexion.</p>\n<h2>Sport</h2>\n<p>Je pratique le vélo.</p>"
+      "externalLink": {
+        "label": "Ouvrir un Pen",
+        "url": "https://codepen.io/pen"
+      },
+      "filename": "Panneau HTML",
+      "code": "<h1>Mon site</h1>\n<p>Bienvenue sur ma page.</p>",
+      "blocks": [
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Personnalise les textes",
+          "items": [
+            {
+              "id": "modifier-titre",
+              "text": "Remplace « Mon site » par un titre de ton choix. Garde <h1> et </h1>."
+            },
+            {
+              "id": "modifier-p",
+              "text": "Change le texte du paragraphe, puis ajoute un deuxième paragraphe sur une nouvelle ligne.",
+              "hint": "Utilise `<p>Un deuxième paragraphe.</p>`."
+            }
+          ]
+        },
+        {
+          "id": "niveaux-titres",
+          "type": "lesson",
+          "title": "Les niveaux de titres",
+          "paragraphs": [
+            "Pour organiser une page en parties, ajoute un <h2> avant chaque paragraphe. Dans cet exemple, « Jeux » et « Sport » ont la même importance."
+          ],
+          "code": "<h1>Mes loisirs</h1>\n<h2>Jeux</h2>\n<p>J’aime les jeux de réflexion.</p>\n<h2>Sport</h2>\n<p>Je pratique le vélo.</p>",
+          "filename": "Panneau HTML"
+        }
+      ]
     },
     {
-      "id": "autonome",
       "type": "tasks",
-      "title": "À toi de jouer : sans modèle",
-      "intro": "Choisis un nouveau sujet pour ta page. Essaie de créer les éléments suivants sans recopier l’exercice guidé. Fais un premier essai avant d’ouvrir les indices.",
+      "id": "autonome",
+      "title": "Faire seul · Dans le même Pen",
       "items": [
         {
           "id": "titre-autonome",
-          "text": "Crée un titre principal pour présenter ton sujet.",
-          "hint": "Le titre principal utilise h1. Écris ton texte entre la balise ouvrante et la balise fermante.",
-          "syntax": "<h1>Mon sujet</h1>"
+          "text": "Écris un titre principal qui annonce le sujet.",
+          "hint": "Écris `<h1>Mon sujet</h1>` avec ton propre titre."
         },
         {
           "id": "sous-titres-autonomes",
-          "text": "Crée deux titres h2 pour deux parties de même importance.",
-          "hint": "Choisis les niveaux de titres qui correspondent à l’organisation de ta page. Deux parties de même importance peuvent utiliser h2.",
-          "syntax": "<h2>Première partie</h2>\n<h2>Deuxième partie</h2>"
+          "text": "Ajoute deux titres <h2> pour deux parties de même importance."
         },
         {
           "id": "paragraphes-autonomes",
-          "text": "Crée deux paragraphes pour développer ton sujet.",
-          "hint": "Chaque paragraphe possède sa propre balise p ouvrante et fermante.",
-          "syntax": "<p>Mon premier paragraphe.</p>\n<p>Mon deuxième paragraphe.</p>"
+          "text": "Écris un paragraphe sous chaque sous-titre.",
+          "hint": "Entoure chaque paragraphe de <p> et </p>."
         },
         {
           "id": "verifier-structure",
-          "text": "Compare ton code et l’aperçu : montre les deux parties, les deux paragraphes et leurs balises. Explique pourquoi les deux parties utilisent h2.",
-          "hint": "Repère h1, les deux h2 puis chaque p et sa fermeture. Un résultat visible ne remplace pas la lecture du code."
+          "text": "Retrouve les deux parties dans l’aperçu, puis vérifie les fermetures dans le code. Le navigateur peut réparer certaines erreurs même si les balises sont incomplètes."
+        }
+      ],
+      "intro": "Remplace le modèle par une page sur un nouveau sujet, par exemple une activité qui te plaît.",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Le <h1> annonce le sujet de la page, les <h2> annoncent ses grandes parties et les <p> délimitent les paragraphes."
+          ]
         }
       ]
     }
@@ -257,5 +252,6 @@
         "url": "https://html.spec.whatwg.org/multipage/sections.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements"
       }
     ]
-  }
+  },
+  "showTool": false
 }

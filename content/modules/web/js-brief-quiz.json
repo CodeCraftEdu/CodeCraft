@@ -2,65 +2,88 @@
   "domainId": "web",
   "title": "Décomposer les règles du quiz",
   "type": "lesson",
-  "objective": "Prépare une trace de deux parties et d’un sans-faute.",
+  "objective": "Prévois le score et les questions à revoir pour trois parties du même quiz.",
   "skillIds": ["js.quiz-state"],
   "showTool": false,
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Pour cet exercice, ouvre `depart/brief.md` et `depart/index.html`. La correction du tableau se trouve dans `correction/brief.md`.",
-        "Un état rassemble les valeurs qui expliquent l’écran actuel. Le passage à la question suivante suit la soumission."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J20 (.zip)",
-          "path": "resources/web/javascript/j20.zip",
-          "filename": "j20.zip"
-        }
+        "Un quiz pose trois questions sur le nombre de côtés d’un triangle, d’un carré et d’un pentagone. Une bonne réponse rapporte un point. Une erreur ajoute la question à la liste des questions à revoir.",
+        "Pour savoir quoi afficher, le jeu garde la question en cours, le score et les erreurs. Ces informations font partie de l’état du jeu. Chaque validation change cet état."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans le navigateur",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre `depart/brief.md` dans VS Code et `depart/index.html` dans le navigateur. Garde le tableau et le jeu côte à côte. Tu vas d’abord prévoir le déroulement des parties."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Garde `correction/brief.md` pour comparer tes prévisions après les trois parties."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J20 (.zip)",
+              "path": "resources/web/javascript/j20.zip",
+              "filename": "j20.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Que doit proposer le bilan après 0, 4, 5 ?",
-          "hints": ["Dessine la question, puis le bilan."]
+          "title": "Suis la partie A",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Complète la ligne A avant de jouer. Si tu saisis 0, 4 et 5, combien de points obtiens-tu ? Quelle question faudra-t-il revoir ?"
+            },
+            {
+              "id": "observer1",
+              "text": "Valide chaque réponse avec Entrée. Le bilan doit afficher 2 sur 3. Active « Revoir mes erreurs ». Seule la question du triangle revient. Réponds 3 pour finir ce deuxième essai."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Ouvre `depart/brief.md`. Prévois les trois bilans à partir des réponses indiquées, puis rejoue les parties dans `depart/index.html` pour comparer.",
-          "hints": [
-            "Dessine la question, puis le bilan.",
-            "Trace séparément score et questions manquées."
-          ]
+          "text": "Pour la partie B, joue 3, 0, 0. Note le score et les questions qui reviennent quand tu actives « Revoir mes erreurs ».",
+          "hint": "Seul le triangle est réussi. Tu dois obtenir 1 sur 3, puis revoir le carré et le pentagone dans cet ordre."
+        },
+        {
+          "id": "c",
+          "text": "Pour la partie C, joue 3, 4, 5. Compare le bilan aux deux précédents. Quel bouton disparaît ?",
+          "hint": "Avec 3 sur 3, la liste des erreurs est vide. Le jeu masque « Revoir mes erreurs »."
+        },
+        {
+          "id": "ecrans",
+          "text": "Dessine l’écran d’une question et celui du bilan. Indique où mène chaque validation, puis compare tes trois lignes avec `correction/brief.md`.",
+          "hint": "Après la première ou la deuxième réponse, affiche la question suivante. Après la troisième, affiche le bilan."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Prévois les deux autres bilans, puis joue chaque partie en choisissant « Recommencer » avant de commencer.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Seul le triangle rejoint la seconde tentative de la partie A. La partie B commence sur une nouvelle liste d’erreurs.",
-            "Comparer les trois traces au jeu et identifier les transitions."
+            "« Revoir mes erreurs » reprend les questions manquées dans la partie qui vient de finir. « Recommencer » repart des trois questions avec un score nul et une liste d’erreurs vide."
           ]
         }
       ]
@@ -68,8 +91,8 @@
   ],
   "masteryCriteria": ["Comparer les trois traces au jeu et identifier les transitions."],
   "teacherGuide": {
-    "objective": "Prépare une trace de deux parties et d’un sans-faute.",
-    "entryDiagnosis": ["Que doit proposer le bilan après 0, 4, 5 ?"],
+    "objective": "Prévois le score et les questions à revoir pour trois parties du même quiz.",
+    "entryDiagnosis": ["Après une seule erreur, que doit proposer le bilan ?"],
     "accompaniedActivity": {
       "moduleId": "js-brief-quiz",
       "blockId": "essai"
@@ -80,15 +103,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Comparer les trois traces au jeu et identifier les transitions.",
-        "answer": "Seul le triangle rejoint la seconde tentative de la partie A. La partie B commence sur une nouvelle liste d’erreurs."
+        "question": "Après une seule erreur, que doit proposer le bilan ?",
+        "answer": "Le bilan propose de revoir la seule question manquée ou de recommencer les trois questions. Le deuxième essai repart à zéro."
       }
     ],
     "preparation": [
-      "Pour cet exercice, ouvre `depart/brief.md` et `depart/index.html`. La correction du tableau se trouve dans `correction/brief.md`."
+      "Extrais l’archive. Ouvre `depart/brief.md` dans VS Code et `depart/index.html` dans le navigateur. Garde le tableau et le jeu côte à côte. Tu vas d’abord prévoir le déroulement des parties."
     ],
     "discoverySpeech": [
-      "Un état rassemble les valeurs qui expliquent l’écran actuel. Le passage à la question suivante suit la soumission."
+      "Un quiz pose trois questions sur le nombre de côtés d’un triangle, d’un carré et d’un pentagone. Une bonne réponse rapporte un point. Une erreur ajoute la question à la liste des questions à revoir.",
+      "Pour savoir quoi afficher, le jeu garde la question en cours, le score et les erreurs. Ces informations font partie de l’état du jeu. Chaque validation change cet état."
     ],
     "example": {
       "target": {
@@ -107,9 +131,9 @@
       }
     ],
     "quickConductor": [
-      "Que doit proposer le bilan après 0, 4, 5 ?",
-      "Ouvre `depart/brief.md`. Prévois les trois bilans à partir des réponses indiquées, puis rejoue les parties dans `depart/index.html` pour comparer.",
-      "Comparer les trois traces au jeu et identifier les transitions."
+      "Complète la ligne A avant de jouer. Si tu saisis 0, 4 et 5, combien de points obtiens-tu ? Quelle question faudra-t-il revoir ?",
+      "Prévois les deux autres bilans, puis joue chaque partie en choisissant « Recommencer » avant de commencer.",
+      "Dessine l’écran d’une question et celui du bilan. Indique où mène chaque validation, puis compare tes trois lignes avec `correction/brief.md`."
     ],
     "references": [
       {
@@ -123,5 +147,6 @@
       "skillId": "js.functions",
       "expectation": "Écrire et appeler une fonction qui compare deux réponses."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

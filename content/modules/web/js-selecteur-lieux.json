@@ -8,68 +8,111 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
-        "Le sélecteur envoie change. replaceChildren() vide la zone avant de la remplir. Le contrôle et le statut sont en dehors de cette zone."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J18 (.zip)",
-          "path": "resources/web/javascript/j18.zip",
-          "filename": "j18.zip"
-        }
+        "Quand tu choisis une catégorie, le sélecteur déclenche l’événement `change`. La fonction `actualiser()` filtre les lieux et transmet la sélection à `afficher()`.",
+        "Chaque appel à `afficher()` ajoute des cartes dans la page. Pour remplacer la sélection précédente, il faut enlever les anciennes cartes avant d’insérer les nouvelles."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Ouvre `index.html` dans ton navigateur. Travaille dans `script.js`. Enregistre et recharge la page après chaque modification."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Le dossier `depart` contient ta version de travail. Après tes essais, tu peux la comparer avec `correction/script.js`."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J18 (.zip)",
+              "path": "resources/web/javascript/j18.zip",
+              "filename": "j18.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Choisis Rivière puis Montagne et compte les cartes du départ.",
-          "hints": ["Observe les articles après chaque changement."]
+          "title": "Compare le compteur aux cartes",
+          "items": [
+            {
+              "id": "essai",
+              "text": "À l’ouverture, vérifie que tu vois quatre lieux. Choisis « Rivière », puis « Montagne ». Le compteur annonce un lieu à chaque fois, mais la page passe à cinq cartes, puis à six."
+            },
+            {
+              "id": "localiser",
+              "text": "Dans `script.js`, suis l’appel de `actualiser()` à `afficher()`. Le compteur utilise la longueur de la nouvelle sélection. Repère la ligne `cartes.append(article)` qui ajoute chaque article aux précédents."
+            },
+            {
+              "id": "categorie",
+              "text": "Dans la console du navigateur, essaie `!choix.value` avec « Montagne », puis avec « Toutes ». Tu obtiens `false`, puis `true`. Le signe `!` inverse le test. « Toutes » a une valeur vide, donc `!choix.value` est vrai."
+            },
+            {
+              "id": "ou",
+              "text": "Retrouve `!choix.value || lieu.categorie === choix.value` dans `actualiser()`. Lis `||` comme « ou ». Un lieu passe si « Toutes » est sélectionné ou si sa catégorie correspond. Avec « Ville », lequel des deux phares passe ?",
+              "hint": "Seul le Phare de la ville passe. Pour le Phare du littoral, les deux tests sont faux."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Corrige le rendu pour que chaque sélection remplace la précédente. Reviens à Toutes au clavier.",
-          "hints": [
-            "Observe les articles après chaque changement.",
-            "Vide le conteneur avant la boucle."
-          ]
+          "text": "Vide la zone des cartes une seule fois au début de `afficher()`. Recharge et choisis « Rivière », puis « Montagne ». Pont doit laisser sa place à Refuge. Le compteur doit annoncer un seul lieu.",
+          "hint": "Remplace le commentaire au début de `afficher()` par `cartes.replaceChildren();` avant la boucle. Sans argument, cette méthode retire tous les enfants du conteneur."
+        },
+        {
+          "id": "clavier",
+          "text": "Recharge puis rejoins le sélecteur avec Tab. Choisis une catégorie avec les flèches, puis reviens à « Toutes ». Tu dois retrouver quatre cartes et pouvoir changer à nouveau de catégorie au clavier.",
+          "hint": "Si seule la dernière carte reste, vérifie que `cartes.replaceChildren();` se trouve avant le `for`. Vide seulement `#cartes` pour conserver le sélecteur et la zone de statut."
+        },
+        {
+          "id": "et",
+          "text": "Garde seulement les phares parmi les lieux sélectionnés. Entoure le test de catégorie avec des parenthèses, puis ajoute `&& lieu.titre === 'Phare'` juste après. Le signe `&&` signifie « et ». Prédis le nombre de cartes avec « Toutes », « Ville » et « Rivière », puis teste les trois choix.",
+          "hint": "Dans `filter()`, écris `lieu => (!choix.value || lieu.categorie === choix.value) && lieu.titre === 'Phare'`. Tu dois voir deux phares, puis un, puis aucun."
+        },
+        {
+          "id": "retour",
+          "text": "Retire la condition sur le titre et garde le filtre de catégorie. Recharge la page. Les quatre lieux doivent revenir avec « Toutes ».",
+          "hint": "Rétablis `lieu => !choix.value || lieu.categorie === choix.value` dans `filter()`. Garde la ligne qui efface les anciennes cartes."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Corrige l’affichage pour que les cartes visibles correspondent toujours au compteur.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Vider une seule fois conserve toutes les nouvelles cartes. Le focus reste sur le sélecteur et le statut indique le nombre obtenu.",
-            "Montagne montre Refuge seul. Toutes restitue quatre cartes."
+            "À chaque changement, calcule la nouvelle sélection, vide une fois le conteneur, puis ajoute les cartes. Le sélecteur reste en place et le compteur décrit la sélection visible.",
+            "Avec `||`, une condition vraie suffit. Avec `&&`, les deux doivent être vraies. Les parenthèses regroupent les deux possibilités du filtre de catégorie avant de tester le titre."
           ]
         }
       ]
     }
   ],
-  "masteryCriteria": ["Montagne montre Refuge seul. Toutes restitue quatre cartes."],
+  "masteryCriteria": [
+    "Montagne montre Refuge seul. Toutes restitue quatre cartes.",
+    "Le filtre sur le titre conserve deux phares avec « Toutes », un avec « Ville » et aucun avec « Rivière »."
+  ],
   "teacherGuide": {
     "objective": "Affiche les lieux de la catégorie choisie.",
-    "entryDiagnosis": ["Choisis Rivière puis Montagne et compte les cartes du départ."],
+    "entryDiagnosis": [
+      "À l’ouverture, vérifie que tu vois quatre lieux. Choisis « Rivière », puis « Montagne ». Le compteur annonce un lieu à chaque fois, mais la page passe à cinq cartes, puis à six."
+    ],
     "accompaniedActivity": {
       "moduleId": "js-selecteur-lieux",
       "blockId": "essai"
@@ -80,15 +123,20 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Montagne montre Refuge seul. Toutes restitue quatre cartes.",
-        "answer": "Vider une seule fois conserve toutes les nouvelles cartes. Le focus reste sur le sélecteur et le statut indique le nombre obtenu."
+        "question": "Comment le compteur peut-il annoncer un seul lieu quand six cartes sont visibles ?",
+        "answer": "Le compteur décrit la dernière sélection. Sans effacement, les nouvelles cartes s’ajoutent aux anciennes. Vider la zone avant la boucle permet de conserver toutes les cartes du nouveau résultat."
+      },
+      {
+        "question": "Que se passe-t-il si on enlève les parenthèses autour du test de catégorie ?",
+        "answer": "Avec « Toutes », les quatre lieux passent. JavaScript évalue le « et » avant le « ou ». Les parenthèses imposent le test du titre même quand toutes les catégories sont acceptées."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+      "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Ouvre `index.html` dans ton navigateur. Travaille dans `script.js`. Enregistre et recharge la page après chaque modification."
     ],
     "discoverySpeech": [
-      "Le sélecteur envoie change. replaceChildren() vide la zone avant de la remplir. Le contrôle et le statut sont en dehors de cette zone."
+      "Quand tu choisis une catégorie, le sélecteur déclenche l’événement `change`. La fonction `actualiser()` filtre les lieux et transmet la sélection à `afficher()`.",
+      "Chaque appel à `afficher()` ajoute des cartes dans la page. Pour remplacer la sélection précédente, il faut enlever les anciennes cartes avant d’insérer les nouvelles."
     ],
     "example": {
       "target": {
@@ -107,9 +155,10 @@
       }
     ],
     "quickConductor": [
-      "Choisis Rivière puis Montagne et compte les cartes du départ.",
-      "Corrige le rendu pour que chaque sélection remplace la précédente. Reviens à Toutes au clavier.",
-      "Montagne montre Refuge seul. Toutes restitue quatre cartes."
+      "Compare le compteur aux cartes.",
+      "Corrige l’affichage pour que les cartes visibles correspondent toujours au compteur.",
+      "Le compteur décrit la dernière sélection. Sans effacement, les nouvelles cartes s’ajoutent aux anciennes. Vider la zone avant la boucle permet de conserver toutes les cartes du nouveau résultat.",
+      "Faire prédire les trois compteurs avant de tester le filtre sur les phares, puis rétablir la version qui filtre seulement la catégorie."
     ],
     "references": [
       {
@@ -123,5 +172,6 @@
       "skillId": "js.catalogue",
       "expectation": "Filtrer un tableau de lieux à partir d’une catégorie."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

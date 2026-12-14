@@ -46,117 +46,143 @@
   ],
   "blocks": [
     {
-      "type": "callout",
+      "type": "lesson",
+      "id": "comprendre",
+      "paragraphs": [
+        "Un passage s’ouvre à 5 points, un autre à 10. Pour 12 points, les deux seuils sont atteints. Comment ouvrir seulement le grand passage ?",
+        "Python essaie `if` puis chaque `elif` dans l’ordre. Dès qu’une condition est vraie, il choisit cette branche et saute les suivantes. Le `else` sert quand aucun test n’a réussi."
+      ],
+      "title": "Comprendre · À lire dans CodeCraft"
+    },
+    {
+      "type": "lesson",
       "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir construire un `if`/`else`, comparer des nombres et tester les deux branches. Pour la saisie, il faut aussi savoir convertir un entier. Enregistre `choix.py` et crée `possibilites.py` sans effacer tes anciens fichiers.",
-      "moduleLink": {
-        "moduleId": "python-conditions",
-        "text": "Revoir le choix à deux issues"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "exemple",
-      "title": "1 - Ajouter une autre condition",
+      "title": "Essayer avec le modèle · Dans Thonny",
       "paragraphs": [
-        "`elif` signifie sinon si. Si la condition du `if` est fausse, Python teste celle du `elif`. Si aucune condition n’est vraie, il exécute `else`. Les mots `if`, `elif` et `else` sont alignés ; chaque branche commence quatre espaces plus loin et chaque en-tête se termine par deux-points.",
-        "Python choisit seulement la première condition vraie de cette chaîne. Avec 10 points, les deux comparaisons seraient vraies, mais seule la première branche est exécutée : on lit Grand passage, puis Fin du choix.",
-        "Ici, 10 ou plus ouvre le grand passage ; de 5 à 9 ouvre le petit passage ; moins de 5 fait patienter. La dernière ligne non indentée s’exécute dans tous les cas."
+        "Crée `possibilites.py` pour la chaîne de décisions. Tu garderas ce fichier pour ajouter la saisie après les comparaisons."
       ],
-      "code": "points = 10\nif points >= 10:\n    print(\"Grand passage\")\nelif points >= 5:\n    print(\"Petit passage\")\nelse:\n    print(\"Patienter\")\nprint(\"Fin du choix\")",
-      "filename": "possibilites.py",
-      "consoleOutput": "Grand passage\nFin du choix"
-    },
-    {
-      "type": "lesson",
-      "id": "ordre",
-      "title": "2 - L’ordre change la décision",
-      "paragraphs": [
-        "Crée `ordre_conditions.py` pour ce modèle volontairement mal ordonné. Prédis ce qu’il affiche avec 12, puis exécute-le. Compare le résultat au grand passage attendu pour cette valeur et cherche ce qui empêche de le choisir.",
-        "Après ton essai, vérifie si un premier test couvre déjà tous les cas du suivant. L’ordre des seuils n’est pas une règle universelle : il doit correspondre aux issues attendues."
-      ],
-      "code": "points = 12\nif points >= 5:\n    print(\"Petit passage\")\nelif points >= 10:\n    print(\"Grand passage\")\nelse:\n    print(\"Patienter\")",
-      "filename": "ordre_conditions.py",
-      "consoleOutput": "Petit passage"
-    },
-    {
-      "type": "lesson",
-      "id": "independants",
-      "title": "3 - Deux if ne font pas une chaîne",
-      "paragraphs": [
-        "Crée `conditions_independantes.py` pour conserver ce troisième modèle. Les deux `if` sont indépendants. Python teste chacun, même si le premier est vrai. Avec 12, les deux messages s’affichent.",
-        "Choisis une chaîne `if`/`elif`/`else` quand les issues doivent être exclusives. Des `if` indépendants conviennent lorsque plusieurs actions peuvent se produire ensemble. Le mot `else` se rattache au `if` ou à la chaîne qui le précède, pas à tous les `if` du fichier."
-      ],
-      "code": "points = 12\nif points >= 10:\n    print(\"Grand passage\")\nif points >= 5:\n    print(\"Petit passage\")",
-      "filename": "conditions_independantes.py",
-      "consoleOutput": "Grand passage\nPetit passage"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé - deux frontières",
-      "items": [
+      "blocks": [
         {
-          "id": "frontieres",
-          "text": "Sur le premier modèle, prédis puis teste 4, 5, 9 et 10. Une seule issue doit s’afficher à chaque essai, suivie de Fin du choix.",
-          "hint": "4 : Patienter ; 5 et 9 : Petit passage ; 10 : Grand passage. Relance après chaque modification."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Ajouter une autre condition",
+          "paragraphs": [
+            "Recopie le modèle dans `possibilites.py`. Aligne `if`, `elif` et `else`. Teste 4, 5, 9 et 10. À chaque fois, relève le passage annoncé et le message commun."
+          ],
+          "code": "points = 10\nif points >= 10:\n    print(\"Grand passage\")\nelif points >= 5:\n    print(\"Petit passage\")\nelse:\n    print(\"Patienter\")\nprint(\"Fin du choix\")",
+          "filename": "possibilites.py",
+          "consoleOutput": "Grand passage\nFin du choix"
         },
         {
-          "id": "corriger-ordre",
-          "text": "Teste le modèle mal ordonné avec 12, puis corrige l’ordre des conditions en gardant chaque message associé à son seuil. Reteste 4, 5 et 10.",
-          "hint": "Avec 12, le premier test >= 5 est déjà vrai : la branche >= 10 n’est donc pas choisie. Déplace la condition et sa branche ensemble ; >= 10 doit précéder >= 5 pour cette règle."
+          "type": "lesson",
+          "id": "ordre",
+          "title": "L’ordre change la décision",
+          "paragraphs": [
+            "Garde `possibilites.py`. Crée `comparaison.py` pour essayer cet ordre avec 12 points. Quel test empêche d’atteindre le grand passage ? Inverse les deux tests avec leurs messages et relance."
+          ],
+          "code": "points = 12\nif points >= 5:\n    print(\"Petit passage\")\nelif points >= 10:\n    print(\"Grand passage\")\nelse:\n    print(\"Patienter\")",
+          "filename": "comparaison.py",
+          "consoleOutput": "Petit passage"
         },
         {
-          "id": "comparer-if",
-          "text": "Compare le modèle à deux `if` et la chaîne avec 12. Explique pourquoi l’un affiche deux issues et l’autre une seule.",
-          "hint": "Deux `if` font deux décisions indépendantes. Dans la chaîne, Python ne choisit que la première condition vraie."
+          "type": "lesson",
+          "id": "independants",
+          "title": "Deux if ne font pas une chaîne",
+          "paragraphs": [
+            "Remplace le contenu de `comparaison.py` par ces deux décisions. Combien de messages prévois-tu avec 12 points ? Exécute le fichier."
+          ],
+          "code": "points = 12\nif points >= 10:\n    print(\"Grand passage\")\nif points >= 5:\n    print(\"Petit passage\")",
+          "filename": "comparaison.py",
+          "consoleOutput": "Grand passage\nPetit passage"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Deux frontières",
+          "items": [
+            {
+              "id": "frontieres",
+              "text": "Pour 5 et 10, quelle branche de `possibilites.py` a été exécutée ?",
+              "hint": "À 5, `elif` ouvre le petit passage. À 10, `if` ouvre le grand passage."
+            },
+            {
+              "id": "corriger-ordre",
+              "text": "Pourquoi le modèle mal ordonné ouvrait-il le petit passage avec 12 points ?",
+              "hint": "Avec 12, le premier test >= 5 est déjà vrai. Dans la chaîne, place `if points >= 10:` avant `elif points >= 5:`."
+            },
+            {
+              "id": "comparer-if",
+              "text": "Compare les deux messages de `comparaison.py` à la décision unique de la chaîne. Qu’est-ce qui change ?",
+              "hint": "Chaque `if` est testé séparément. Dans la chaîne, `elif` attend que le premier test échoue."
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "saisie",
+          "title": "Choisir avec une réponse",
+          "paragraphs": [
+            "Rouvre `possibilites.py`. Remplace seulement la première affectation par ces deux lignes, sans indentation. Garde la chaîne et le message final.",
+            "Enregistre et relance avec `4`, `5`, `9` et `10` dans la console. Retrouves-tu les choix du premier essai ?"
+          ],
+          "code": "reponse = input(\"Points, entier uniquement : \")\npoints = int(reponse)",
+          "filename": "possibilites.py"
         }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "saisie",
-      "title": "4 - Choisir avec une réponse",
-      "paragraphs": [
-        "Rouvre `possibilites.py` et utilise Fichier → Enregistrer sous pour créer `possibilites_saisie.py`. Dans cette copie, remplace points = 10 par ces deux lignes au début du fichier, sans indentation, puis garde la chaîne et le message final. Demande un entier écrit en chiffres, sans unité ni décimale.",
-        "Teste 4, 5, 9 et 10 en répondant dans la console. `elif` ne protège pas la conversion : une réponse comme dix provoque `ValueError` avant le choix. Arrête puis relance pour un nouvel essai."
       ],
-      "code": "reponse = input(\"Points, entier uniquement : \")\npoints = int(reponse)",
-      "filename": "possibilites_saisie.py"
+      "activityLink": {
+        "moduleId": "python-conditions",
+        "label": "Revoir le choix à deux issues"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "À toi - trois coffres",
-      "intro": "Enregistre `possibilites_saisie.py` puis crée `coffres.py` sans remplacer les autres essais. Écris ta propre décision avant d’ouvrir l’indice.",
+      "title": "Faire seul · Dans Thonny",
+      "intro": "Enregistre `possibilites.py` puis crée `coffres.py`. Affiche un seul résultat par partie.",
       "items": [
         {
           "id": "coffres-regle",
-          "text": "Demande un nombre entier de clés. Affiche Coffre doré à partir de 8, Coffre argenté de 3 à 7, sinon Aucun coffre. Une seule issue doit s’afficher.",
-          "hint": "Convertis la réponse, puis teste >= 8 avant >= 3. `else` couvre les valeurs restantes ; aucun deuxième test de borne n’est nécessaire ici."
+          "text": "Demande un nombre entier de clés. Affiche « Coffre doré » à partir de 8, « Coffre argenté » de 3 à 7, sinon « Aucun coffre ».",
+          "hint": "Convertis la réponse puis commence par `if cles >= 8:`. Continue avec `elif cles >= 3:`. Le `else` couvre les valeurs restantes."
         },
         {
           "id": "coffres-tests",
-          "text": "Prédis puis teste 2, 3, 7 et 8. Change ensuite le seuil doré à 10 et choisis de nouveaux tests autour de cette frontière.",
-          "hint": "Aux seuils initiaux : aucun, argenté, argenté, doré. Après modification, 9 doit rester argenté et 10 devenir doré."
+          "text": "Teste `2`, `3`, `7` et `8`. Vérifie que tu obtiens une seule réponse à chaque fois.",
+          "hint": "Attends dans l’ordre « Aucun coffre », « Coffre argenté », « Coffre argenté » et « Coffre doré »."
         },
         {
           "id": "expliquer-chaine",
-          "text": "Explique pourquoi 8 ne déclenche pas deux coffres et pourquoi inverser les tests changerait le résultat.",
-          "hint": "Le premier test vrai sélectionne la branche et écarte les autres branches de la chaîne."
+          "text": "Pourquoi 8 ouvre-t-il seulement le coffre doré ? Essaie un seuil doré de 10 avec 9 puis 10 clés et remets-le à 8.",
+          "hint": "Le premier test vrai arrête la chaîne. Avec le seuil à 10, 9 donne argenté et 10 donne doré."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - une quatrième issue",
-      "items": [
+      ],
+      "blocks": [
         {
-          "id": "quatre-issues",
-          "text": "Dans un nouveau fichier, ajoute un coffre de bronze de 1 à 2 clés. Garde argenté à partir de 3, doré à partir de 8 et aucun coffre pour moins de 1. Teste 0, 1, 2, 3, 7 et 8.",
-          "hint": "Une chaîne peut contenir plusieurs `elif` : ajoute le test >= 1 après >= 3, avant `else`."
+          "type": "details",
+          "title": "Bonus · Ajouter un coffre de bronze",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Une quatrième issue",
+              "items": [
+                {
+                  "id": "quatre-issues",
+                  "text": "Dans un nouveau fichier, ajoute un coffre de bronze de 1 à 2 clés. Garde argenté à partir de 3, doré à partir de 8 et aucun coffre pour moins de 1. Teste 0, 1, 2, 3, 7 et 8.",
+                  "hint": "Une chaîne peut contenir plusieurs `elif` : ajoute le test >= 1 après >= 3, avant `else`."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Dans une chaîne, la première condition vraie décide. Deux `if` indépendants peuvent tous les deux déclencher un affichage."
+          ]
         }
       ]
     }
@@ -205,7 +231,7 @@
       "Faire convertir une réponse entière avant de passer à la variante interactive."
     ],
     "preparation": [
-      "Conserver choix.py et créer possibilites.py, ordre_conditions.py et conditions_independantes.py. Pour la saisie, enregistrer une copie du premier modèle sous possibilites_saisie.py.",
+      "Garder la chaîne dans possibilites.py et utiliser comparaison.py pour les deux contre-exemples. Ajouter la saisie dans possibilites.py avant de passer à coffres.py.",
       "Préparer 4, 5, 9 et 10, puis comparer la chaîne au modèle mal ordonné et aux if indépendants.",
       "Aucune boucle, imbrication ou bibliothèque nécessaire ; la saisie numérique reste limitée aux entiers."
     ],
@@ -278,5 +304,6 @@
         "url": "https://docs.python.org/fr/3/tutorial/controlflow.html#if-statements"
       }
     ]
-  }
+  },
+  "showTool": false
 }

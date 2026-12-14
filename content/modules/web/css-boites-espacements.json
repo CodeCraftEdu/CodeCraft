@@ -21,37 +21,14 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "reprise",
-      "title": "Avant de commencer",
-      "text": "Il faut repérer le conteneur d’une carte et relier ses classes au CSS. Si le parent direct reste flou, reprends Parent et enfants. Retrouve Classes et couleurs depuis le parcours dans le fil d’Ariane si nécessaire. Tu n’as besoin ni de Flexbox ni d’images pour cet exercice.",
-      "moduleLink": {
-        "text": "Parent et enfants",
-        "moduleId": "html-parent-enfants"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "depart",
-      "title": "1 : Une boîte autour du contenu",
-      "paragraphs": [
-        "Résultat attendu : deux cartes dont le texte ne touche pas la bordure et qui sont séparées du cadre extérieur. Tu sauras changer l’espace du bon côté de la bordure.",
-        "Ouvre un nouveau Pen, puis utilise HTML et CSS séparément. En local, travaille dans une copie avec une feuille déjà reliée : extrait HTML dans body, règles dans le fichier CSS, puis enregistre et actualise. Le cours de liaison est accessible dans les reprises si nécessaire.",
-        "Une boîte contient du contenu, par exemple un titre et un paragraphe. Autour du contenu viennent le `padding` (espace intérieur), la `border` (bordure) et la `margin` (espace extérieur). Les mots anglais sont les noms utilisés en CSS."
-      ]
-    },
-    {
       "type": "lesson",
       "id": "couches",
-      "title": "2 : De l’intérieur vers l’extérieur",
+      "title": "Comprendre · À observer dans CodeCraft",
       "paragraphs": [
-        "`padding` éloigne le contenu de sa bordure. Le fond de la boîte remplit aussi cet espace intérieur.",
-        "`border` trace ici une ligne autour du contenu et du `padding`. `border`: 2px solid navy signifie une épaisseur de 2 pixels CSS, un trait continu (solid) et la couleur bleu marine (navy). Épaisseur, style du trait et couleur ont chacun leur rôle.",
-        "`margin` crée de l’espace à l’extérieur de la bordure. Cet espace est transparent : on voit le fond du parent, pas le fond blanc de la carte.",
-        "Avec une seule valeur, `padding`: 16px et `margin`: 12px règlent les quatre côtés. px signifie pixel CSS, une unité de taille ; 0 peut s’écrire sans unité. Nous n’avons pas besoin de régler chaque côté séparément ici.",
-        "Les titres et paragraphes ont souvent leurs propres marges par défaut. Dans cet exercice, .titre et .texte ont `margin`: 0 pour les enlever et observer uniquement les espaces de .carte. Ce réglage de démonstration n’est pas une obligation pour toutes tes pages."
+        "Une carte forme une boîte. Du texte vers l’extérieur, on trouve le `padding` (espace intérieur), la `border` (bordure), puis la `margin` (espace extérieur).",
+        "Dans la démonstration, regarde le côté gauche de la carte. Avec le `padding`, le texte s’éloigne de sa bordure. Avec la `margin`, la bordure s’éloigne du cadre gris.",
+        "`border: 2px solid navy` trace une ligne bleu marine de 2 pixels CSS. Une seule valeur de `padding` ou de `margin` règle les quatre côtés."
       ],
-      "code": "contenu : titre et paragraphe\n→ padding : espace intérieur\n→ border : ligne de bordure\n→ margin : espace extérieur",
       "demonstration": {
         "type": "web-comparison",
         "title": "Espace dedans ou dehors ?",
@@ -84,188 +61,138 @@
     },
     {
       "type": "lesson",
-      "id": "html",
-      "title": "HTML : Deux cartes dans un atelier",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans CodePen",
       "paragraphs": [
-        "Les deux .carte sont enfants directs de .atelier. Le h2 et le p de chaque carte sont ses enfants. Les classes titre et texte servent ici à retirer leurs marges par défaut."
+        "Colle les deux extraits. Le cadre gris entoure les deux cartes. Les titres et les paragraphes ont `margin: 0` pour isoler l’effet des réglages de la carte."
       ],
-      "code": "<div class=\"atelier\">\n  <div class=\"carte\">\n    <h2 class=\"titre\">Observer</h2>\n    <p class=\"texte\">Je prends le temps de regarder.</p>\n  </div>\n  <div class=\"carte\">\n    <h2 class=\"titre\">Raconter</h2>\n    <p class=\"texte\">Je décris ce que j’ai remarqué.</p>\n  </div>\n</div>"
-    },
-    {
-      "type": "lesson",
-      "id": "css",
-      "title": "CSS : Voir les deux sortes d’espace",
-      "paragraphs": [
-        "Le cadre gris de .atelier permet de repérer le parent. Dans chaque carte, le fond blanc continue jusqu’à sa bordure bleue. Dehors, on voit le gris du parent.",
-        "Observe surtout le côté gauche de la première carte : la distance entre le cadre gris et la bordure bleue montre sa marge ; la distance entre la bordure bleue et les mots montre son `padding`.",
-        "Les cartes s’empilent naturellement, sans Flexbox. Leurs marges verticales peuvent se regrouper au lieu de s’additionner : deux marges de 12px ne donnent pas forcément 24px entre les cartes. Pour la première comparaison, mesure visuellement à gauche, pas entre les deux cartes."
-      ],
-      "code": ".atelier {\n  background-color: lightgray;\n  border: 2px solid gray;\n}\n.carte {\n  background-color: white;\n  border: 2px solid navy;\n  padding: 16px;\n  margin: 12px;\n}\n.titre {\n  margin: 0;\n}\n.texte {\n  margin: 0;\n}"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé : Changer un seul espace",
-      "intro": "Garde les mots et l’épaisseur des bordures pendant les comparaisons.",
-      "items": [
+      "blocks": [
         {
-          "id": "observer",
-          "text": "Copie les deux extraits. Repère le contenu, l’espace blanc, la bordure bleue et l’espace gris à gauche d’une carte."
+          "type": "lesson",
+          "id": "html",
+          "title": "Panneau HTML",
+          "paragraphs": [],
+          "code": "<div class=\"atelier\">\n  <div class=\"carte\">\n    <h2 class=\"titre\">Observer</h2>\n    <p class=\"texte\">Je prends le temps de regarder.</p>\n  </div>\n  <div class=\"carte\">\n    <h2 class=\"titre\">Raconter</h2>\n    <p class=\"texte\">Je décris ce que j’ai remarqué.</p>\n  </div>\n</div>",
+          "filename": "Panneau HTML"
         },
         {
-          "id": "interieur",
-          "text": "Dans .carte, compare `padding`: 0 puis `padding`: 24px. Garde `margin`: 12px. Explique de quel côté de la bordure l’espace change.",
-          "hints": [
-            "Regarde les mots par rapport à la ligne bleue.",
-            "Le `padding` est à l’intérieur.",
-            "Compare le blanc entre les mots et la bordure.",
-            "À `padding`: 24px, les mots sont plus éloignés de la bordure. Rétablis ensuite `padding`: 16px."
+          "type": "lesson",
+          "id": "css",
+          "title": "Panneau CSS",
+          "paragraphs": [],
+          "code": ".atelier {\n  background-color: lightgray;\n  border: 2px solid gray;\n}\n.carte {\n  background-color: white;\n  border: 2px solid navy;\n  padding: 16px;\n  margin: 12px;\n}\n.titre {\n  margin: 0;\n}\n.texte {\n  margin: 0;\n}",
+          "filename": "Panneau CSS"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Observe le côté gauche",
+          "items": [
+            {
+              "id": "interieur",
+              "text": "Dans `.carte`, compare `padding: 0` et `padding: 16px`. Regarde la distance entre les mots et leur bordure."
+            },
+            {
+              "id": "exterieur",
+              "text": "Compare `margin: 0` et `margin: 12px`. Regarde la distance entre la bordure bleue et le cadre gris. Les marges verticales des deux cartes peuvent se regrouper."
+            },
+            {
+              "id": "bordure",
+              "text": "Passe la bordure de `2px solid navy` à `4px dashed navy`. Observe son épaisseur et ses tirets, puis remets la bordure de départ."
+            }
           ]
-        },
-        {
-          "id": "exterieur",
-          "text": "Avec `padding`: 16px, compare `margin`: 0 puis `margin`: 24px. Observe l’espace gris à gauche de la bordure, puis remets `margin`: 12px."
-        },
-        {
-          "id": "bordure",
-          "text": "Compare `border`: 2px solid navy puis `border`: 6px solid navy. Explique pourquoi un trait plus épais n’est pas une marge. Remets 2px."
         }
-      ]
+      ],
+      "externalLink": {
+        "label": "Ouvrir un Pen",
+        "url": "https://codepen.io/pen"
+      }
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "Mission autonome : Choisir l’espace utile",
-      "intro": "Essaie sans lire les noms de propriétés dans les indices. Garde une copie de ton départ.",
+      "title": "Faire seul · Dans le même projet",
+      "intro": "Garde les deux cartes et remplace leur contenu par deux conseils de ton choix.",
       "items": [
         {
-          "id": "contenu-propre",
-          "text": "Garde les deux cartes et remplace leurs textes par deux conseils de ton choix."
-        },
-        {
           "id": "sans-nom-interieur",
-          "text": "Les mots sont trop près de la bordure : donne-leur plus d’air, sans augmenter l’espace gris extérieur ni l’épaisseur de la ligne.",
-          "hints": [
-            "Repère le côté de la bordure où se trouvent les mots.",
-            "La modification concerne l’intérieur.",
-            "Compare les rôles de `padding` et `margin`.",
-            "Augmente seulement `padding` dans .carte, par exemple de 16px à 24px. Garde `margin` et `border`."
-          ]
+          "text": "Éloigne les mots de la bordure bleue en gardant le même espace gris autour des cartes.",
+          "hint": "Augmente `padding` dans `.carte`, par exemple à `24px`."
         },
         {
           "id": "sans-nom-exterieur",
-          "text": "Les cartes sont trop près du cadre de l’atelier : éloigne leurs bordures du cadre, sans changer l’air entre les mots et leur propre bordure.",
-          "hints": [
-            "Regarde l’espace entre deux bordures, à gauche.",
-            "Cet espace est extérieur à la carte.",
-            "Le fond gris vient du parent.",
-            "Augmente `margin` dans .carte, par exemple de 12px à 24px. Ne change pas `padding` ni `border`."
-          ]
+          "text": "Éloigne les cartes du cadre gris en conservant la distance entre les mots et la bordure bleue.",
+          "hint": "Augmente `margin` dans `.carte`, par exemple à `20px`."
         },
         {
           "id": "troisieme",
-          "text": "Ajoute une troisième carte avec un titre et un paragraphe. Réutilise les classes carte, titre et texte sans ajouter de règle CSS."
-        },
-        {
-          "id": "expliquer",
-          "text": "Explique les deux réglages précédents et prédis l’effet si tu remets seulement l’espace intérieur à zéro."
+          "text": "Ajoute un troisième conseil dans une carte de même style. Prédis ses espacements avant de regarder l’aperçu.",
+          "hint": "Reprends la structure d’une carte avec les classes `carte`, `titre` et `texte`."
         }
-      ]
-    },
-    {
-      "type": "checklist",
-      "id": "verification",
-      "title": "Vérifie ton travail",
-      "items": [
-        {
-          "id": "verifier-1",
-          "text": "Je distingue l’intérieur et l’extérieur de la bordure."
-        },
-        {
-          "id": "verifier-2",
-          "text": "Je peux éloigner les mots sans changer la marge extérieure."
-        },
-        {
-          "id": "verifier-3",
-          "text": "Je peux éloigner la carte du cadre sans changer son `padding`."
-        },
-        {
-          "id": "verifier-4",
-          "text": "La nouvelle carte reçoit le style grâce aux classes réutilisées."
-        },
-        {
-          "id": "verifier-5",
-          "text": "Je sais que les marges verticales ne s’additionnent pas toujours."
-        },
-        {
-          "id": "verifier-6",
-          "text": "Je peux expliquer mes choix sans seulement réciter le code."
-        }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "panne",
-      "title": "Consolidation : Beaucoup d’espace, mais du mauvais côté",
-      "paragraphs": [
-        "Dans une copie, remplace seulement la règle .carte par celle-ci ; garde le HTML, le cadre et les marges à zéro des titres et paragraphes."
       ],
-      "code": ".carte {\n  background-color: white;\n  border: 2px solid navy;\n  padding: 0;\n  margin: 32px;\n}"
-    },
-    {
-      "type": "tasks",
-      "id": "reparer",
-      "title": "Réparer une carte trop serrée",
-      "intro": "Les mots touchent presque la bordure malgré le grand espace autour.",
-      "items": [
+      "blocks": [
         {
-          "id": "corriger",
-          "text": "Redonne de l’air aux mots sans agrandir encore l’espace extérieur. Explique pourquoi augmenter `margin` ne corrige pas ce problème.",
-          "hints": [
-            "Pointe l’espace manquant à l’intérieur de la ligne.",
-            "La marge est déjà grande, mais elle est dehors.",
-            "Compare `padding`: 0 et `margin`: 32px.",
-            "Essaie `padding`: 16px en gardant `margin`: 32px. Ensuite seulement, réduis la marge si tu souhaites moins d’espace extérieur."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Le `padding` est du côté du contenu. La `margin` se trouve de l’autre côté de la bordure."
           ]
         },
         {
-          "id": "distinguer",
-          "text": "Si le texte reste décalé avec `padding`: 0, vérifie les marges de .titre et .texte : un enfant peut avoir sa propre marge. Explique quel élément porte chaque règle."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "bonus-detail",
-      "title": "Bonus facultatif : Compact ou aéré ?",
-      "blocks": [
+          "type": "details",
+          "id": "aide-espaces",
+          "title": "Les mots touchent la bordure",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "panne",
+              "title": "Une règle à corriger",
+              "paragraphs": ["Dans un Pen à part, remplace la règle `.carte` par celle-ci."],
+              "code": ".carte {\n  background-color: white;\n  border: 2px solid navy;\n  padding: 0;\n  margin: 32px;\n}"
+            },
+            {
+              "type": "tasks",
+              "id": "reparer",
+              "title": "Redonne de la place au texte",
+              "items": [
+                {
+                  "id": "corriger",
+                  "text": "Éloigne le texte de la bordure en gardant les `32px` à l’extérieur.",
+                  "hint": "Remets par exemple `padding: 16px`. La marge de `32px` règle seulement l’extérieur."
+                }
+              ]
+            }
+          ]
+        },
         {
-          "type": "tasks",
-          "id": "bonus",
-          "title": "Deux versions avec les mêmes textes",
-          "intro": "Si tu sais distinguer les deux espaces, fais deux copies de ton Pen ou de ton projet.",
-          "items": [
+          "type": "details",
+          "id": "bonus-detail",
+          "title": "Comparer une carte compacte et une carte aérée",
+          "blocks": [
             {
-              "id": "compact",
-              "text": "Dans la première, essaie `padding`: 8px et `margin`: 8px sur .carte, en gardant les bordures à 2px."
-            },
-            {
-              "id": "aere",
-              "text": "Dans la seconde, essaie `padding`: 24px et `margin`: 20px. Garde exactement les mêmes textes et la même taille de caractères."
-            },
-            {
-              "id": "choisir",
-              "text": "Compare à largeur identique et explique deux différences : l’espace dans la carte et celui autour. Choisis une version selon l’usage, sans dire que plus d’espace est toujours mieux."
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Deux versions avec les mêmes textes",
+              "intro": "Si tu sais distinguer les deux espaces, fais deux copies de ton Pen ou de ton projet.",
+              "items": [
+                {
+                  "id": "compact",
+                  "text": "Dans la première, essaie `padding`: 8px et `margin`: 8px sur .carte, en gardant les bordures à 2px."
+                },
+                {
+                  "id": "aere",
+                  "text": "Dans la seconde, essaie `padding`: 24px et `margin`: 20px. Garde exactement les mêmes textes et la même taille de caractères."
+                },
+                {
+                  "id": "choisir",
+                  "text": "Compare à largeur identique et explique deux différences : l’espace dans la carte et celui autour. Choisis une version selon l’usage, sans dire que plus d’espace est toujours mieux."
+                }
+              ]
             }
           ]
         }
       ]
-    },
-    {
-      "type": "callout",
-      "id": "suite",
-      "title": "Garder une base pour la suite",
-      "text": "Tu peux conserver ces cartes pour le cours Dimensions et images dans une carte, puis réaliser Ma carte personnelle. Si l’espace intérieur/extérieur reste flou, refais un essai en ne changeant que `padding` ou `margin`. Le bonus n’est pas obligatoire."
     }
   ],
   "masteryCriteria": [
@@ -543,5 +470,7 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true,
+  "showTool": false
 }

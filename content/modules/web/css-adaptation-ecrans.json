@@ -18,62 +18,75 @@
   ],
   "blocks": [
     {
-      "type": "callout",
+      "type": "lesson",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
+      "paragraphs": [
+        "Avec `flex-wrap: wrap`, les cartes restent en ligne tant qu’il y a de la place. Quand elle manque, une carte passe à la ligne suivante.",
+        "Une règle `@media` permet de changer la disposition à une largeur donnée. Avec `@media (max-width: 520px)`, le bloc s’applique à 520 pixels et en dessous.",
+        "Le viewport est la zone où la page s’affiche. Sur mobile, `<meta name=\"viewport\">` permet au navigateur d’utiliser la largeur de l’appareil pour cette zone."
+      ]
+    },
+    {
+      "type": "lesson",
       "id": "preparation",
-      "title": "Prépare deux fichiers",
-      "text": "Fais l’essai guidé dans un dossier à part. Place les deux fichiers de l’exemple dans ce dossier, puis ouvre `index.html` dans ton navigateur. Garde ta collection pour le défi.",
-      "moduleLink": {
-        "moduleId": "web-collection-cartes",
-        "text": "Retrouver ma collection de cartes"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "html",
-      "title": "La page de départ",
+      "title": "Essayer avec le modèle · Dans VS Code",
       "paragraphs": [
-        "Le viewport est la zone du navigateur où la page s’affiche. Sur un téléphone, la balise `<meta name=\"viewport\">` dans le `<head>` demande au navigateur d’utiliser la largeur de l’appareil pour afficher la page."
+        "Crée un dossier d’essai à part avec `index.html` et `style.css`. Ouvre-le dans VS Code. Tu reprendras ta collection dans la dernière étape."
       ],
-      "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Ma collection de cartes</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <main>\n    <h1>Mes lieux à explorer</h1>\n    <div class=\"cartes\">\n      <article class=\"carte\"><h2>Forêt</h2><p>Un sentier sous les arbres.</p></article>\n      <article class=\"carte\"><h2>Grotte</h2><p>Une entrée cachée.</p></article>\n      <article class=\"carte\"><h2>Jardin</h2><p>Des fleurs près du mur.</p></article>\n      <article class=\"carte\"><h2>Port</h2><p>Des bateaux au repos.</p></article>\n    </div>\n  </main>\n</body>\n</html>"
-    },
-    {
-      "type": "lesson",
-      "id": "css",
-      "title": "Observe le retour à la ligne",
-      "paragraphs": [
-        "Copie ce code dans `style.css`. Ouvre la page avec une zone d’affichage d’environ 760 pixels de large, puis réduis-la à environ 420 pixels. Tu peux redimensionner la fenêtre ou régler la largeur dans le mode responsive de l’inspecteur.",
-        "À 760 pixels, les quatre cartes tiennent sur une ligne. À 420 pixels, elles se répartissent sur deux lignes. Avec `flex-wrap: wrap`, une carte passe sur la ligne suivante quand elle manque de place."
-      ],
-      "code": "body {\n  margin: 16px;\n  font: 1rem/1.5 system-ui, sans-serif;\n}\n\n.cartes {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.carte {\n  box-sizing: border-box;\n  width: 156px;\n  max-width: 100%;\n  padding: 12px;\n  border: 1px solid #7653a5;\n  background-color: #f7f1e6;\n}"
-    },
-    {
-      "type": "lesson",
-      "id": "seuil",
-      "title": "Choisis quand empiler les cartes",
-      "paragraphs": [
-        "Ajoute ce bloc à la fin de `style.css`. Le navigateur applique les règles à l’intérieur de `@media (max-width: 520px)` quand la zone d’affichage mesure 520 pixels de large ou moins.",
-        "La direction `column` empile les cartes de haut en bas. Avec `width: 100%`, chaque carte occupe la largeur de son parent. Au-dessus du seuil, les règles de départ s’appliquent."
-      ],
-      "code": "@media (max-width: 520px) {\n  .cartes {\n    flex-direction: column;\n  }\n\n  .carte {\n    width: 100%;\n  }\n}"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Compare les deux mises en page",
-      "items": [
+      "blocks": [
         {
-          "id": "comparer-a-420",
-          "text": "Actualise la page à 420 pixels. Compare le nombre de cartes sur la première ligne avant et après l’ajout du bloc `@media`."
+          "type": "lesson",
+          "id": "html",
+          "title": "Dans index.html",
+          "paragraphs": [],
+          "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Ma collection de cartes</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <main>\n    <h1>Mes lieux à explorer</h1>\n    <div class=\"cartes\">\n      <article class=\"carte\"><h2>Forêt</h2><p>Un sentier sous les arbres.</p></article>\n      <article class=\"carte\"><h2>Grotte</h2><p>Une entrée cachée.</p></article>\n      <article class=\"carte\"><h2>Jardin</h2><p>Des fleurs près du mur.</p></article>\n      <article class=\"carte\"><h2>Port</h2><p>Des bateaux au repos.</p></article>\n    </div>\n  </main>\n</body>\n</html>"
         },
         {
-          "id": "revenir-au-large",
-          "text": "Repasse à 760 pixels. Vérifie que les cartes reprennent leur largeur de départ et se retrouvent sur la même ligne."
+          "type": "lesson",
+          "id": "css",
+          "title": "Dans style.css",
+          "paragraphs": [],
+          "code": "body {\n  margin: 16px;\n  font: 1rem/1.5 system-ui, sans-serif;\n}\n\n.cartes {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.carte {\n  box-sizing: border-box;\n  width: 156px;\n  max-width: 100%;\n  padding: 12px;\n  border: 1px solid #7653a5;\n  background-color: #f7f1e6;\n}"
         },
         {
-          "id": "tester-le-seuil",
-          "text": "Dans le mode responsive, compare 520 et 521 pixels. Explique quelle disposition est active à chaque largeur.",
-          "hints": [
-            "Dans `max-width: 520px`, la largeur de 520 pixels fait partie des valeurs qui activent le bloc."
+          "type": "tasks",
+          "id": "avant-seuil",
+          "title": "Observe le retour à la ligne",
+          "items": [
+            {
+              "id": "comparer-largeurs",
+              "text": "Ouvre la page dans le navigateur. Compare une zone d’affichage de 760 puis 420 pixels de large. Redimensionne la fenêtre ou utilise le mode responsive de l’inspecteur. À 420 pixels, les cartes occupent deux lignes."
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "seuil",
+          "title": "Ajoute une règle à la fin de style.css",
+          "paragraphs": [
+            "Avec `flex-direction: column`, les cartes s’empilent. `width: 100%` leur fait prendre toute la largeur du groupe."
+          ],
+          "code": "@media (max-width: 520px) {\n  .cartes {\n    flex-direction: column;\n  }\n\n  .carte {\n    width: 100%;\n  }\n}"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Vérifie où la disposition change",
+          "items": [
+            {
+              "id": "comparer-a-420",
+              "text": "Enregistre et actualise à 420 pixels. Tu dois maintenant voir une carte par ligne, sur toute la largeur du groupe."
+            },
+            {
+              "id": "tester-le-seuil",
+              "text": "Dans le mode responsive, compare 520 et 521 pixels. À quelle largeur la colonne est-elle encore active ?",
+              "hint": "La condition `max-width: 520px` inclut 520 pixels."
+            },
+            {
+              "id": "revenir-au-large",
+              "text": "Reviens à 760 pixels. Les cartes retrouvent leur largeur de départ et tiennent sur la même ligne."
+            }
           ]
         }
       ]
@@ -81,26 +94,31 @@
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Adapte ta propre collection",
-      "intro": "Travaille sur une copie de ta collection ou continue avec la page de l’exemple.",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "ajouter-une-carte",
-          "text": "Ajoute une carte avec un titre et un texte un peu plus long. Réutilise la classe commune des cartes."
+          "text": "Ajoute une carte avec un titre et un texte plus long. Réutilise la classe commune aux cartes."
         },
         {
           "id": "modifier-le-seuil",
-          "text": "Fais démarrer la colonne à 600 pixels au lieu de 520. Prévois ce que tu verras à 560 et à 760 pixels, puis teste ces deux largeurs.",
-          "hints": [
-            "Cherche la largeur écrite dans la condition `@media`.",
-            "Si tu reprends ta collection, ajoute les règles de l’exemple à la fin de ta feuille CSS et utilise les noms de classe de ton projet."
-          ]
+          "text": "Fais démarrer la colonne à 600 pixels. Prédis la disposition à 560 puis à 760 pixels, et teste ces deux largeurs.",
+          "hint": "Ajoute le bloc `@media` à la fin de ta feuille, utilise les classes de ta collection et remplace `520px` par `600px`."
         },
         {
           "id": "controler-la-lecture",
-          "text": "À 420 pixels, lis le texte de la nouvelle carte et vérifie que la page tient sans défilement horizontal. Explique ce qui fait passer les cartes à la ligne et ce qui les force à s’empiler.",
-          "hints": [
-            "Si une carte dépasse, vérifie ses largeurs fixes, ses marges latérales et `box-sizing: border-box`."
+          "text": "À 420 pixels, lis la nouvelle carte. Vérifie que la page tient sans défilement horizontal et explique pourquoi les cartes s’empilent.",
+          "hint": "Si une carte dépasse, vérifie ses marges latérales et utilise `box-sizing: border-box` pour inclure sa bordure et son espace intérieur dans sa largeur."
+        }
+      ],
+      "intro": "Garde la page d’essai ou travaille sur une copie de ta propre collection.",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "`flex-wrap` laisse les cartes passer à la ligne quand elles manquent de place. Un bloc `@media` peut imposer une colonne jusqu’à la largeur maximale indiquée."
           ]
         }
       ]
@@ -114,7 +132,7 @@
   ],
   "consolidation": [
     {
-      "moduleId": "css-flexbox",
+      "moduleId": "css-flexbox-alignement",
       "blockId": "retour-ligne",
       "label": "Revoir le retour à la ligne"
     },

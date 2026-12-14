@@ -39,142 +39,198 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "1 : Choisis ton petit jeu",
+      "id": "scratch-lecture",
+      "title": "Ta mission",
       "paragraphs": [
-        "Reprends une copie de ton programme Gagner, perdre et recommencer. Tu peux garder le chat et la souris : aucun nouveau dessin n’est obligatoire. Si tu n’as plus ta copie, reconstruis les modèles des modules Score et Fin de partie ; ils restent accessibles.",
-        "Choisis une histoire en une phrase : par exemple, le chat rapporte trois objets sans aller trop loin à gauche. Ce n’est qu’une idée : tu peux inventer la tienne avec les mêmes règles.",
-        "Écris ou dis tes quatre règles avant de coder : quelles touches déplacent, ce qui donne un point, ce qui fait gagner, ce qui fait perdre. Le drapeau recommence la partie.",
-        "Pour ce premier projet, garde le déplacement horizontal, la cible fixe et un point par contact. Choisis un seuil entier de 3 à 5 (3, 4 ou 5) et une limite gauche entre -180 et -120. Le départ reste (-100, 0) et la cible (80, 0) : les règles sont atteignables."
-      ]
-    },
-    {
-      "type": "callout",
-      "id": "reprise",
-      "title": "Une fin de partie reste difficile ?",
-      "text": "Reprends Gagner, perdre et recommencer pour tester les règles avant de les personnaliser.",
-      "moduleLink": {
-        "moduleId": "scratch-fin-partie",
-        "text": "Gagner, perdre et recommencer"
-      }
-    },
-    {
-      "type": "checklist",
-      "id": "guide",
-      "title": "2 : Les éléments de ton jeu",
-      "items": [
+        "Transforme le jeu de contact en un mini-jeu qu’une autre personne pourra lancer avec tes instructions."
+      ],
+      "blocks": [
         {
-          "id": "joueur",
-          "text": "Un personnage contrôlé avec droite et gauche."
-        },
-        {
-          "id": "contact",
-          "text": "Une cible fixe : un contact donne un point et le personnage retourne au départ."
-        },
-        {
-          "id": "compteur",
-          "text": "Un score visible, sans point gagné loin de la cible."
-        },
-        {
-          "id": "victoire",
-          "text": "Une victoire atteignable qui affiche un message puis arrête tout."
-        },
-        {
-          "id": "defaite",
-          "text": "Une défaite testable en allant trop à gauche, avec message puis arrêt."
-        },
-        {
-          "id": "reset",
-          "text": "Le drapeau remet score à 0 et le personnage au départ pour rejouer."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "autonomie",
-      "title": "3 : Personnalise et fais jouer",
-      "intro": "Essaie sans rouvrir les modèles ; une aide reste possible. Tu n’as pas besoin de nouvelles notions.",
-      "items": [
-        {
-          "id": "regles",
-          "text": "Choisis d’abord un seuil entier de victoire : 3, 4 ou 5 contacts. Prédis, change seulement ce seuil et teste une victoire. Ensuite choisis une limite gauche entre -180 et -120, prédis, modifie seulement la limite et teste une défaite après un nouveau drapeau.",
-          "hint": "Garde un point par contact. Teste chaque changement séparément : le départ -100 doit rester à droite de la limite."
-        },
-        {
-          "id": "messages",
-          "text": "Écris tes propres messages de victoire et de défaite, adaptés à ton histoire.",
-          "hint": "Change seulement le texte de dire … pendant 2 secondes. Garde stop tout après chaque message."
-        },
-        {
-          "id": "consigne",
-          "text": "Ajoute les commandes et les règles dans les instructions de la page Scratch, ou dans un petit texte conservé à côté du fichier.",
-          "hint": "Écris comment bouger, gagner, perdre et recommencer. La publication n’est pas obligatoire."
-        },
-        {
-          "id": "testeur",
-          "text": "Fais jouer quelqu’un avec tes instructions. Si tu es seul, teste le jeu en suivant ces instructions sans lire le code.",
-          "hint": "Teste un joueur qui gagne et un joueur qui perd, pas seulement un chemin heureux."
-        },
-        {
-          "id": "sauver",
-          "text": "Conserve ta version : sauvegarde sur ton propre compte ou télécharge un nouveau .sb3.",
-          "hint": "Ne modifie pas le compte du professeur. Un ancien téléchargement ne se met pas à jour."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "verification",
-      "title": "Vérifie ton travail",
-      "intro": "Teste chaque point sur ton jeu.",
-      "items": [
-        {
-          "id": "sans-contact",
-          "text": "Ne bouge pas : aucun point ne s’ajoute et la partie n’est pas perdue au départ.",
-          "hint": "Le départ est hors du contact et du côté autorisé de la limite."
-        },
-        {
-          "id": "gagner",
-          "text": "Gagne avec le nombre annoncé de contacts. Après le message, les touches ne déplacent plus le personnage."
-        },
-        {
-          "id": "perdre",
-          "text": "Relance puis perds en passant la limite. Après le message, les touches ne déplacent plus le personnage."
-        },
-        {
-          "id": "rejouer",
-          "text": "Relance après chaque fin. Vérifie deux parties avec score zéro et position initiale."
-        },
-        {
-          "id": "comprendre",
-          "text": "Sans regarder le modèle, montre les règles dans ton code et explique ce qui changerait avec un autre seuil."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus facultatif : ton univers",
-      "intro": "Seulement quand les règles fonctionnent. Sauvegarde d’abord une copie.",
-      "items": [
-        {
-          "id": "decor",
-          "text": "Choisis un autre décor dans la bibliothèque Scratch et vérifie que les personnages restent visibles.",
-          "hint": "Clique sur Choisir un arrière-plan en bas à droite. Un décor ne change pas les règles de contact."
-        },
-        {
-          "id": "costume",
-          "text": "Si tu sais déjà changer de costume, personnalise le personnage puis reteste le départ et le contact.",
-          "hint": "Reprends les essais de costumes dans Répéter des actions si nécessaire. La taille du dessin peut changer le moment du contact."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Choisis ton petit jeu",
+          "paragraphs": [
+            "Imagine une histoire en une phrase. Par exemple, le chat rapporte des objets sans aller trop loin à gauche.",
+            "Garde les commandes horizontales, le départ en (-100, 0), la cible fixe en (80, 0) et un point par contact. Tu choisiras le nombre de contacts pour gagner (3, 4 ou 5) et la limite à gauche."
+          ]
         }
       ]
     },
     {
       "type": "lesson",
-      "id": "suite",
-      "title": "Un premier jalon, pas une course",
+      "id": "scratch-pratique",
+      "title": "Préparer dans Scratch",
       "paragraphs": [
-        "Un jeu court qui fonctionne et que tu sais expliquer vaut mieux qu’un grand jeu recopié. Si une règle reste fragile, reprends le module correspondant. Pour explorer une autre façon d’organiser des actions, ouvre Coordonner plusieurs personnages : ses prérequis sont les événements et l’ordre d’une pile, pas un jeu validé automatiquement."
+        "Sauvegarde le projet ouvert. Recharge `chat-partie.sb3`. Sans ce fichier, reprends la leçon ci-dessous. Teste les flèches, un contact puis le drapeau. Le chat revient à gauche, le score passe à 1 puis revient à 0."
+      ],
+      "blocks": [
+        {
+          "type": "callout",
+          "id": "reprise",
+          "title": "Une fin de partie reste difficile ?",
+          "text": "Reprends Gagner, perdre et recommencer pour tester les règles avant de les personnaliser.",
+          "moduleLink": {
+            "moduleId": "scratch-fin-partie",
+            "text": "Gagner, perdre et recommencer"
+          }
+        },
+        {
+          "id": "controle-base",
+          "type": "details",
+          "title": "Un doute sur la version de départ ?",
+          "blocks": [
+            {
+              "type": "checklist",
+              "id": "guide",
+              "title": "Essaie la version de départ",
+              "items": [
+                {
+                  "id": "joueur",
+                  "text": "Un personnage contrôlé avec droite et gauche."
+                },
+                {
+                  "id": "contact",
+                  "text": "Une cible fixe : un contact donne un point et le personnage retourne au départ."
+                },
+                {
+                  "id": "compteur",
+                  "text": "Un score visible, sans point gagné loin de la cible."
+                },
+                {
+                  "id": "victoire",
+                  "text": "Une victoire atteignable qui affiche un message puis arrête tout."
+                },
+                {
+                  "id": "defaite",
+                  "text": "Une défaite testable en allant trop à gauche, avec message puis arrêt."
+                },
+                {
+                  "id": "reset",
+                  "text": "Le drapeau remet score à 0 et le personnage au départ pour rejouer."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "scratch-autonomie",
+      "title": "Construire et tester ton jeu",
+      "paragraphs": [
+        "Personnalise la copie. Garde un point par contact et le même départ pour le chat."
+      ],
+      "blocks": [
+        {
+          "type": "tasks",
+          "id": "autonomie",
+          "title": "Crée ta règle et fais jouer",
+          "intro": "Change une seule valeur entre deux essais.",
+          "items": [
+            {
+              "id": "regles",
+              "text": "Choisis 3, 4 ou 5 contacts pour gagner. Prédis le dernier score, change seulement ce seuil et teste une victoire. Ensuite, modifie seulement la limite gauche entre -180 et -120. Relance et teste une défaite.",
+              "hint": "Garde un point par contact. Teste chaque changement séparément : le départ -100 doit rester à droite de la limite."
+            },
+            {
+              "id": "messages",
+              "text": "Écris une bulle différente pour chaque fin. Après la bulle, les flèches doivent rester sans effet.",
+              "hint": "Change seulement le texte de dire … pendant 2 secondes. Garde stop tout après chaque message."
+            },
+            {
+              "id": "consigne",
+              "text": "Note les commandes, les deux fins et le rôle du drapeau à côté de ton fichier.",
+              "hint": "Écris comment bouger, gagner, perdre et recommencer. La publication n’est pas obligatoire."
+            },
+            {
+              "id": "testeur",
+              "text": "Fais jouer quelqu’un ou suis ta notice sans regarder les blocs. Gagne, relance, puis perds. Vérifie le retour à zéro après chaque fin.",
+              "hint": "Si la deuxième partie commence avec des points, vérifie la remise à zéro avant la boucle."
+            },
+            {
+              "id": "sauver",
+              "text": "Sauvegarde sous `mon-mini-jeu.sb3`. Rouvre cette version et vérifie que tes deux règles sont conservées."
+            }
+          ]
+        },
+        {
+          "id": "controle-jeu",
+          "type": "details",
+          "title": "Revoir les deux parties point par point",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "verification",
+              "title": "Joue deux parties",
+              "intro": "Teste chaque point sur ton jeu.",
+              "items": [
+                {
+                  "id": "sans-contact",
+                  "text": "Ne bouge pas : aucun point ne s’ajoute et la partie n’est pas perdue au départ.",
+                  "hint": "Le départ est hors du contact et du côté autorisé de la limite."
+                },
+                {
+                  "id": "gagner",
+                  "text": "Gagne avec le nombre annoncé de contacts. Après le message, les touches ne déplacent plus le personnage."
+                },
+                {
+                  "id": "perdre",
+                  "text": "Relance puis perds en passant la limite. Après le message, les touches ne déplacent plus le personnage."
+                },
+                {
+                  "id": "rejouer",
+                  "text": "Relance après chaque fin. Vérifie deux parties avec score zéro et position initiale."
+                },
+                {
+                  "id": "comprendre",
+                  "text": "Sans regarder le modèle, montre les règles dans ton code et explique ce qui changerait avec un autre seuil."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "suite",
+          "title": "Explique ta règle",
+          "paragraphs": [
+            "Montre dans ton code ce qui fixe le nombre de contacts pour gagner et la limite pour perdre."
+          ]
+        },
+        {
+          "type": "details",
+          "id": "option",
+          "title": "Pour aller plus loin",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Bonus facultatif : ton univers",
+              "intro": "Seulement quand les règles fonctionnent. Sauvegarde d’abord une copie.",
+              "items": [
+                {
+                  "id": "decor",
+                  "text": "Choisis un autre décor dans la bibliothèque Scratch et vérifie que les personnages restent visibles.",
+                  "hint": "Clique sur Choisir un arrière-plan en bas à droite. Un décor ne change pas les règles de contact."
+                },
+                {
+                  "id": "costume",
+                  "text": "Si tu sais déjà changer de costume, personnalise le personnage puis reteste le départ et le contact.",
+                  "hint": "Reprends les essais de costumes dans Répéter des actions si nécessaire. La taille du dessin peut changer le moment du contact."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Une règle jouable se teste des deux côtés de sa limite. Essaie un point avant la victoire, puis le point gagnant."
+          ]
+        }
       ]
     }
   ],
@@ -245,7 +301,8 @@
     "preparation": [
       "Garder une copie du programme précédent, pas une base sans code ni le jeu complet aléatoire.",
       "Prévoir les modèles Score et Fin de partie comme aides, sans les imposer à l’élève autonome.",
-      "Mettre Scratch en français. Compte élève facultatif ; sauvegarde locale possible. Aucun nom d’élève ni fichier privé à publier."
+      "Mettre Scratch en français. Compte élève facultatif ; sauvegarde locale possible. Aucun nom d’élève ni fichier privé à publier.",
+      "Partir de chat-partie.sb3. Observer une victoire puis une défaite sans relire les blocs. Utiliser les listes repliées uniquement pour isoler une règle manquante."
     ],
     "why": "Un projet jalon montre si l’élève peut combiner des notions et expliquer une règle au-delà d’une reproduction bloc par bloc.",
     "discoverySpeech": [
@@ -342,5 +399,6 @@
         "url": "https://scratch.mit.edu/ideas"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

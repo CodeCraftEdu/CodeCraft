@@ -19,38 +19,15 @@
     {
       "type": "lesson",
       "id": "demarrer",
-      "title": "1 : Contenu et apparence",
+      "title": "Comprendre · À observer dans CodeCraft",
       "paragraphs": [
-        "Tu vas obtenir un titre bleu sur fond blanc et deux paragraphes noirs sur fond jaune clair. Puis tu changeras leur apparence sans changer leurs mots.",
-        "Le HTML décrit le contenu : titre, paragraphe… Le CSS règle son apparence. Le navigateur applique déjà une présentation par défaut ; tu peux la modifier avec tes règles.",
-        "Travaille dans un nouveau CodePen pour éviter des règles anciennes. Copie le premier extrait dans HTML et le second dans CSS. Le panneau JS reste vide. Travaille sans IA ; tu peux utiliser les indices du cours.",
-        "Si tu travailles avec VS Code et des fichiers, utilise le squelette facultatif en bas de ce module. Il ne faut pas savoir créer une feuille CSS externe pour faire cette activité."
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "html",
-      "title": "HTML : Le contenu de départ",
-      "paragraphs": [
-        "Un titre et deux paragraphes : observe les trois éléments avant de leur donner des couleurs."
+        "Tu sais déjà écrire un titre et un paragraphe en HTML. Le HTML donne au titre ses mots. Le CSS règle leur apparence. Dans la règle `h1 { color: blue; }`, le sélecteur `h1` désigne les titres <h1>, la propriété `color` agit sur les lettres et la valeur `blue` les rend bleues.",
+        "Pour changer la couleur derrière les lettres, utilise la propriété `background-color`."
       ],
-      "code": "<h1>Mon atelier</h1>\n<p>Je découvre le CSS.</p>\n<p>Je peux changer l’apparence.</p>"
-    },
-    {
-      "type": "lesson",
-      "id": "regle",
-      "title": "CSS : Lire une règle",
-      "paragraphs": [
-        "h1 est le sélecteur : il choisit les éléments h1 de la page. Ici, il y en a un. On écrit h1 sans les chevrons du HTML.",
-        "Entre les accolades { et }, chaque déclaration indique une propriété et sa valeur. Dans `color`: blue;, `color` est la propriété et blue la valeur. Les deux-points séparent les deux ; termine chaque déclaration par un point-virgule.",
-        "`color` règle la couleur des lettres. `background-color` règle le fond de l’élément sélectionné, pas forcément celui de toute la page. Ici, un bloc de fond peut être plus large que les mots.",
-        "blue signifie bleu, white blanc. Les mots de couleur CSS de ces exemples sont en anglais."
-      ],
-      "code": "h1 {\n  color: blue;\n  background-color: white;\n}",
       "demonstration": {
         "type": "web-comparison",
         "title": "Le même titre, une couleur différente",
-        "intro": "Le HTML reste identique. Change seulement la valeur de `color` dans la règle h1.",
+        "intro": "Sélectionne `color: darkgreen`. Observe le titre et les paragraphes.",
         "variants": [
           {
             "label": "color: blue",
@@ -66,187 +43,100 @@
             "feedback": "Seule la couleur du titre change. Son texte et le fond restent identiques.",
             "css": "h1{color:darkgreen;background-color:white}"
           }
-        ],
-        "note": "Compare les versions, puis fais tes propres essais dans ton projet."
+        ]
       }
     },
     {
       "type": "lesson",
-      "id": "paragraphes",
-      "title": "Une règle pour tous les paragraphes",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans CodePen",
       "paragraphs": [
-        "Ajoute cette deuxième règle après la première dans CSS. Le sélecteur p choisit tous les paragraphes de la page : les deux changent ensemble.",
-        "black signifie noir et lightyellow jaune clair. Les règles sont séparées ; celle de p ne remplace pas celle de h1."
+        "Ouvre un Pen vide. Copie le contenu HTML dans le panneau HTML et les deux règles dans le panneau CSS."
       ],
-      "code": "p {\n  color: black;\n  background-color: lightyellow;\n}",
-      "demonstration": {
-        "type": "web-comparison",
-        "title": "Les lettres ou le fond ?",
-        "intro": "Compare deux fonds pour les mêmes paragraphes. La couleur de leurs lettres reste noire.",
-        "variants": [
-          {
-            "label": "Fond blanc",
-            "html": "<p>Je découvre le CSS.</p><p>Je peux changer l’apparence.</p>",
-            "code": "p {\n  color: black;\n  background-color: white;\n}",
-            "feedback": "Les lettres sont noires sur fond blanc. La règle p agit sur les deux paragraphes.",
-            "css": "p{color:black;background-color:white}"
-          },
-          {
-            "label": "Fond jaune clair",
-            "html": "<p>Je découvre le CSS.</p><p>Je peux changer l’apparence.</p>",
-            "code": "p {\n  color: black;\n  background-color: lightyellow;\n}",
-            "feedback": "`background-color` change le fond de chaque paragraphe, pas la couleur de ses lettres.",
-            "css": "p{color:black;background-color:lightyellow}"
-          }
-        ],
-        "note": "Compare les versions, puis fais tes propres essais dans ton projet."
-      }
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé : Changer une chose à la fois",
-      "intro": "Garde les mots du HTML identiques pendant ces essais.",
-      "items": [
+      "externalLink": {
+        "label": "Ouvrir CodePen",
+        "url": "https://codepen.io/pen"
+      },
+      "blocks": [
         {
-          "id": "copier",
-          "text": "Place les trois extraits dans les panneaux indiqués. Vérifie les couleurs du titre et des deux paragraphes.",
-          "hints": [
-            "Regarde les étiquettes HTML et CSS.",
-            "Les balises vont dans HTML ; les règles avec accolades vont dans CSS.",
-            "Compare les sélecteurs h1 et p et la ponctuation.",
-            "Recopie une règle à la fois dans CSS puis vérifie l’aperçu."
+          "type": "lesson",
+          "id": "html",
+          "title": "Le contenu HTML",
+          "paragraphs": [],
+          "code": "<h1>Mon atelier</h1>\n<p>Je découvre le CSS.</p>\n<p>Je peux changer l’apparence.</p>",
+          "filename": "index.html"
+        },
+        {
+          "type": "lesson",
+          "id": "regle",
+          "title": "Les règles CSS",
+          "paragraphs": [],
+          "code": "h1 {\n  color: blue;\n  background-color: white;\n}\n\np {\n  color: black;\n  background-color: lightyellow;\n}",
+          "filename": "style.css"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Change une chose à la fois",
+          "intro": "Au départ, le titre est bleu sur fond blanc et les deux paragraphes sont noirs sur fond jaune clair.",
+          "items": [
+            {
+              "id": "changer-texte",
+              "text": "Dans la règle `h1`, remplace `blue` par `purple`. Observe le titre : ses lettres deviennent violettes."
+            },
+            {
+              "id": "changer-fond",
+              "text": "Dans la règle `p`, remplace `lightyellow` par `white`. Les deux fonds deviennent blancs. Les lettres restent noires."
+            }
           ]
-        },
-        {
-          "id": "changer-texte",
-          "text": "Dans la règle h1, remplace blue par purple (violet). Qu’est-ce qui change ?"
-        },
-        {
-          "id": "changer-fond",
-          "text": "Dans la règle p, remplace lightyellow par white. Le texte reste-t-il noir ?"
-        },
-        {
-          "id": "expliquer",
-          "text": "Montre le sélecteur, la propriété et la valeur qui ont modifié le fond. Explique pourquoi les deux paragraphes changent ensemble."
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "Mission autonome : Choisir les bonnes règles",
-      "intro": "Crée un nouveau titre et deux paragraphes sur un autre sujet. Essaie avant d’ouvrir les indices.",
+      "title": "Faire seul · Dans le même projet",
+      "intro": "Transforme ta page en fiche sur un sujet de ton choix. Écris un nouveau titre et deux courts paragraphes.",
       "items": [
         {
           "id": "mission-titre",
           "text": "Rends seulement le titre vert foncé sur fond blanc. Tu peux utiliser darkgreen et white.",
-          "hints": [
-            "Quel élément veux-tu modifier ?",
-            "Les mots du titre restent dans HTML ; son apparence se règle dans CSS.",
-            "Compare le rôle des deux propriétés du cours.",
-            "Dans la règle h1, écris `color`: darkgreen; et `background-color`: white; entre accolades."
-          ]
+          "hint": "Écris la règle `h1 { color: darkgreen; background-color: white; }`."
         },
         {
           "id": "mission-paragraphes",
           "text": "Donne aux deux paragraphes un texte noir sur fond jaune clair, sans changer les couleurs du titre.",
-          "hints": [
-            "Repère les deux balises p.",
-            "Un seul sélecteur peut les choisir toutes les deux.",
-            "Compare avec la règle p, pas avec h1.",
-            "Écris une règle p avec `color`: black; et `background-color`: lightyellow;."
-          ]
+          "hint": "Une seule règle colore les deux paragraphes : `p { color: black; background-color: lightyellow; }`."
         },
         {
           "id": "mission-transfert",
-          "text": "Ajoute un troisième paragraphe. Avant de regarder l’aperçu, prédis son apparence et explique pourquoi tu n’as pas besoin d’une nouvelle règle."
+          "text": "Avant d’ajouter un troisième paragraphe, prédis la couleur de ses lettres et de son fond. Ajoute-le en HTML, puis regarde l’aperçu."
         }
-      ]
-    },
-    {
-      "type": "checklist",
-      "id": "verification",
-      "title": "Vérifie ton travail",
-      "items": [
-        {
-          "id": "verifier-texte",
-          "text": "Les mots sont restés dans HTML et les règles dans CSS."
-        },
-        {
-          "id": "verifier-couleurs",
-          "text": "Le titre et les paragraphes ont les couleurs demandées."
-        },
-        {
-          "id": "verifier-regle",
-          "text": "Je peux montrer le sélecteur, une propriété et sa valeur."
-        },
-        {
-          "id": "verifier-fond",
-          "text": "Je peux changer seulement un fond, sans changer la couleur des lettres."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "reparer",
-      "title": "Consolidation : Une règle à réparer",
-      "intro": "Dans un essai séparé, copie dans HTML <p>Texte à réparer</p> et dans CSS : p { `color` = blue; `background-color`: white; }. Le texte devrait devenir bleu, mais la déclaration de couleur est incorrecte.",
-      "items": [
-        {
-          "id": "reparer-declaration",
-          "text": "Repère puis corrige l’erreur. Explique la différence entre l’écriture incorrecte et celle qui fonctionne.",
-          "hints": [
-            "Regarde la ponctuation après `color`.",
-            "Une déclaration sépare propriété et valeur par un signe précis.",
-            "Compare avec `color`: blue; dans le cours.",
-            "Remplace = par : ; garde le point-virgule. La règle devient p { `color`: blue; `background-color`: white; }."
-          ]
-        },
-        {
-          "id": "reparer-cible",
-          "text": "La couleur fonctionne. Remplace maintenant p par h1 dans CSS, sans changer le HTML. Pourquoi le paragraphe n’est-il plus bleu ? Rétablis la bonne cible.",
-          "hints": [
-            "Cherche un h1 dans cet extrait HTML.",
-            "La règle doit choisir un élément qui existe.",
-            "Compare le nom de balise avec le sélecteur.",
-            "Remets p : cette règle vise le paragraphe. Un sélecteur sans élément correspondant ne colore rien."
-          ]
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus : Deux ambiances",
-      "intro": "Ce bonus est facultatif. Utilise seulement les propriétés déjà expliquées.",
-      "items": [
-        {
-          "id": "deux-ambiances",
-          "text": "Essaie des lettres noires sur fond blanc, puis des lettres blanches sur fond navy (bleu très foncé). Garde les mêmes textes. Choisis une ambiance dont les lettres restent faciles à lire."
-        },
-        {
-          "id": "changer-mots",
-          "text": "Change ensuite uniquement une phrase dans HTML. Vérifie que son style reste le même et explique le rôle de chaque langage."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "projet-local",
-      "title": "Avec VS Code : Squelette facultatif fourni",
+      ],
       "blocks": [
         {
+          "type": "details",
+          "id": "reparer",
+          "title": "Ma couleur ne change pas",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "depannage",
+              "title": "Vérifie la cible, puis la ponctuation",
+              "paragraphs": [
+                "Compare ton sélecteur avec la balise du texte à colorer. Pour un paragraphe <p>, écris `p` devant les accolades.",
+                "Regarde ensuite le signe entre la propriété et sa valeur. Dans `color: black;`, les deux-points séparent la propriété de la valeur."
+              ]
+            }
+          ]
+        },
+        {
           "type": "lesson",
-          "id": "squelette-local",
-          "title": "Un fichier prêt à accueillir tes essais",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Crée un fichier `index.html` dans ton dossier de travail, colle ce squelette, puis enregistre-le. Ouvre ce fichier dans un navigateur. Après chaque modification, enregistre dans VS Code puis actualise le navigateur.",
-            "Le texte entre <!-- et --> et celui entre /* et */ sont des commentaires : des indications invisibles dans la page. Colle le HTML à la place du commentaire dans body, et le CSS à la place du commentaire dans style. Garde les autres lignes.",
-            "head contient ici les réglages du document ; title donne le titre de l’onglet. body accueille ce qui est visible. style accueille les règles CSS dans cet exemple fourni. Tu n’as pas à reconstruire ce cadre de mémoire.",
-            "Dans CodePen, n’utilise pas ce squelette complet : les panneaux HTML et CSS prennent en charge ce cadre pour toi. Le chargement d’un fichier CSS séparé sera une autre activité."
-          ],
-          "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Mes essais CSS</title>\n  <style>\n    /* Colle les règles CSS ici. */\n  </style>\n</head>\n<body>\n  <!-- Colle le contenu HTML ici. -->\n</body>\n</html>"
+            "Le sélecteur indique quels éléments reçoivent le style. La propriété `color` change les lettres. La propriété `background-color` change le fond."
+          ]
         }
       ]
     }
@@ -261,24 +151,11 @@
     {
       "moduleId": "css-decouverte",
       "blockId": "reparer",
-      "label": "Réparer une règle et sa cible"
+      "label": "Vérifier la cible et la ponctuation"
     },
     {
       "moduleId": "html-titres-paragraphes",
       "label": "Reprendre titre et paragraphe si nécessaire"
-    }
-  ],
-  "bonusActivities": [
-    {
-      "moduleId": "css-decouverte",
-      "blockId": "bonus",
-      "label": "Comparer deux ambiances",
-      "prerequisiteSkills": [
-        {
-          "skillId": "css.colors",
-          "expectation": "Expliquer une règle CSS simple : élément ciblé, propriété et valeur ; distinguer couleur du texte et du fond."
-        }
-      ]
     }
   ],
   "nextSteps": [
@@ -302,7 +179,6 @@
     ],
     "preparation": [
       "Ouvrir un CodePen vierge ; les snippets HTML et CSS sont visibles dans le module, aucun écran du professeur indispensable.",
-      "En VS Code, fournir le squelette repliable et vérifier enregistrement/actualisation avant d’observer le CSS. Ne pas évaluer head/body ou le lien vers une feuille externe ici.",
       "Garder les couleurs fournies disponibles. Ne pas exiger de mémoriser leurs noms en anglais."
     ],
     "why": "Séparer le contenu de sa présentation permet de modifier une apparence sans réécrire les mots, puis de partager une règle entre plusieurs éléments.",
@@ -368,7 +244,7 @@
           "Montrer où le texte a été collé.",
           "Identifier le panneau HTML et le panneau CSS.",
           "Comparer les étiquettes des extraits.",
-          "Déplacer la règle dans CSS ; en local, entre les balises style du squelette."
+          "Déplacer la règle dans le panneau CSS et observer le titre dans l’aperçu."
         ]
       },
       {
@@ -377,7 +253,7 @@
           "Vérifier que le sélecteur correspond à un élément.",
           "Regarder : et ;, puis les accolades.",
           "Comparer la déclaration avec color: blue;.",
-          "Pour la consolidation, remplacer = par : et garder p comme cible."
+          "Dans l’aide « Ma couleur ne change pas », comparer le sélecteur avec la balise puis vérifier les deux-points."
         ]
       },
       {
@@ -395,7 +271,7 @@
       "Observer réussite autonome, avec modèle ou avec aide. Distinguer aide à la manipulation et choix de déclaration. Utiliser la remarque existante si utile, sans nouvel état de suivi.",
       "Seule css.colors est associée ici. La découverte d’un sélecteur de balise ne prouve pas la maîtrise des classes de css.selectors.",
       "Pour poursuivre : l’élève doit choisir la cible et distinguer texte/fond. Sinon, reprendre seulement la consolidation concernée. Les liens restent ouverts.",
-      "La syntaxe locale est un support fourni, pas un cours C3 anticipé. Aucun HTML supplémentaire n’est à mémoriser pour réussir les objectifs CSS."
+      "Bonus facultatif « Deux ambiances » : proposer des lettres noires sur fond blanc, puis des lettres blanches sur fond navy. Faire modifier une phrase et observer que son style reste identique."
     ],
     "quickConductor": [
       "Vérifier titres/paragraphes et environnement.",
@@ -427,5 +303,7 @@
         "url": "https://html.spec.whatwg.org/multipage/semantics.html#the-style-element"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true,
+  "showTool": false
 }

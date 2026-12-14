@@ -42,22 +42,12 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir afficher une variable numérique, convertir une réponse entière et relire une erreur après un essai. Sinon, reprends le point concerné. Enregistre tes essais précédents et crée `choix.py` sans les effacer. Commence avec une valeur fixe : la question viendra ensuite.",
-      "moduleLink": {
-        "moduleId": "python-erreurs",
-        "text": "Revoir le diagnostic des erreurs"
-      }
-    },
-    {
       "type": "lesson",
       "id": "comparer",
-      "title": "1 - Une comparaison, deux réponses",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        ">= signifie supérieur ou égal. points >= 10 est vrai pour 10 et 12, faux pour 9. Python affiche `True` pour vrai et `False` pour faux.",
-        "> signifie strictement supérieur et < strictement inférieur. == compare deux valeurs : points == 10 demande si elles sont égales. Un seul = affecte une valeur à une variable ; il ne fait pas une comparaison."
+        "Pour `10` points, compare `>=` (supérieur ou égal) et `>` (strictement supérieur). La différence apparaît à la limite. Python affiche `True` pour vrai et `False` pour faux.",
+        "`==` compare deux valeurs. Un seul `=` donne une valeur à une variable. Le signe `<` signifie strictement inférieur."
       ],
       "code": "points = 10\nprint(points >= 10)\nprint(points > 10)\nprint(points == 10)",
       "filename": "choix.py",
@@ -65,91 +55,119 @@
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "2 - Choisir une seule branche",
+      "id": "preparer",
+      "title": "Essayer avec le modèle · Dans Thonny",
       "paragraphs": [
-        "`if` signifie si : le premier message s’affiche si la comparaison est vraie. `else` signifie sinon : son message s’affiche si elle est fausse. Une seule des deux branches s’exécute.",
-        "Chaque ligne `if` ou `else` se termine par deux-points. Les instructions de sa branche commencent quatre espaces plus loin : c’est l’indentation. `else` est aligné avec `if`. Thonny peut ajouter les espaces après les deux-points ; vérifie leur alignement.",
-        "La dernière ligne revient au même alignement que `if` : elle est hors des branches et s’exécute dans les deux cas. Avec points = 10, attends Passage ouvert puis Fin du test."
+        "Crée `choix.py`. Le passage s’ouvre à partir de 10 points. Parmi 9, 10 et 11, quel cas changerait si tu remplaçais `>=` par `>` ?"
       ],
-      "code": "points = 10\nif points >= 10:\n    print(\"Passage ouvert\")\nelse:\n    print(\"Encore quelques points\")\nprint(\"Fin du test\")",
-      "filename": "choix.py",
-      "consoleOutput": "Passage ouvert\nFin du test"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé - vérifier la frontière",
-      "items": [
+      "blocks": [
         {
-          "id": "trois-cas",
-          "text": "Prédis puis teste le modèle avec 9, 10 et 11. Pour chaque essai, indique la branche choisie et le message qui s’affiche toujours.",
-          "hint": "9 choisit `else` ; 10 et 11 choisissent `if`. Fin du test s’affiche dans les trois cas."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Choisir une seule branche",
+          "paragraphs": [
+            "Recopie ce modèle. Après les deux-points, les quatre espaces décalent les instructions de chaque branche. Python exécute le bloc de `if` si la comparaison est vraie, celui de `else` sinon. La dernière ligne, revenue à gauche, s’exécute dans les deux cas."
+          ],
+          "code": "points = 10\nif points >= 10:\n    print(\"Passage ouvert\")\nelse:\n    print(\"Encore quelques points\")\nprint(\"Fin du test\")",
+          "filename": "choix.py",
+          "consoleOutput": "Passage ouvert\nFin du test"
         },
         {
-          "id": "strict",
-          "text": "Remplace >= par > et reteste 10. Explique ce qui change, puis restaure >=.",
-          "hint": "10 n’est pas strictement supérieur à 10 : avec >, il choisit `else`."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Vérifier la frontière",
+          "items": [
+            {
+              "id": "trois-cas",
+              "text": "Prédis puis teste le modèle avec 9, 10 et 11. Pour chaque essai, indique la branche choisie et le message qui s’affiche toujours.",
+              "hint": "9 choisit `else` ; 10 et 11 choisissent `if`. Fin du test s’affiche dans les trois cas."
+            },
+            {
+              "id": "strict",
+              "text": "Remplace `>=` par `>`, teste 10 puis rétablis `>=`. Avais-tu prévu la différence ?",
+              "hint": "`10 > 10` est faux. `10 >= 10` est vrai. Seul le cas exactement au seuil change."
+            },
+            {
+              "id": "alignement",
+              "text": "Montre les deux-points, les lignes indentées et la ligne hors des branches. Explique le rôle de chacun.",
+              "hint": "Les espaces ne sont pas une décoration : ils indiquent les instructions appartenant à chaque branche."
+            }
+          ]
         },
         {
-          "id": "alignement",
-          "text": "Montre les deux-points, les lignes indentées et la ligne hors des branches. Explique le rôle de chacun.",
-          "hint": "Les espaces ne sont pas une décoration : ils indiquent les instructions appartenant à chaque branche."
+          "type": "lesson",
+          "id": "saisie",
+          "title": "Le choix dépend d’une réponse",
+          "paragraphs": [
+            "Enregistre `choix.py` et utilise Enregistrer sous pour créer `choix_saisie.py`. Dans la copie, remplace seulement `points = 10` par ces deux lignes, sans indentation. Garde la décision et le message final.",
+            "Relance avec `9`, `10` et `11` dans la console. Le choix ne protège pas la conversion. Si tu tapes `dix`, `int` échoue avant le test."
+          ],
+          "code": "reponse = input(\"Points, entier uniquement : \")\npoints = int(reponse)",
+          "filename": "choix_saisie.py"
         }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "saisie",
-      "title": "3 - Le choix dépend d’une réponse",
-      "paragraphs": [
-        "Enregistre `choix.py`, puis utilise Enregistrer sous pour créer `choix_saisie.py` et conserver le modèle à valeur fixe. Dans cette copie, remplace seulement points = 10 par les deux lignes ci-dessous, au début du fichier, sans indentation. Garde ensuite le même `if`/`else` et le `print` final : on modifie seulement l’origine des points.",
-        "Réponds avec un entier écrit en chiffres, sans unité ni décimale. La conversion a lieu avant la comparaison. Une entrée comme dix provoque toujours `ValueError` : `if`/`else` ne protège pas cette conversion.",
-        "Teste 9, 10 et 11 en relançant pour chaque réponse. Une seule exécution ne prouve pas que les deux branches fonctionnent."
       ],
-      "code": "reponse = input(\"Points, entier uniquement : \")\npoints = int(reponse)",
-      "filename": "choix_saisie.py"
+      "activityLink": {
+        "moduleId": "python-erreurs",
+        "label": "Revoir le diagnostic des erreurs"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "À toi - ouvrir un coffre",
-      "intro": "Enregistre `choix_saisie.py` puis crée `coffre.py`. Conserve tes deux modèles. Le coffre s’ouvre à partir de 5 clés ; essaie sans recopier la décision complète.",
+      "title": "Faire seul · Dans Thonny",
+      "intro": "Enregistre `choix_saisie.py` puis crée `coffre.py`. Avant de coder, prédis ce qui se passe avec 4, 5 et 6 clés si le coffre s’ouvre à partir de 5 clés.",
       "items": [
         {
           "id": "coffre-question",
-          "text": "Demande un nombre entier de clés, conserve-le comme nombre et affiche Coffre ouvert s’il y en a au moins 5, sinon Pas assez de clés.",
-          "hint": "Après `input` et `int`, compare avec >= 5. Chaque branche contient son propre `print` indenté."
+          "text": "Demande un nombre entier de clés. Affiche « Coffre ouvert » à partir de 5, sinon « Pas assez de clés ».",
+          "hint": "Convertis la réponse avec `cles = int(reponse)`. Utilise `if cles >= 5:` pour l’ouverture et `else:` pour le refus."
         },
         {
           "id": "coffre-tests",
-          "text": "Prédis puis teste 4, 5 et 6. Ajoute un message Fin qui s’affiche toujours après le choix.",
-          "hint": "4 ne suffit pas ; 5 et 6 ouvrent le coffre. Le dernier `print` doit être aligné avec `if`, pas avec le `print` d’une branche."
+          "text": "Ajoute `print(\"Fin\")` après le choix. Teste `4`, `5` puis `6`. Le coffre doit rester fermé une seule fois et `Fin` doit apparaître à chaque essai.",
+          "hint": "`4` donne « Pas assez de clés ». Avec `5` puis `6`, tu obtiens « Coffre ouvert ». Aligne le dernier `print` sur `if`."
         },
         {
           "id": "coffre-modifier",
-          "text": "Change le seuil à 8 et choisis trois nouveaux tests : en dessous, exactement au seuil, au-dessus. Explique le rôle de la comparaison et des espaces.",
-          "hint": "Teste 7, 8 et 9. Le cas exactement au seuil vérifie la différence entre > et >=."
+          "text": "Passe le seuil à 8. Choisis trois valeurs pour tester juste en dessous, au seuil et juste au-dessus. Remets le seuil à 5 et enregistre.",
+          "hint": "Avec `if cles >= 8:`, le coffre reste fermé à 7 et s’ouvre à 8 et à 9."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - comparer du texte",
-      "items": [
+      ],
+      "blocks": [
         {
-          "id": "mot-cle",
-          "text": "Dans un nouveau fichier, demande un mot. Affiche Bienvenue si la réponse est exactement étoile, sinon Mot différent. Teste étoile, Etoile et lune.",
-          "hint": "`input` suffit pour du texte, sans `int`. Compare la variable à \"étoile\" avec ==. Les majuscules et les accents comptent."
+          "type": "details",
+          "title": "Bonus · Comparer un mot",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Comparer du texte",
+              "items": [
+                {
+                  "id": "mot-cle",
+                  "text": "Dans un nouveau fichier, demande un mot. Affiche Bienvenue si la réponse est exactement étoile, sinon Mot différent. Teste étoile, Etoile et lune.",
+                  "hint": "`input` suffit pour du texte, sans `int`. Compare la variable à \"étoile\" avec ==. Les majuscules et les accents comptent."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "id": "suite",
+          "title": "Pour la suite",
+          "text": "Avec deux branches, tu peux ouvrir ou fermer le coffre. La prochaine leçon ajoute un choix entre plusieurs coffres."
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "La comparaison choisit une branche. Le décalage des lignes indique les instructions qui en font partie."
+          ]
         }
       ]
-    },
-    {
-      "type": "callout",
-      "id": "suite",
-      "title": "Pour la suite",
-      "text": "Si tu sais construire les deux branches et tester la frontière sans recopier tout le modèle, tu peux ajouter plusieurs possibilités. Sinon, consolide les tests et l’indentation. Finir cette page ne valide pas automatiquement tes compétences."
     }
   ],
   "masteryCriteria": [
@@ -262,7 +280,7 @@
     "notes": "Une branche jamais testée peut contenir une erreur d’exécution. Une erreur de syntaxe peut empêcher tout le fichier de démarrer. Évaluer explication et transfert séparément des aides à la frappe ; aucun statut automatique.",
     "quickConductor": [
       "Vérifier les acquis numériques.",
-      "Lire des comparaisons.",
+      "Faire prédire les branches pour 9, 10 et 11. Demander quel essai change avec un seuil strict, puis transférer à 4, 5 et 6 clés.",
       "Construire deux branches et un message commun.",
       "Tester les trois valeurs puis une saisie.",
       "Créer le coffre et modifier son seuil."
@@ -273,5 +291,6 @@
         "url": "https://docs.python.org/fr/3/tutorial/controlflow.html#if-statements"
       }
     ]
-  }
+  },
+  "showTool": false
 }

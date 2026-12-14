@@ -1,0 +1,92 @@
+{
+  "domainId": "web",
+  "title": "Quiz · Espacements et dimensions",
+  "type": "practice",
+  "objective": "Choisis une réponse à chaque question pour revoir les réglages de ta carte.",
+  "skillIds": ["css.spacing", "css.sizing"],
+  "prerequisitesInContent": true,
+  "showTool": false,
+  "blocks": [
+    {
+      "type": "quiz",
+      "id": "espace-interieur",
+      "title": "Quel réglage éloigne le texte de la bordure ?",
+      "intro": "Garde la bordure à la même distance du cadre vert.",
+      "html": "<div class=\"cadre\">\n  <div class=\"carte\">Un signal orange</div>\n</div>",
+      "choices": [
+        {
+          "label": "`margin: 16px`",
+          "css": ".cadre { background: #e8efe5; border: 1px solid #677d61; }\n.carte { background: white; border: 2px solid #315b37; }\n.carte { margin: 16px; }",
+          "correct": false,
+          "feedback": "La marge laisse du vert entre le cadre et la bordure de la carte. Le texte reste près de sa bordure."
+        },
+        {
+          "label": "`padding: 16px`",
+          "css": ".cadre { background: #e8efe5; border: 1px solid #677d61; }\n.carte { background: white; border: 2px solid #315b37; }\n.carte { padding: 16px; }",
+          "correct": true,
+          "feedback": "Le `padding` crée de l’espace à l’intérieur de la bordure."
+        },
+        {
+          "label": "`border-width: 16px`",
+          "css": ".cadre { background: #e8efe5; border: 1px solid #677d61; }\n.carte { background: white; border: 2px solid #315b37; }\n.carte { border-width: 16px; }",
+          "correct": false,
+          "feedback": "La bordure devient plus épaisse. L’espace blanc entre le texte et la bordure ne change pas."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "limite-largeur",
+      "title": "Comment faire tenir la carte dans un cadre étroit ?",
+      "intro": "La carte vise 320 pixels de large. Ici, le cadre vert ne lui laisse que 210 pixels.",
+      "html": "<div class=\"cadre\">\n  <div class=\"carte\">Un signal orange</div>\n</div>",
+      "choices": [
+        {
+          "label": "`width: 320px`",
+          "css": ".cadre { width: 210px; background: #e8efe5; border: 1px solid #677d61; }\n.carte { box-sizing: border-box; background: white; padding: 8px; border: 2px solid #315b37; }\n.carte { width: 320px; }",
+          "correct": false,
+          "feedback": "La carte garde ses 320 pixels. Sa bordure dépasse du cadre."
+        },
+        {
+          "label": "`width: 320px; min-width: 100%;`",
+          "css": ".cadre { width: 210px; background: #e8efe5; border: 1px solid #677d61; }\n.carte { box-sizing: border-box; background: white; padding: 8px; border: 2px solid #315b37; }\n.carte { width: 320px; min-width: 100%; }",
+          "correct": false,
+          "feedback": "`min-width` fixe une largeur minimale. La carte peut encore dépasser le cadre."
+        },
+        {
+          "label": "`width: 320px; max-width: 100%;`",
+          "css": ".cadre { width: 210px; background: #e8efe5; border: 1px solid #677d61; }\n.carte { box-sizing: border-box; background: white; padding: 8px; border: 2px solid #315b37; }\n.carte { width: 320px; max-width: 100%; }",
+          "correct": true,
+          "feedback": "`max-width: 100%` limite la carte à la largeur disponible dans le cadre. Avec `border-box`, cette limite inclut le `padding` et la bordure."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "proportions-image",
+      "title": "Comment garder les proportions de l’image ?",
+      "intro": "L’image suit la largeur du contenu avec `width: 100%`. Quelle hauteur faut-il lui donner ?",
+      "choices": [
+        {
+          "css": "height: auto;",
+          "correct": true,
+          "feedback": "Le navigateur calcule la hauteur à partir de la largeur et des proportions du fichier."
+        },
+        {
+          "css": "height: 80px;",
+          "correct": false,
+          "feedback": "La hauteur reste à 80 pixels quand la largeur change. L’image peut s’aplatir ou s’étirer."
+        },
+        {
+          "css": "height: 100%;",
+          "correct": false,
+          "feedback": "Ce pourcentage dépend de la hauteur du parent lorsqu’elle est définie. Pour que la hauteur suive les proportions du fichier, choisis `auto`."
+        }
+      ]
+    }
+  ],
+  "masteryCriteria": [
+    "`padding` crée de l’espace à l’intérieur de la bordure.",
+    "`max-width` limite la largeur de la carte. Sur l’image, `height: auto` conserve les proportions."
+  ]
+}

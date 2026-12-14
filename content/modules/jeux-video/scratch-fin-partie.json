@@ -28,209 +28,251 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "preparer",
-      "title": "1 : Une partie avec des règles",
+      "id": "scratch-lecture",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Reprends ton programme de Compter et mémoriser : Chat revient à (-100, 0) après un contact avec Cible et gagne 1 point. Cible reste à (80, 0). Teste deux contacts puis le drapeau : score doit faire 1, 2, puis 0.",
-        "Sans ce programme, ouvre Compter et mémoriser et reconstruis son modèle. La base Scratch sans scripts ne suffit pas ici. Ne repars pas du jeu complet avec la souris aléatoire : ses règles sont différentes.",
-        "Notre règle : à 3 points, tu gagnes. Si tu pars trop à gauche, avec X plus petit que -180, tu perds. Dans les deux cas, le jeu affiche un message et s’arrête. Le drapeau vert démarre une nouvelle partie."
-      ]
-    },
-    {
-      "type": "callout",
-      "id": "reprise",
-      "title": "Le compteur n’est pas prêt ?",
-      "text": "Reprends Compter et mémoriser : un point par contact, puis remise à zéro au drapeau.",
-      "moduleLink": {
-        "moduleId": "scratch-variables",
-        "text": "Compter et mémoriser"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "comparaisons",
-      "title": "2 : Comparer avant de décider",
-      "paragraphs": [
-        "Dans Opérateurs (vert), prends le bloc avec =. Il compare deux valeurs. Glisse le petit bloc ovale score depuis Variables dans sa première case et écris 3 dans la seconde. La question « score = 3 » est vraie à 3 points, fausse à 0, 1 ou 2.",
-        "Pour la limite à gauche, prends le bloc < dans Opérateurs. Dans Mouvement (bleu), prends le bloc ovale abscisse x : il donne la position horizontale du personnage. Glisse-le dans la première case et écris -180 dans la seconde. « abscisse x < -180 » est vraie à -181 ou -190, mais fausse à -180 ou -100. Plus petit ne veut pas dire plus proche de zéro.",
-        "Ces blocs verts posent des questions : ils ne modifient ni score ni X. Place chaque comparaison dans le trou du bloc si … alors. Dans les modèles, la question verte distingue la comparaison d’un capteur bleu clair.",
-        "Dans Contrôle (orange), le bloc stop possède un menu : choisis tout. Il arrête les scripts de tous les personnages. Un simple message ne suffit pas à terminer une partie. Le drapeau relancera les scripts : garde mettre score à 0 et aller à (-100, 0) avant la boucle."
+        "Le chat peut gagner grâce à son score ou perdre à cause de sa position. Une comparaison permet de décider si la partie continue. Dire « Perdu » affiche une bulle. Quel bloc arrête vraiment le jeu ?"
       ]
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "3 : Deux tests pour terminer",
-      "shortSteps": [
-        "Garde la pile du chat déjà construite. Dans sa boucle, après le si de contact et avant attendre 0.03 secondes, ajoute les deux si du modèle.",
-        "Dans chaque si, place le message dire … pendant 2 secondes puis stop tout. Les conditions vertes se construisent avec Opérateurs et les blocs ovales score / abscisse x.",
-        "Teste 3 contacts pour gagner, puis relance et pars à gauche pour perdre. Après chaque fin, le drapeau doit remettre score à 0 et le chat au départ."
-      ],
+      "id": "scratch-pratique",
+      "title": "Essayer avec le modèle · Dans Scratch",
       "paragraphs": [
-        "Le modèle montre seulement les deux ajouts à placer dans la boucle existante. Ne crée pas une deuxième boucle ni une deuxième pile de drapeau. Les tests de touches, le contact et son retour au départ restent en place.",
-        "Teste la victoire après le contact : le troisième point est déjà ajouté. Le retour à (-100, 0) n’est pas une défaite puisque -100 est plus grand que -180. Choisis stop tout, pas stop ce script.",
-        "Avec un point par contact, score passe exactement par 3. Si tu avais essayé 2 points par contact, remets 1 avant ce modèle : 0, 2, 4 ne rencontre jamais 3. On adaptera les règles autonomes en gardant des valeurs atteignables."
+        "Sauvegarde le projet ouvert. Reprends ton fichier avec le score et sélectionne le chat. Ajoute les tests à sa boucle existante."
       ],
-      "visualScript": {
-        "caption": "Ajouts dans la boucle du chat : après le contact",
-        "note": "Deux blocs si à insérer, pas une nouvelle pile. Les actions indentées appartiennent à leur si.",
-        "blocks": [
-          {
-            "category": "control",
-            "label": "Contrôle + Opérateurs",
-            "parts": [
-              "si ",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "preparer",
+          "title": "Une partie avec des règles",
+          "paragraphs": [
+            "Recharge `chat-score.sb3` de Compter et mémoriser. Cible reste en (80, 0). À chaque contact, le chat revient à (-100, 0). Teste deux contacts puis le drapeau. Le score doit afficher 1, 2 puis 0.",
+            "Sans ce programme, ouvre Compter et mémoriser et reconstruis son modèle. La base Scratch sans scripts ne suffit pas ici. Ne repars pas du jeu complet avec la souris aléatoire : ses règles sont différentes.",
+            "Notre règle : à 3 points, tu gagnes. Si tu pars trop à gauche, avec X plus petit que -180, tu perds. Dans les deux cas, le jeu affiche un message et s’arrête. Le drapeau vert démarre une nouvelle partie."
+          ]
+        },
+        {
+          "type": "callout",
+          "id": "reprise",
+          "title": "Le compteur n’est pas prêt ?",
+          "text": "Reprends Compter et mémoriser : un point par contact, puis remise à zéro au drapeau.",
+          "moduleLink": {
+            "moduleId": "scratch-variables",
+            "text": "Compter et mémoriser"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "comparaisons",
+          "title": "Comparer avant de décider",
+          "paragraphs": [
+            "Dans Opérateurs, glisse la variable score dans le bloc « = » et écris 3 dans la seconde case. Le résultat indique si tu as atteint le score demandé.",
+            "Dans Mouvement, « abscisse x » donne la position horizontale. Glisse-la dans le bloc « < » et saisis -180 à droite. À -180, le test est faux. À -181, il est vrai.",
+            "Dans Contrôle, ouvre le menu du bloc stop et choisis tout pour arrêter tous les scripts du jeu."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Deux tests pour terminer",
+          "shortSteps": [
+            "Garde la pile du chat déjà construite. Dans sa boucle, après le si de contact et avant attendre 0.03 secondes, ajoute les deux si du modèle.",
+            "Dans chaque si, place le message dire … pendant 2 secondes puis stop tout. Les conditions vertes se construisent avec Opérateurs et les blocs ovales score / abscisse x.",
+            "Garde le déplacement, le score et le retour au départ. Le bloc « stop tout » doit venir après chaque message de fin."
+          ],
+          "paragraphs": [
+            "Le modèle montre seulement les deux ajouts à placer dans la boucle existante. Ne crée pas une deuxième boucle ni une deuxième pile de drapeau. Les tests de touches, le contact et son retour au départ restent en place.",
+            "Teste la victoire après le contact : le troisième point est déjà ajouté. Le retour à (-100, 0) n’est pas une défaite puisque -100 est plus grand que -180. Choisis stop tout, pas stop ce script.",
+            "Avec un point par contact, score passe exactement par 3. Si tu avais essayé 2 points par contact, remets 1 avant ce modèle : 0, 2, 4 ne rencontre jamais 3. On adaptera les règles autonomes en gardant des valeurs atteignables."
+          ],
+          "visualScript": {
+            "caption": "Ajouts dans la boucle du chat : après le contact",
+            "note": "Deux blocs si à insérer, pas une nouvelle pile. Les actions indentées appartiennent à leur si.",
+            "blocks": [
               {
-                "condition": [
-                  {
-                    "value": "score"
-                  },
-                  " = ",
-                  {
-                    "value": "3"
-                  }
-                ],
-                "operator": true
-              },
-              " alors"
-            ],
-            "explanation": "À trois points, on annonce la victoire puis on arrête tout.",
-            "children": [
-              {
-                "category": "looks",
-                "label": "Apparence",
+                "category": "control",
+                "label": "Contrôle + Opérateurs",
                 "parts": [
-                  "dire ",
+                  "si ",
                   {
-                    "value": "Gagné !"
+                    "condition": [
+                      {
+                        "value": "score"
+                      },
+                      " = ",
+                      {
+                        "value": "3"
+                      }
+                    ],
+                    "operator": true
                   },
-                  " pendant ",
+                  " alors"
+                ],
+                "explanation": "À trois points, on annonce la victoire puis on arrête tout.",
+                "children": [
                   {
-                    "value": "2"
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "dire ",
+                      {
+                        "value": "Gagné !"
+                      },
+                      " pendant ",
+                      {
+                        "value": "2"
+                      },
+                      " secondes"
+                    ]
                   },
-                  " secondes"
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "stop ",
+                      {
+                        "choice": "tout"
+                      }
+                    ]
+                  }
                 ]
               },
               {
                 "category": "control",
-                "label": "Contrôle",
+                "label": "Contrôle + Opérateurs",
                 "parts": [
-                  "stop ",
+                  "si ",
                   {
-                    "choice": "tout"
+                    "condition": [
+                      {
+                        "value": "abscisse x"
+                      },
+                      " < ",
+                      {
+                        "value": "-180"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "explanation": "À gauche de la limite, on annonce la défaite puis on arrête tout.",
+                "children": [
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "dire ",
+                      {
+                        "value": "Perdu !"
+                      },
+                      " pendant ",
+                      {
+                        "value": "2"
+                      },
+                      " secondes"
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "stop ",
+                      {
+                        "choice": "tout"
+                      }
+                    ]
                   }
                 ]
               }
             ]
           },
-          {
-            "category": "control",
-            "label": "Contrôle + Opérateurs",
-            "parts": [
-              "si ",
-              {
-                "condition": [
-                  {
-                    "value": "abscisse x"
-                  },
-                  " < ",
-                  {
-                    "value": "-180"
-                  }
-                ],
-                "operator": true
-              },
-              " alors"
-            ],
-            "explanation": "À gauche de la limite, on annonce la défaite puis on arrête tout.",
-            "children": [
-              {
-                "category": "looks",
-                "label": "Apparence",
-                "parts": [
-                  "dire ",
-                  {
-                    "value": "Perdu !"
-                  },
-                  " pendant ",
-                  {
-                    "value": "2"
-                  },
-                  " secondes"
-                ]
-              },
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "stop ",
-                  {
-                    "choice": "tout"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "code": "À insérer dans la boucle existante, après le si de contact :\nsi <score = 3> alors\n  dire Gagné ! pendant 2 secondes\n  stop tout\nsi <abscisse x < -180> alors\n  dire Perdu ! pendant 2 secondes\n  stop tout"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "À toi : tester les deux fins",
-      "intro": "Une règle est prête seulement si tu l’as testée.",
-      "items": [
-        {
-          "id": "victoire",
-          "text": "Touche Cible trois fois. Vérifie le message Gagné et l’arrêt des déplacements après le message.",
-          "hint": "Le test score = 3 est dans la boucle après le contact ; stop tout est dans le si."
+          "code": "À insérer dans la boucle existante, après le si de contact :\nsi <score = 3> alors\n  dire Gagné ! pendant 2 secondes\n  stop tout\nsi <abscisse x < -180> alors\n  dire Perdu ! pendant 2 secondes\n  stop tout"
         },
         {
-          "id": "defaite",
-          "text": "Relance. Sans toucher Cible, maintiens gauche jusqu’à dépasser la limite. Vérifie Perdu et l’arrêt.",
-          "hint": "À x = -180, le test est encore faux ; il devient vrai juste après, vers la gauche."
-        },
-        {
-          "id": "recommencer",
-          "text": "Relance après chaque fin : vérifie score = 0 et Chat en (-100, 0). Sauvegarde ta version.",
-          "hint": "La remise à zéro et la position de départ restent avant la boucle de drapeau."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Teste les deux fins",
+          "intro": "Essaie une victoire et une défaite sur deux parties différentes.",
+          "items": [
+            {
+              "id": "victoire",
+              "text": "Touche Cible trois fois. Vérifie le message Gagné et l’arrêt des déplacements après le message.",
+              "hint": "Le test score = 3 est dans la boucle après le contact ; stop tout est dans le si."
+            },
+            {
+              "id": "defaite",
+              "text": "Relance. Sans toucher Cible, maintiens gauche jusqu’à dépasser la limite. Vérifie Perdu et l’arrêt.",
+              "hint": "À x = -180, le test est encore faux ; il devient vrai juste après, vers la gauche."
+            },
+            {
+              "id": "recommencer",
+              "text": "Relance après chaque fin. Vérifie le score à 0 et le chat en (-100, 0). Sauvegarde sous `chat-partie.sb3`.",
+              "hint": "La remise à zéro et la position de départ restent avant la boucle de drapeau."
+            }
+          ]
         }
       ]
     },
     {
-      "type": "tasks",
-      "id": "autonomie",
-      "title": "Sans modèle : change une règle",
-      "intro": "Essaie avant d’ouvrir l’indice. Une modification à la fois.",
-      "items": [
+      "type": "lesson",
+      "id": "scratch-autonomie",
+      "title": "Faire seul · Dans Scratch",
+      "paragraphs": [
+        "Rends la victoire plus longue à obtenir et rapproche la limite de défaite. Change une règle à la fois."
+      ],
+      "blocks": [
         {
-          "id": "seuil",
-          "text": "Demande cinq contacts pour gagner. Prédis quand la partie s’arrêtera puis vérifie.",
-          "hint": "Garde 1 point par contact et compare score à 5."
+          "type": "tasks",
+          "id": "autonomie",
+          "title": "Change une règle",
+          "intro": "Garde `chat-partie.sb3` pour le mini-jeu. Modifie le projet ouvert, une règle à la fois.",
+          "items": [
+            {
+              "id": "seuil",
+              "text": "Demande cinq contacts pour gagner. Prédis quand la partie s’arrêtera puis vérifie.",
+              "hint": "Garde 1 point par contact et compare score à 5."
+            },
+            {
+              "id": "limite",
+              "text": "Fais perdre plus près du départ : choisis une limite entre -180 et -100. Explique pourquoi le départ reste autorisé.",
+              "hint": "Par exemple -150 : au départ -100 < -150 est faux, mais -151 < -150 est vrai."
+            },
+            {
+              "id": "preuve",
+              "text": "Joue deux parties. Montre comment gagner, perdre et recommencer. Sauvegarde ta variante sous `chat-partie-essai.sb3`.",
+              "hint": "Décris les événements du jeu et montre ensuite où ton programme applique chaque règle."
+            }
+          ]
         },
         {
-          "id": "limite",
-          "text": "Fais perdre plus près du départ : choisis une limite entre -180 et -100. Explique pourquoi le départ reste autorisé.",
-          "hint": "Par exemple -150 : au départ -100 < -150 est faux, mais -151 < -150 est vrai."
+          "type": "details",
+          "id": "option",
+          "title": "Pour aller plus loin",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Une règle impossible ?",
+              "intro": "Seulement si les deux fins et le redémarrage sont compris. Travaille dans une copie.",
+              "items": [
+                {
+                  "id": "saut",
+                  "text": "Avec victoire à 3, fais gagner 2 points par contact. Prédis le problème, teste puis corrige sans nouvelle propriété.",
+                  "hint": "Depuis 0, le score fait 2, 4, 6 : jamais 3. Remets un point par contact ou choisis une victoire à 4."
+                }
+              ]
+            }
+          ]
         },
         {
-          "id": "preuve",
-          "text": "Sans nommer les blocs, explique ce qui fait gagner, perdre et recommencer. Teste deux nouvelles parties.",
-          "hint": "Décris les événements du jeu et montre ensuite où ton programme applique chaque règle."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus : une règle impossible ?",
-      "intro": "Seulement si les deux fins et le redémarrage sont compris. Travaille dans une copie.",
-      "items": [
-        {
-          "id": "saut",
-          "text": "Avec victoire à 3, fais gagner 2 points par contact. Prédis le problème, teste puis corrige sans nouvelle propriété.",
-          "hint": "Depuis 0, le score fait 2, 4, 6 : jamais 3. Remets un point par contact ou choisis une victoire à 4."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Une comparaison teste une valeur. « Stop tout » arrête le jeu. Au drapeau, les blocs placés avant la boucle rétablissent le départ et le score."
+          ]
         }
       ]
     }
@@ -380,5 +422,6 @@
         "url": "https://scratch.mit.edu/ideas"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

@@ -24,6 +24,53 @@ export function createBlockRenderer({
     createCoordinateDiagram,
     createCodeDiagram,
   } = demonstrations;
+  function createQuiz(block) {
+    const section = element('section', 'content-card lesson-card--practice');
+    const title = element('h2', 'section-title', block.title);
+    title.id = 'quiz-' + block.id;
+    section.append(title);
+    if (block.intro) section.append(element('p', '', block.intro));
+    if (block.html) section.append(createCode(block.html, 'Panneau HTML'));
+    if (block.css) section.append(createCode(block.css, 'Panneau CSS'));
+
+    const answers = element('div', 'quiz-answers');
+    answers.setAttribute('role', 'group');
+    answers.setAttribute('aria-labelledby', title.id);
+    const feedback = element('p', 'quiz-feedback');
+    feedback.setAttribute('role', 'status');
+    const preview = element('iframe', 'quiz-preview');
+    preview.title = 'Aperçu de la réponse · ' + block.title;
+    preview.setAttribute('sandbox', '');
+    preview.hidden = true;
+    for (const choice of block.choices) {
+      const button = element('button', 'quiz-answer');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', 'false');
+      if (choice.label) appendInlineText(button, choice.label);
+      else button.append(element('code', '', choice.css));
+      button.addEventListener('click', () => {
+        answers.dataset.result = choice.correct ? 'correct' : 'retry';
+        for (const answer of answers.children)
+          answer.setAttribute('aria-pressed', String(answer === button));
+        feedback.replaceChildren(
+          element('strong', '', choice.correct ? 'Exact. ' : 'Essaie encore. '),
+        );
+        appendInlineText(feedback, choice.feedback);
+        if (block.html) {
+          preview.srcdoc = `<!doctype html><html lang="fr"><meta charset="utf-8">
+            <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+            <style>body { font: 16px/1.4 sans-serif; } p,h1 { margin: 5px 0; } ${choice.css ?? block.css ?? ''}</style>
+            <body>${block.html}</body></html>`;
+          preview.hidden = false;
+        }
+      });
+      answers.append(button);
+    }
+    section.append(answers, feedback);
+    if (block.html) section.append(preview);
+    return section;
+  }
+
   function createHint(item) {
     const details = element('details', 'hint');
     details.append(element('summary', '', 'Voir un indice'));
@@ -241,6 +288,23 @@ export function createBlockRenderer({
 
   function createBlock(block, routeId) {
     const result = renderBlock(block, routeId);
+    if (['lesson', 'tasks'].includes(block.type) && block.blocks) {
+      for (const child of block.blocks) {
+        const part = createBlock(child, routeId);
+        if (child.type === 'details') {
+          part.className = 'hint';
+          part.firstElementChild.className = '';
+        } else {
+          const imageResource = part.classList.contains('image-resource');
+          if (part.classList.contains('lesson-note')) part.classList.add('lesson-step-part');
+          else part.className = 'lesson-step-part';
+          if (imageResource) part.classList.add('image-resource');
+          const heading = part.querySelector(':scope > h2');
+          if (heading) heading.replaceWith(element('h3', 'subheading', heading.textContent));
+        }
+        result.append(part);
+      }
+    }
     if (block.type === 'lesson') result.classList.add('lesson-card--reading');
     if (block.type === 'tasks' || block.type === 'checklist')
       result.classList.add('lesson-card--practice');
@@ -253,12 +317,9 @@ export function createBlockRenderer({
 
   function renderBlock(block, routeId) {
     if (block.type === 'reference') {
-      const source = data.modules[block.moduleId];
-      return createBlock(
-        source.blocks.find((item) => item.id === block.blockId),
-        block.moduleId,
-      );
+      return createBlock(pedagogy.target(block).block, block.moduleId);
     }
+    if (block.type === 'quiz') return createQuiz(block);
     if (block.type === 'tasks') return createTasks(block, routeId);
     if (block.type === 'checklist') return createChecklist(block, routeId);
     if (block.type === 'callout') return createCallout(block);

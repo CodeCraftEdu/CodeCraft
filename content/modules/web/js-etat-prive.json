@@ -8,59 +8,95 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
-        "Une fermeture permet aux méthodes de retrouver une variable du contexte où elles ont été créées. Un Set garde chaque identifiant une seule fois."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J35 (.zip)",
-          "path": "resources/web/javascript/j35.zip",
-          "filename": "j35.zip"
-        }
+        "Un `Set` rassemble des valeurs sans doublon. Deux ajouts du même identifiant donnent un seul favori. Chaque bibliothèque doit posséder son propre ensemble.",
+        "Les méthodes renvoyées par `creerFavoris()` peuvent continuer à lire la variable `favoris` créée autour d’elles, même après la fin de l’appel. Ce lien s’appelle une fermeture."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre `depart` dans VS Code. Dans le terminal de ce dossier, vérifie la version avec `node --version`. Utilise Node.js 22.13 ou plus récent. Après chaque modification, enregistre et relance `node --test`."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": ["Compare ta fonction avec `correction/favoris.js` après les essais."],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J35 (.zip)",
+              "path": "resources/web/javascript/j35.zip",
+              "filename": "j35.zip"
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "aide-node",
+          "title": "Première fois avec Node.js ?",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "terminal-node",
+              "title": "Exécute les tests dans le terminal",
+              "paragraphs": [
+                "Node.js exécute ton JavaScript en dehors du navigateur. Dans le terminal de `depart`, tape `node --version`. Si la commande est inconnue ou si la version est antérieure à 22.13, installe la version LTS de Node.js, puis rouvre VS Code.",
+                "Lance `node --test`. Repère le test « deux bibliothèques indépendantes ». Son échec est prévu. Il montre le problème que tu vas corriger dans `favoris.js`."
+              ],
+              "externalLink": {
+                "label": "Télécharger Node.js",
+                "url": "https://nodejs.org/fr/download"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Prévois le résultat du test de deux bibliothèques avec le Set créé hors de la fonction.",
-          "hints": ["Compte les exécutions de new Set."]
+          "title": "Observe deux bibliothèques",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre `favoris.test.js`. Dans le test « deux bibliothèques indépendantes », repère les deux appels à `creerFavoris()`. Si tu ajoutes `'a'` à la première, que devrait répondre `seconde.contient('a')` ?"
+            },
+            {
+              "id": "observer1",
+              "text": "Lance `node --test` et retrouve cet échec. Dans `favoris.js`, repère `new Set()`. Il est exécuté une seule fois au chargement du module. Les deux collections utilisent donc le même ensemble."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Déplace la création du Set dans creerFavoris et transmets les identifiants initiaux. Relance le test d’indépendance.",
-          "hints": [
-            "Compte les exécutions de new Set.",
-            "Chaque appel à creerFavoris doit créer son propre ensemble."
-          ]
+          "text": "Déplace la création du `Set` dans `creerFavoris()`, avant le `return`. Relance les tests. Le test d’indépendance doit passer même si la réouverture échoue encore.",
+          "hint": "Déplace la ligne `const favoris = new Set();` entre l’accolade ouvrante de `creerFavoris()` et le `return`. Chaque appel crée maintenant son ensemble."
+        },
+        {
+          "id": "initial",
+          "text": "Fais accepter à la fonction une liste d’identifiants de départ. Vérifie que les tests d’indépendance et de réouverture passent ensemble.",
+          "hint": "Écris `export function creerFavoris(ids = [])` puis `const favoris = new Set(ids);` dans la fonction. Sans argument, la valeur par défaut est une liste vide."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Crée un ensemble par appel et restaure les identifiants déjà enregistrés.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Les méthodes d’une collection partagent le Set de leur appel. Une seconde collection reçoit une autre mémoire.",
-            "L’ajout de a dans la première conserve une seconde liste vide."
+            "Les méthodes d’une même bibliothèque retrouvent le même ensemble. Deux appels distincts créent deux ensembles indépendants."
           ]
         }
       ]
@@ -70,7 +106,7 @@
   "teacherGuide": {
     "objective": "Crée deux collections indépendantes.",
     "entryDiagnosis": [
-      "Prévois le résultat du test de deux bibliothèques avec le Set créé hors de la fonction."
+      "Combien de fois faut-il créer un ensemble pour deux bibliothèques indépendantes ?"
     ],
     "accompaniedActivity": {
       "moduleId": "js-etat-prive",
@@ -82,15 +118,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? L’ajout de a dans la première conserve une seconde liste vide.",
-        "answer": "Les méthodes d’une collection partagent le Set de leur appel. Une seconde collection reçoit une autre mémoire."
+        "question": "Combien de fois faut-il créer un ensemble pour deux bibliothèques indépendantes ?",
+        "answer": "Les méthodes d’une même bibliothèque retrouvent le même ensemble. Deux appels distincts créent deux ensembles indépendants."
       }
     ],
     "preparation": [
-      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+      "Extrais l’archive et ouvre `depart` dans VS Code. Dans le terminal de ce dossier, vérifie la version avec `node --version`. Utilise Node.js 22.13 ou plus récent. Après chaque modification, enregistre et relance `node --test`."
     ],
     "discoverySpeech": [
-      "Une fermeture permet aux méthodes de retrouver une variable du contexte où elles ont été créées. Un Set garde chaque identifiant une seule fois."
+      "Un `Set` rassemble des valeurs sans doublon. Deux ajouts du même identifiant donnent un seul favori. Chaque bibliothèque doit posséder son propre ensemble.",
+      "Les méthodes renvoyées par `creerFavoris()` peuvent continuer à lire la variable `favoris` créée autour d’elles, même après la fin de l’appel. Ce lien s’appelle une fermeture."
     ],
     "example": {
       "target": {
@@ -109,9 +146,9 @@
       }
     ],
     "quickConductor": [
-      "Prévois le résultat du test de deux bibliothèques avec le Set créé hors de la fonction.",
-      "Déplace la création du Set dans creerFavoris et transmets les identifiants initiaux. Relance le test d’indépendance.",
-      "L’ajout de a dans la première conserve une seconde liste vide."
+      "Ouvre `favoris.test.js`. Dans le test « deux bibliothèques indépendantes », repère les deux appels à `creerFavoris()`. Si tu ajoutes `'a'` à la première, que devrait répondre `seconde.contient('a')` ?",
+      "Crée un ensemble par appel et restaure les identifiants déjà enregistrés.",
+      "Fais accepter à la fonction une liste d’identifiants de départ. Vérifie que les tests d’indépendance et de réouverture passent ensemble."
     ],
     "references": [
       {
@@ -125,5 +162,6 @@
       "skillId": "js.modules-tests",
       "expectation": "Importer une fonction dans un autre module."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

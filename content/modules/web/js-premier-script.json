@@ -18,98 +18,115 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "page",
-      "title": "Prépare les deux fichiers",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Crée un dossier pour cette activité. Dans ton éditeur, enregistre le code ci-dessous dans `index.html`. Crée un fichier `script.js` dans le même dossier. Tu reprendras ces deux fichiers dans les quatre leçons.",
-        "HTML organise la page, CSS règle son apparence et JavaScript peut lui donner un comportement. La balise `<script>` relie le fichier indiqué par `src`. Avec `defer`, le navigateur exécute ce script après avoir lu la structure HTML."
-      ],
-      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma page interactive</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma page interactive</h1>\n    <p id=\"message\">Prêt à commencer ?</p>\n  </body>\n</html>",
-      "filename": "index.html"
+        "HTML organise le contenu, CSS règle son apparence et JavaScript permet d’ajouter un comportement.",
+        "Dans le modèle, <script> relie le fichier indiqué par `src`. Avec `defer`, le navigateur exécute le script après avoir lu la structure HTML.",
+        "`console.log()` affiche un message dans la console des outils de développement. Le texte de la page reste le même."
+      ]
     },
     {
       "type": "lesson",
-      "id": "fichiers",
-      "title": "Retrouve les fichiers dans ton dossier",
-      "paragraphs": [],
-      "code": "page-interactive/\n├── index.html\n└── script.js",
-      "filename": "Arborescence"
-    },
-    {
-      "type": "lesson",
-      "id": "exemple",
-      "title": "Fais parler la console",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
       "paragraphs": [
-        "Enregistre cette instruction dans `script.js`. Ouvre `index.html` dans ton navigateur.",
-        "Ouvre le menu du navigateur, puis les outils de développement et l’onglet Console. Tu peux aussi ouvrir les outils avec F12 sur la plupart des navigateurs Windows. Recharge la page et repère « Le script fonctionne. ».",
-        "`console.log()` affiche un message dans la console des outils de développement. Le texte entre les guillemets est le message à afficher."
+        "Dans VS Code, ouvre un dossier `page-interactive` et crée les deux fichiers du modèle au même niveau. Tu les reprendras dans les quatre leçons."
       ],
-      "code": "console.log('Le script fonctionne.');",
-      "filename": "script.js"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Vérifie ton script",
-      "items": [
+      "blocks": [
         {
-          "id": "personnaliser",
-          "text": "Remplace le texte entre les guillemets, enregistre `script.js`, puis recharge la page. Compare le message de la console et le texte du paragraphe."
+          "type": "lesson",
+          "id": "fichiers",
+          "title": "Les deux fichiers côte à côte",
+          "paragraphs": [],
+          "code": "page-interactive/\n├── index.html\n└── script.js",
+          "filename": "Arborescence"
         },
         {
-          "id": "reparer",
-          "text": "Remplace temporairement `console.log` par `console.lgo`. Enregistre et recharge. Repère la ligne signalée dans `script.js`, corrige la faute puis vérifie que ton message revient."
+          "type": "lesson",
+          "id": "page",
+          "title": "Dans index.html",
+          "paragraphs": [],
+          "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma page interactive</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma page interactive</h1>\n    <p id=\"message\">Prêt à commencer ?</p>\n  </body>\n</html>",
+          "filename": "index.html"
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans script.js",
+          "paragraphs": [],
+          "code": "console.log('Le script fonctionne.');",
+          "filename": "script.js"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Observe le message et retrouve une erreur",
+          "items": [
+            {
+              "id": "ouvrir-console",
+              "text": "Enregistre les fichiers et ouvre `index.html` dans le navigateur. Dans les outils de développement, ouvre l’onglet Console et actualise la page. Repère « Le script fonctionne. »."
+            },
+            {
+              "id": "personnaliser",
+              "text": "Dans `script.js`, change le texte entre les guillemets. Enregistre et actualise. Compare le nouveau message de la console avec le paragraphe resté dans la page."
+            },
+            {
+              "id": "reparer",
+              "text": "Remplace temporairement `console.log` par `console.lgo`. Enregistre et actualise. Repère la ligne signalée dans la console, corrige la faute et vérifie que ton message revient."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Ajoute un second message",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "deux-messages",
-          "text": "Ajoute une instruction qui affiche un deuxième message dans la console. Avant de recharger, prévois leur ordre d’apparition.",
-          "hints": [
-            "Cherche la ligne qui écrit le premier message.",
-            "Ajoute un autre appel à console.log sur la ligne suivante."
-          ]
+          "text": "Ajoute une instruction pour afficher un deuxième message. Prédis leur ordre puis actualise pour comparer.",
+          "hint": "Ajoute `console.log('Deuxième message.');` à la ligne suivante. Le navigateur exécute ces deux instructions dans l’ordre où tu les as écrites."
         }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "reprise-document",
-      "title": "Revoir le document HTML",
-      "paragraphs": [],
-      "activityLink": {
-        "moduleId": "html-document",
-        "blockId": "exemple",
-        "label": "Revoir la structure du document"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "reprise-chemins",
-      "title": "Revoir les chemins relatifs",
-      "paragraphs": [],
-      "activityLink": {
-        "moduleId": "html-fichiers-chemins",
-        "blockId": "exemple",
-        "label": "Revoir les fichiers et chemins"
-      }
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Garde le premier message de ton fichier `script.js`.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Après console.log('Le script fonctionne.'), écris console.log('Deuxième message.'). Le navigateur exécute ces instructions de haut en bas."
+            "<script> relie le fichier JavaScript et `console.log()` écrit dans la console."
+          ]
+        },
+        {
+          "type": "details",
+          "id": "reprises",
+          "title": "Revoir les fichiers HTML et leurs chemins",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "reprise-document",
+              "title": "Revoir le document HTML",
+              "paragraphs": [],
+              "activityLink": {
+                "moduleId": "html-document",
+                "blockId": "exemple",
+                "label": "Revoir la structure du document"
+              }
+            },
+            {
+              "type": "lesson",
+              "id": "reprise-chemins",
+              "title": "Revoir les chemins relatifs",
+              "paragraphs": [],
+              "activityLink": {
+                "moduleId": "html-fichiers-chemins",
+                "blockId": "exemple",
+                "label": "Revoir les fichiers et chemins"
+              }
+            }
           ]
         }
       ]
@@ -168,5 +185,6 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/log_static"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

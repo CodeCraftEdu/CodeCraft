@@ -8,30 +8,60 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
-        "App conserve l’identifiant et le filtre avec useState. Il envoie les données aux composants enfants et leur donne une fonction pour signaler un choix."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de P3 (.zip)",
-          "path": "resources/web/javascript/p3.zip",
-          "filename": "p3.zip"
-        }
+        "La page réunit un filtre, une liste de boutons et une fiche. Ces trois composants dépendent du même choix. Leur parent `App` garde le filtre et l’identifiant sélectionné avec `useState`.",
+        "Un appel à `useState` fournit la valeur actuelle et une fonction pour la modifier. `App` transmet aux enfants les données et les fonctions dont ils ont besoin. Quand un choix change, React actualise la vue.",
+        "Un composant React est une fonction dont le nom commence par une majuscule. Il peut recevoir des valeurs de son parent. TypeScript précise le type attendu pour chaque valeur."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre `depart` dans VS Code. Lis `README.md`. Dans le terminal de ce dossier, vérifie que `node -v` indique Node.js 24, puis lance `npm ci` et `npm run dev`. Ouvre l’adresse indiquée par Vite. Utilise un second terminal dans `depart` pour les tests."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Compare ensuite tes fichiers avec ceux de `correction`. Ctrl+C arrête le serveur de développement."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de P3 (.zip)",
+              "path": "resources/web/javascript/p3.zip",
+              "filename": "p3.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Ouvre maquette.html à côté de l’application. Change de statut et active un titre au clavier. Quelles zones devraient réagir ?",
-          "hints": [
-            "Transmets setId comme fonction choisir. Calcule visibles depuis demandes et filtre."
+          "title": "Compare l’application à la maquette",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre `maquette.html` à la racine de l’archive. Compare-la à l’application. Repère la liste et la fiche. Dans l’application, choisis « Close » puis active un titre au clavier. Quels changements manquent ?"
+            },
+            {
+              "id": "observer1",
+              "text": "Dans `src/App.tsx`, suis `filtre` et `id`. Le composant `Filtre` appelle déjà `setFiltre`. Pourtant, `visibles` contient toutes les demandes et la fonction donnée à `choisir` est vide."
+            },
+            {
+              "id": "creer-titre",
+              "text": "Dans `src/App.tsx`, avant `App`, commence par `function TitreListe({ total }: { total: number })`. Le composant reçoit `total`, un nombre. Écris le corps de la fonction pour renvoyer un `<h2>` avec le mot « Liste » et la valeur de `total` entre parenthèses.",
+              "hint": "Écris `function TitreListe({ total }: { total: number }) { return <h2>Liste ({total})</h2>; }`. Le premier `{ total }` récupère la valeur et `{ total: number }` indique son type."
+            },
+            {
+              "id": "utiliser-titre",
+              "text": "Dans `App`, remplace `<h2>Liste</h2>` par `<TitreListe total={visibles.length} />`. Enregistre. Le titre affiche « Liste (2) ». Choisis « Close ». Pourquoi le nombre reste-t-il à 2 ?",
+              "hint": "Le titre compte les éléments de `visibles`. Pour le moment, cette liste contient encore toutes les demandes, quel que soit le filtre."
+            }
           ]
         }
       ]
@@ -39,42 +69,45 @@
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Relie Liste et Filtre à l’état de App. Dispose liste et fiche côte à côte sur ordinateur et empile-les à 390 px.",
-          "hints": [
-            "Transmets setId comme fonction choisir. Calcule visibles depuis demandes et filtre.",
-            "Utilise une grille de deux colonnes dans .colonnes, puis une colonne sous 38rem. Vérifie le trajet Tab, sélection, Tab, Entrée."
-          ]
+          "text": "Calcule les lignes visibles à partir du statut choisi. Avec « Close », vérifie que le titre devient « Liste (1) » et que seul « Port réparé » reste affiché. Reviens à « Tous » pour retrouver « Liste (2) ».",
+          "hint": "Remplace la déclaration de `visibles` par `const visibles = demandes.filter(d => !filtre || d.statut === filtre);`. Le filtre vide accepte tous les statuts."
+        },
+        {
+          "id": "choisir",
+          "text": "Relie la liste à la sélection. Depuis « Close », passe au bouton avec Tab et appuie sur Entrée. La fiche doit afficher « Port réparé · close ». Passe à « Ouverte » et vérifie que la fiche attend un nouveau choix.",
+          "hint": "Dans `<Liste>`, écris `choisir={setId}`. Le bouton transmet déjà `d.id`. Le changement de filtre appelle `setId(undefined)` pour effacer la sélection."
+        },
+        {
+          "id": "ecrans",
+          "text": "Dans `src/style.css`, place la liste et la fiche côte à côte sur ordinateur. À 390 px, la fiche doit suivre la liste sans défilement horizontal. Refais le trajet au clavier et lance `npm test` puis `npm run build`.",
+          "hint": "Ajoute `.colonnes { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }` puis `@media (max-width: 38rem) { .colonnes { grid-template-columns: 1fr; } }`."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Relie les composants puis adapte la disposition à la largeur de l’écran.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "La sélection vit dans le parent commun. Un changement de filtre recalcule la liste et efface la sélection devenue obsolète.",
-            "Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal."
+            "Le parent garde les choix de l’utilisateur. Il transmet au composant `TitreListe` la longueur de la liste filtrée. Quand le filtre change, React actualise le titre et les boutons ensemble."
           ]
         }
       ]
     }
   ],
   "masteryCriteria": [
-    "Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal."
+    "Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal.",
+    "Le composant créé reçoit un nombre et affiche 2 ou 1 selon le filtre, sans ajouter de compteur à l’état de la page."
   ],
   "teacherGuide": {
     "objective": "Construire une vue liste et fiche qui suit la sélection au clavier et se réorganise sur téléphone.",
     "entryDiagnosis": [
-      "Ouvre maquette.html à côté de l’application. Change de statut et active un titre au clavier. Quelles zones devraient réagir ?"
+      "Pourquoi le changement de filtre doit-il aussi effacer la sélection précédente ?"
     ],
     "accompaniedActivity": {
       "moduleId": "js-atelier-composants",
@@ -86,15 +119,21 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal.",
-        "answer": "La sélection vit dans le parent commun. Un changement de filtre recalcule la liste et efface la sélection devenue obsolète."
+        "question": "Pourquoi le changement de filtre doit-il aussi effacer la sélection précédente ?",
+        "answer": "Le parent garde les choix qui concernent plusieurs composants. La liste visible et la fiche se déduisent de ces valeurs à chaque affichage."
+      },
+      {
+        "question": "Que se passe-t-il si le parent passe `demandes.length` au lieu de `visibles.length` ?",
+        "answer": "Le titre reste à 2 même si un seul bouton est visible. Le parent doit compter les éléments de la liste affichée."
       }
     ],
     "preparation": [
-      "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+      "Extrais l’archive et ouvre `depart` dans VS Code. Lis `README.md`. Dans le terminal de ce dossier, vérifie que `node -v` indique Node.js 24, puis lance `npm ci` et `npm run dev`. Ouvre l’adresse indiquée par Vite. Utilise un second terminal dans `depart` pour les tests."
     ],
     "discoverySpeech": [
-      "App conserve l’identifiant et le filtre avec useState. Il envoie les données aux composants enfants et leur donne une fonction pour signaler un choix."
+      "La page réunit un filtre, une liste de boutons et une fiche. Ces trois composants dépendent du même choix. Leur parent `App` garde le filtre et l’identifiant sélectionné avec `useState`.",
+      "Un appel à `useState` fournit la valeur actuelle et une fonction pour la modifier. `App` transmet aux enfants les données et les fonctions dont ils ont besoin. Quand un choix change, React actualise la vue.",
+      "Un composant React est une fonction dont le nom commence par une majuscule. Il peut recevoir des valeurs de son parent. TypeScript précise le type attendu pour chaque valeur."
     ],
     "example": {
       "target": {
@@ -115,9 +154,10 @@
       }
     ],
     "quickConductor": [
-      "Ouvre maquette.html à côté de l’application. Change de statut et active un titre au clavier. Quelles zones devraient réagir ?",
-      "Relie Liste et Filtre à l’état de App. Dispose liste et fiche côte à côte sur ordinateur et empile-les à 390 px.",
-      "Le filtre Close conserve Port réparé. Entrée affiche sa fiche. À 390 px la fiche suit la liste sans défilement horizontal."
+      "Ouvre `maquette.html` à la racine de l’archive. Compare-la à l’application. Repère la liste et la fiche. Dans l’application, choisis « Close » puis active un titre au clavier. Quels changements manquent ?",
+      "Faire créer le titre puis demander quelle valeur le parent doit lui passer. Faire prédire le nombre avant et après le filtrage.",
+      "Relie les composants puis adapte la disposition à la largeur de l’écran.",
+      "Dans `src/style.css`, place la liste et la fiche côte à côte sur ordinateur. À 390 px, la fiche doit suivre la liste sans défilement horizontal. Refais le trajet au clavier et lance `npm test` puis `npm run build`."
     ],
     "references": [
       {
@@ -131,5 +171,6 @@
       "skillId": "js.frontend",
       "expectation": "Lire une demande typée et reconnaître un champ facultatif."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

@@ -18,92 +18,98 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "page",
-      "title": "Prépare les fichiers du quiz",
-      "filename": "index.html",
-      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mini-quiz</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Mini-quiz</h1>\n    <form id=\"quiz\">\n      <label for=\"reponse\">Combien de côtés a un hexagone ?</label>\n      <input id=\"reponse\" type=\"number\" step=\"1\" required>\n      <button type=\"submit\">Vérifier</button>\n    </form>\n    <p id=\"resultat\" role=\"status\"></p>\n  </body>\n</html>",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Crée un dossier avec `index.html` et `script.js`. Enregistre la page ci-dessous, ou reprends une copie du fichier HTML de J8. Tu vas essayer une fonction dans la console avant de la relier au formulaire."
-      ],
-      "activityLink": {
-        "moduleId": "js-lire-saisie",
-        "blockId": "exemple",
-        "label": "Revoir la vérification de la saisie"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "console",
-      "title": "Prévois ce que la fonction renvoie",
-      "filename": "script.js",
-      "code": "function estCorrecte(reponse, attendue) {\n  return reponse === attendue;\n}\n\nconsole.log(estCorrecte(5, 6));\nconsole.log(estCorrecte(6, 6));\nconsole.log(estCorrecte(4, 4));",
-      "paragraphs": [
-        "Lis les trois appels et prévois les résultats. Enregistre ce code dans `script.js`, ouvre la page et compare avec les valeurs affichées dans la console.",
-        "Dans la définition, `reponse` et `attendue` sont les paramètres. Dans l’appel `estCorrecte(5, 6)`, 5 et 6 sont les arguments. Ils sont donnés aux paramètres dans le même ordre.",
-        "La comparaison produit un booléen. `return` termine l’appel et donne cette valeur au code qui a appelé la fonction. Ici, c’est `console.log()` qui l’affiche."
+        "Dans le quiz, une fonction peut comparer la réponse du joueur à la réponse attendue. Une autre fonction utilise le résultat pour afficher un message.",
+        "Dans `function estCorrecte(reponse, attendue)`, les deux noms entre parenthèses sont les paramètres. L’appel `estCorrecte(5, 6)` leur donne deux arguments, dans cet ordre. La comparaison `5 === 6` vaut `false`. Le mot `return` termine l’appel et renvoie cette valeur."
       ]
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "Utilise le résultat dans le quiz",
-      "filename": "script.js",
-      "code": "const quiz = document.querySelector('#quiz');\nconst champ = document.querySelector('#reponse');\nconst resultat = document.querySelector('#resultat');\n\nfunction estCorrecte(reponse, attendue) {\n  return reponse === attendue;\n}\n\nfunction verifier(event) {\n  event.preventDefault();\n  const reponse = Number(champ.value);\n  const correcte = estCorrecte(reponse, 6);\n  if (correcte) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nquiz.addEventListener('submit', verifier);",
-      "paragraphs": [
-        "Remplace le contenu de `script.js` par cette version. Retrouve la fonction `estCorrecte()` et l’endroit où `verifier()` l’appelle.",
-        "`Number(champ.value)` convertit la saisie en nombre. `estCorrecte(reponse, 6)` compare les deux nombres et renvoie un booléen. Le script le garde dans `correcte`. Le `if` lit ce résultat pour choisir le message à afficher.",
-        "Repère la ligne qui compare les nombres et celles qui modifient la page. La fonction `estCorrecte()` peut servir à une autre question avec d’autres arguments."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Vérifie les deux réponses",
-      "items": [
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": ["Dans un nouveau dossier, crée `index.html` et `script.js` côte à côte."],
+      "blocks": [
         {
-          "id": "essayer",
-          "text": "Recharge la page. Saisis 5, valide avec Entrée et lis le message. Remplace 5 par 6, puis valide à nouveau."
+          "type": "lesson",
+          "id": "page",
+          "title": "Dans index.html",
+          "filename": "index.html",
+          "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mini-quiz</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Mini-quiz</h1>\n    <form id=\"quiz\">\n      <label for=\"reponse\">Combien de côtés a un hexagone ?</label>\n      <input id=\"reponse\" type=\"number\" step=\"1\" required>\n      <button type=\"submit\">Vérifier</button>\n    </form>\n    <p id=\"resultat\" role=\"status\"></p>\n  </body>\n</html>",
+          "paragraphs": [
+            "Enregistre cette page ou copie le fichier HTML du modèle de J8. Garde la question sur l’hexagone."
+          ],
+          "activityLink": {
+            "moduleId": "js-lire-saisie",
+            "blockId": "exemple",
+            "label": "Revoir la vérification de la saisie"
+          }
         },
         {
-          "id": "portee",
-          "text": "Repère `correcte`, déclarée dans `verifier()`, et `resultat`, déclarée en dehors. Dans la console du navigateur, essaie `resultat`, puis `correcte`. La console retrouve `resultat`. Elle signale que `correcte` n’est pas définie à cet endroit, car cette variable est locale à `verifier()`."
+          "type": "lesson",
+          "id": "console",
+          "title": "Essaie la fonction dans la console",
+          "filename": "script.js",
+          "code": "function estCorrecte(reponse, attendue) {\n  return reponse === attendue;\n}\n\nconsole.log(estCorrecte(5, 6));\nconsole.log(estCorrecte(6, 6));\nconsole.log(estCorrecte(4, 4));",
+          "paragraphs": [
+            "Copie ce premier script dans `script.js`. Prévois le résultat de chaque appel, puis enregistre, ouvre `index.html` et regarde la console. Tu dois obtenir `false`, `true`, puis `true`. Seuls les deux derniers appels comparent deux nombres égaux."
+          ]
         },
         {
-          "id": "suivre",
-          "text": "Pour la réponse 6, retrouve les deux arguments de l’appel, le booléen renvoyé et le bloc du `if` qui s’exécute."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Utilise le résultat dans le quiz",
+          "filename": "script.js",
+          "code": "const quiz = document.querySelector('#quiz');\nconst champ = document.querySelector('#reponse');\nconst resultat = document.querySelector('#resultat');\n\nfunction estCorrecte(reponse, attendue) {\n  return reponse === attendue;\n}\n\nfunction verifier(event) {\n  event.preventDefault();\n  const reponse = Number(champ.value);\n  const correcte = estCorrecte(reponse, 6);\n  if (correcte) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nquiz.addEventListener('submit', verifier);",
+          "paragraphs": [
+            "Remplace tout le contenu de `script.js` par cette version. Dans `verifier()`, repère la conversion de la saisie en nombre. La ligne suivante garde le résultat de `estCorrecte(reponse, 6)` dans `correcte`. Le `if` utilise ce booléen pour choisir le message."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Suis une réponse dans le script",
+          "items": [
+            {
+              "id": "essayer",
+              "text": "Enregistre et recharge. Saisis 5 et valide avec Entrée. Le quiz t’invite à recommencer. Essaie 6 pour afficher le message de réussite."
+            },
+            {
+              "id": "portee",
+              "text": "Dans la console, saisis `resultat`, puis `correcte`. Tu retrouves le paragraphe de résultat. Pour `correcte`, la console indique une erreur. Cette constante est locale à `verifier()`, elle existe seulement pendant son exécution."
+            },
+            {
+              "id": "suivre",
+              "text": "Pour la réponse 6, retrouve les deux arguments, la valeur renvoyée par la fonction et le message choisi par le `if`."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Réutilise la fonction pour une autre question",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "adapter",
-          "text": "Demande combien de côtés a un carré. Adapte le libellé dans `index.html`, le deuxième argument de l’appel dans `verifier()` et le message de réussite. Garde la définition de `estCorrecte()` telle quelle.",
-          "hints": [
-            "Cherche où la fonction reçoit une réponse attendue.",
-            "Change la deuxième valeur passée à estCorrecte dans verifier."
-          ]
+          "text": "Change le libellé dans `index.html`, puis le deuxième argument de l’appel et le message de réussite dans `verifier()`. Garde la définition de `estCorrecte()`.",
+          "hint": "Dans `verifier()`, écris `const correcte = estCorrecte(reponse, 4);`. Le paramètre `attendue` vaut alors 4. Dans le bloc `if`, affiche « Bien joué, un carré a quatre côtés. »."
         },
         {
           "id": "verifier",
-          "text": "Vérifie que 4 donne le message de réussite et que 6 invite à réessayer."
+          "text": "Enregistre et recharge. Valide 4, puis 6 avec Entrée. Le quiz doit accepter 4 et te demander de recommencer pour 6."
         }
-      ]
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Réutilise la même fonction pour demander combien de côtés possède un carré.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Pour le carré, utilise estCorrecte(reponse, 4). Le paramètre attendue vaut alors 4. La même fonction renvoie true pour 4 et false pour 6. Adapte le libellé et le texte de réussite au carré."
+            "Les paramètres reçoivent les arguments de chaque appel. Avec `return`, la même fonction peut fournir un résultat à `console.log()` ou à une condition."
           ]
         }
       ]
@@ -173,5 +179,6 @@
         "url": "https://www.raspberrypi.org/teach/pedagogy"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

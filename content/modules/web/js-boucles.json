@@ -22,90 +22,100 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "page",
-      "title": "Reprends ta collection",
-      "filename": "index.html",
-      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma collection de cartes</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma collection de cartes</h1>\n  </body>\n</html>",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Reprends le dossier de J10 ou crée un dossier avec `index.html` et `script.js`. Si tu crées le dossier, enregistre le code de la page ci-dessous. Tu vas afficher tous les titres en une fois dans la console."
+        "Une boucle `for...of` exécute le même bloc pour chaque élément d’un tableau. Dans `for (const titre of titres)`, `titres` désigne la liste entière et `titre` désigne un seul élément à la fois.",
+        "À chaque passage, JavaScript crée une nouvelle constante `titre` avec la valeur courante. Une fois la liste parcourue, le programme continue après les accolades."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Ouvre une copie de ta collection de J10 pour conserver ta liste personnelle."
       ],
-      "activityLink": {
-        "moduleId": "js-tableaux",
-        "blockId": "exemple",
-        "label": "Revoir les tableaux"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "exemple",
-      "title": "Affiche un titre à chaque passage",
-      "filename": "script.js",
-      "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nfor (const titre of titres) {\n  console.log(titre);\n}",
-      "paragraphs": [
-        "Lis le script et prévois le nombre de lignes affichées et leur ordre. Remplace le contenu de `script.js`, enregistre et ouvre la page. Compare ta prévision avec la console.",
-        "`for...of` parcourt les éléments du tableau `titres` dans l’ordre. À chaque passage, `titre` désigne l’élément courant. Il vaut d’abord « Phare », puis « Pont », puis « Refuge ».",
-        "À chaque passage, la boucle crée une nouvelle variable `titre` avec `const`. Elle lui donne le titre courant et exécute le bloc entre les accolades. La boucle s’arrête à la fin du tableau."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Change le nombre de passages",
-      "items": [
+      "blocks": [
         {
-          "id": "agrandir",
-          "text": "Ajoute « Grotte » après « Refuge » dans le tableau. Prévois combien de fois le bloc s’exécutera. Enregistre et recharge la page, puis vérifie la nouvelle sortie sans changer la boucle."
+          "type": "lesson",
+          "id": "page",
+          "title": "Dans index.html",
+          "filename": "index.html",
+          "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma collection de cartes</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma collection de cartes</h1>\n  </body>\n</html>",
+          "paragraphs": [
+            "Garde la page de J10. Si tu pars de zéro, enregistre cette page dans un nouveau dossier avec `script.js` à côté."
+          ],
+          "activityLink": {
+            "moduleId": "js-tableaux",
+            "blockId": "exemple",
+            "label": "Revoir les tableaux"
+          }
         },
         {
-          "id": "fin",
-          "text": "Après l’accolade qui ferme la boucle, ajoute `console.log('Fin de la liste');`. Vérifie combien de fois ce message s’affiche."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Affiche un titre à chaque passage",
+          "filename": "script.js",
+          "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nfor (const titre of titres) {\n  console.log(titre);\n}",
+          "paragraphs": [
+            "Remplace le contenu de `script.js` par ce modèle. Prévois les lignes affichées, puis enregistre et ouvre `index.html`. La console affiche « Phare », « Pont » et « Refuge » dans cet ordre."
+          ]
         },
         {
-          "id": "vide",
-          "text": "Remplace le tableau par `[]` et recharge la page. Observe que seul le message de fin s’affiche, puis remets tes titres."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Change le nombre de passages",
+          "items": [
+            {
+              "id": "agrandir",
+              "text": "Ajoute `'Grotte'` après `'Refuge'` dans le tableau. Prévois le nombre de passages. Enregistre et recharge. Tu dois voir quatre titres sans avoir modifié la boucle."
+            },
+            {
+              "id": "fin",
+              "text": "Après l’accolade qui ferme la boucle, ajoute `console.log('Fin de la liste');`. Recharge et repère le seul message de fin après les quatre titres."
+            },
+            {
+              "id": "vide",
+              "text": "Remplace le tableau par `[]` et recharge la page. Observe que seul le message de fin s’affiche, puis remets tes titres."
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "fonction",
+          "title": "Prépare un affichage pour une carte",
+          "filename": "script.js",
+          "code": "function afficherCarte(titre) {\n  console.log('Carte : ' + titre);\n}",
+          "paragraphs": [
+            "Ajoute cette fonction avant la boucle. Elle prépare une ligne avec le mot « Carte » suivi du titre. Recharge. Pour le moment, rien ne change car tu n’as pas encore appelé la fonction."
+          ]
         }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "fonction",
-      "title": "Prépare un affichage pour une carte",
-      "filename": "script.js",
-      "code": "function afficherCarte(titre) {\n  console.log('Carte : ' + titre);\n}",
-      "paragraphs": [
-        "Ajoute cette fonction à ton script avant la boucle. Quand tu l’appelles avec un titre, elle affiche ce titre précédé de « Carte : »."
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Affiche ta propre liste de cartes",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "appeler",
-          "text": "Utilise les titres de ta collection de J10 ou choisis-en de nouveaux. Remplace `console.log(titre)` par `afficherCarte(titre)` dans la boucle.",
-          "hints": [
-            "Repère la partie du code répétée pour chaque titre.",
-            "Place l’appel à afficherCarte à l’intérieur des accolades et l’annonce finale après leur fermeture."
-          ]
+          "text": "Appelle `afficherCarte()` pour chaque titre. Garde le message de fin après le dernier titre.",
+          "hint": "Entre les accolades de `for (const titre of titres)`, remplace `console.log(titre);` par `afficherCarte(titre);`. Laisse `console.log('Fin de la liste');` après l’accolade de fermeture."
         },
         {
           "id": "verifier",
-          "text": "Vérifie que chaque titre s’affiche dans l’ordre, précédé de « Carte : », et que le message de fin apparaît une seule fois. Garde les deux fichiers pour la prochaine leçon."
+          "text": "Enregistre et recharge. Chaque titre doit apparaître dans l’ordre avec le préfixe « Carte : ». Tu dois lire « Fin de la liste » une seule fois. Garde tes fichiers pour créer les cartes dans la page."
         }
-      ]
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Utilise les titres de ta collection ou choisis-en de nouveaux.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Dans for (const titre of titres), appelle afficherCarte(titre). Cette fonction affiche 'Carte : ' + titre. Un console.log('Fin') après la boucle apparaît une seule fois, même quand le tableau est vide."
+            "Le code entre les accolades s’exécute une fois par élément. Si le tableau est vide, le programme passe directement à la suite."
           ]
         }
       ]
@@ -165,5 +175,6 @@
         "url": "https://www.raspberrypi.org/teach/pedagogy"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

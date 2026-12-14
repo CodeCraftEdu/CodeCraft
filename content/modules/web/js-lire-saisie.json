@@ -18,76 +18,86 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "page",
-      "title": "Ajoute un champ au quiz",
-      "filename": "index.html",
-      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mini-quiz</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Mini-quiz</h1>\n    <form id=\"quiz\">\n      <label for=\"reponse\">Combien de côtés a un hexagone ?</label>\n      <input id=\"reponse\" type=\"number\" step=\"1\" required>\n      <button type=\"submit\">Vérifier</button>\n    </form>\n    <p id=\"resultat\" role=\"status\"></p>\n  </body>\n</html>",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Crée un dossier pour cette version et enregistre les deux exemples. Cette fois, la personne qui joue saisit sa réponse dans le champ.",
-        "Le navigateur demande une valeur avec `required`. Le champ attend un nombre entier avec `type=\"number\"` et `step=\"1\"`. Le paragraphe `role=\"status\"` permet aux lecteurs d’écran d’annoncer le résultat."
-      ],
-      "activityLink": {
-        "moduleId": "html-formulaires",
-        "blockId": "exemple",
-        "label": "Revoir les formulaires HTML"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "exemple",
-      "title": "Lis la réponse quand le formulaire est envoyé",
-      "filename": "script.js",
-      "code": "const quiz = document.querySelector('#quiz');\nconst champ = document.querySelector('#reponse');\nconst resultat = document.querySelector('#resultat');\n\nfunction verifier(event) {\n  event.preventDefault();\n  const reponse = Number(champ.value);\n  if (reponse === 6) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nquiz.addEventListener('submit', verifier);",
-      "paragraphs": [
-        "Le formulaire reçoit l’événement `submit` quand tu le valides avec une saisie acceptée. Le navigateur transmet cet événement à la fonction dans `event`. `event.preventDefault()` annule l’envoi pour afficher le résultat sur la même page.",
-        "`champ.value` donne le texte du champ au moment de la vérification. Même pour un champ numérique, une saisie de 6 donne d’abord le texte `'6'`. `Number(champ.value)` le convertit en nombre, que la condition peut comparer à `6`."
+        "Le joueur saisit maintenant sa réponse dans un formulaire. Le navigateur vérifie d’abord que le champ contient un entier. Si la saisie est acceptée, le quiz vérifie si le nombre est juste.",
+        "Même dans un champ numérique, `champ.value` donne du texte. Quand tu saisis 6, tu obtiens `'6'`. Avec `Number(champ.value)`, tu obtiens le nombre `6` que le quiz peut comparer à la réponse attendue."
       ]
     },
     {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Compare les retours du navigateur et du quiz",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Garde ta première version du quiz. Dans un nouveau dossier, copie les deux exemples dans `index.html` et `script.js`, côte à côte."
+      ],
+      "blocks": [
         {
-          "id": "invalide",
-          "text": "Clique sur « Vérifier » avec le champ vide, puis avec une valeur décimale comme 5,5. Observe ce que le navigateur te demande de corriger."
+          "type": "lesson",
+          "id": "page",
+          "title": "Dans index.html",
+          "filename": "index.html",
+          "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mini-quiz</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Mini-quiz</h1>\n    <form id=\"quiz\">\n      <label for=\"reponse\">Combien de côtés a un hexagone ?</label>\n      <input id=\"reponse\" type=\"number\" step=\"1\" required>\n      <button type=\"submit\">Vérifier</button>\n    </form>\n    <p id=\"resultat\" role=\"status\"></p>\n  </body>\n</html>",
+          "paragraphs": [
+            "Avec `required`, une réponse est obligatoire. Le champ `type=\"number\"` avec `step=\"1\"` attend un entier. Le paragraphe avec `role=\"status\"` permet à un lecteur d’écran d’annoncer le résultat."
+          ],
+          "activityLink": {
+            "moduleId": "html-formulaires",
+            "blockId": "exemple",
+            "label": "Revoir les formulaires HTML"
+          }
         },
         {
-          "id": "reponse",
-          "text": "Saisis 5 et appuie sur Entrée depuis le champ. Lis le retour du quiz. Remplace 5 par 6 et appuie de nouveau sur Entrée."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans script.js",
+          "filename": "script.js",
+          "code": "const quiz = document.querySelector('#quiz');\nconst champ = document.querySelector('#reponse');\nconst resultat = document.querySelector('#resultat');\n\nfunction verifier(event) {\n  event.preventDefault();\n  const reponse = Number(champ.value);\n  if (reponse === 6) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nquiz.addEventListener('submit', verifier);",
+          "paragraphs": [
+            "Quand le navigateur accepte la saisie, le formulaire reçoit l’événement `submit`. La fonction `verifier(event)` appelle `event.preventDefault()` pour rester sur la page, puis lit la réponse du moment."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Qui vérifie ta réponse ?",
+          "items": [
+            {
+              "id": "invalide",
+              "text": "Enregistre les fichiers et ouvre `index.html`. Clique sur « Vérifier » avec le champ vide, puis avec un nombre décimal comme 5,5. Dans les deux cas, le navigateur demande de corriger la saisie avant de lancer le quiz."
+            },
+            {
+              "id": "reponse",
+              "text": "Saisis 5 et appuie sur Entrée. Cette fois, le quiz t’invite à recommencer. Remplace 5 par 6 et appuie à nouveau sur Entrée. Le message de réussite apparaît au même endroit."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Écris ton propre mini-quiz",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "adapter",
-          "text": "Choisis une question dont la réponse est un entier. Adapte le libellé, la valeur attendue et le message de réussite.",
-          "hints": [
-            "Choisis un résultat entier et vérifie le libellé du champ.",
-            "Repère la comparaison après Number(champ.value) et garde le champ obligatoire pour le cas vide."
-          ]
+          "text": "Change la question dans le formulaire. Adapte la comparaison et les deux messages dans le script.",
+          "hint": "Pour « Combien font 4 + 3 ? », change le texte du `<label>`, garde `Number(champ.value)` et teste `reponse === 7`. Affiche « Bravo ! » si la somme est juste et « Reprends ton addition. » sinon."
         },
         {
           "id": "tester",
-          "text": "Vérifie au clavier trois cas : champ vide, réponse incorrecte, réponse correcte. Corrige une réponse et vérifie que le message se met à jour."
+          "text": "Enregistre et recharge. Avec Tab, rejoins le champ. Valide avec Entrée à chaque essai. Laisse d’abord le champ vide, donne ensuite une réponse fausse, puis corrige-la. Tu dois voir la demande du navigateur, le message d’erreur du quiz, puis le message de réussite."
         }
-      ]
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Choisis une nouvelle question dont la réponse est un nombre entier.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Pour « Combien font 4 + 3 ? », compare reponse === 7 et adapte le message. Le champ required bloque un envoi vide. Avec 6, le message invite à recommencer. Après correction à 7, la même zone affiche la réussite."
+            "Lis `champ.value` dans la fonction qui répond à `submit`. Ainsi, le quiz récupère chaque nouvelle saisie. Convertis-la avec `Number()` avant de la comparer à un nombre."
           ]
         }
       ]
@@ -153,5 +163,6 @@
         "url": "https://www.raspberrypi.org/teach/pedagogy"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

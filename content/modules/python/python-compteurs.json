@@ -42,23 +42,12 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir additionner, utiliser `for`/`range` et comparer une réponse textuelle. Prédis points = 2 puis points = points + 3 : on obtient 5. Sinon, reprends l’addition. Enregistre tes essais et crée `total.py`. `while` et la conversion ne sont pas nécessaires au socle de ce module.",
-      "moduleLink": {
-        "moduleId": "python-calculs",
-        "text": "Revoir nombre et addition"
-      }
-    },
-    {
       "type": "lesson",
       "id": "exemple",
-      "title": "1 - Garder le total entre les tours",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "score = 0 initialise la valeur avant la boucle, une seule fois. À chaque passage, score = score + 2 lit l’ancienne valeur, ajoute 2 et conserve le nouveau résultat.",
-        "Les valeurs après les passages sont 2, 4, 6, 8. Prédis le bilan. Le `print` après la boucle affiche le résultat final une seule fois.",
-        "Pour observer les valeurs, ajoute provisoirement `print(score)` après la mise à jour dans le bloc ; teste puis retire cet affichage. score = 2 remplacerait toujours la valeur par 2, sans accumuler."
+        "Le score démarre à zéro avant la boucle. Dans `score = score + 2`, Python lit le score actuel, ajoute 2 et garde le résultat pour le prochain tour.",
+        "Suis les valeurs après les deux premiers tours. On obtient 2 puis 4. Le dernier affichage a lieu après les quatre tours."
       ],
       "code": "score = 0\nfor tour in range(4):\n    score = score + 2\nprint(\"Score :\", score)",
       "filename": "total.py",
@@ -66,92 +55,135 @@
     },
     {
       "type": "lesson",
-      "id": "compteur",
-      "title": "2 - Compter des événements",
+      "id": "preparer",
+      "title": "Essayer avec le modèle · Dans Thonny",
       "paragraphs": [
-        "Enregistre `total.py` puis crée `compteur.py`. Ici, une augmentation de 1 compte les passages. Dans le modèle précédent, une augmentation de 2 additionnait les gains.",
-        "Compteur et score sont ici deux usages de variables numériques, pas deux types différents de Python. L’initialisation reste avant la boucle ; le bilan vient après."
+        "Dans `total.py`, exécute le premier modèle. Que donnerait `score = 2` à chaque tour ? Essaie puis rétablis `score = score + 2`."
       ],
-      "code": "passages = 0\nfor tour in range(3):\n    passages = passages + 1\nprint(\"Passages :\", passages)",
-      "filename": "compteur.py",
-      "consoleOutput": "Passages : 3"
-    },
-    {
-      "type": "lesson",
-      "id": "branche",
-      "title": "3 - Une décision dans chaque tour",
-      "paragraphs": [
-        "Enregistre `compteur.py` puis crée `decisions.py`. Un `if` peut se trouver dans un `for` : à chaque tour, la question est posée puis sa réponse est comparée.",
-        "Les instructions du tour ont quatre espaces. L’instruction de la branche en a huit : elle appartient au `if`, lui-même dans le `for`. Fin n’a pas d’espace au début et vient après tous les tours. Ce n’est pas une boucle à l’`int`érieur d’une boucle.",
-        "Teste oui, non, oui. On lit deux Trouvé puis une seule Fin ; un tour sans oui a bien lieu mais ne produit pas Trouvé. La comparaison textuelle reste exacte."
-      ],
-      "code": "for tour in range(3):\n    reponse = input(\"Objet trouvé ? oui pour confirmer : \")\n    if reponse == \"oui\":\n        print(\"Trouvé\")\nprint(\"Fin\")",
-      "filename": "decisions.py"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé - réussites puis score",
-      "items": [
+      "blocks": [
         {
-          "id": "total-valeurs",
-          "text": "Dans `total.py`, prédis puis teste le total après quatre gains de 2. Remplace provisoirement score = score + 2 par score = 2, compare les résultats puis restaure l’accumulation.",
-          "hint": "Le total devient 8 avec l’accumulation, mais reste 2 avec l’affectation constante."
+          "type": "lesson",
+          "id": "compteur",
+          "title": "Compter des événements",
+          "paragraphs": [
+            "Remplace le contenu de `total.py` par ce compteur. Que mesure-t-il si on ajoute 1 à chaque tour ? Exécute puis enregistre."
+          ],
+          "code": "passages = 0\nfor tour in range(3):\n    passages = passages + 1\nprint(\"Passages :\", passages)",
+          "filename": "total.py",
+          "consoleOutput": "Passages : 3"
         },
         {
-          "id": "compter-reussites",
-          "text": "Enregistre `decisions.py` puis crée `collecte.py` avec Enregistrer sous. Ajoute une variable reussites initialisée à 0 avant `for`. Augmente-la de 1 seulement pour oui, puis affiche son bilan après les trois tours.",
-          "hint": "Place la mise à jour dans la branche à huit espaces. L’initialisation et le bilan ne sont pas dans le bloc."
+          "type": "lesson",
+          "id": "branche",
+          "title": "Une décision dans chaque tour",
+          "paragraphs": [
+            "Crée `collecte.py`. Les quatre espaces placent la question et le test dans la boucle. Les huit espaces placent le message dans le test.",
+            "Tape `oui`, `non` puis `oui`. Combien de fois lis-tu `Trouvé` pour ces trois questions ?"
+          ],
+          "code": "for tour in range(3):\n    reponse = input(\"Objet trouvé ? oui pour confirmer : \")\n    if reponse == \"oui\":\n        print(\"Trouvé\")\nprint(\"Fin\")",
+          "filename": "collecte.py"
         },
         {
-          "id": "tester-reussites",
-          "text": "Prédis puis teste non, non, non ; oui, oui, oui ; oui, non, oui. Explique pourquoi les trois tours ne donnent pas forcément trois réussites.",
-          "hint": "Les nombres de réussites sont 0, 3, 2. La comparaison décide si le compteur augmente."
-        },
-        {
-          "id": "ajouter-score",
-          "text": "Enregistre `collecte.py` puis crée `collecte_score.py` avec Enregistrer sous. Garde le compteur de réussites et ajoute un score initialisé à 0, augmenté de 2 seulement lors d’une réussite. Reteste la séquence mixte.",
-          "hint": "Deux variables suffisent : réussites et score. Pour oui, non, oui, attends 2 réussites et 4 points ; pas besoin d’un compteur de tous les tours."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Réussites puis score",
+          "items": [
+            {
+              "id": "total-valeurs",
+              "text": "Explique la différence entre les deux calculs de score du premier essai.",
+              "hint": "`score = 2` remplace le total par 2. Avec `score = score + 2`, quatre gains successifs donnent 8."
+            },
+            {
+              "id": "compter-reussites",
+              "text": "Dans `collecte.py`, initialise `reussites` à 0 avant la boucle. Ajoute 1 pour chaque `oui`. Affiche le bilan après les trois tours.",
+              "hint": "Écris `reussites = reussites + 1` sous le message `Trouvé` avec les mêmes huit espaces. Aligne `print(reussites)` sur `for`."
+            },
+            {
+              "id": "tester-reussites",
+              "text": "Teste trois refus, trois accords, puis `oui`, `non`, `oui`. Peux-tu obtenir trois bilans différents avec toujours trois tours ?",
+              "hint": "Les nombres de réussites sont 0, 3, 2. La comparaison décide si le compteur augmente."
+            },
+            {
+              "id": "ajouter-score",
+              "text": "Garde le compteur dans `collecte.py`. Ajoute un score qui part de 0 et gagne 2 points par réussite. Affiche les deux nombres après la boucle. Rejoue le dernier essai et enregistre.",
+              "hint": "Deux variables suffisent pour les bilans. Ajoute `score = score + 2` sous la mise à jour de `reussites`. Tu dois lire 2 réussites et 4 points."
+            }
+          ]
         }
-      ]
+      ],
+      "activityLink": {
+        "moduleId": "python-calculs",
+        "label": "Revoir nombre et addition"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "À toi - ton score",
-      "intro": "Enregistre `collecte.py` et `collecte_score.py`, puis crée `mon_score.py`. Choisis tes messages et ton mot accepté ; essaie sans recopier la solution complète.",
+      "title": "Faire seul · Dans Thonny",
+      "intro": "Crée `mon_score.py`. Sur quatre tours, imagine deux bonnes réponses à 3 points chacune. Combien de réussites et de points prévois-tu ?",
       "items": [
         {
           "id": "score-personnel",
-          "text": "Prévois quatre tours avec une question personnelle annonçant un mot accepté. Compte les réponses qui correspondent et donne 3 points à chacune ; tout autre texte rapporte zéro. Affiche réussites et score après la boucle.",
-          "hint": "Initialise les deux valeurs avant `for` ; actualise-les dans la branche concernée. `input` donne du texte : aucune conversion nécessaire."
+          "text": "Choisis une question et annonce le mot accepté. Pose-la quatre fois. Chaque bonne réponse ajoute une réussite et 3 points. Affiche les deux bilans à la fin.",
+          "hint": "Avant `for tour in range(4):`, mets les deux totaux à zéro. Dans le `if`, ajoute 1 à `reussites` et 3 à `score`."
         },
         {
           "id": "tests-score",
-          "text": "Prédis puis teste quatre refus, quatre accords et deux accords/deux refus. Note réussites et score attendus, puis explique les valeurs obtenues.",
-          "hint": "Les couples attendus sont 0 et 0, 4 et 12, 2 et 6. Ne compte pas seulement la dernière réponse."
-        },
-        {
-          "id": "modifier-gain",
-          "text": "Enregistre, passe le gain de 3 à 2 et choisis un nouveau test mixte. Prédis les deux bilans. Explique pourquoi l’initialisation n’est pas répétée à chaque tour.",
-          "hint": "Changer le gain modifie le score, pas le nombre de réussites. Réinitialiser dans la boucle ferait perdre le total précédent."
+          "text": "Rejoue ta prédiction avec deux accords. Vérifie les deux nombres, puis teste quatre refus et quatre accords.",
+          "hint": "Deux accords donnent 2 réussites et 6 points. Quatre refus donnent 0 et 0. Quatre accords donnent 4 et 12."
         },
         {
           "id": "retrouver-score",
-          "text": "Enregistre, ferme puis rouvre `mon_score.py`. Relance dans un état propre et explique les lignes à zéro, quatre et huit espaces.",
-          "hint": "Le fichier doit définir lui-même ses variables. Arrêter / redémarrer avant la relance permet de vérifier qu’un ancien essai ne cachait pas un oubli."
+          "text": "Enregistre `mon_score.py`. Clique sur Arrêter / redémarrer et relance avec deux accords. Retrouves-tu 2 réussites et 6 points ?",
+          "hint": "Les deux totaux partent de zéro avant la boucle. Chaque `oui` les augmente. Les deux affichages viennent après la boucle."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - un score avec continuation",
-      "items": [
+      ],
+      "blocks": [
         {
-          "id": "score-while",
-          "text": "Dans `score_while.py`, réutilise la continuation textuelle du module Répéter tant que. Compte les tours acceptés et ajoute 2 points par accord. Prédis puis teste un arrêt immédiat et deux accords suivis d’un arrêt.",
-          "hint": "Reprends python-`while` si nécessaire. Initialise les valeurs avant la boucle, actualise-les dans le bloc et redemande la réponse. Attends 0 tour/0 point puis 2 tours/4 points."
+          "type": "details",
+          "id": "developper-changer-gain",
+          "title": "Variante · Changer le gain",
+          "blocks": [
+            {
+              "type": "tasks",
+              "title": "Comparer les deux bilans",
+              "id": "changer-gain",
+              "items": [
+                {
+                  "id": "modifier-gain",
+                  "text": "Passe le gain à 2. Avec les mêmes réponses, lequel des deux bilans change ? Remets le gain à 3 puis enregistre.",
+                  "hint": "Seul le score change. Avec deux réussites, tu passes de 6 à 4 points."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "title": "Bonus · Compter avec une boucle while",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Un score avec continuation",
+              "items": [
+                {
+                  "id": "score-while",
+                  "text": "Dans `score_while.py`, réutilise la continuation textuelle du module Répéter tant que. Compte les tours acceptés et ajoute 2 points par accord. Prédis puis teste un arrêt immédiat et deux accords suivis d’un arrêt.",
+                  "hint": "Reprends python-`while` si nécessaire. Initialise les valeurs avant la boucle, actualise-les dans le bloc et redemande la réponse. Attends 0 tour/0 point puis 2 tours/4 points."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Le compteur ajoute 1 par réussite. Le score ajoute le gain prévu. Initialise les deux avant la boucle pour conserver leurs valeurs entre les tours."
+          ]
         }
       ]
     }
@@ -160,7 +192,7 @@
     "Expliquer l’ancienne valeur à droite de = et le résultat conservé.",
     "Initialiser avant la boucle, actualiser dans la branche concernée et afficher après.",
     "Distinguer passages, réussites et score sur une séquence mixte.",
-    "Créer un score personnel, modifier le gain et retester dans un fichier autonome."
+    "Créer et relancer un score personnel. En variante, modifier le gain et comparer les deux bilans."
   ],
   "consolidation": [
     {
@@ -216,7 +248,7 @@
       "Faire montrer un bloc for et une comparaison textuelle ; while n’est pas un prérequis du socle."
     ],
     "preparation": [
-      "Créer total.py, compteur.py, decisions.py puis collecte.py et collecte_score.py ; mon_score.py est personnel.",
+      "Faire évoluer total.py puis collecte.py. Réserver mon_score.py au passage autonome à quatre tours et trois points.",
       "Commencer par un seul compteur de réussites ; ajouter ensuite le score. Pas de conversion, hasard ou liste."
     ],
     "why": "Une valeur conservée entre les tours permet un bilan de plusieurs événements.",
@@ -233,7 +265,7 @@
       "comments": [
         "La valeur est initialisée une fois.",
         "Suivre 2, 4, 6, 8 puis comparer avec une affectation constante.",
-        "Enseigner les deux niveaux d’indentation dans decisions.py avant collecte.py."
+        "Dans collecte.py, faire montrer la question à quatre espaces et le gain à huit espaces."
       ]
     },
     "questions": [
@@ -290,10 +322,10 @@
     "notes": "Ne pas déduire l’acquisition de while ou de conversion de ce score textuel. Distinguer aides, explication et transfert ; aucun statut automatique.",
     "quickConductor": [
       "Diagnostiquer addition et bloc.",
-      "Lire l’accumulation et le compteur.",
+      "Faire comparer un total remplacé à chaque tour et une accumulation.",
       "Enseigner if dans for.",
       "Compter les réussites puis ajouter le score.",
-      "Construire, tester et modifier le score personnel."
+      "Avant mon_score.py, faire prédire les deux bilans pour quatre tours, deux accords et trois points par accord. Comparer avec les essais."
     ],
     "references": [
       {
@@ -305,5 +337,6 @@
         "url": "https://docs.python.org/fr/3/tutorial/controlflow.html"
       }
     ]
-  }
+  },
+  "showTool": false
 }

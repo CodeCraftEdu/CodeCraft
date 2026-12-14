@@ -126,3 +126,34 @@ test('Scratch illustré : blocs de valeur distincts des saisies, légendes utile
     dom.close();
   }
 });
+
+test('Scratch : voir chaque indice sous sa panne, retrouver les tâches par leur ancienne URL', (t) => {
+  const dom = studentDom();
+  t.after(() => dom.close());
+  dom.window.HTMLElement.prototype.scrollIntoView = () => {};
+  dom.navigate(
+    '#module/scratch-debogage?parcours=scratch-debutants&activite=autonomie&tache=seuil-trois',
+  );
+  assert.equal(dom.window.document.activeElement.dataset.taskId, 'seuil-trois');
+  const tasks = dom.main.querySelector('[data-activity-id=autonomie]');
+  assert.deepEqual(
+    [...tasks.querySelectorAll('[data-activity-id]')].map((el) => el.dataset.activityId),
+    ['score', 'test-score', 'seuil', 'test-seuil'],
+  );
+  for (const name of ['score-fixe', 'seuil-trois']) {
+    const row = tasks.querySelector('[data-task-id="' + name + '"]');
+    assert.equal(row.querySelectorAll('details').length, 1);
+    assert.equal(row.closest('details'), null);
+  }
+  for (const id of ['mini-jeu', 'projet-personnel']) {
+    const url = '#module/scratch-' + id + '?parcours=scratch-debutants';
+    dom.navigate(url);
+    assert.equal(dom.main.querySelector('[data-activity-id=guide]').closest('details').open, false);
+    assert.equal(dom.main.querySelector('[data-activity-id=autonomie]').closest('details'), null);
+    dom.navigate(url + '&activite=verification');
+    assert.equal(
+      dom.main.querySelector('[data-activity-id=verification]').closest('details').open,
+      true,
+    );
+  }
+});

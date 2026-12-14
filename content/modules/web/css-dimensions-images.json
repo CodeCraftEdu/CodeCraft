@@ -25,47 +25,13 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "reprise",
-      "title": "Avant de commencer",
-      "text": "Si tu confonds l’espace intérieur et extérieur, reprends Boîtes et espacements, puis reviens ici avec Retour dans le navigateur. Pour revoir Images ou Classes, retrouve ces leçons depuis le parcours dans le fil d’Ariane ; copier une source ne prouve pas que tu sais expliquer src et alt.",
-      "moduleLink": {
-        "text": "Boîtes et espacements",
-        "moduleId": "css-boites-espacements"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "depart",
-      "title": "1 : Une carte qui laisse sa place à l’image",
-      "paragraphs": [
-        "Tu vas obtenir une carte de 320px de large dans un aperçu assez grand. Elle pourra devenir plus étroite si la place manque ; son image suivra sa largeur en gardant sa forme.",
-        "Ouvre un nouveau Pen : HTML et CSS vont dans leurs panneaux respectifs. En local, utilise une copie de ton projet avec feuille déjà reliée : contenu dans body, règles dans le fichier CSS, puis enregistre et actualise. Retrouve Relier une feuille de style depuis le parcours dans le fil d’Ariane.",
-        "Utilise les dessins fournis pour tes essais de dimensions."
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "largeur",
-      "title": "2 : Largeur de la carte : que mesure-t-on ?",
-      "paragraphs": [
-        "`width` fixe ici la largeur souhaitée de la carte. px signifie pixel CSS : `width`: 320px vise une largeur de 320 pixels CSS.",
-        "Par défaut, la largeur d’une div désigne seulement son contenu : `padding` et bordure s’ajoutent. Avec 320px de contenu, 16px de `padding` de chaque côté et une bordure de 2px, la boîte ferait 356px de large.",
-        "`box-sizing`: `border`-box change ce calcul : les 320px comprennent alors le contenu, le `padding` et la bordure. Le contenu dispose ici de 284px : 320 − 32 − 4. La `margin`, si tu en ajoutes une, reste à l’extérieur ; cet exemple n’en met pas sur la carte.",
-        "`max-width` pose une limite. Ici 100% représente toute la largeur disponible du parent, pas toujours celle de l’écran. Avec `border`-box, la carte peut rétrécir pour tenir dans ce parent au lieu de conserver obligatoirement 320px.",
-        "Ces règles aident dans les largeurs testées, elles ne rendent pas tout contenu automatiquement adaptable : des mots très longs ou un `padding` trop grand peuvent encore poser problème. Les adaptations avancées aux écrans viendront plus tard."
-      ]
-    },
-    {
       "type": "lesson",
       "id": "proportions",
-      "title": "3 : Image : une largeur et une hauteur liée",
+      "title": "Comprendre · À observer dans CodeCraft",
       "paragraphs": [
-        "Une image a des dimensions d’origine. Les deux dessins ci-dessous font 160 × 120 : le fichier entier est un rectangle, même si la forme dessinée à l’intérieur est un cercle ou un carré.",
-        "Sur .illustration, `width`: 100% prend la largeur du contenu de la carte, sans son `padding` ni sa bordure. Cette règle peut agrandir une petite image ; une photo de faible qualité pourrait alors devenir floue.",
-        "`height` est la hauteur. `height`: auto laisse le navigateur la calculer à partir des proportions de l’image. Quand la largeur est multipliée par deux, la hauteur l’est aussi : le cercle reste rond.",
-        "Ne fixe pas en même temps une hauteur arbitraire pour faire rentrer l’image. Le texte peut prendre plusieurs lignes : on ne fixe pas non plus la hauteur de la carte. Elle grandit avec son contenu.",
-        "Une image absente est un autre problème : commence par vérifier src et le chargement, pas par modifier ses dimensions. alt décrit le dessin ; ce n’est ni son adresse ni un réglage de taille."
+        "Compare les deux hauteurs dans l’aperçu. Avec `height: auto`, le navigateur garde les proportions d’origine. Avec `height: 80px`, le cercle est aplati.",
+        "Sur la carte, `width: 320px` fixe la largeur souhaitée et `max-width: 100%` permet de rétrécir si le parent est plus étroit.",
+        "Avec `box-sizing: border-box`, la largeur de la carte inclut ses bordures et son `padding`. À 320 pixels, deux bordures de 2 pixels et deux espaces intérieurs de 16 pixels laissent 284 pixels au contenu. L’image prend toute cette place avec `width: 100%`."
       ],
       "demonstration": {
         "type": "web-comparison",
@@ -92,225 +58,162 @@
     },
     {
       "type": "lesson",
-      "id": "sources",
-      "title": "4 : Choisir une source sans la retaper",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans CodePen",
       "paragraphs": [
-        "Pour le premier essai, clique sur Copier le lien sous le cercle orange. Colle son adresse dans `src`, puis décris l’image dans `alt`.",
-        "Complète `src` avec le lien de l’image et `alt` avec ta description.",
-        "En local, utilise plutôt Télécharger l’image : place `cercle-orange.png` dans un dossier images à côté de `index.html`, puis écris src=\"`images/cercle-orange.png`\". Le texte alternatif reste à rédiger. Le carré suit la même logique avec `carre-bleu.png`."
-      ]
-    },
-    {
-      "type": "reference",
-      "id": "source-cercle",
-      "moduleId": "html-images",
-      "blockId": "ressource-cercle"
-    },
-    {
-      "type": "reference",
-      "id": "source-carre",
-      "moduleId": "html-images",
-      "blockId": "ressource-carre"
-    },
-    {
-      "type": "lesson",
-      "id": "html",
-      "title": "HTML : Squelette à compléter",
-      "paragraphs": [
-        "Colle cet extrait dans HTML (ou dans body en local). Complète src et alt avant d’évaluer la taille de l’image. Les classes carte et illustration relient les éléments aux règles ci-dessous."
+        "Colle le HTML et le CSS dans leurs panneaux. Sous le cercle orange, clique sur « Copier le lien » et colle l’adresse dans `src`. Renseigne aussi `alt=\"Un cercle orange\"`."
       ],
-      "code": "<div class=\"carte\">\n  <h2>Un dessin à observer</h2>\n  <img class=\"illustration\" src=\"\" alt=\"\">\n  <p>Je compare sa forme avant et après le redimensionnement.</p>\n</div>"
-    },
-    {
-      "type": "lesson",
-      "id": "css",
-      "title": "CSS : La carte et son image",
-      "paragraphs": [
-        "Colle ces règles dans CSS, sans balises <style>. Les propriétés de largeur concernent deux éléments différents : la carte et l’image. L’image ne possède ici ni `padding` ni bordure.",
-        "La bordure et le fond sont des repères déjà rencontrés ; le petit espace qui peut rester sous une image en ligne n’est pas une déformation et n’a pas à être corrigé dans ce module."
-      ],
-      "code": ".carte {\n  width: 320px;\n  max-width: 100%;\n  box-sizing: border-box;\n  padding: 16px;\n  border: 2px solid navy;\n  background-color: white;\n}\n.illustration {\n  width: 100%;\n  height: auto;\n}"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé : Observer un changement à la fois",
-      "intro": "Agrandis l’aperçu pour laisser au moins 400px de place à la carte, puis compare.",
-      "items": [
+      "blocks": [
         {
-          "id": "charger",
-          "text": "Complète src avec la source du cercle et rédige alt. Vérifie d’abord que le cercle s’affiche. Si l’image est absente, utilise la reprise Images plutôt que de changer `width`."
+          "type": "reference",
+          "id": "source-cercle",
+          "moduleId": "html-images",
+          "blockId": "ressource-cercle"
         },
         {
-          "id": "largeur-carte",
-          "text": "Dans .carte seulement, remplace `width`: 320px par 240px. Prédis ce qui arrive à l’image, puis observe. Remets 320px.",
-          "hints": [
-            "Repère le parent de l’image.",
-            "La largeur de l’image est un pourcentage du contenu de sa carte.",
-            "Sa hauteur doit suivre sa largeur.",
-            "À 240px, le contenu fait 204px avec ces espacements ; l’image mesure environ 204 × 153. À 320px, elle mesure 284 × 213."
+          "type": "reference",
+          "id": "source-carre",
+          "moduleId": "html-images",
+          "blockId": "ressource-carre"
+        },
+        {
+          "type": "lesson",
+          "id": "html",
+          "title": "Panneau HTML",
+          "paragraphs": [],
+          "code": "<div class=\"carte\">\n  <h2>Un dessin à observer</h2>\n  <img class=\"illustration\" src=\"\" alt=\"\">\n  <p>Je compare sa forme avant et après le redimensionnement.</p>\n</div>",
+          "filename": "Panneau HTML"
+        },
+        {
+          "type": "lesson",
+          "id": "css",
+          "title": "Panneau CSS",
+          "paragraphs": [],
+          "code": ".carte {\n  width: 320px;\n  max-width: 100%;\n  box-sizing: border-box;\n  padding: 16px;\n  border: 2px solid navy;\n  background-color: white;\n}\n.illustration {\n  width: 100%;\n  height: auto;\n}",
+          "filename": "Panneau CSS"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Change la place de l’image",
+          "items": [
+            {
+              "id": "charger",
+              "text": "Vérifie que le cercle s’affiche dans l’aperçu.",
+              "hint": "Si l’image manque, compare l’adresse dans `src` avec le lien copié."
+            },
+            {
+              "id": "largeur-carte",
+              "text": "Dans `.carte`, passe de `320px` à `240px`. L’image rétrécit avec la carte et le cercle reste rond. Remets `320px`."
+            },
+            {
+              "id": "apercu-etroit",
+              "text": "Rétrécis l’aperçu sous 320 pixels. Observe la bordure de la carte et la forme du cercle, puis élargis de nouveau."
+            }
           ]
-        },
-        {
-          "id": "apercu-etroit",
-          "text": "Réduis l’aperçu ou la fenêtre jusqu’à environ 260px. Vérifie que la carte rétrécit et que le cercle reste rond. Élargis de nouveau l’aperçu."
-        },
-        {
-          "id": "texte-long",
-          "text": "Ajoute une phrase avec des mots ordinaires au paragraphe. Observe les retours à la ligne et la carte qui grandit en hauteur ; ne lui ajoute pas de hauteur fixe."
-        },
-        {
-          "id": "expliquer-taille",
-          "text": "Explique pourquoi `width`: 100% sur l’image ne signifie pas 100 pixels, et pourquoi l’image est moins large que les 320px de la carte."
         }
-      ]
+      ],
+      "externalLink": {
+        "label": "Ouvrir un Pen",
+        "url": "https://codepen.io/pen"
+      }
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "Mission autonome : Changer la carte sans écraser le dessin",
-      "intro": "Essaie d’abord sans les indices ; conserve une copie de ton départ.",
+      "title": "Faire seul · Dans le même projet",
+      "intro": "Garde la carte de ton Pen. Tu vas changer le dessin et adapter la carte à sa nouvelle taille.",
       "items": [
         {
           "id": "remplacer-image",
-          "text": "Remplace le cercle par le carré avec la seconde ressource. Change l’adresse de l’image et réécris alt pour décrire le nouveau dessin."
+          "text": "Remplace le cercle par le carré bleu et adapte la description de l’image.",
+          "hint": "Copie le lien du carré dans `src` et écris `alt=\"Un carré bleu\"`."
         },
         {
           "id": "sans-nom-largeur",
-          "text": "Donne à ta carte une largeur souhaitée plus petite, par exemple 280px, tout en lui permettant de rétrécir dans un aperçu plus étroit.",
-          "hints": [
-            "Repère la règle du conteneur.",
-            "Change la largeur souhaitée, pas celle de l’image.",
-            "La limite à 100% et le calcul incluant la bordure restent utiles.",
-            "Dans .carte, mets `width`: 280px ; conserve `max-width`: 100% et `box-sizing`: `border`-box."
-          ]
-        },
-        {
-          "id": "sans-nom-image",
-          "text": "Fais suivre à l’image la place disponible dans la carte, sans déformer le carré. Teste en rétrécissant puis en élargissant l’aperçu.",
-          "hints": [
-            "Observe le dessin, pas seulement le rectangle du fichier.",
-            "La hauteur doit suivre les proportions d’origine.",
-            "Compare une hauteur fixe et une hauteur calculée.",
-            "Garde `width`: 100% et `height`: auto dans .illustration ; ne fixe pas une autre hauteur."
-          ]
+          "text": "Donne à la carte une largeur de 280 pixels quand il y a assez de place. Rétrécis l’aperçu et vérifie que la carte tient encore et que le carré garde sa forme.",
+          "hint": "Change `width: 280px` sur `.carte` et garde `max-width: 100%`. Sur l’image, conserve `height: auto`."
         },
         {
           "id": "predire-padding",
-          "text": "En gardant la largeur de carte à 280px, passe son `padding` de 16px à 24px. Avant de tester, prédis ce qui arrive à la largeur extérieure et à l’image.",
-          "hints": [
-            "La bordure est comprise dans la largeur avec `border`-box.",
-            "L’espace intérieur prend plus de place.",
-            "Le contenu restant devient plus étroit.",
-            "La carte reste à 280px si la place suffit ; le contenu passe de 244px à 228px. L’image suit ce contenu."
-          ]
-        },
-        {
-          "id": "expliquer",
-          "text": "Présente une modification que tu as choisie et explique la règle qui agit. Une copie réussie ne remplace pas cette explication."
+          "text": "Dans un aperçu assez large, augmente le `padding` de 16 à 24 pixels. Prédis ce qui arrivera à la largeur extérieure et à la taille de l’image avant de regarder.",
+          "hint": "Avec `border-box`, la carte reste à 280 pixels. L’espace intérieur prend plus de place, donc l’image rétrécit."
         }
-      ]
-    },
-    {
-      "type": "checklist",
-      "id": "verification",
-      "title": "Vérifie ton travail",
-      "items": [
-        {
-          "id": "verifier-1",
-          "text": "L’image est réellement chargée et son alt décrit le dessin utilisé."
-        },
-        {
-          "id": "verifier-2",
-          "text": "Je distingue la largeur de la carte, son contenu et la largeur de l’image."
-        },
-        {
-          "id": "verifier-3",
-          "text": "La forme reste proportionnée dans un aperçu large puis étroit."
-        },
-        {
-          "id": "verifier-4",
-          "text": "Je peux réduire la largeur de la carte sans imposer une hauteur à l’image."
-        },
-        {
-          "id": "verifier-5",
-          "text": "Le texte reste dans la carte lorsqu’une phrase ajoute des lignes."
-        },
-        {
-          "id": "verifier-6",
-          "text": "J’explique pourquoi le `padding` change la place restante pour l’image."
-        }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "panne",
-      "title": "Consolidation : Le cercle est devenu ovale",
-      "paragraphs": [
-        "Dans une copie, remets le cercle, la carte à 320px et un aperçu assez large. Remplace uniquement .illustration par cette règle : l’adresse de l’image reste correcte."
       ],
-      "code": ".illustration {\n  width: 100%;\n  height: 80px;\n}"
-    },
-    {
-      "type": "tasks",
-      "id": "reparer",
-      "title": "Réparer les proportions puis un débordement",
-      "intro": "Deux essais distincts : répare le premier avant de passer au second.",
-      "items": [
-        {
-          "id": "reparer-hauteur",
-          "text": "Rends le cercle rond sans réduire arbitrairement la largeur ni changer sa source.",
-          "hints": [
-            "Le cercle se charge déjà.",
-            "Cherche le réglage qui impose une hauteur sans tenir compte de la largeur.",
-            "Compare 80px et auto.",
-            "Rétablis `height`: auto dans .illustration ; la hauteur redevient proportionnelle à la largeur."
-          ]
-        },
-        {
-          "id": "reparer-limite",
-          "text": "Dans .carte, enlève temporairement `max-width`: 100%, garde `width`: 320px, puis rétrécis l’aperçu à environ 260px. Explique pourquoi la carte dépasse, puis rétablis seulement la limite.",
-          "hints": [
-            "Regarde d’abord la carte, pas son image.",
-            "L’image peut suivre une carte trop large.",
-            "Une largeur souhaitée et une limite n’ont pas le même rôle.",
-            "Rétablis `max-width`: 100% dans .carte ; conserve `border`-box. Si le dépassement reste, vérifie d’éventuelles marges ajoutées ou un mot sans espace."
-          ]
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "bonus-detail",
-      "title": "Bonus facultatif : Limiter l’image sans l’agrandir",
       "blocks": [
         {
           "type": "lesson",
-          "id": "bonus-explication",
-          "title": "Remplir ou seulement limiter ?",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Si les proportions sont comprises, compare dans une copie les deux choix sur une carte à 320px. La règle de base `width`: 100% remplit son contenu, même quand le dessin d’origine est plus petit.",
-            "Pour garder la largeur naturelle du dessin quand il a assez de place, remplace la règle .illustration entière par celle-ci. `width`: auto laisse sa largeur naturelle ; `max-width`: 100% le réduit seulement si le contenu de la carte est plus étroit. `height`: auto conserve les proportions."
-          ],
-          "code": ".illustration {\n  width: auto;\n  max-width: 100%;\n  height: auto;\n}"
+            "La carte peut rétrécir grâce à `max-width`. L’image suit la largeur du contenu et garde ses proportions avec `height: auto`."
+          ]
         },
         {
-          "type": "tasks",
-          "id": "bonus",
-          "title": "Comparer avec la même image",
-          "intro": "Pour aller plus loin, essaie ce changement.",
-          "items": [
+          "type": "details",
+          "id": "aide-dimensions",
+          "title": "L’image se déforme ou la carte dépasse",
+          "blocks": [
             {
-              "id": "comparer-naturel",
-              "text": "À 320px de carte, compare le cercle de la règle de base et celui de la variante. Explique pourquoi le second reste à 160 × 120."
+              "type": "lesson",
+              "id": "panne",
+              "title": "Une hauteur d’image à corriger",
+              "paragraphs": ["Dans un Pen à part, essaie cette règle sur le cercle du modèle."],
+              "code": ".illustration {\n  width: 100%;\n  height: 80px;\n}"
             },
             {
-              "id": "reduire-bonus",
-              "text": "Dans la variante, passe la carte à 160px. Le contenu est plus petit que le dessin naturel : vérifie que l’image rétrécit et garde ses proportions."
+              "type": "tasks",
+              "id": "reparer",
+              "title": "Corrige chaque problème",
+              "items": [
+                {
+                  "id": "reparer-hauteur",
+                  "text": "Rends au dessin ses proportions.",
+                  "hint": "Rétablis `height: auto` dans `.illustration`."
+                },
+                {
+                  "id": "reparer-limite",
+                  "text": "Dans un aperçu étroit, retire la limite de largeur de la carte. Observe ce qui dépasse, puis corrige.",
+                  "hint": "Remets `max-width: 100%` sur `.carte`."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "bonus-detail",
+          "title": "Limiter l’image à sa taille naturelle",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "bonus-explication",
+              "title": "Remplir ou seulement limiter ?",
+              "paragraphs": [
+                "Si les proportions sont comprises, compare dans une copie les deux choix sur une carte à 320px. La règle de base `width`: 100% remplit son contenu, même quand le dessin d’origine est plus petit.",
+                "Pour garder la largeur naturelle du dessin quand il a assez de place, remplace la règle .illustration entière par celle-ci. `width`: auto laisse sa largeur naturelle ; `max-width`: 100% le réduit seulement si le contenu de la carte est plus étroit. `height`: auto conserve les proportions."
+              ],
+              "code": ".illustration {\n  width: auto;\n  max-width: 100%;\n  height: auto;\n}"
             },
             {
-              "id": "choisir",
-              "text": "Choisis entre remplir l’espace et ne pas agrandir une petite image. Justifie sans déclarer qu’une des deux règles convient à toutes les images."
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Comparer avec la même image",
+              "intro": "Pour aller plus loin, essaie ce changement.",
+              "items": [
+                {
+                  "id": "comparer-naturel",
+                  "text": "À 320px de carte, compare le cercle de la règle de base et celui de la variante. Explique pourquoi le second reste à 160 × 120."
+                },
+                {
+                  "id": "reduire-bonus",
+                  "text": "Dans la variante, passe la carte à 160px. Le contenu est plus petit que le dessin naturel : vérifie que l’image rétrécit et garde ses proportions."
+                },
+                {
+                  "id": "choisir",
+                  "text": "Choisis entre remplir l’espace et ne pas agrandir une petite image. Justifie sans déclarer qu’une des deux règles convient à toutes les images."
+                }
+              ]
             }
           ]
         }
@@ -471,7 +374,7 @@
       "Faire distinguer padding et margin et lire border: 2px solid navy. Reprendre les boîtes si nécessaire, sans supposer ces notions acquises parce que le code précédent les contenait."
     ],
     "preparation": [
-      "Nouveau Pen vide ou copie locale avec CSS effectivement relié. En local, préparer images/cercle-orange.png et images/carre-bleu.png à partir des ressources publiques existantes.",
+      "Préparer un Pen vide et les adresses des deux images de la leçon.",
       "Préparer une largeur d’aperçu supérieure à 400px, puis une largeur autour de 260px ; ne pas changer le zoom pour simuler le rétrécissement.",
       "Les cartes de ressource réutilisent les boutons existants : copier le lien de l’image ou télécharger son fichier PNG, puis rédiger `alt` séparément.",
       "Prévoir l’exemple et la panne disponibles par liens ; pas de partage d’écran obligatoire ni de recherche d’images personnelles."
@@ -618,5 +521,7 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/height"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true,
+  "showTool": false
 }

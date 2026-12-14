@@ -22,176 +22,124 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Travaille sur une copie de ta collection après Flexbox, ou retrouve la base dans Préparer un projet de cartes. Conserve le HTML et le CSS dans deux fichiers texte, puis ouvre-les dans leurs panneaux CodePen. Tu peux garder l’apparence fournie.",
-      "moduleLink": {
-        "moduleId": "web-projet-cartes",
-        "text": "Préparer un projet de cartes"
-      }
+      "type": "lesson",
+      "id": "projet",
+      "title": "Ton objectif",
+      "paragraphs": [
+        "Crée une collection de quatre cartes sur un sujet de ton choix, avec un titre et un paragraphe par carte. Par exemple, invente des lieux à explorer. Garde tes renseignements personnels hors de la page.",
+        "Choisis comment répartir et espacer les cartes sur une ligne. Quand la fenêtre rétrécit, elles passent sur plusieurs lignes et leurs textes restent lisibles."
+      ]
     },
     {
       "type": "lesson",
-      "id": "projet",
-      "title": "Une collection qui te ressemble",
+      "id": "preparer",
+      "title": "Préparer · Dans VS Code",
       "paragraphs": [
-        "Choisis un thème : lieux imaginaires, jeux inventés, idées d’activités ou objets fictifs. N’utilise pas de renseignements personnels. Adapte ton projet existant au lieu de recopier le cours : si quatre cartes sont déjà présentes, garde leur structure et change leurs contenus.",
-        "Chaque carte présente un titre et un paragraphe différents. Pour le départ, réunis quatre cartes dans un même parent et utilise une classe commune pour les cartes. Prévois une disposition en ligne qui peut revenir à la ligne quand la place manque.",
-        "Le résultat n’a pas besoin de ressembler au site CodeCraft. L’apparence du cours peut rester inchangée ; ce sont la structure, tes choix de disposition et leurs effets que tu vas montrer."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "plan",
-      "title": "1 : Prévois le résultat",
-      "intro": "Avant de modifier le code, prépare un plan court avec tes mots.",
-      "items": [
+        "Ouvre une copie de ta collection de Flexbox. Garde la page et sa feuille de style dans le même dossier. Si tu as déjà quatre cartes, garde leur structure et change leurs textes."
+      ],
+      "blocks": [
         {
-          "id": "choisir-contenus",
-          "text": "Note le thème et les quatre titres. Prévois un texte différent par carte ; donne à l’une d’elles un paragraphe plus long, avec des mots ordinaires."
+          "type": "callout",
+          "id": "reprise-cartes",
+          "title": "Retrouver la base",
+          "text": "Si tu pars de zéro, ouvre Préparer un projet de cartes.",
+          "moduleLink": {
+            "moduleId": "web-projet-cartes",
+            "text": "Préparer un projet de cartes"
+          }
         },
         {
-          "id": "prevoir-disposition",
-          "text": "Décris la disposition en ligne, l’écart et la répartition souhaités. Prévois ce qui pourrait changer quand l’aperçu devient plus étroit.",
-          "hints": [
-            "Décris ce que tu veux voir, sans commencer par une liste de propriétés.",
-            "Distingue l’écart entre deux cartes et la place libre autour du groupe.",
-            "Repère le parent qui les contient toutes.",
-            "Reprends les étapes direction, `gap`, répartition et `wrap` de Flexbox ; choisis ensuite ton propre résultat."
+          "type": "tasks",
+          "id": "plan",
+          "title": "Prépare tes contenus",
+          "items": [
+            {
+              "id": "choisir-contenus",
+              "text": "Choisis quatre titres et quatre textes différents. Donne à une carte un paragraphe plus long pour pouvoir comparer les hauteurs."
+            }
           ]
-        }
-      ]
-    },
-    {
-      "type": "checklist",
-      "id": "exigences",
-      "title": "Le cahier des charges",
-      "items": [
-        {
-          "text": "Quatre cartes au départ, avec des titres et des paragraphes différents."
-        },
-        {
-          "text": "Un parent commun et une classe commune aux cartes."
-        },
-        {
-          "text": "Une disposition en ligne, un écart choisi et un retour à la ligne lorsque la place manque."
-        },
-        {
-          "text": "Contenus lisibles à deux largeurs et choix expliqués avec les aides utilisées."
         }
       ]
     },
     {
       "type": "tasks",
       "id": "realisation",
-      "title": "2 : Réalise et compare",
-      "intro": "Essaie avant l’indice. Modifie une propriété à la fois pour reconnaître son effet ; aucun modèle complet de projet n’est donné.",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "adapter-structure",
-          "text": "Adapte tes quatre cartes. Montre leur parent commun et vérifie les fermetures ; conserve l’ordre choisi dans le HTML.",
-          "hints": [
-            "Repère ce qui appartient à une carte et ce qui appartient au groupe.",
-            "Les titres et paragraphes restent dans leur propre carte.",
-            "La classe de chaque carte doit correspondre à la règle commune.",
-            "Compare avec Parent et enfants ; déplace seulement l’élément mal placé avant de reprendre tes contenus."
-          ]
+          "text": "Adapte les quatre cartes. Vérifie dans le code qu’elles ont le même parent et la même classe."
         },
         {
           "id": "choisir-reglages",
-          "text": "Réalise le plan en choisissant les réglages du parent. Compare deux répartitions et deux écarts, puis conserve ceux que tu peux justifier.",
-          "hints": [
-            "Quels éléments veux-tu organiser ensemble ?",
-            "Cherche leur parent et sa règle CSS.",
-            "Sépare direction, écart, répartition et retour à la ligne ; observe une modification à la fois.",
-            "Reprends un essai de Flexbox qui concerne ta difficulté, puis reviens à ton plan sans recopier toute sa solution."
-          ]
+          "text": "Place les cartes en ligne, compare deux espacements et deux répartitions, puis garde ceux qui conviennent à ta collection.",
+          "hint": "Dans la règle du parent, commence par `display: flex`. Compare deux valeurs de `gap` et deux valeurs de `justify-content` à la même largeur."
         },
         {
           "id": "comparer-alignement",
-          "text": "Dans un aperçu assez large, place deux cartes de hauteurs différentes sur la même ligne. Compare leur alignement au début puis au centre sur l’autre axe ; explique et conserve ton choix.",
-          "hints": [
-            "Le paragraphe plus long peut rendre une carte plus haute.",
-            "Observe les bords hauts et bas des cartes sur une même ligne.",
-            "En ligne, l’axe transversal est vertical dans ces exemples.",
-            "Compare `align-items`: `flex`-start puis center sur le parent. Si tu ne vois rien, vérifie qu’il y a plusieurs cartes sur la ligne et des hauteurs différentes."
-          ]
+          "text": "Sur une ligne, compare l’alignement de deux cartes de hauteurs différentes. Essaie de les aligner en haut, puis au centre.",
+          "hint": "Compare `align-items: flex-start` et `align-items: center` sur le parent."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "verification",
-      "title": "3 : Mets ta collection à l’épreuve",
-      "intro": "Note pour chaque essai ce que tu prévoyais, ce que tu observes et ce que tu corriges. Conserve le HTML et le CSS finaux.",
-      "items": [
-        {
-          "id": "tester-largeurs",
-          "text": "Compare un aperçu large puis étroit, par exemple autour de 700 puis 300 px disponibles si ton écran le permet. Compte les lignes et vérifie les textes et l’ordre. Aucun nombre exact de cartes par ligne n’est imposé.",
-          "hints": [
-            "Réduis progressivement la largeur de l’aperçu, pas seulement celle de la page de cours.",
-            "Compare avec ton plan ; indique les deux largeurs réellement testées.",
-            "Vérifie `flex-wrap`, la direction et les dimensions de l’apparence conservée.",
-            "Avec `row` et `wrap`, les cartes qui ne tiennent plus passent à une autre ligne. Si une carte seule dépasse, sa largeur doit aussi être revue : `wrap` ne répare pas tout."
-          ]
-        },
-        {
-          "id": "ajouter-carte",
-          "text": "Prévois l’effet puis ajoute une cinquième carte avec un nouveau titre et paragraphe, sans lui créer une règle CSS individuelle. Compare aux deux largeurs et explique pourquoi les règles existantes s’appliquent.",
-          "hints": [
-            "Garde les quatre cartes précédentes.",
-            "La nouvelle carte appartient au même parent.",
-            "Elle porte la même classe que les autres cartes.",
-            "Ajoute un enfant au groupe puis vérifie la règle commune ; change son texte, pas toute la structure du projet."
-          ]
-        },
-        {
-          "id": "allonger-texte",
-          "text": "Ajoute temporairement une phrase à un paragraphe avec des mots ordinaires. Vérifie que tout le texte reste visible et observe la hauteur et l’alignement. Ne masque pas le débordement ; conserve ou retire la phrase après comparaison."
-        },
-        {
-          "id": "presenter",
-          "text": "Montre le code et les deux aperçus. Explique le parent, deux choix de disposition et le comportement après l’ajout de la carte. Précise les indices, modèles ou aides utilisés ; des cases cochées ne prouvent pas la compréhension."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "transfert",
-      "title": "4 : Change de disposition",
-      "intro": "Conserve le projet final, puis travaille sur une copie pour cette variante. Essaie sans regarder les exemples du cours.",
-      "items": [
-        {
-          "id": "colonne-centree",
-          "text": "Dispose les cartes en colonne et centre-les horizontalement dans leur parent. Compare au projet en ligne : explique les deux axes et annule seulement le centrage pour montrer son effet.",
-          "hints": [
-            "Quels sont le sens de la collection et le sens du centrage demandé ?",
-            "En colonne, l’axe principal est vertical et l’autre axe est horizontal dans nos exemples.",
-            "Le parent doit être plus large qu’une carte pour rendre le centrage visible.",
-            "Sur le parent, compare `flex-direction`: `column` et `align-items`: center avec `align-items`: `flex`-start ; ne centre pas seulement le texte."
-          ]
-        },
-        {
-          "id": "expliquer-variante",
-          "text": "Explique quels réglages tu as conservés, changés ou retirés. La variante et le projet principal restent deux essais distincts ; note l’aide reçue si nécessaire."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "bonus",
-      "title": "Facultatif : Une autre collection",
+      ],
+      "intro": "Enregistre et actualise après chaque modification pour repérer son effet.",
       "blocks": [
         {
           "type": "tasks",
-          "id": "autre-collection",
-          "title": "Transfère sur un autre thème",
-          "intro": "Pour aller plus loin, essaie une autre collection.",
+          "id": "verification",
+          "title": "Ajoute une carte et compare les largeurs",
           "items": [
             {
-              "id": "autre-theme",
-              "text": "Dans un nouveau Pen, organise une autre collection avec des contenus et un nombre de cartes différents. Choisis les réglages sans recopier tout le CSS de ton projet ; réutilise seulement l’apparence fournie si nécessaire. Explique ce qui fonctionne aussi dans ce nouveau contexte."
+              "id": "tester-largeurs",
+              "text": "Compare la page à environ 700 puis 300 pixels de large. Quand la place manque, les cartes passent sur une autre ligne. Vérifie que l’ordre reste le même.",
+              "hint": "Sur le parent, vérifie `flex-wrap: wrap`. Si une seule carte dépasse, vérifie aussi sa largeur et ses marges."
+            },
+            {
+              "id": "ajouter-carte",
+              "text": "Ajoute une cinquième carte dans le même groupe. Réutilise la classe commune et compare sa place aux deux largeurs.",
+              "hint": "Ajoute un enfant au groupe et donne-lui la même classe que les quatre autres cartes."
+            },
+            {
+              "id": "allonger-texte",
+              "text": "Ajoute une phrase à une carte. À la largeur la plus étroite, lis tout le paragraphe et vérifie qu’il reste visible. Observe si la carte grandit."
+            }
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "transfert",
+          "title": "Change de disposition",
+          "items": [
+            {
+              "id": "colonne-centree",
+              "text": "Dispose les cartes en colonne et centre-les horizontalement. Compare avec la version en ligne et explique ce que tu as changé.",
+              "hint": "Sur le parent, combine `flex-direction: column` et `align-items: center`."
+            }
+          ],
+          "intro": "Conserve ta version en ligne et fais cet essai dans une copie."
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "La classe commune donne la même apparence aux cartes. Leur parent organise la collection. Garde ta version en ligne pour l’adapter dans la prochaine leçon."
+          ]
+        },
+        {
+          "type": "details",
+          "id": "bonus",
+          "title": "Essayer un autre thème",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "autre-collection",
+              "title": "Réutilise les réglages sur un autre sujet",
+              "items": [
+                {
+                  "id": "autre-theme",
+                  "text": "Dans une copie, crée une autre collection et choisis quels réglages de la première tu veux garder."
+                }
+              ]
             }
           ]
         }
@@ -217,7 +165,12 @@
     {
       "moduleId": "css-flexbox",
       "blockId": "reparer",
-      "label": "Revoir le parent et les axes"
+      "label": "Revoir le parent des cartes"
+    },
+    {
+      "moduleId": "css-flexbox-alignement",
+      "blockId": "reparer",
+      "label": "Revoir les axes"
     }
   ],
   "bonusActivities": [
@@ -236,7 +189,7 @@
       "Faire lire un titre et un paragraphe de la base ; accompagner leur écriture si nécessaire, sans imposer document complet, images ou fichiers locaux."
     ],
     "preparation": [
-      "Prévoir une copie du projet et sauvegarder le travail précédent : HTML et CSS dans deux fichiers texte. Vérifier les panneaux CodePen et l’aperçu sans imposer de compte.",
+      "Prévoir une copie du dossier de projet et vérifier la page dans le navigateur.",
       "Réutiliser l’apparence fournie dans Flexbox, avec cartes de 160px et marge à zéro si nécessaire. Garder le parent limité à la place disponible et une hauteur de carte laissée au contenu ; supprimer une hauteur fixe héritée qui cache le texte.",
       "Prévoir deux largeurs réellement disponibles. Les exemples 700 et 300 px sont des repères, pas des conditions liées au matériel.",
       "Pour l’alignement en row, utiliser des cartes de hauteurs différentes sur une même ligne. Pour le transfert en column, laisser de la largeur libre autour d’une carte."
@@ -249,7 +202,7 @@
     ],
     "example": {
       "target": {
-        "moduleId": "css-flexbox",
+        "moduleId": "css-flexbox-alignement",
         "blockId": "mission",
         "label": "Mise en pratique Flexbox existante"
       },
@@ -356,5 +309,6 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap"
       }
     ]
-  }
+  },
+  "showTool": false
 }

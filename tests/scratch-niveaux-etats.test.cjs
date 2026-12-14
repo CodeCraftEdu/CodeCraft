@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { studentDom } = require('./helpers/student-dom.cjs');
 const { loadCatalog } = require('../scripts/catalog/load-catalog.cjs');
 
-test('support niveaux : sections accessibles et activité indépendante repliée', () => {
+test('support niveaux : sections accessibles et référence repliée', () => {
   const dom = studentDom();
   try {
     dom.window.HTMLElement.prototype.scrollIntoView = () => {};
@@ -24,11 +24,15 @@ test('support niveaux : sections accessibles et activité indépendante repliée
       '#module/scratch-niveaux-etats?parcours=scratch-debutants&activite=actions',
     );
     assert(victory.querySelector('.scratch-quick-steps').textContent.includes('avant la boucle'));
-    assert(victory.querySelector('.scratch-quick-steps').textContent.includes('déplacements'));
+    assert(
+      victory.querySelector('.scratch-quick-steps').textContent.includes('avant le test de niveau'),
+    );
+    assert.equal(main.querySelector('[data-activity-id=modele]').closest('details').open, false);
+    assert(main.querySelector('[data-activity-id=receptions] .scratch-script'));
     dom.navigate(actionLink.hash);
     assert(main.querySelector('[data-activity-id="actions"] .scratch-script__reporter--variables'));
     dom.navigate('#module/scratch-niveaux-etats?parcours=scratch-debutants&activite=autonomie');
-    assert.equal(main.querySelector('[data-activity-id="atelier"]').open, true);
+    assert.equal(main.querySelector('[data-activity-id="atelier"]').open, false);
   } finally {
     dom.close();
   }
@@ -42,4 +46,13 @@ test('support niveaux : reprise des messages et accès professeur aux transition
   assert.equal(module.teacherGuide.independentActivity.blockId, 'autonomie');
   const ids = data.pathways['scratch-debutants'].moduleIds;
   assert.equal(ids.indexOf('scratch-niveaux-etats'), ids.indexOf('scratch-temps-difficulte') + 1);
+});
+
+test('niveaux : les ajouts successifs reconstruisent exactement la surveillance complète', () => {
+  const practice = loadCatalog().modules['scratch-niveaux-etats'].blocks[1].blocks;
+  const visual = (id) => practice.find((b) => b.id === id).visualScript;
+  const loop = structuredClone(visual('niveau').blocks[0]);
+  loop.children[0].children.unshift(visual('victoire').stacks[0].blocks[0]);
+  const full = practice.find((b) => b.id === 'pile-complete').blocks[0].visualScript;
+  assert.deepEqual([...visual('construction').blocks, loop], full.blocks);
 });

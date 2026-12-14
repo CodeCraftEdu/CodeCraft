@@ -27,208 +27,240 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "preparer",
-      "title": "1 : Deux personnages, deux programmes",
+      "id": "scratch-lecture",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Sauvegarde ton travail précédent avant d’ouvrir le projet de départ Carte animée proposé au-dessus, puis garde ta copie de cette base. Pico et Tera sont prêts, sans code. Pour ce premier essai, laisse Giga de côté : il n’a aucun rôle à programmer.",
-        "Sans la base partagée, après la sauvegarde, choisis Fichier → Nouveau : supprime le chat avec la corbeille de sa miniature, ajoute Pico et Tera depuis Choisir un sprite. Place Pico en x = -150, y = -50 et Tera en x = 150, y = -50 avec leurs champs sous la scène.",
-        "Quand tu sélectionnes la miniature de Pico, tu écris pour Pico. Quand tu sélectionnes Tera, tu écris pour Tera. Une pile de Pico ne se déplace pas automatiquement dans Tera.",
-        "Nous voulons ce dialogue : Pico dit Bonjour, Tera répond Salut, puis Pico termine. Deux piles au drapeau démarreraient en même temps : un message permettra de choisir quand Tera parle."
-      ]
-    },
-    {
-      "type": "callout",
-      "id": "reprise",
-      "title": "L’ordre des actions reste difficile ?",
-      "text": "Reprends Déclencher et enchaîner des actions pour comparer le drapeau et les actions qui se suivent.",
-      "moduleLink": {
-        "moduleId": "scratch-actions",
-        "text": "Déclencher et enchaîner des actions"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "messages",
-      "title": "2 : Envoyer un signal, pas une bulle",
-      "paragraphs": [
-        "Dans Événements (jaune), prends envoyer à tous … et attendre. Ouvre son menu, choisis Nouveau message et nomme-le reponse. C’est le nom d’un signal dans le programme : ce texte ne s’affiche pas dans une bulle.",
-        "Dans Tera, prends quand je reçois … dans Événements et sélectionne le même message reponse. Les actions placées sous ce bloc se lancent quand le signal arrive, pas au drapeau.",
-        "Envoyer à tous … et attendre lance les piles qui reçoivent ce message et attend qu’elles soient terminées avant de poursuivre. Envoyer à tous … sans attendre les lance aussi, mais l’expéditeur poursuit immédiatement.",
-        "Un message est reçu par tous les personnages qui ont une pile correspondante. Ici, seul Tera reçoit reponse. Garde une réception courte, sans boucle infinie : sinon Pico attendrait sans fin."
+        "Pico pose une question. Tera répond. Pico doit attendre la fin de sa réponse pour reprendre la parole. Le texte de la bulle est visible par le joueur. Le message Scratch sert de signal entre les sprites."
       ]
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "3 : Un dialogue dans le bon ordre",
-      "shortSteps": [
-        "Dans Pico, assemble le drapeau, Bonjour pendant 2 secondes, envoyer reponse et attendre, puis À bientôt pendant 2 secondes.",
-        "Dans Tera, assemble quand je reçois reponse puis Salut pendant 2 secondes. Ne mets pas de drapeau sur cette réponse.",
-        "Lance le drapeau : Bonjour → Salut → À bientôt. Relance : le même ordre doit recommencer."
-      ],
+      "id": "scratch-pratique",
+      "title": "Essayer avec le modèle · Dans Scratch",
       "paragraphs": [
-        "Les deux piles du modèle appartiennent à deux personnages différents : sélectionne la bonne miniature avant de construire.",
-        "Dans Apparence (violet), dire … pendant … secondes garde la bulle visible puis laisse passer à l’action suivante. Une attente fixe copiée sur Tera serait fragile si on changeait la durée du Bonjour ; le message part après sa fin.",
-        "Modifie Bonjour pour durer 4 secondes : Tera doit toujours répondre après, sans changer de délai chez Tera."
+        "Sauvegarde le projet ouvert. Utilise la base Carte animée ou prépare les deux sprites dans l’éditeur. Sélectionne celui qui parle avant de modifier sa pile."
       ],
-      "visualScript": {
-        "caption": "Deux personnages : un signal reponse",
-        "stacks": [
-          {
-            "caption": "Pico : lance le dialogue",
-            "blocks": [
-              {
-                "category": "events",
-                "label": "Événements",
-                "parts": [
-                  "quand le ",
-                  {
-                    "flag": true
-                  },
-                  " est cliqué"
-                ],
-                "explanation": "Pico démarre au drapeau."
-              },
-              {
-                "category": "looks",
-                "label": "Apparence",
-                "parts": [
-                  "dire ",
-                  {
-                    "value": "Bonjour !"
-                  },
-                  " pendant ",
-                  {
-                    "value": "2"
-                  },
-                  " secondes"
-                ],
-                "explanation": "Pico parle avant d’envoyer le signal."
-              },
-              {
-                "category": "events",
-                "label": "Événements",
-                "parts": [
-                  "envoyer à tous ",
-                  {
-                    "choice": "reponse"
-                  },
-                  " et attendre"
-                ],
-                "explanation": "Tera reçoit le signal ; Pico attend la fin de sa pile."
-              },
-              {
-                "category": "looks",
-                "label": "Apparence",
-                "parts": [
-                  "dire ",
-                  {
-                    "value": "À bientôt !"
-                  },
-                  " pendant ",
-                  {
-                    "value": "2"
-                  },
-                  " secondes"
-                ],
-                "explanation": "Pico reprend après la réponse."
-              }
-            ]
-          },
-          {
-            "caption": "Tera : répond au signal",
-            "blocks": [
-              {
-                "category": "events",
-                "label": "Événements",
-                "parts": [
-                  "quand je reçois ",
-                  {
-                    "choice": "reponse"
-                  }
-                ],
-                "explanation": "Cette pile démarre au message, pas au drapeau."
-              },
-              {
-                "category": "looks",
-                "label": "Apparence",
-                "parts": [
-                  "dire ",
-                  {
-                    "value": "Salut !"
-                  },
-                  " pendant ",
-                  {
-                    "value": "2"
-                  },
-                  " secondes"
-                ],
-                "explanation": "La pile termine après les deux secondes."
-              }
-            ]
-          }
-        ]
-      },
-      "code": "Pico :\nquand le drapeau vert est cliqué\n  dire Bonjour ! pendant 2 secondes\n  envoyer à tous reponse et attendre\n  dire À bientôt ! pendant 2 secondes\n\nTera :\nquand je reçois reponse\n  dire Salut ! pendant 2 secondes"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "À toi : vérifier le passage de parole",
-      "items": [
-        {
-          "id": "ordre",
-          "text": "Lance le dialogue puis relance-le : vérifie Bonjour, Salut, À bientôt dans cet ordre.",
-          "hint": "Le signal part après Bonjour et Pico attend que la réception finisse."
-        },
-        {
-          "id": "duree",
-          "text": "Fais durer Bonjour 4 secondes. Prédis quand Tera répond, puis teste.",
-          "hint": "Tera attend le message, pas un délai fixé depuis le drapeau."
-        },
-        {
-          "id": "comparer",
-          "text": "Dans une copie, remplace envoyer et attendre par envoyer sans attendre. Observe les deux dernières bulles, puis restaure.",
-          "hint": "Salut et À bientôt peuvent apparaître en même temps. Sans attendre ne veut pas dire sans envoyer."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "autonomie",
-      "title": "Sans modèle : un autre échange",
-      "intro": "Sauvegarde ton premier dialogue pour le conserver. Ouvre ensuite une nouvelle copie de la base Carte animée sans code, ou choisis Fichier → Nouveau et ajoute Pico et Tera comme au début. Construis ce nouvel échange dans un projet distinct : ne supprime pas les piles de ton premier dialogue. Change l’histoire sans inventer de nouveau mécanisme.",
-      "items": [
-        {
-          "id": "inverser",
-          "text": "Fais commencer Tera, répondre Pico, puis terminer Tera. Essaie avant d’ouvrir l’indice.",
-          "hint": "L’expéditeur porte la pile du drapeau ; l’autre porte quand je reçois. Garde le même message dans les deux menus et pas d’ancienne pile concurrente."
-        },
-        {
-          "id": "textes",
-          "text": "Écris trois nouvelles répliques et change une durée. Explique pourquoi la réponse arrive toujours au bon moment.",
-          "hint": "Le signal est envoyé à la fin de la première réplique et l’expéditeur attend la fin du receveur."
-        },
-        {
-          "id": "sauver",
-          "text": "Teste deux lancements puis sauvegarde ta copie sur ton compte ou sur ton ordinateur."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "bonus",
-      "title": "Bonus facultatif : une scène suivante",
       "blocks": [
         {
           "type": "lesson",
-          "id": "decors",
-          "title": "Un décor appartient à la scène",
+          "id": "preparer",
+          "title": "Deux personnages, deux programmes",
           "paragraphs": [
-            "Un costume change l’apparence d’un personnage ; un arrière-plan change le décor de toute la scène. Sélectionne la miniature Scène en bas à droite, puis l’onglet Arrière-plans. Choisis deux décors dans la bibliothèque si nécessaire et renomme-les Depart et Suite dans le champ de nom de cet onglet.",
-            "Sur la scène, ajoute une pile au drapeau avec basculer sur l’arrière-plan Depart, dans Apparence. Cette pile remet le décor au départ à chaque lancement.",
-            "À la fin de la pile du personnage qui lance le dialogue, après sa dernière réplique, ajoute basculer sur l’arrière-plan Suite depuis Apparence. Ce changement vient après la réponse grâce à envoyer et attendre. Il n’envoie pas de message à lui seul.",
-            "Teste le décor suivant puis relance : Depart doit revenir. Ce bonus n’est pas nécessaire pour poursuivre. Si tu ajoutes plus tard Giga à un message, toutes les réceptions de ce message démarrent ensemble : ce n’est pas un troisième tour de parole automatique."
+            "Sauvegarde ton travail précédent avant d’ouvrir le projet de départ Carte animée proposé au-dessus, puis garde ta copie de cette base. Pico et Tera sont prêts, sans code. Pour ce premier essai, laisse Giga de côté : il n’a aucun rôle à programmer.",
+            "Sans la base partagée, après la sauvegarde, choisis Fichier → Nouveau : supprime le chat avec la corbeille de sa miniature, ajoute Pico et Tera depuis Choisir un sprite. Place Pico en x = -150, y = -50 et Tera en x = 150, y = -50 avec leurs champs sous la scène.",
+            "Quand tu sélectionnes la miniature de Pico, tu écris pour Pico. Quand tu sélectionnes Tera, tu écris pour Tera. Une pile de Pico ne se déplace pas automatiquement dans Tera.",
+            "Nous voulons ce dialogue : Pico dit Bonjour, Tera répond Salut, puis Pico termine. Deux piles au drapeau démarreraient en même temps : un message permettra de choisir quand Tera parle."
+          ]
+        },
+        {
+          "type": "callout",
+          "id": "reprise",
+          "title": "L’ordre des actions reste difficile ?",
+          "text": "Reprends Déclencher et enchaîner des actions pour comparer le drapeau et les actions qui se suivent.",
+          "moduleLink": {
+            "moduleId": "scratch-actions",
+            "text": "Déclencher et enchaîner des actions"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "messages",
+          "title": "Envoyer un signal, pas une bulle",
+          "paragraphs": [
+            "Sur Pico, dans Événements, prends « envoyer à tous … et attendre ». Ouvre son menu, choisis Nouveau message et nomme-le reponse. Tera retrouvera ce nom dans le menu de « quand je reçois … »."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Un dialogue dans le bon ordre",
+          "shortSteps": [
+            "Sur Pico, déclenche le premier message au drapeau. Place le signal reponse entre les deux bulles comme sur le modèle.",
+            "Sélectionne Tera. Accroche sa bulle au bloc de réception du même signal."
+          ],
+          "paragraphs": [
+            "Les deux piles du modèle appartiennent à deux personnages différents : sélectionne la bonne miniature avant de construire.",
+            "Dans Apparence (violet), dire … pendant … secondes garde la bulle visible puis laisse passer à l’action suivante. Une attente fixe copiée sur Tera serait fragile si on changeait la durée du Bonjour ; le message part après sa fin.",
+            "Modifie Bonjour pour durer 4 secondes : Tera doit toujours répondre après, sans changer de délai chez Tera."
+          ],
+          "visualScript": {
+            "caption": "Deux personnages : un signal reponse",
+            "stacks": [
+              {
+                "caption": "Pico : lance le dialogue",
+                "blocks": [
+                  {
+                    "category": "events",
+                    "label": "Événements",
+                    "parts": [
+                      "quand le ",
+                      {
+                        "flag": true
+                      },
+                      " est cliqué"
+                    ],
+                    "explanation": "Pico démarre au drapeau."
+                  },
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "dire ",
+                      {
+                        "value": "Bonjour !"
+                      },
+                      " pendant ",
+                      {
+                        "value": "2"
+                      },
+                      " secondes"
+                    ],
+                    "explanation": "Pico parle avant d’envoyer le signal."
+                  },
+                  {
+                    "category": "events",
+                    "label": "Événements",
+                    "parts": [
+                      "envoyer à tous ",
+                      {
+                        "choice": "reponse"
+                      },
+                      " et attendre"
+                    ],
+                    "explanation": "Tera reçoit le signal ; Pico attend la fin de sa pile."
+                  },
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "dire ",
+                      {
+                        "value": "À bientôt !"
+                      },
+                      " pendant ",
+                      {
+                        "value": "2"
+                      },
+                      " secondes"
+                    ],
+                    "explanation": "Pico reprend après la réponse."
+                  }
+                ]
+              },
+              {
+                "caption": "Tera : répond au signal",
+                "blocks": [
+                  {
+                    "category": "events",
+                    "label": "Événements",
+                    "parts": [
+                      "quand je reçois ",
+                      {
+                        "choice": "reponse"
+                      }
+                    ],
+                    "explanation": "Cette pile démarre au message, pas au drapeau."
+                  },
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "dire ",
+                      {
+                        "value": "Salut !"
+                      },
+                      " pendant ",
+                      {
+                        "value": "2"
+                      },
+                      " secondes"
+                    ],
+                    "explanation": "La pile termine après les deux secondes."
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "Pico :\nquand le drapeau vert est cliqué\n  dire Bonjour ! pendant 2 secondes\n  envoyer à tous reponse et attendre\n  dire À bientôt ! pendant 2 secondes\n\nTera :\nquand je reçois reponse\n  dire Salut ! pendant 2 secondes"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Écoute le dialogue",
+          "items": [
+            {
+              "id": "ordre",
+              "text": "Lance le dialogue puis relance-le : vérifie Bonjour, Salut, À bientôt dans cet ordre.",
+              "hint": "Le signal part après Bonjour et Pico attend que la réception finisse."
+            },
+            {
+              "id": "duree",
+              "text": "Fais durer Bonjour 4 secondes. Prédis quand Tera répond, puis teste.",
+              "hint": "Tera attend le message, pas un délai fixé depuis le drapeau."
+            },
+            {
+              "id": "comparer",
+              "text": "Dans une copie, remplace envoyer et attendre par envoyer sans attendre. Observe les deux dernières bulles, puis restaure.",
+              "hint": "Salut et À bientôt peuvent apparaître en même temps. Sans attendre ne veut pas dire sans envoyer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "scratch-autonomie",
+      "title": "Faire seul · Dans Scratch",
+      "paragraphs": [
+        "Construis un autre dialogue dans lequel Tera parle en premier. Garde la première version pour comparer."
+      ],
+      "blocks": [
+        {
+          "type": "tasks",
+          "id": "autonomie",
+          "title": "Inverse les rôles",
+          "intro": "Sauvegarde ton premier dialogue pour le conserver. Ouvre ensuite une nouvelle copie de la base Carte animée sans code, ou choisis Fichier → Nouveau et ajoute Pico et Tera comme au début. Construis ce nouvel échange dans un projet distinct : ne supprime pas les piles de ton premier dialogue. Change l’histoire sans inventer de nouveau mécanisme.",
+          "items": [
+            {
+              "id": "inverser",
+              "text": "Fais commencer Tera, répondre Pico, puis terminer Tera. Essaie avant d’ouvrir l’indice.",
+              "hint": "L’expéditeur porte la pile du drapeau ; l’autre porte quand je reçois. Garde le même message dans les deux menus et pas d’ancienne pile concurrente."
+            },
+            {
+              "id": "textes",
+              "text": "Écris trois nouvelles répliques et change une durée. Explique pourquoi la réponse arrive toujours au bon moment.",
+              "hint": "Le signal est envoyé à la fin de la première réplique et l’expéditeur attend la fin du receveur."
+            },
+            {
+              "id": "sauver",
+              "text": "Teste deux lancements puis sauvegarde ta copie sur ton compte ou sur ton ordinateur."
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "bonus",
+          "title": "Bonus facultatif : une scène suivante",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "decors",
+              "title": "Un décor appartient à la scène",
+              "paragraphs": [
+                "Un costume change l’apparence d’un personnage ; un arrière-plan change le décor de toute la scène. Sélectionne la miniature Scène en bas à droite, puis l’onglet Arrière-plans. Choisis deux décors dans la bibliothèque si nécessaire et renomme-les Depart et Suite dans le champ de nom de cet onglet.",
+                "Sur la scène, ajoute une pile au drapeau avec basculer sur l’arrière-plan Depart, dans Apparence. Cette pile remet le décor au départ à chaque lancement.",
+                "À la fin de la pile du personnage qui lance le dialogue, après sa dernière réplique, ajoute basculer sur l’arrière-plan Suite depuis Apparence. Ce changement vient après la réponse grâce à envoyer et attendre. Il n’envoie pas de message à lui seul.",
+                "Teste le décor suivant puis relance : Depart doit revenir. Ce bonus n’est pas nécessaire pour poursuivre. Si tu ajoutes plus tard Giga à un message, toutes les réceptions de ce message démarrent ensemble : ce n’est pas un troisième tour de parole automatique."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Le signal doit porter le même nom chez les deux sprites. « Envoyer à tous et attendre » laisse la réponse se terminer avant de poursuivre la pile."
           ]
         }
       ]
@@ -388,5 +420,6 @@
         "url": "https://scratch.mit.edu/ideas"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

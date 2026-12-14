@@ -8,59 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
-        "fetch et json renvoient chacun une promesse. await permet à la fonction async de reprendre avec sa valeur. map produit ici une liste des noms."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J30 (.zip)",
-          "path": "resources/web/javascript/j30.zip",
-          "filename": "j30.zip"
-        }
+        "Pour charger un fichier JSON, il y a deux attentes. `fetch()` fournit une promesse pour la réponse HTTP. La méthode `reponse.json()` en fournit une autre pour la lecture et la conversion du contenu.",
+        "Dans une fonction `async`, `await` suspend la suite de cette fonction jusqu’au résultat de la promesse. Une fois le tableau disponible, `map()` extrait les noms et `join()` les réunit dans un texte."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Dans le terminal de ce dossier, lance `python serveur.py` avec Python 3. Garde le terminal ouvert et va sur `http://127.0.0.1:8028/`. Après chaque modification du code, enregistre et recharge la page."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Pour essayer le corrigé, arrête le serveur avec Ctrl+C puis lance `python serveur.py` depuis le dossier `correction`. Recharge la même adresse. Arrête le serveur avec Ctrl+C avant de changer d’exercice."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J30 (.zip)",
+              "path": "resources/web/javascript/j30.zip",
+              "filename": "j30.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Le serveur répond 200, pourtant la page ne montre rien. Que vaut lieux au moment de map ?",
-          "hints": ["Inspecte lieux avec un point d’arrêt."]
+          "title": "Examine la valeur reçue",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre Réseau et la console, puis recharge. Le fichier `lieux.json` arrive avec le statut 200, mais la console signale une erreur sur `map()`."
+            },
+            {
+              "id": "observer1",
+              "text": "Dans Sources ou Débogueur, place un point d’arrêt sur la ligne qui contient `lieux.map`. Recharge. Inspecte `lieux` à cet instant. C’est encore une promesse. Retire le point d’arrêt et reprends l’exécution."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Corrige la seconde attente puis ajoute un troisième lieu au JSON.",
-          "hints": [
-            "Inspecte lieux avec un point d’arrêt.",
-            "Attends la lecture du corps de la réponse."
-          ]
+          "text": "Dans `script.js`, complète la ligne qui déclare `lieux`. La page doit afficher « Phare, Refuge ».",
+          "hint": "Écris `const lieux = await reponse.json();`. Le premier `await` a fourni la réponse HTTP. Celui-ci te donne accès au tableau."
+        },
+        {
+          "id": "fiche",
+          "text": "Dans `lieux.json`, ajoute un troisième lieu après Refuge. Enregistre et recharge. Son nom doit apparaître à la suite des deux autres.",
+          "hint": "Ajoute une virgule après la fiche du refuge, puis `{ \"nom\": \"Pont\", \"zone\": \"Rivière\" }` avant le crochet final. En JSON, le dernier objet ne prend pas de virgule après lui."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Attends le tableau avant de parcourir les fiches.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "La première attente fournit une réponse HTTP. La seconde fournit le tableau contenu dans son corps.",
-            "Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté."
+            "Le statut 200 indique que le serveur a répondu avec succès. Pour parcourir les données, attends aussi la lecture du contenu avec `await reponse.json()`."
           ]
         }
       ]
@@ -69,9 +87,7 @@
   "masteryCriteria": ["Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté."],
   "teacherGuide": {
     "objective": "Attends les données avant de remplir la page.",
-    "entryDiagnosis": [
-      "Le serveur répond 200, pourtant la page ne montre rien. Que vaut lieux au moment de map ?"
-    ],
+    "entryDiagnosis": ["Pourquoi le statut 200 ne suffit-il pas pour appeler `map()` ?"],
     "accompaniedActivity": {
       "moduleId": "js-fetch-fichier",
       "blockId": "essai"
@@ -82,15 +98,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté.",
-        "answer": "La première attente fournit une réponse HTTP. La seconde fournit le tableau contenu dans son corps."
+        "question": "Pourquoi le statut 200 ne suffit-il pas pour appeler `map()` ?",
+        "answer": "Le statut 200 indique que le serveur a répondu avec succès. Pour parcourir les données, attends aussi la lecture du contenu avec `await reponse.json()`."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+      "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Dans le terminal de ce dossier, lance `python serveur.py` avec Python 3. Garde le terminal ouvert et va sur `http://127.0.0.1:8028/`. Après chaque modification du code, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "fetch et json renvoient chacun une promesse. await permet à la fonction async de reprendre avec sa valeur. map produit ici une liste des noms."
+      "Pour charger un fichier JSON, il y a deux attentes. `fetch()` fournit une promesse pour la réponse HTTP. La méthode `reponse.json()` en fournit une autre pour la lecture et la conversion du contenu.",
+      "Dans une fonction `async`, `await` suspend la suite de cette fonction jusqu’au résultat de la promesse. Une fois le tableau disponible, `map()` extrait les noms et `join()` les réunit dans un texte."
     ],
     "example": {
       "target": {
@@ -109,9 +126,9 @@
       }
     ],
     "quickConductor": [
-      "Le serveur répond 200, pourtant la page ne montre rien. Que vaut lieux au moment de map ?",
-      "Corrige la seconde attente puis ajoute un troisième lieu au JSON.",
-      "Phare et Refuge apparaissent dans cet ordre, suivis du lieu ajouté."
+      "Ouvre Réseau et la console, puis recharge. Le fichier `lieux.json` arrive avec le statut 200, mais la console signale une erreur sur `map()`.",
+      "Attends le tableau avant de parcourir les fiches.",
+      "Dans `lieux.json`, ajoute un troisième lieu après Refuge. Enregistre et recharge. Son nom doit apparaître à la suite des deux autres."
     ],
     "references": [
       {
@@ -125,5 +142,6 @@
       "skillId": "js.remote-data",
       "expectation": "Repérer le moment où une promesse fournit son résultat."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

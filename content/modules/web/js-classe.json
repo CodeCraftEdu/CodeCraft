@@ -8,59 +8,82 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
-        "new construit une instance. Dans favoris.retirer(id), this désigne l’instance qui reçoit cet appel. Le constructeur crée son ensemble."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J36 (.zip)",
-          "path": "resources/web/javascript/j36.zip",
-          "filename": "j36.zip"
-        }
+        "Une classe décrit comment créer un objet et quelles opérations il propose. Ici, `new Favoris(ids)` crée un objet appelé instance. Le constructeur initialise son ensemble avec `this.ids = new Set(ids)`.",
+        "Dans l’appel `favoris.retirer('a')`, `this` désigne l’instance qui reçoit l’appel. La méthode doit donc retirer `'a'` de l’ensemble de cette instance."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre `depart` dans VS Code. Dans le terminal de ce dossier, lance `python -m http.server 8034 --bind 127.0.0.1`. Ouvre `http://127.0.0.1:8034/` et garde le terminal ouvert. Enregistre et recharge après chaque changement."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Après tes essais, compare la méthode de retrait dans `favoris.js` avec la version du dossier `correction`. Pour arrêter le serveur, utilise Ctrl+C dans son terminal."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J36 (.zip)",
+              "path": "resources/web/javascript/j36.zip",
+              "filename": "j36.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Pourquoi le livre reste-t-il en favori au deuxième clic ?",
-          "hints": ["Observe le nom de la méthode appelée sur le Set."]
+          "title": "Suis le deuxième clic",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Active deux fois le même titre. Le livre reste sélectionné. Dans `favoris.js`, compare ce que font `ajouter(id)` et `retirer(id)` sur `this.ids`."
+            },
+            {
+              "id": "observer1",
+              "text": "Dans un deuxième terminal ouvert dans `depart`, lance `node --test`. Lis le premier test de `favoris.test.js`. Quelle liste attend-il après le retrait du seul favori ?"
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Corrige retirer. En approfondissement, compare Object.getPrototypeOf sur deux instances et repère leur méthode commune.",
-          "hints": [
-            "Observe le nom de la méthode appelée sur le Set.",
-            "Dans retirer, utilise delete."
-          ]
+          "text": "Corrige la méthode `retirer`. Relance les tests et vérifie que la liste redevient vide après le retrait.",
+          "hint": "Utilise `this.ids.delete(id);` dans `retirer(id)`. La méthode `add()` conserve la valeur si elle existe déjà."
+        },
+        {
+          "id": "tester",
+          "text": "Recharge et clique deux fois sur le même titre. Vérifie que son état change à chaque clic. Dans la suite de tests, retrouve aussi le cas des deux bibliothèques.",
+          "hint": "Observe `aria-pressed` sur le bouton dans l’inspecteur. Un clic le fait passer de `false` à `true` ou inversement. Les deux objets gardent chacun leur propre ensemble."
+        },
+        {
+          "id": "prototype",
+          "text": "Pour aller plus loin, compare les prototypes de deux instances. Quelle partie de la classe partagent-elles ?",
+          "hint": "Dans le test qui crée `premiere` et `seconde`, essaie `console.log(Object.getPrototypeOf(premiere) === Object.getPrototypeOf(seconde));`. Tu obtiens `true`. Les méthodes sont communes aux deux instances."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Répare le retrait et contrôle l’indépendance des instances.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "add conserve ou ajoute la valeur ; delete retire l’identifiant. Les instances partagent les méthodes du prototype et conservent des ensembles distincts.",
-            "Le bouton alterne et le test du retrait réussit."
+            "Les méthodes de la classe se trouvent sur un prototype commun. Lors d’un appel sur une instance, `this.ids` désigne l’ensemble propre à cette instance."
           ]
         }
       ]
@@ -69,7 +92,9 @@
   "masteryCriteria": ["Le bouton alterne et le test du retrait réussit."],
   "teacherGuide": {
     "objective": "Explique ce que désigne this dans une méthode.",
-    "entryDiagnosis": ["Pourquoi le livre reste-t-il en favori au deuxième clic ?"],
+    "entryDiagnosis": [
+      "Comment deux objets peuvent-ils partager la méthode de retrait et avoir des favoris différents ?"
+    ],
     "accompaniedActivity": {
       "moduleId": "js-classe",
       "blockId": "essai"
@@ -80,15 +105,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Le bouton alterne et le test du retrait réussit.",
-        "answer": "add conserve ou ajoute la valeur ; delete retire l’identifiant. Les instances partagent les méthodes du prototype et conservent des ensembles distincts."
+        "question": "Comment deux objets peuvent-ils partager la méthode de retrait et avoir des favoris différents ?",
+        "answer": "Les méthodes de la classe se trouvent sur un prototype commun. Lors d’un appel sur une instance, `this.ids` désigne l’ensemble propre à cette instance."
       }
     ],
     "preparation": [
-      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+      "Extrais l’archive et ouvre `depart` dans VS Code. Dans le terminal de ce dossier, lance `python -m http.server 8034 --bind 127.0.0.1`. Ouvre `http://127.0.0.1:8034/` et garde le terminal ouvert. Enregistre et recharge après chaque changement."
     ],
     "discoverySpeech": [
-      "new construit une instance. Dans favoris.retirer(id), this désigne l’instance qui reçoit cet appel. Le constructeur crée son ensemble."
+      "Une classe décrit comment créer un objet et quelles opérations il propose. Ici, `new Favoris(ids)` crée un objet appelé instance. Le constructeur initialise son ensemble avec `this.ids = new Set(ids)`.",
+      "Dans l’appel `favoris.retirer('a')`, `this` désigne l’instance qui reçoit l’appel. La méthode doit donc retirer `'a'` de l’ensemble de cette instance."
     ],
     "example": {
       "target": {
@@ -107,9 +133,9 @@
       }
     ],
     "quickConductor": [
-      "Pourquoi le livre reste-t-il en favori au deuxième clic ?",
-      "Corrige retirer. En approfondissement, compare Object.getPrototypeOf sur deux instances et repère leur méthode commune.",
-      "Le bouton alterne et le test du retrait réussit."
+      "Active deux fois le même titre. Le livre reste sélectionné. Dans `favoris.js`, compare ce que font `ajouter(id)` et `retirer(id)` sur `this.ids`.",
+      "Répare le retrait et contrôle l’indépendance des instances.",
+      "Pour aller plus loin, compare les prototypes de deux instances. Quelle partie de la classe partagent-elles ?"
     ],
     "references": [
       {
@@ -123,5 +149,6 @@
       "skillId": "js.modules-tests",
       "expectation": "Créer deux collections indépendantes à partir d’une fonction."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

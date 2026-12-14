@@ -6,27 +6,14 @@
   "skillIds": ["html.links"],
   "blocks": [
     {
-      "id": "preparer",
-      "type": "callout",
-      "title": "Avant de commencer",
-      "text": "Repère la balise ouvrante, le texte et la fermeture ; retrouve ces repères dans Titres et paragraphes au besoin. Ouvre la zone HTML et l’aperçu de CodePen. Pour garder ton travail, copie ton code dans un fichier texte avant de fermer l’onglet ou de commencer un autre essai.",
-      "moduleLink": {
-        "moduleId": "html-titres-paragraphes",
-        "text": "Titres et paragraphes"
-      }
-    },
-    {
       "id": "cours",
       "type": "lesson",
-      "title": "Comprendre un lien HTML",
+      "title": "Comprendre · À observer dans CodeCraft",
       "paragraphs": [
-        "La balise <a> crée un lien cliquable.",
-        "L’attribut href indique l’adresse vers laquelle le lien mène. L’adresse entre guillemets est la destination.",
-        "Le texte entre <a> et </a> est le texte visible et cliquable. Dans l’exemple, c’est « Visiter le site ».",
-        "Pour un site externe, copie une adresse complète qui commence par https:// dans href, entre guillemets droits. Évite un texte vague comme « Clique ici » : annonce plutôt la destination.",
-        "Teste le lien depuis l’aperçu et compare l’adresse obtenue à celle prévue. Si l’aperçu bloque l’ouverture, essaie d’ouvrir le lien dans un nouvel onglet depuis son menu contextuel. Un blocage du site ou du réseau n’est pas forcément une erreur HTML ; demande de l’aide si nécessaire."
+        "La balise <a> crée un lien. `href` contient sa destination. Le texte entre <a> et </a> est ce que tu peux lire et cliquer.",
+        "Compare les deux versions. Le texte change, mais les liens gardent la même adresse.",
+        "Pour un site externe, utilise une adresse complète qui commence par `https://`. Écris un texte qui annonce le site ou la page."
       ],
-      "code": "<a href=\"https://example.com\">Visiter le site</a>",
       "demonstration": {
         "type": "web-comparison",
         "title": "Le texte du lien n’est pas sa destination",
@@ -51,50 +38,76 @@
       }
     },
     {
-      "id": "exercices",
-      "type": "tasks",
-      "title": "À toi de jouer avec les liens",
-      "intro": "Travaille dans la zone HTML de CodePen. Essaie chaque étape avant d’ouvrir son indice.",
-      "items": [
+      "id": "preparer",
+      "type": "lesson",
+      "title": "Essayer avec le modèle · Dans CodePen",
+      "paragraphs": [
+        "Écris le lien ci-dessous dans le panneau HTML. Clique dessus dans l’aperçu et compare l’adresse obtenue à celle du code.",
+        "Pour garder ton code avant de fermer le Pen ou de commencer un autre essai, copie-le dans un fichier texte."
+      ],
+      "externalLink": {
+        "label": "Ouvrir un Pen",
+        "url": "https://codepen.io/pen"
+      },
+      "filename": "Panneau HTML",
+      "code": "<a href=\"https://example.com\">Visiter le site</a>",
+      "blocks": [
         {
-          "id": "lien-exemple",
-          "text": "Reproduis le lien d’exemple, prévois sa destination puis teste-le depuis l’aperçu.",
-          "hint": "La balise ouvrante contient href et l’adresse. Ajoute ensuite le texte visible puis la balise fermante.",
-          "syntax": "<a href=\"https://example.com\">Visiter le site</a>"
+          "type": "tasks",
+          "id": "exercices",
+          "title": "Change le texte, puis l’adresse",
+          "items": [
+            {
+              "id": "texte-lien",
+              "text": "Remplace le texte du lien par « Ouvrir le site exemple ». Clique et vérifie que la destination reste `https://example.com`."
+            },
+            {
+              "id": "adresse-lien",
+              "text": "Dans `href`, mets `https://www.wikipedia.org`. Renomme le lien « Wikipédia », clique et vérifie l’adresse obtenue."
+            }
+          ]
         },
         {
-          "id": "texte-lien",
-          "text": "Modifie uniquement le texte visible du lien. Teste-le et vérifie que la destination reste https://example.com.",
-          "hint": "Change le texte entre <a> et </a>, sans toucher à l’adresse entre guillemets."
-        },
-        {
-          "id": "adresse-lien",
-          "text": "Remplace href par https://www.wikipedia.org. Avant le clic, annonce la destination ; teste le lien et vérifie l’adresse. Adapte ensuite le texte visible pour annoncer cette destination.",
-          "hint": "Remplace la destination dans href. Conserve les guillemets autour de la nouvelle adresse."
-        },
-        {
-          "id": "deuxieme-lien",
-          "text": "Crée un deuxième lien avec une autre adresse complète et un autre texte. Essaie sans regarder l’exemple, puis teste sa destination.",
-          "hint": "Choisis une nouvelle destination et un texte qui annonce le site. Écris une nouvelle balise a avec son href et sa fermeture.",
-          "syntax": "<a href=\"https://www.wikipedia.org\">Découvrir Wikipédia</a>"
+          "type": "details",
+          "id": "aide-lien",
+          "title": "Le lien ne s’ouvre pas",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "depannage",
+              "title": "Vérifie la destination",
+              "paragraphs": [
+                "Vérifie que `href` contient l’adresse complète entre guillemets. Si l’aperçu bloque le clic, utilise le menu contextuel du lien pour l’ouvrir dans un nouvel onglet. Tu peux aussi ouvrir l’adresse directement dans le navigateur pour vérifier si le site répond."
+              ]
+            }
+          ]
         }
       ]
     },
     {
-      "id": "autonome",
       "type": "tasks",
-      "title": "À toi : annoncer et vérifier une destination",
-      "intro": "Garde tes premiers liens. Choisis un site public connu ou utilise https://example.com ; aucun compte ni donnée personnelle n’est nécessaire.",
+      "id": "autonome",
+      "title": "Faire seul · Dans le même Pen",
       "items": [
         {
           "id": "lien-autonome",
-          "text": "Sans recopier le modèle, ajoute un lien dont le texte annonce le site choisi. Prévois sa destination, teste-le et compare l’adresse obtenue.",
-          "hint": "Le texte est entre a et /a ; l’adresse complète est dans href, entre guillemets."
+          "text": "Ajoute un lien dont le texte annonce la destination. Teste-le dans l’aperçu.",
+          "hint": "Reprends la forme `<a href=\"https://example.com\">Nom du site</a>` avec la destination et le texte de ton choix."
         },
         {
           "id": "expliquer-lien",
-          "text": "Montre le texte visible et href dans ton code. Explique lequel changer pour renommer le lien sans changer sa destination.",
-          "hint": "Le libellé et la destination sont deux parties différentes. Précise si l’ouverture a été bloquée par l’aperçu ou le réseau."
+          "text": "Renomme ce lien et vérifie que sa destination reste identique. Montre dans le code ce que tu as laissé en place."
+        }
+      ],
+      "intro": "Garde ton premier lien. Choisis un autre site public ou reprends `https://example.com`.",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Le texte indique où le lien mène. `href` est l’adresse que le navigateur ouvre."
+          ]
         }
       ]
     }
@@ -231,5 +244,6 @@
         "url": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element"
       }
     ]
-  }
+  },
+  "showTool": false
 }

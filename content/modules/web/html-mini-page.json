@@ -8,147 +8,114 @@
     {
       "type": "lesson",
       "id": "defi",
-      "title": "Défi autonome",
+      "title": "Ton objectif",
       "paragraphs": [
-        "Crée une mini-page complète sur un sujet de ton choix. Essaie de ne regarder aucun indice. Utilise la checklist pour vérifier que rien ne manque.",
-        "Résultat attendu : une page lisible sur un sujet de ton choix, où les liens fonctionnent et les images sont décrites. Tu réutilises les notions déjà apprises ; aucun CSS n’est demandé.",
-        "Travaille sans IA et essaie sans modèle. Le parcours accessible dans le fil d’Ariane permet de retrouver la leçon d’une notion qui bloque ; reviens ensuite à ton propre défi, sans recopier une page complète.",
-        "Dans CodePen, utilise HTML ; CSS et JS peuvent rester vides. Pour les images, les ressources du module Images restent disponibles : copie uniquement l’adresse de l’image dans src et rédige toi-même alt.",
-        "Tu peux améliorer une page déjà commencée. Vérifie alors chaque exigence et fais aussi une modification nouvelle pour montrer ce que tu comprends."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "preparer",
-      "title": "Prépare ton défi",
-      "intro": "Cette préparation ne donne pas la solution HTML. Elle t’aide à organiser ton travail.",
-      "items": [
-        {
-          "id": "choisir-sujet",
-          "text": "Choisis un sujet sans donnée personnelle. Écris en quelques mots ce que tes rubriques vont raconter."
-        },
-        {
-          "id": "prevoir-contenu",
-          "text": "Repère dans la checklist les textes à écrire, les liens à choisir et les images à insérer. Réalise une rubrique à la fois."
-        }
-      ]
-    },
-    {
-      "type": "callout",
-      "id": "ressources-images",
-      "title": "Besoin d’une source d’image ?",
-      "tone": "neutral",
-      "text": "Ouvre Images HTML pour utiliser les deux dessins fournis. Ils fonctionnent dans CodePen sans chercher une image sur un autre site. Tu peux choisir un sujet autour des formes pour les réutiliser.",
-      "moduleLink": {
-        "text": "Images HTML",
-        "moduleId": "html-images"
-      }
-    },
-    {
-      "type": "checklist",
-      "id": "exigences",
-      "title": "Ta page doit contenir",
-      "items": [
-        {
-          "id": "titre-principal",
-          "text": "Un titre principal h1."
-        },
-        {
-          "id": "niveaux-titres",
-          "text": "Deux sous-titres h2 pour deux parties de même importance."
-        },
-        {
-          "id": "paragraphes",
-          "text": "Au moins 3 paragraphes."
-        },
-        {
-          "id": "liste",
-          "text": "Une liste."
-        },
-        {
-          "id": "liens",
-          "text": "2 liens."
-        },
-        {
-          "id": "images",
-          "text": "2 images."
-        }
-      ]
-    },
-    {
-      "type": "checklist",
-      "id": "verification",
-      "title": "Vérifie ton travail",
-      "items": [
-        {
-          "id": "fermeture-balises",
-          "text": "Les balises qui entourent un contenu sont correctement fermées. La balise img n’a pas de balise fermante."
-        },
-        {
-          "id": "liens-fonctionnels",
-          "text": "Les liens fonctionnent."
-        },
-        {
-          "id": "images-visibles",
-          "text": "Les images s’affichent."
-        },
-        {
-          "id": "alt-adapte",
-          "text": "Chaque image possède un alt adapté."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "comprehension",
-      "title": "Montre que tu peux modifier ta page",
-      "intro": "Après la checklist, essaie ces changements sans regarder de solution.",
-      "items": [
-        {
-          "id": "changer-destination",
-          "text": "Change la destination d’un lien sans modifier son texte visible. Teste-le et explique quelle partie tu as modifiée."
-        },
-        {
-          "id": "changer-image",
-          "text": "Remplace une image, puis adapte son texte alternatif. Explique ce qui est source et ce qui est description."
-        },
-        {
-          "id": "ajouter-element",
-          "text": "Ajoute un élément à la liste à l’endroit voulu, puis explique comment tu sais qu’il appartient à cette liste."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus : Une nouvelle rubrique",
-      "intro": "Facultatif, avec les mêmes notions seulement. La page HTML peut être réussie sans ce bonus et sans CSS.",
-      "items": [
-        {
-          "id": "rubrique-supplementaire",
-          "text": "Ajoute une rubrique sur un autre aspect de ton sujet, avec un sous-titre et un paragraphe. Choisis un lien ou une image utile si tu veux l’illustrer."
-        },
-        {
-          "id": "verifier-rubrique",
-          "text": "Reprends les vérifications pour cette rubrique. Explique comment elle se rattache à ton titre principal."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "local",
-      "title": "Avec VS Code : Cadre de fichier fourni",
+        "Crée une page HTML sur un sujet de ton choix ou complète une page déjà commencée. Elle doit permettre de lire deux parties, de suivre des liens et de voir deux images décrites."
+      ],
+      "externalLink": {
+        "label": "Ouvrir un Pen",
+        "url": "https://codepen.io/pen"
+      },
       "blocks": [
         {
           "type": "lesson",
-          "id": "squelette-local",
-          "title": "Cadre vide, pas une solution du défi",
+          "id": "preparer",
+          "title": "Prépare ton sujet",
           "paragraphs": [
-            "Crée `index.html`, colle ce cadre, puis place ton propre contenu entre <body> et </body>, à la place du commentaire. Enregistre et ouvre le fichier dans ton navigateur ; actualise-le après chaque enregistrement.",
-            "Le commentaire entre <!-- et --> est une indication, pas un texte visible. head contient des réglages ; title donne le titre de l’onglet, pas le h1 à créer dans la page. body reçoit le contenu visible. Tu peux garder ce cadre tel quel.",
-            "Pour une image locale, utilise un fichier dont tu connais le chemin, ou l’adresse de l’image fournie dans Images. Dans CodePen, n’utilise pas ce cadre : le panneau HTML reçoit seulement le contenu du défi."
-          ],
-          "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Ma mini-page</title>\n</head>\n<body>\n  <!-- Écris ici le contenu de ton défi. -->\n</body>\n</html>"
+            "Choisis un sujet sans donnée personnelle. Note ce que tes deux parties vont raconter. Dans CodePen, travaille dans le panneau HTML."
+          ]
+        },
+        {
+          "type": "callout",
+          "id": "ressources-images",
+          "title": "Besoin d’une source d’image ?",
+          "tone": "neutral",
+          "text": "Retrouve les deux dessins fournis dans Images HTML. Depuis le site en ligne, copie l’adresse de chaque dessin et utilise-la dans ton Pen.",
+          "moduleLink": {
+            "text": "Images HTML",
+            "moduleId": "html-images"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "id": "exigences",
+      "title": "Faire seul · Dans CodePen",
+      "items": [
+        {
+          "id": "titre-principal",
+          "text": "Écris un titre principal <h1> qui annonce le sujet."
+        },
+        {
+          "id": "niveaux-titres",
+          "text": "Ajoute deux sous-titres <h2> pour deux parties de même importance."
+        },
+        {
+          "id": "paragraphes",
+          "text": "Écris au moins trois paragraphes et retrouve chacun dans l’aperçu."
+        },
+        {
+          "id": "liste",
+          "text": "Ajoute une liste et vérifie dans le code que les <li> sont à l’intérieur du <ul>."
+        },
+        {
+          "id": "liens",
+          "text": "Ajoute deux liens. Clique sur chacun et compare l’adresse obtenue à celle prévue.",
+          "hint": "Le texte annonce la destination. Écris l’adresse dans `href`."
+        },
+        {
+          "id": "images",
+          "text": "Ajoute deux images. Vérifie qu’elles s’affichent et que chaque texte alternatif décrit le bon dessin.",
+          "hint": "Dans chaque <img>, écris le lien dans `src` et la description dans `alt`."
+        }
+      ],
+      "intro": "Écris ta page avec tes propres textes. Utilise un indice si tu bloques sur une balise.",
+      "blocks": [
+        {
+          "type": "tasks",
+          "id": "comprehension",
+          "title": "Fais évoluer ta page",
+          "items": [
+            {
+              "id": "changer-destination",
+              "text": "Change la destination d’un lien en gardant son texte. Teste le lien après la modification."
+            },
+            {
+              "id": "changer-image",
+              "text": "Change une image et adapte sa description au nouveau dessin."
+            },
+            {
+              "id": "ajouter-element",
+              "text": "Ajoute un élément à la liste, puis relis les ouvertures et fermetures dans ton code."
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Dans un lien, `href` donne la destination. Dans une image, `src` indique la source et `alt` décrit le dessin."
+          ]
+        },
+        {
+          "type": "details",
+          "id": "approfondir",
+          "title": "Ajouter une rubrique",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Poursuis sur le même sujet",
+              "items": [
+                {
+                  "id": "rubrique-supplementaire",
+                  "text": "Ajoute un sous-titre et un paragraphe sur un autre aspect de ton sujet. Ajoute un lien ou une image si cela aide à comprendre la rubrique."
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -308,8 +275,7 @@
     ],
     "preparation": [
       "Rendre la checklist accessible. Aucun partage d’écran professeur nécessaire : toutes les exigences sont sur la page.",
-      "Garder les deux ressources Images accessibles et vérifier leur chargement. En CodePen, seule leur source est copiée ; alt est rédigé par l’élève.",
-      "En local, fournir le cadre vide ; son emploi n’est pas une validation des futurs modules de structure et chemins."
+      "Garder les deux ressources Images accessibles et vérifier leur chargement. En CodePen, seule leur source est copiée ; alt est rédigé par l’élève."
     ],
     "why": "Assembler plusieurs notions oblige à choisir les bons éléments selon le contenu, à les vérifier et à expliquer leurs rôles dans une page personnelle.",
     "discoverySpeech": [
@@ -367,7 +333,6 @@
     },
     "differentiation": [
       "Si une notion manque, proposer sa reprise ciblée puis un nouvel essai sans modèle. Préserver les exigences du défi plutôt que les supprimer silencieusement.",
-      "Autoriser le squelette local ou l’aide au collage et observer séparément la production HTML.",
       "Pour un élève autonome, demander un changement sans citer l’attribut attendu, puis le bonus s’il le souhaite."
     ],
     "commonErrors": [
@@ -428,5 +393,7 @@
         "url": "https://html.spec.whatwg.org/multipage/semantics.html#the-style-element"
       }
     ]
-  }
+  },
+  "showTool": false,
+  "prerequisitesInContent": true
 }

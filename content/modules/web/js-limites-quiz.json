@@ -8,59 +8,82 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
-        "console.assert affiche un diagnostic quand l’expression est fausse. Le test crée sa propre partie."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J25 (.zip)",
-          "path": "resources/web/javascript/j25.zip",
-          "filename": "j25.zip"
-        }
+        "Une assertion décrit un résultat attendu. Avec `console.assert(condition, message)`, la console affiche le message si la condition est fausse.",
+        "À la fin du script, les tests jouent sur une partie appelée `essai`. Tu peux examiner son score et son indice sans modifier la partie visible à l’écran."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive. Suis le début de `Git.md` pour copier `depart` dans ton dossier de travail et enregistrer cette version avec Git. Ouvre la copie dans VS Code et son fichier `index.html` dans le navigateur."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Après ton essai, compare ton code avec `correction/script.js` dans l’archive."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J25 (.zip)",
+              "path": "resources/web/javascript/j25.zip",
+              "filename": "j25.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Pourquoi le test de la dernière réponse échoue-t-il pour 3, 0, 5 ?",
-          "hints": ["Compte les deux réponses justes."]
+          "title": "Explique l’échec du test",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre la console et retrouve « Dernière réponse ». À la fin de `script.js`, lis les trois appels à `avancer()`. Combien de points valent les réponses 3, 0, 5 ?"
+            },
+            {
+              "id": "observer1",
+              "text": "Compare `essai.score` à `essai.indice` dans la console. Deux réponses sont justes et trois ont été données. Quelle valeur l’assertion attend-elle à tort ?"
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Suis `Git.md` pour enregistrer le départ. Corrige l’attendu de la dernière réponse. Pour vérifier que le test détecte une erreur réelle, fais temporairement gagner un point même en cas de mauvaise réponse dans `calculerScore()`. Recharge, observe l’assertion en échec, puis rétablis le calcul. Enregistre la correction de l’assertion comme indiqué dans `Git.md`.",
-          "hints": [
-            "Compte les deux réponses justes.",
-            "Vérifie l’indice et le score indépendamment."
-          ]
+          "text": "Modifie l’assertion « Dernière réponse ». Enregistre et recharge. Les trois assertions doivent passer sans message d’échec.",
+          "hint": "Vérifie `essai.score === 2 && essai.indice === 3`. L’erreur sur le carré enlève un point possible, mais la question a bien été traitée."
+        },
+        {
+          "id": "provoquer",
+          "text": "Garde une copie de la ligne de calcul. Fais temporairement gagner un point pour toute réponse. Enregistre et recharge. Tu dois revoir l’échec « Dernière réponse ».",
+          "hint": "Dans `calculerScore()`, remplace temporairement le calcul par `return score + 1;`. Le test attend toujours 2 et le jeu donne 3."
+        },
+        {
+          "id": "restaurer",
+          "text": "Rétablis le calcul, enregistre et recharge. Suis la fin de `Git.md` pour vérifier le changement et enregistrer la correction du test.",
+          "hint": "Remets `return juste ? score + 1 : score;`. Après rechargement, aucune assertion ne doit échouer. Avec `git diff -- script.js`, seule la valeur attendue du score doit avoir changé."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Corrige le test, puis vérifie qu’il détecte encore une erreur du jeu.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Les trois validations donnent deux points et indice 3. Une partie neuve a sa propre liste vide.",
-            "La console signale la modification fautive puis reste sans assertion en échec après correction."
+            "Une assertion compare le résultat du programme à une prévision. En cas d’échec, rejoue d’abord le calcul à la main pour savoir si la règle ou la prévision est à corriger."
           ]
         }
       ]
@@ -71,7 +94,7 @@
   ],
   "teacherGuide": {
     "objective": "Rends une erreur de calcul reproductible avec des assertions.",
-    "entryDiagnosis": ["Pourquoi le test de la dernière réponse échoue-t-il pour 3, 0, 5 ?"],
+    "entryDiagnosis": ["Comment vérifier que le test détecte encore une erreur de calcul ?"],
     "accompaniedActivity": {
       "moduleId": "js-limites-quiz",
       "blockId": "essai"
@@ -82,15 +105,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? La console signale la modification fautive puis reste sans assertion en échec après correction.",
-        "answer": "Les trois validations donnent deux points et indice 3. Une partie neuve a sa propre liste vide."
+        "question": "Comment vérifier que le test détecte encore une erreur de calcul ?",
+        "answer": "Une assertion compare le résultat du programme à une prévision. En cas d’échec, rejoue d’abord le calcul à la main pour savoir si la règle ou la prévision est à corriger."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+      "Extrais l’archive. Suis le début de `Git.md` pour copier `depart` dans ton dossier de travail et enregistrer cette version avec Git. Ouvre la copie dans VS Code et son fichier `index.html` dans le navigateur."
     ],
     "discoverySpeech": [
-      "console.assert affiche un diagnostic quand l’expression est fausse. Le test crée sa propre partie."
+      "Une assertion décrit un résultat attendu. Avec `console.assert(condition, message)`, la console affiche le message si la condition est fausse.",
+      "À la fin du script, les tests jouent sur une partie appelée `essai`. Tu peux examiner son score et son indice sans modifier la partie visible à l’écran."
     ],
     "example": {
       "target": {
@@ -109,9 +133,9 @@
       }
     ],
     "quickConductor": [
-      "Pourquoi le test de la dernière réponse échoue-t-il pour 3, 0, 5 ?",
-      "Suis `Git.md` pour enregistrer le départ. Corrige l’attendu de la dernière réponse. Pour vérifier que le test détecte une erreur réelle, fais temporairement gagner un point même en cas de mauvaise réponse dans `calculerScore()`. Recharge, observe l’assertion en échec, puis rétablis le calcul. Enregistre la correction de l’assertion comme indiqué dans `Git.md`.",
-      "La console signale la modification fautive puis reste sans assertion en échec après correction."
+      "Ouvre la console et retrouve « Dernière réponse ». À la fin de `script.js`, lis les trois appels à `avancer()`. Combien de points valent les réponses 3, 0, 5 ?",
+      "Corrige le test, puis vérifie qu’il détecte encore une erreur du jeu.",
+      "Rétablis le calcul, enregistre et recharge. Suis la fin de `Git.md` pour vérifier le changement et enregistrer la correction du test."
     ],
     "references": [
       {
@@ -125,5 +149,6 @@
       "skillId": "js.quiz-state",
       "expectation": "Reproduire une erreur de score à partir d’une partie précise."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

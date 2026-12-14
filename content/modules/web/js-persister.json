@@ -8,59 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
-        "localStorage garde des textes pour l’origine du site. JSON.stringify encode une liste et JSON.parse la relit. Le chargement prévoit une absence de valeur ou une valeur illisible."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J38 (.zip)",
-          "path": "resources/web/javascript/j38.zip",
-          "filename": "j38.zip"
-        }
+        "Le navigateur garde du texte dans `localStorage` pour une même origine, définie par le protocole, le nom du serveur et le port. Une clé permet de retrouver une valeur après un rechargement.",
+        "Pour enregistrer une liste, `JSON.stringify()` la transforme en texte JSON. Au chargement, `JSON.parse()` reconstruit le tableau."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre `depart` dans VS Code. Dans le terminal de ce dossier, lance `python -m http.server 8034 --bind 127.0.0.1`. Ouvre `http://127.0.0.1:8034/` et garde le terminal ouvert. Enregistre et recharge après chaque changement."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Après tes essais, compare `stockage.js` avec la version du dossier `correction`. Pour arrêter le serveur, utilise Ctrl+C dans son terminal."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J38 (.zip)",
+              "path": "resources/web/javascript/j38.zip",
+              "filename": "j38.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Que contient la clé favoris après sélection de deux livres ?",
-          "hints": ["Examine le texte fourni à setItem."]
+          "title": "Lis ce que le navigateur a enregistré",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Utilise une fenêtre privée neuve pour cet exercice. Ajoute les deux livres dans l’ordre. Dans les outils du navigateur, ouvre Stockage ou Application, puis le stockage local du site. Lis la clé `favoris`."
+            },
+            {
+              "id": "observer1",
+              "text": "Compare `a,b` avec `[\"a\",\"b\"]`. Recharge. Les favoris disparaissent. Dans `stockage.js`, repère la conversion utilisée par `sauver()` et la lecture attendue par `charger()`."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Répare la sauvegarde, recharge, puis remplace sa valeur par { dans le panneau Stockage. Recharge à nouveau.",
-          "hints": [
-            "Examine le texte fourni à setItem.",
-            "Encode le tableau en JSON avant d’écrire."
-          ]
+          "text": "Corrige l’écriture dans `sauver()`. Après rechargement, sélectionne les deux titres puis recharge encore. Vérifie que les deux boutons restent sélectionnés.",
+          "hint": "Utilise `stockage.setItem('favoris', JSON.stringify(ids));`. Après les deux clics, la clé doit contenir `[\"a\",\"b\"]`. Dans l’inspecteur, chaque bouton doit porter `aria-pressed=\"true\"`."
+        },
+        {
+          "id": "illisible",
+          "text": "Dans cette fenêtre d’exercice, remplace seulement la valeur de `favoris` par le caractère `{`. Recharge. Vérifie que la page s’ouvre sans favori et que tu peux en enregistrer un nouveau.",
+          "hint": "La lecture du JSON échoue. Le bloc `catch` de `charger()` renvoie alors `[]`. Sélectionne un livre puis recharge pour contrôler la nouvelle sauvegarde."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Enregistre un tableau que la bibliothèque peut relire.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Une liste convertie par String donne des valeurs séparées par des virgules. JSON encode la structure et les guillemets nécessaires à sa lecture.",
-            "Les favoris valides reviennent après rechargement ; une valeur illisible ouvre une bibliothèque sans favoris."
+            "La sauvegarde et la lecture doivent utiliser le même format. Un tableau encodé en JSON garde sa structure. En cas de texte illisible, la bibliothèque peut repartir avec une liste vide."
           ]
         }
       ]
@@ -71,7 +89,9 @@
   ],
   "teacherGuide": {
     "objective": "Sauvegarde les identifiants de manière relisible.",
-    "entryDiagnosis": ["Que contient la clé favoris après sélection de deux livres ?"],
+    "entryDiagnosis": [
+      "Pourquoi le texte a,b ne permet-il pas de reconstruire le tableau avec `JSON.parse()` ?"
+    ],
     "accompaniedActivity": {
       "moduleId": "js-persister",
       "blockId": "essai"
@@ -82,15 +102,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Les favoris valides reviennent après rechargement ; une valeur illisible ouvre une bibliothèque sans favoris.",
-        "answer": "Une liste convertie par String donne des valeurs séparées par des virgules. JSON encode la structure et les guillemets nécessaires à sa lecture."
+        "question": "Pourquoi le texte a,b ne permet-il pas de reconstruire le tableau avec `JSON.parse()` ?",
+        "answer": "La sauvegarde et la lecture doivent utiliser le même format. Un tableau encodé en JSON garde sa structure. En cas de texte illisible, la bibliothèque peut repartir avec une liste vide."
       }
     ],
     "preparation": [
-      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+      "Extrais l’archive et ouvre `depart` dans VS Code. Dans le terminal de ce dossier, lance `python -m http.server 8034 --bind 127.0.0.1`. Ouvre `http://127.0.0.1:8034/` et garde le terminal ouvert. Enregistre et recharge après chaque changement."
     ],
     "discoverySpeech": [
-      "localStorage garde des textes pour l’origine du site. JSON.stringify encode une liste et JSON.parse la relit. Le chargement prévoit une absence de valeur ou une valeur illisible."
+      "Le navigateur garde du texte dans `localStorage` pour une même origine, définie par le protocole, le nom du serveur et le port. Une clé permet de retrouver une valeur après un rechargement.",
+      "Pour enregistrer une liste, `JSON.stringify()` la transforme en texte JSON. Au chargement, `JSON.parse()` reconstruit le tableau."
     ],
     "example": {
       "target": {
@@ -106,9 +127,9 @@
       }
     ],
     "quickConductor": [
-      "Que contient la clé favoris après sélection de deux livres ?",
-      "Répare la sauvegarde, recharge, puis remplace sa valeur par { dans le panneau Stockage. Recharge à nouveau.",
-      "Les favoris valides reviennent après rechargement ; une valeur illisible ouvre une bibliothèque sans favoris."
+      "Utilise une fenêtre privée neuve pour cet exercice. Ajoute les deux livres dans l’ordre. Dans les outils du navigateur, ouvre Stockage ou Application, puis le stockage local du site. Lis la clé `favoris`.",
+      "Enregistre un tableau que la bibliothèque peut relire.",
+      "Dans cette fenêtre d’exercice, remplace seulement la valeur de `favoris` par le caractère `{`. Recharge. Vérifie que la page s’ouvre sans favori et que tu peux en enregistrer un nouveau."
     ],
     "references": [
       {
@@ -122,5 +143,6 @@
       "skillId": "js.modules-tests",
       "expectation": "Séparer l’adaptation des données de leur affichage."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

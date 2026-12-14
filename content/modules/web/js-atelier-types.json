@@ -8,59 +8,82 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai.",
-        "Demande décrit une fiche, Statut limite les valeurs autorisées et motif? marque un champ facultatif. unknown oblige à examiner une donnée reçue avant de l’utiliser."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de P2 (.zip)",
-          "path": "resources/web/javascript/p2.zip",
-          "filename": "p2.zip"
-        }
+        "Dans `src/modele.ts`, le type `Demande` décrit une fiche. `Statut` limite les valeurs possibles à `'ouverte'` et `'close'`. Le point d’interrogation dans `motif?: string` indique une propriété facultative.",
+        "TypeScript peut signaler une valeur incompatible dans ton code. Une réponse reçue avec le type `unknown` doit aussi être examinée quand le programme s’exécute. Écrire `as Demande` ne vérifie aucune propriété."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre `depart` dans VS Code. Lis `README.md`. Dans le terminal de ce dossier, vérifie que `node -v` indique Node.js 24, puis lance `npm ci` et `npm run dev`. Ouvre l’adresse indiquée par Vite. Utilise un second terminal dans `depart` pour les tests."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Compare ensuite tes fichiers avec ceux de `correction`. Ctrl+C arrête le serveur de développement."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de P2 (.zip)",
+              "path": "resources/web/javascript/p2.zip",
+              "filename": "p2.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Lance npm test. À quelle ligne le compilateur refuse-t-il le statut de exemple ? Qu’arrive-t-il au test du titre après cette première réparation ?",
-          "hints": ["Lis les deux valeurs acceptées par Statut avant de modifier src/exemples.ts."]
+          "title": "Lis le premier diagnostic",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Lance `npm test`. Dans ce projet, la commande vérifie d’abord les types. Repère l’erreur `TS2322` dans `src/exemples.ts`. Quelle valeur de `statut` sort des deux possibilités prévues ?"
+            },
+            {
+              "id": "observer1",
+              "text": "Compare `exemple` et `reponse` dans ce fichier. L’un est déclaré comme une demande, l’autre arrive avec le type `unknown`. Quelle propriété obligatoire manque dans le second objet ?"
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Rends le premier objet conforme. Dans lireDemande, remplace l’affirmation de type sur titre par une vérification du champ reçu. Affiche le diagnostic de la réponse incomplète.",
-          "hints": [
-            "Lis les deux valeurs acceptées par Statut avant de modifier src/exemples.ts.",
-            "Dans le garde de src/modele.ts, vérifie que 'titre' est présent et que typeof valeur.titre vaut 'string'. Tu peux alors renvoyer valeur.titre directement."
-          ]
+          "text": "Corrige le statut de la lampe et relance `npm test`. L’erreur de compilation doit disparaître. Lis maintenant l’échec du test « signale un titre absent ».",
+          "hint": "Dans `src/exemples.ts`, remplace `statut: 'en attente'` par `statut: 'ouverte'`. Garde la réponse incomplète pour tester le cas d’erreur."
+        },
+        {
+          "id": "titre",
+          "text": "Dans `lireDemande()`, exige un titre présent et de type texte. Retire ensuite l’affirmation de type utilisée pour le lire.",
+          "hint": "Dans la condition qui déclenche « Demande incomplète », ajoute `!('titre' in valeur) || typeof valeur.titre !== 'string' ||` avant le contrôle du statut. Dans l’objet renvoyé, écris `titre: valeur.titre`."
+        },
+        {
+          "id": "diagnostic",
+          "text": "Relance `npm test` puis `npm run build`. Vérifie que les deux tests réussissent et que la page affiche « Lampe » puis « Demande incomplète ».",
+          "hint": "Dans `diagnostic()`, la lecture de la réponse incomplète doit déclencher une erreur. Le bloc `catch` renvoie son message à la page."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Fais passer les deux contrôles dans l’ordre.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Le compilateur repère le statut inconnu dans l’objet écrit à la main. Le garde lit les vraies propriétés de la réponse et déclenche une erreur si le titre manque.",
-            "Les deux tests passent. La page affiche Lampe puis Demande incomplète."
+            "Un type décrit les valeurs attendues dans le code. Quand une réponse arrive, le programme doit vérifier son contenu avant de l’utiliser."
           ]
         }
       ]
@@ -70,7 +93,7 @@
   "teacherGuide": {
     "objective": "Distinguer une erreur de type dans le code d’une réponse incomplète à l’exécution.",
     "entryDiagnosis": [
-      "Lance npm test. À quelle ligne le compilateur refuse-t-il le statut de exemple ? Qu’arrive-t-il au test du titre après cette première réparation ?"
+      "Pourquoi le test du titre peut-il échouer alors que la compilation réussit ?"
     ],
     "accompaniedActivity": {
       "moduleId": "js-atelier-types",
@@ -82,15 +105,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Les deux tests passent. La page affiche Lampe puis Demande incomplète.",
-        "answer": "Le compilateur repère le statut inconnu dans l’objet écrit à la main. Le garde lit les vraies propriétés de la réponse et déclenche une erreur si le titre manque."
+        "question": "Pourquoi le test du titre peut-il échouer alors que la compilation réussit ?",
+        "answer": "Un type décrit les valeurs attendues dans le code. Quand une réponse arrive, le programme doit vérifier son contenu avant de l’utiliser."
       }
     ],
     "preparation": [
-      "Extrais l’archive et ouvre le README du dossier depart. Dans ce dossier, avec Node 24, lance npm ci puis npm run dev. Garde le serveur ouvert et utilise un second terminal dans depart pour npm test et npm run build. Compare avec correction après ton essai."
+      "Extrais l’archive et ouvre `depart` dans VS Code. Lis `README.md`. Dans le terminal de ce dossier, vérifie que `node -v` indique Node.js 24, puis lance `npm ci` et `npm run dev`. Ouvre l’adresse indiquée par Vite. Utilise un second terminal dans `depart` pour les tests."
     ],
     "discoverySpeech": [
-      "Demande décrit une fiche, Statut limite les valeurs autorisées et motif? marque un champ facultatif. unknown oblige à examiner une donnée reçue avant de l’utiliser."
+      "Dans `src/modele.ts`, le type `Demande` décrit une fiche. `Statut` limite les valeurs possibles à `'ouverte'` et `'close'`. Le point d’interrogation dans `motif?: string` indique une propriété facultative.",
+      "TypeScript peut signaler une valeur incompatible dans ton code. Une réponse reçue avec le type `unknown` doit aussi être examinée quand le programme s’exécute. Écrire `as Demande` ne vérifie aucune propriété."
     ],
     "example": {
       "target": {
@@ -111,9 +135,9 @@
       }
     ],
     "quickConductor": [
-      "Lance npm test. À quelle ligne le compilateur refuse-t-il le statut de exemple ? Qu’arrive-t-il au test du titre après cette première réparation ?",
-      "Rends le premier objet conforme. Dans lireDemande, remplace l’affirmation de type sur titre par une vérification du champ reçu. Affiche le diagnostic de la réponse incomplète.",
-      "Les deux tests passent. La page affiche Lampe puis Demande incomplète."
+      "Lance `npm test`. Dans ce projet, la commande vérifie d’abord les types. Repère l’erreur `TS2322` dans `src/exemples.ts`. Quelle valeur de `statut` sort des deux possibilités prévues ?",
+      "Fais passer les deux contrôles dans l’ordre.",
+      "Relance `npm test` puis `npm run build`. Vérifie que les deux tests réussissent et que la page affiche « Lampe » puis « Demande incomplète »."
     ],
     "references": [
       {
@@ -127,5 +151,6 @@
       "skillId": "js.frontend",
       "expectation": "Installer le dépôt depuis son fichier de verrouillage et lancer ses tests."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

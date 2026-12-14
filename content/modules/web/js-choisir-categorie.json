@@ -8,59 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
-        "Un tableau vide se note `[]`. La méthode `push(lieu)` ajoute la fiche à la fin. Crée le tableau avant la boucle pour conserver les fiches déjà retenues."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J14 (.zip)",
-          "path": "resources/web/javascript/j14.zip",
-          "filename": "j14.zip"
-        }
+        "Repars des trois lieux du modèle précédent. Phare appartient à « Littoral », Pont à « Rivière » et Refuge à « Montagne ». Comment garder seulement les lieux du littoral tout en conservant la liste complète ?",
+        "Prépare un tableau vide avec `const resultat = [];` avant la boucle. À chaque passage, le `if` compare `lieu.categorie` à la catégorie choisie. La méthode `push()` ajoute un élément à la fin d’un tableau."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Ouvre `index.html` dans ton navigateur et affiche la console. Travaille dans `script.js`. Enregistre et recharge la page après chaque modification."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Le dossier `depart` contient ta version de travail. Après tes essais, tu peux la comparer avec `correction/script.js`."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J14 (.zip)",
+              "path": "resources/web/javascript/j14.zip",
+              "filename": "j14.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Au premier tour, le lieu est Phare. Compare Littoral à la catégorie fixée. Quel tableau dois-tu voir juste après ce tour ?",
-          "hints": ["Observe à quel moment le tableau est créé."]
+          "title": "Suis le premier passage de la boucle",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Repère les deux appels à `console.table()`. Le premier montre une sélection vide et le second les trois lieux. La boucle trouve bien le Phare, mais le bloc du `if` contient seulement un commentaire."
+            },
+            {
+              "id": "ajouter",
+              "text": "Remplace le commentaire par `resultat.push(lieu);`. Au premier passage, que contient `resultat` ? Recharge. La sélection doit contenir Phare seul. Le tableau `lieux` garde ses trois fiches."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Complète l’ajout. Essaie Rivière, puis Désert. Ajoute ensuite Dune, de catégorie Littoral, aux données et réessaie Littoral.",
-          "hints": [
-            "Observe à quel moment le tableau est créé.",
-            "Place l’ajout dans la condition qui compare la catégorie du lieu courant."
-          ]
+          "text": "Demande « Rivière », puis « Désert ». Le premier essai doit donner Pont. Au second, la sélection doit être vide. Vérifie que les trois lieux d’origine sont toujours là.",
+          "hint": "Change seulement la valeur de `const categorie`. Si « Désert » donne encore des fiches, place `resultat.push(lieu);` entre les accolades du `if`."
+        },
+        {
+          "id": "dune",
+          "text": "Ajoute Dune dans la catégorie « Littoral » à la fin de `lieux`. Choisis « Littoral ». Tu dois retrouver Phare puis Dune, et quatre fiches dans la liste complète.",
+          "hint": "Après l’objet du refuge, ajoute une virgule puis `{ titre: 'Dune', categorie: 'Littoral' }`. Si seul le dernier lieu reste, vérifie que `resultat` est créé avant la boucle."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Change la catégorie, puis les données. Garde la même boucle.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Le test décide à chaque tour. Le tableau créé avant la boucle conserve les lieux retenus dans leur ordre de passage. Un ajout après la condition garderait aussi les lieux écartés.",
-            "Rivière donne Pont, Désert donne zéro ligne, puis Littoral donne Phare et Dune. Les fiches restent dans la source."
+            "Le tableau de résultats est créé une seule fois. Le test décide à chaque passage si la fiche rejoint la sélection. Les lieux retenus gardent leur ordre de départ."
           ]
         }
       ]
@@ -72,7 +90,7 @@
   "teacherGuide": {
     "objective": "Construis une deuxième liste avec les lieux d’une catégorie.",
     "entryDiagnosis": [
-      "Au premier tour, le lieu est Phare. Compare Littoral à la catégorie fixée. Quel tableau dois-tu voir juste après ce tour ?"
+      "Repère les deux appels à `console.table()`. Le premier montre une sélection vide et le second les trois lieux. La boucle trouve bien le Phare, mais le bloc du `if` contient seulement un commentaire."
     ],
     "accompaniedActivity": {
       "moduleId": "js-choisir-categorie",
@@ -84,15 +102,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Rivière donne Pont, Désert donne zéro ligne, puis Littoral donne Phare et Dune. Les fiches restent dans la source.",
-        "answer": "Le test décide à chaque tour. Le tableau créé avant la boucle conserve les lieux retenus dans leur ordre de passage. Un ajout après la condition garderait aussi les lieux écartés."
+        "question": "Pourquoi le Phare reste-t-il dans la sélection lorsque la boucle examine le Pont ?",
+        "answer": "Le tableau existe avant la boucle. Le test est faux pour le Pont, donc le tableau garde le Phare sans ajouter le Pont."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+      "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Ouvre `index.html` dans ton navigateur et affiche la console. Travaille dans `script.js`. Enregistre et recharge la page après chaque modification."
     ],
     "discoverySpeech": [
-      "Un tableau vide se note `[]`. La méthode `push(lieu)` ajoute la fiche à la fin. Crée le tableau avant la boucle pour conserver les fiches déjà retenues."
+      "Repars des trois lieux du modèle précédent. Phare appartient à « Littoral », Pont à « Rivière » et Refuge à « Montagne ». Comment garder seulement les lieux du littoral tout en conservant la liste complète ?",
+      "Prépare un tableau vide avec `const resultat = [];` avant la boucle. À chaque passage, le `if` compare `lieu.categorie` à la catégorie choisie. La méthode `push()` ajoute un élément à la fin d’un tableau."
     ],
     "example": {
       "target": {
@@ -113,9 +132,9 @@
       }
     ],
     "quickConductor": [
-      "Au premier tour, le lieu est Phare. Compare Littoral à la catégorie fixée. Quel tableau dois-tu voir juste après ce tour ?",
-      "Complète l’ajout. Essaie Rivière, puis Désert. Ajoute ensuite Dune, de catégorie Littoral, aux données et réessaie Littoral.",
-      "Rivière donne Pont, Désert donne zéro ligne, puis Littoral donne Phare et Dune. Les fiches restent dans la source."
+      "Suis le premier passage de la boucle.",
+      "Change la catégorie, puis les données. Garde la même boucle.",
+      "Le tableau existe avant la boucle. Le test est faux pour le Pont, donc le tableau garde le Phare sans ajouter le Pont."
     ],
     "references": [
       {
@@ -129,5 +148,6 @@
       "skillId": "js.objects",
       "expectation": "Lire le titre et la catégorie d’un lieu avec la notation pointée."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

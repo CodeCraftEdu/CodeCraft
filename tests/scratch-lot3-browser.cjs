@@ -124,10 +124,13 @@ withBrowser(async ({ call, evaluate, wait, origin, screenshot }) => {
       'Déboguer son jeu',
       (dom) => {
         assert(dom.includes('À réparer : ordre volontairement incorrect'));
-        assert(dom.includes('Un score qui reste à un'));
+        assert.match(
+          dom,
+          /Pourquoi le score reste-t-il à 1[\s\S]+Teste la remise à zéro[\s\S]+Pourquoi le message arrive-t-il trop tard[\s\S]+Teste le premier message/,
+        );
         assert(dom.includes('scratch-script__condition--operator'));
         assert(dom.includes('#module/scratch-temps-difficulte?parcours=scratch-debutants'));
-        assert(dom.includes('Sans solution : deux enquêtes'));
+        assert(dom.includes('Deux enquêtes'));
       },
     ],
     [
@@ -205,7 +208,8 @@ withBrowser(async ({ call, evaluate, wait, origin, screenshot }) => {
       (dom) => {
         assert(dom.includes('3, 4 ou 5 contacts'));
         assert(dom.includes('change seulement ce seuil'));
-        assert(dom.includes('Vérifie ton travail'));
+        assert(dom.includes('Construire et tester ton jeu'));
+        assert(dom.includes('Joue deux parties'));
         assert(dom.includes('#module/scratch-fin-partie?parcours=scratch-debutants'));
       },
     ],
@@ -334,6 +338,23 @@ withBrowser(async ({ call, evaluate, wait, origin, screenshot }) => {
           demo: document.querySelector('.lesson-tool-link')?.href
         })`);
         assert.equal(projectLinks.starter, 'Ouvrir le projet de départ');
+        const disclosure = 'document.querySelector("[data-activity-id=atelier]")';
+        await evaluate(disclosure + '.querySelector("summary").focus()');
+        for (const open of [true, false]) {
+          for (const type of ['keyDown', 'keyUp'])
+            await call('Input.dispatchKeyEvent', {
+              type,
+              key: 'Enter',
+              code: 'Enter',
+              windowsVirtualKeyCode: 13,
+              text: type === 'keyDown' ? '\r' : undefined,
+            });
+          await wait(disclosure + '.open === ' + open);
+          assert.equal(
+            await evaluate(disclosure + '.querySelector("a[download]").checkVisibility()'),
+            open,
+          );
+        }
         assert.equal(projectLinks.demo, `https://scratch.mit.edu/projects/${resource.demoId}/`);
         await evaluate('window.scrollTo({top:0,behavior:"instant"})');
         await screenshot(resource.id + '-projets-en-ligne');
@@ -390,7 +411,7 @@ withBrowser(async ({ call, evaluate, wait, origin, screenshot }) => {
           await evaluate('new URLSearchParams(location.hash.split("?")[1]).get("parcours")'),
           'scratch-debutants',
         );
-        for (const id of ['niveau', 'actions']) {
+        for (const id of ['construction', 'niveau', 'actions', 'receptions']) {
           assert(
             await evaluate(
               'document.querySelector("[data-activity-id=' + id + '] .scratch-script") !== null',
@@ -407,7 +428,25 @@ withBrowser(async ({ call, evaluate, wait, origin, screenshot }) => {
           '?parcours=scratch-debutants&activite=' +
           resource.practice,
       });
-      await wait('document.querySelector("[data-activity-id=atelier]").open');
+      await wait(
+        'document.querySelector("[data-activity-id=' +
+          resource.practice +
+          ']")?.getClientRects().length > 0',
+      );
+      assert.equal(
+        await evaluate('document.querySelector("[data-activity-id=atelier]").open'),
+        false,
+      );
+      assert(
+        await evaluate(
+          'document.querySelector("[data-activity-id=preparer] a[download]").getClientRects().length > 0',
+        ),
+      );
+      assert(
+        await evaluate(
+          'document.querySelector(".lesson-tool-link").closest("details").dataset.activityId === "atelier"',
+        ),
+      );
       assert(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'));
       await captureActivity(resource.practice, resource.id + '-' + resource.practice + '-' + width);
     }
@@ -417,9 +456,7 @@ withBrowser(async ({ call, evaluate, wait, origin, screenshot }) => {
         JSON.stringify('Guide professeur : ' + resource.title) +
         ')',
     );
-    assert(
-      (await evaluate('document.body.textContent')).includes('L’activité repliée est indépendante'),
-    );
+    assert((await evaluate('document.body.textContent')).includes('Réserver la référence repliée'));
     for (const projectId of [resource.starterId, resource.demoId]) {
       assert(
         await evaluate(

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { studentDom } = require('./helpers/student-dom.cjs');
 const { loadCatalog } = require('../scripts/catalog/load-catalog.cjs');
 
-test('support clones mobiles : deux piles accessibles et activité indépendante repliée', () => {
+test('support clones mobiles : deux piles accessibles et référence repliée', () => {
   const dom = studentDom();
   try {
     dom.window.HTMLElement.prototype.scrollIntoView = () => {};
@@ -25,7 +25,7 @@ test('support clones mobiles : deux piles accessibles et activité indépendante
       movement.querySelector('.scratch-quick-steps').textContent.includes('Glisse abscisse x'),
     );
     dom.navigate('#module/scratch-clones-mobiles?parcours=scratch-debutants&activite=hauteur');
-    assert.equal(main.querySelector('[data-activity-id="atelier"]').open, true);
+    assert.equal(main.querySelector('[data-activity-id="atelier"]').open, false);
     assert.equal(main.querySelector('[data-activity-id="bonus"]').open, true);
     assert(main.querySelector('[data-activity-id="hauteur"]'));
   } finally {

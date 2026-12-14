@@ -13,133 +13,170 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "reperes",
-      "title": "1 : Ton atelier de jeu",
+      "id": "scratch-lecture",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Clique sur Ouvrir Scratch et garde CodeCraft ouvert à côté. À la fin de l’essai, tu enregistreras ton projet sur ton ordinateur.",
-        "Si Scratch est en anglais, clique sur le globe en haut et choisis Français. Ferme le tutoriel qui masque l’éditeur si nécessaire. Nous gardons le chat déjà présent.",
-        "La scène est la zone où tu vois le résultat. Un sprite est un personnage ou un objet du projet : le chat est notre premier sprite. Clique sur sa miniature sous la scène pour le sélectionner.",
-        "L’onglet Code affiche les catégories de blocs à gauche et la zone de programmation au centre. Fais glisser un bloc vers cette zone pour donner une instruction au sprite sélectionné. Un script est un ensemble de blocs accrochés."
+        "Dans Scratch, tu donnes des instructions à un personnage ou à un objet appelé sprite. Les blocs accrochés forment un script. Le résultat apparaît sur la scène."
       ]
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "2 : Une première action",
-      "paragraphs": [
-        "Dans la catégorie bleue Mouvement, glisse « avancer de 10 pas » au centre. Clique directement sur ce bloc : le chat avance un peu. Clique une deuxième fois pour observer un nouveau déplacement.",
-        "Dans la catégorie jaune Événements, prends « quand le drapeau vert est cliqué ». Accroche le bloc bleu juste dessous : rapproche-le jusqu’à voir qu’ils s’emboîtent.",
-        "Clique maintenant sur le drapeau vert au-dessus de la scène : le script démarre. Le bouton rouge voisin sert à arrêter les scripts en cours. Ce petit script finit vite : si rien ne tourne encore, arrêter ne change rien.",
-        "Assemble les deux blocs comme sur le modèle ci-dessous. C’est un repère visuel : retrouve les vrais blocs dans Scratch, puis teste avec le drapeau."
-      ],
-      "visualScript": {
-        "caption": "Deux blocs accrochés : un seul script",
-        "blocks": [
-          {
-            "category": "events",
-            "label": "Événements",
-            "parts": [
-              "quand le ",
+      "id": "scratch-pratique",
+      "title": "Essayer avec le modèle · Dans Scratch",
+      "paragraphs": ["Fais avancer le chat au clic sur le drapeau vert."],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "reperes",
+          "title": "Ton atelier de jeu",
+          "paragraphs": [
+            "Garde CodeCraft ouvert à côté de Scratch. Si nécessaire, utilise le globe pour choisir Français et ferme le tutoriel.",
+            "Sous la scène, sélectionne la miniature du chat. Dans l’onglet Code, les blocs sont rangés à gauche par catégorie. Glisse-les au centre pour les assembler."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Une première action",
+          "paragraphs": [
+            "Dans la catégorie bleue Mouvement, glisse « avancer de 10 pas » au centre. Clique directement sur ce bloc : le chat avance un peu. Clique une deuxième fois pour observer un nouveau déplacement.",
+            "Dans la catégorie jaune Événements, prends « quand le drapeau vert est cliqué ». Accroche le bloc bleu juste dessous : rapproche-le jusqu’à voir qu’ils s’emboîtent.",
+            "Clique maintenant sur le drapeau vert au-dessus de la scène : le script démarre. Le bouton rouge voisin sert à arrêter les scripts en cours. Ce petit script finit vite : si rien ne tourne encore, arrêter ne change rien.",
+            "Assemble les deux blocs comme sur le modèle ci-dessous. C’est un repère visuel : retrouve les vrais blocs dans Scratch, puis teste avec le drapeau."
+          ],
+          "visualScript": {
+            "caption": "Deux blocs accrochés : un seul script",
+            "blocks": [
               {
-                "flag": true
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ],
+                "explanation": "Le départ : un clic sur le drapeau lance la pile."
               },
-              " est cliqué"
-            ],
-            "explanation": "Le départ : un clic sur le drapeau lance la pile."
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "avancer de ",
+                  {
+                    "value": "10"
+                  },
+                  " pas"
+                ],
+                "explanation": "L’action : le chat avance de 10 pas."
+              }
+            ]
           },
-          {
-            "category": "motion",
-            "label": "Mouvement",
-            "parts": [
-              "avancer de ",
-              {
-                "value": "10"
-              },
-              " pas"
-            ],
-            "explanation": "L’action : le chat avance de 10 pas."
-          }
-        ]
-      },
-      "shortSteps": [
-        "Cherche le départ dans Événements (jaune) et « avancer de 10 pas » dans Mouvement (bleu).",
-        "Accroche le bloc bleu sous le bloc jaune, comme sur le modèle.",
-        "Clique sur le drapeau vert au-dessus de la scène : observe le chat. Le bouton rouge arrête les scripts en cours."
-      ],
-      "code": "Événements : quand le drapeau vert est cliqué\n  Mouvement : avancer de 10 pas"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "À toi : repérer et essayer",
-      "intro": "Avance une étape à la fois.",
-      "items": [
-        {
-          "id": "scene",
-          "text": "Montre la scène, puis sélectionne la miniature du chat.",
-          "hint": "La scène montre le résultat. La miniature choisit le sprite dont tu modifies le code."
+          "shortSteps": [
+            "Cherche le départ dans Événements (jaune) et « avancer de 10 pas » dans Mouvement (bleu).",
+            "Accroche le bloc bleu sous le bloc jaune, comme sur le modèle.",
+            "Le bouton rouge permet d’arrêter un script en cours."
+          ],
+          "code": "Événements : quand le drapeau vert est cliqué\n  Mouvement : avancer de 10 pas"
         },
         {
-          "id": "bloc",
-          "text": "Assemble les deux blocs de l’exemple, puis clique sur le drapeau vert.",
-          "hint": "Le bloc jaune doit toucher le bloc bleu. Le drapeau est au-dessus de la scène."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Observe le chat",
+          "intro": "Pars du milieu de la scène pour voir les deux essais.",
+          "items": [
+            {
+              "id": "scene",
+              "text": "Repère le chat sur la scène. Vérifie que sa miniature est sélectionnée.",
+              "hint": "La scène montre le résultat. La miniature choisit le sprite dont tu modifies le code."
+            },
+            {
+              "id": "bloc",
+              "text": "Clique sur le drapeau. Le chat doit avancer de 10 pas.",
+              "hint": "Le bloc jaune doit toucher le bloc bleu. Le drapeau est au-dessus de la scène."
+            },
+            {
+              "id": "changer",
+              "text": "Remplace 10 par 30 dans le bloc bleu. Prédis ce qui change, puis teste.",
+              "hint": "Le nombre indique la distance. Ce n’est pas la vitesse ni le nombre de clics."
+            },
+            {
+              "id": "expliquer",
+              "text": "Explique avec tes mots où tu écris les instructions et où tu vois leur résultat.",
+              "hint": "La zone Code contient les blocs ; la scène montre ce qu’ils font."
+            }
+          ]
         },
         {
-          "id": "changer",
-          "text": "Remplace 10 par 30 dans le bloc bleu. Prédis ce qui change, puis teste.",
-          "hint": "Le nombre indique la distance. Ce n’est pas la vitesse ni le nombre de clics."
-        },
-        {
-          "id": "expliquer",
-          "text": "Explique avec tes mots où tu écris les instructions et où tu vois leur résultat.",
-          "hint": "La zone Code contient les blocs ; la scène montre ce qu’ils font."
+          "type": "lesson",
+          "id": "conserver",
+          "title": "Sauvegarder sans compte",
+          "paragraphs": [
+            "Choisis Fichier → Sauvegarder sur votre ordinateur. Ton navigateur télécharge un fichier .sb3. Repère-le dans tes téléchargements et garde-le dans un dossier que tu peux retrouver. Tu peux le nommer `premier-essai.sb3`.",
+            "Le téléchargement garde l’état du projet à ce moment-là. Après de nouvelles modifications, télécharge une nouvelle version : ne suppose pas que l’ancien fichier a changé.",
+            "Pour rouvrir : dans Scratch, choisis Fichier → Charger depuis votre ordinateur et sélectionne ton .sb3. Attention : charger remplace le projet ouvert. Sauvegarde d’abord ton travail actuel si tu veux le garder.",
+            "N’utilise pas ton nom complet ou d’autres informations personnelles dans le titre. Il n’est pas nécessaire de partager le projet en ligne."
+          ]
         }
       ]
     },
     {
       "type": "lesson",
-      "id": "conserver",
-      "title": "3 : Sauvegarder sans compte",
-      "paragraphs": [
-        "Choisis Fichier → Sauvegarder sur votre ordinateur. Ton navigateur télécharge un fichier .sb3. Repère-le dans tes téléchargements et garde-le dans un dossier que tu peux retrouver. Tu peux le nommer `premier-essai.sb3`.",
-        "Le téléchargement garde l’état du projet à ce moment-là. Après de nouvelles modifications, télécharge une nouvelle version : ne suppose pas que l’ancien fichier a changé.",
-        "Pour rouvrir : dans Scratch, choisis Fichier → Charger depuis votre ordinateur et sélectionne ton .sb3. Attention : charger remplace le projet ouvert. Sauvegarde d’abord ton travail actuel si tu veux le garder.",
-        "N’utilise pas ton nom complet ou d’autres informations personnelles dans le titre. Il n’est pas nécessaire de partager le projet en ligne."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "autonomie",
-      "title": "Sans modèle : retrouve ton atelier",
-      "intro": "Replie ou remonte moins souvent vers les exemples. Tu peux utiliser un indice si tu bloques.",
-      "items": [
+      "id": "scratch-autonomie",
+      "title": "Faire seul · Dans Scratch",
+      "paragraphs": ["Peux-tu rouvrir ton projet et refaire un essai sans le modèle ?"],
+      "blocks": [
         {
-          "id": "reouvrir",
-          "text": "Télécharge ton projet, puis recharge ce fichier. Vérifie que tes deux blocs sont encore présents.",
-          "hint": "Sauvegarde avant de charger. Un fichier .sb3 contient le projet, pas seulement une image."
+          "type": "tasks",
+          "id": "autonomie",
+          "title": "Retrouve tes blocs",
+          "intro": "Sauvegarde le travail ouvert avant de charger un fichier. Le chargement le remplace.",
+          "items": [
+            {
+              "id": "reouvrir",
+              "text": "Dans Fichier → Charger depuis votre ordinateur, choisis le .sb3 que tu viens de sauvegarder. Retrouve les deux blocs du chat.",
+              "hint": "Sauvegarde avant de charger. Un fichier .sb3 contient le projet, pas seulement une image."
+            },
+            {
+              "id": "autonome",
+              "text": "Sans regarder le modèle, montre le sprite sélectionné, la zone de code, le drapeau et le bouton d’arrêt.",
+              "hint": "Essaie de les montrer avant de relire la partie 1."
+            },
+            {
+              "id": "preuve",
+              "text": "Relance ton script et explique pourquoi cliquer sur le drapeau le démarre.",
+              "hint": "Le bloc Événements indique ce qui déclenche le script."
+            }
+          ]
         },
         {
-          "id": "autonome",
-          "text": "Sans regarder le modèle, montre le sprite sélectionné, la zone de code, le drapeau et le bouton d’arrêt.",
-          "hint": "Essaie de les montrer avant de relire la partie 1."
+          "type": "details",
+          "id": "option",
+          "title": "Pour aller plus loin",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Un autre essai",
+              "intro": "Seulement si les repères sont clairs.",
+              "items": [
+                {
+                  "id": "distance",
+                  "text": "Teste 5 puis 40 pas. Explique quelle valeur déplace le chat le plus loin, puis sauvegarde.",
+                  "hint": "Tu changes seulement le nombre du bloc Mouvement."
+                }
+              ]
+            }
+          ]
         },
         {
-          "id": "preuve",
-          "text": "Relance ton script et explique pourquoi cliquer sur le drapeau le démarre.",
-          "hint": "Le bloc Événements indique ce qui déclenche le script."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus : un autre essai",
-      "intro": "Seulement si les repères sont clairs.",
-      "items": [
-        {
-          "id": "distance",
-          "text": "Teste 5 puis 40 pas. Explique quelle valeur déplace le chat le plus loin, puis sauvegarde.",
-          "hint": "Tu changes seulement le nombre du bloc Mouvement."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "La miniature indique à qui appartiennent les blocs. Le fichier .sb3 garde ton projet tel qu’il était au moment de la sauvegarde."
+          ]
         }
       ]
     }
@@ -266,5 +303,6 @@
         "url": "https://scratch.mit.edu/help/starter_projects/"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

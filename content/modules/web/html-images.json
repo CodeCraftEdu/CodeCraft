@@ -8,13 +8,11 @@
     {
       "type": "lesson",
       "id": "cours",
-      "title": "1 : Une source et un texte alternatif : exemple explicatif",
+      "title": "Comprendre · À observer dans CodeCraft",
       "paragraphs": [
-        "img insère une image. src indique sa source ; alt donne un texte qui transmet l’information utile apportée par l’image dans cette page.",
-        "Le texte alternatif aide notamment les personnes qui utilisent un lecteur d’écran et peut remplacer une image absente. Ce n’est pas une légende visible sous l’image.",
-        "Une image montrant une forme à reconnaître peut avoir alt=\"Un carré bleu\". Après remplacement par un cercle orange, cette description doit changer.",
-        "Contrairement à p ou a, img n’entoure pas de contenu : elle n’a pas de balise de fermeture.",
-        "Dans cet exemple, le fichier `carre-bleu.png` est rangé dans le dossier `images`, à côté de la page HTML."
+        "La balise <img> affiche une image. `src` indique où la trouver. `alt` décrit l’information que l’image apporte. <img> n’a pas de balise fermante.",
+        "Dans l’aperçu, passe d’une image disponible à une source introuvable. Le texte alternatif reste utile si l’image manque et peut être lu par un lecteur d’écran.",
+        "Dans les fichiers d’un projet local, `images/carre-bleu.png` désigne un fichier situé dans le dossier `images`, à côté de la page HTML."
       ],
       "code": "<img src=\"images/carre-bleu.png\" alt=\"Un carré bleu\">",
       "demonstration": {
@@ -42,154 +40,133 @@
     },
     {
       "type": "lesson",
-      "id": "ressources-intro",
-      "title": "2 : Choisis la bonne source",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans CodePen",
       "paragraphs": [
-        "Une image peut venir d’un site : `src` contient alors son adresse complète. Dans CodePen, utilise le lien d’une image en ligne.",
-        "Une image peut aussi être un fichier de ton projet. Télécharge le dessin et place-le dans le dossier `images`, à côté de `index.html`. Écris son chemin dans `src`, par exemple `images/carre-bleu.png`.",
-        "Les deux images PNG ci-dessous sont fournies par CodeCraft. Choisis leur lien ou télécharge leur fichier pour ton projet."
-      ]
-    },
-    {
-      "type": "resource",
-      "id": "ressource-carre",
-      "title": "Image de départ : carré bleu",
-      "resourceId": "carre-bleu"
-    },
-    {
-      "type": "resource",
-      "id": "ressource-cercle",
-      "title": "Image de remplacement : cercle orange",
-      "resourceId": "cercle-orange"
-    },
-    {
-      "type": "tasks",
-      "id": "exercices",
-      "title": "3 : Exercice guidé",
-      "intro": "Dans HTML sur CodePen, commence avec <img src=\"\" alt=\"\">. Remplis d’abord src, puis rédige toi-même alt. Avance une étape à la fois.",
-      "items": [
-        {
-          "id": "premiere-image",
-          "text": "Clique sur « Copier le lien » du carré bleu. Colle l’adresse dans `src` et observe l’image dans l’aperçu.",
-          "hints": [
-            "Repère src et ses deux guillemets.",
-            "Place le curseur entre ces guillemets ; ne colle pas une balise img complète à cet endroit.",
-            "Compare la structure avec l’exemple explicatif : src contient la source, alt contiendra ton texte.",
-            "Recopie uniquement la source avec le bouton puis colle-la entre les guillemets de src. Écris ensuite ta description dans alt."
-          ]
-        },
-        {
-          "id": "modifier-alt",
-          "text": "Décris la forme et sa couleur avec tes mots dans alt. Observe que ce texte ne devient pas une légende."
-        },
-        {
-          "id": "modifier-image",
-          "text": "Copie le lien du cercle orange dans `src`. Adapte ensuite `alt` à la nouvelle image.",
-          "hints": [
-            "Regarde d’abord ce qui a changé dans l’image.",
-            "Change le contenu des guillemets de src, puis ceux de alt.",
-            "Compare le dessin affiché avec les mots que tu as écrits dans alt.",
-            "Remplace un attribut à la fois et vérifie le résultat après chaque changement."
-          ]
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "aide-fondations",
-      "title": "Une page de départ pour ajouter ton image",
+        "Écris la balise du modèle dans le panneau HTML. Pour y insérer les dessins ci-dessous, utilise « Copier le lien » sur la version en ligne de CodeCraft."
+      ],
+      "externalLink": {
+        "label": "Ouvrir un Pen",
+        "url": "https://codepen.io/pen"
+      },
       "blocks": [
         {
           "type": "lesson",
           "id": "squelette",
-          "title": "Une petite page à compléter",
-          "paragraphs": [
-            "Le titre et le paragraphe sont déjà écrits. Complète la balise `<img>` pour ajouter ton image.",
-            "Sous le carré bleu, clique sur « Copier le lien ». Colle l’adresse dans `src` et décris l’image dans `alt`. Tu peux ensuite personnaliser les textes.",
-            "Observe comment src et alt changent le résultat dans l’aperçu."
-          ],
-          "code": "<h1>Mes formes</h1>\n<p>Voici une forme que je reconnais.</p>\n<img src=\"\" alt=\"\">"
+          "title": "Panneau HTML",
+          "filename": "Panneau HTML",
+          "paragraphs": [],
+          "code": "<img src=\"\" alt=\"\">"
+        },
+        {
+          "type": "resource",
+          "id": "ressource-carre",
+          "title": "Image de départ : carré bleu",
+          "resourceId": "carre-bleu"
+        },
+        {
+          "type": "resource",
+          "id": "ressource-cercle",
+          "title": "Image de remplacement : cercle orange",
+          "resourceId": "cercle-orange"
+        },
+        {
+          "type": "tasks",
+          "id": "exercices",
+          "title": "Affiche le carré bleu",
+          "items": [
+            {
+              "id": "premiere-image",
+              "text": "Colle le lien du carré dans `src` et regarde l’aperçu.",
+              "hint": "Colle uniquement l’adresse entre les guillemets de `src=\"\"`."
+            },
+            {
+              "id": "modifier-alt",
+              "text": "Décris la forme et sa couleur dans `alt`. Ton texte reste dans le code quand l’image s’affiche."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "4 : Mission autonome",
-      "intro": "Présente une forme avec un titre, un paragraphe et une image. Tu peux utiliser la page de départ ci-dessus ou écrire toi-même le titre et le paragraphe.",
+      "title": "Faire seul · Dans le même Pen",
       "items": [
         {
           "id": "image-section",
-          "text": "Crée un titre et un paragraphe, ou conserve ceux de la page de départ pour te concentrer sur l’image."
-        },
-        {
-          "id": "mission-image",
-          "text": "Place le lien ou le chemin du dessin choisi dans `src`, puis décris l’image dans `alt`."
+          "text": "Ajoute un titre et un paragraphe pour présenter le carré bleu."
         },
         {
           "id": "mission-remplacer",
-          "text": "Remplace l’image et vérifie que son texte alternatif reste adapté."
+          "text": "Remplace le carré par le cercle orange. Fais correspondre le titre, le paragraphe et le texte alternatif au nouveau dessin.",
+          "hint": "Colle le lien du cercle dans `src` et écris `alt=\"Un cercle orange\"`."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "depannage",
-      "title": "Consolidation : Une image absente",
-      "intro": "Teste volontairement une erreur, puis corrige-la. Utilise les deux ressources disponibles au-dessus.",
-      "items": [
+      ],
+      "intro": "Garde la balise <img> de ton essai.",
+      "blocks": [
         {
-          "id": "source-incorrecte",
-          "text": "Remplace temporairement src par `image-introuvable.png`. Observe, puis rétablis une source fournie.",
-          "hints": [
-            "Observe l’image absente et relis src.",
-            "Un nom de fichier seul ne suffit pas si ce fichier n’existe pas à cet endroit.",
-            "Compare src avec la source obtenue par « Copier le lien ».",
-            "Rétablis le lien ou le chemin correct dans `src`, puis recharge l’aperçu."
+          "type": "details",
+          "id": "aide-fondations",
+          "title": "L’image ne s’affiche pas",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "depannage",
+              "title": "Vérifie la source",
+              "items": [
+                {
+                  "id": "source-incorrecte",
+                  "text": "Essaie temporairement `src=\"image-introuvable.png\"`. Observe le résultat, puis rétablis l’adresse du dessin.",
+                  "hint": "Recopie l’adresse du dessin dans `src`. Garde la description dans `alt`."
+                },
+                {
+                  "id": "attributs-inverses",
+                  "text": "Dans `<img src=\"Un carré bleu\" alt=\"images/carre-bleu.png\">`, quel attribut doit contenir l’adresse ? Corrige la balise avec le lien du carré.",
+                  "hint": "Écris l’adresse dans `src` et « Un carré bleu » dans `alt`."
+                }
+              ]
+            }
           ]
         },
         {
-          "id": "attributs-inverses",
-          "text": "Répare cet extrait : <img src=\"Un carré bleu\" alt=\"images/carre-bleu.png\">. Dans CodePen, utilise le lien du carré.",
-          "hints": [
-            "Quel attribut doit contenir la description ?",
-            "src attend la source, alt attend le texte alternatif.",
-            "Compare avec le premier exemple commenté.",
-            "Copie la source du carré dans src avec le bouton dédié, puis rédige la description dans alt. Teste le résultat."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "`src` indique l’adresse de l’image. `alt` décrit ce qu’elle apporte à la page. Quand le dessin change, vérifie les deux attributs."
           ]
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus-presentation",
-      "title": "Bonus : Deuxième présentation illustrée",
-      "intro": "Si ta première présentation fonctionne, ajoute une autre présentation. Si tu ne connais pas h2, le titre et le paragraphe sont fournis dans l’indice : utilise-les sans devoir maîtriser une nouvelle balise.",
-      "items": [
+        },
         {
-          "id": "deuxieme-image",
-          "text": "Ajoute une deuxième présentation avec titre, paragraphe et image. Utilise les textes fournis dans l’indice si nécessaire, puis remplis src et rédige alt.",
-          "hint": "Tu peux recopier le h2 et le p ci-dessous tels quels. Ton objectif ici reste l’image et sa description.",
-          "syntax": "<h2>Une autre forme</h2>\n<p>Voici une deuxième forme à observer.</p>\n<img src=\"\" alt=\"\">"
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus-lien",
-      "title": "Bonus : Une image cliquable",
-      "intro": "Seulement si tu sais déjà créer un lien avec a et href. Sinon, tu peux passer ce bonus et revenir après Liens HTML.",
-      "items": [
-        {
-          "id": "image-lien",
-          "text": "Transforme une image en lien vers https://example.com. Vérifie la destination et adapte alt pour annoncer le lien.",
-          "hints": [
-            "Repère l’image et le lien qui doit l’entourer.",
-            "L’image remplace le texte cliquable entre <a> et </a>.",
-            "Compare avec la syntaxe repliée ci-dessous.",
-            "Entoure img de <a href=\"https://example.com\"> et </a>. Dans le modèle, colle l’adresse de l’image dans src et rédige toi-même alt pour annoncer la destination du lien. Teste le clic."
-          ],
-          "syntax": "<a href=\"https://example.com\">\n  <img src=\"\" alt=\"\">\n</a>"
+          "type": "details",
+          "id": "bonus-images",
+          "title": "Ajouter une autre image ou la rendre cliquable",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus-presentation",
+              "title": "Présente une autre forme",
+              "items": [
+                {
+                  "id": "deuxieme-image",
+                  "text": "Ajoute une seconde image avec un sous-titre et un paragraphe.",
+                  "hint": "Ajoute un <h2>, un <p>, puis une balise <img> avec sa propre source et sa description."
+                }
+              ]
+            },
+            {
+              "type": "tasks",
+              "id": "bonus-lien",
+              "title": "Rends l’image cliquable",
+              "items": [
+                {
+                  "id": "image-lien",
+                  "text": "Réutilise la balise <a> pour faire de ton image un lien vers `https://example.com`. Décris la destination dans `alt` et teste le clic.",
+                  "hint": "Entoure toute la balise <img> avec `<a href=\"https://example.com\">` et </a>."
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -312,7 +289,6 @@
     "preparation": [
       "Ouvrir CodePen sur un projet vide et vérifier l’accès à la zone HTML.",
       "Ouvrir les deux images PNG de la section Ressources. Le bouton « Copier le lien » fournit leur adresse sur le site. Pour CodePen, utiliser une version du site hébergée en HTTPS et accessible publiquement.",
-      "Pour un projet local, télécharger les deux PNG dans le dossier images, à côté de index.html, avec la même arborescence que dans l’exemple. Un chemin local ne fonctionne pas dans CodePen.",
       "Si un fichier manque ou si un service est indisponible, fournir à nouveau la ressource : ne pas traiter la panne comme une erreur de l’élève."
     ],
     "why": "Une page doit transmettre son contenu même lorsque l’image n’est pas perçue. Séparer src et alt évite de confondre adresse, description et légende.",
@@ -425,5 +401,7 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data"
       }
     ]
-  }
+  },
+  "showTool": false,
+  "prerequisitesInContent": true
 }

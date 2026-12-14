@@ -22,117 +22,134 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "page",
-      "title": "Prépare la page qui recevra les cartes",
-      "filename": "index.html",
-      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma collection de cartes</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma collection de cartes</h1>\n    <div id=\"cartes\" class=\"cartes\"></div>\n  </body>\n</html>",
+      "id": "objectif",
+      "title": "Ta mission",
       "paragraphs": [
-        "Reprends le dossier de J11 ou crée un dossier avec `index.html`, `style.css` et `script.js`. Enregistre chaque exemple dans le fichier indiqué.",
-        "Dans le HTML, repère le conteneur `<div>` vide. Le script y ajoutera les cartes. Son identifiant `cartes` permet de le sélectionner et sa classe `cartes` applique la mise en page."
-      ],
-      "activityLink": {
-        "moduleId": "js-boucles",
-        "blockId": "exemple",
-        "label": "Revoir la boucle sur les titres"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "style",
-      "title": "Retrouve la mise en page de la collection",
-      "filename": "style.css",
-      "code": "body {\n  margin: 16px;\n  font: 1rem/1.5 system-ui, sans-serif;\n}\n\n.cartes {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.carte {\n  box-sizing: border-box;\n  width: 156px;\n  max-width: 100%;\n  padding: 12px;\n  border: 1px solid #7653a5;\n  background-color: #f7f1e6;\n}\n\n@media (max-width: 520px) {\n  .cartes {\n    flex-direction: column;\n  }\n\n  .carte {\n    width: 100%;\n  }\n}",
-      "paragraphs": [
-        "Enregistre cette feuille CSS. La classe `cartes` organise les articles et les laisse revenir à la ligne. Chaque article recevra la classe `carte`. Sur un écran de 520 px ou moins, les cartes s’affichent en colonne."
-      ],
-      "activityLink": {
-        "moduleId": "css-adaptation-ecrans",
-        "blockId": "seuil",
-        "label": "Revoir la mise en page sur un petit écran"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "exemple",
-      "title": "Crée et ajoute une première carte",
-      "filename": "script.js",
-      "code": "const conteneur = document.querySelector('#cartes');\n\nfunction creerCarte(titre) {\n  const carte = document.createElement('article');\n  carte.classList.add('carte');\n\n  const nom = document.createElement('h2');\n  nom.textContent = titre;\n  carte.appendChild(nom);\n\n  return carte;\n}\n\nconst carte = creerCarte('Phare');\nconteneur.appendChild(carte);",
-      "paragraphs": [
-        "Remplace le contenu de `script.js` par ce code. Avant d’ouvrir la page, prévois le titre de la carte et l’endroit où elle apparaîtra.",
-        "`createElement()` crée un élément. La fonction crée un `<article>` et un `<h2>`, puis remplit le titre. `carte.appendChild(nom)` ajoute le titre dans l’article.",
-        "La variable `carte` dans `creerCarte()` est locale à la fonction. `return carte` renvoie l’article. La déclaration `const carte = creerCarte('Phare')` range ce résultat dans une autre variable, utilisée à la dernière ligne pour ajouter l’article à la page.",
-        "Ouvre l’inspecteur et retrouve le `<div>`, l’`<article>` et son `<h2>`."
+        "Transforme ta liste de titres en une collection visible dans la page. Chaque titre doit donner une carte, dans l’ordre du tableau. Quand tu modifies la liste, la collection doit suivre au prochain chargement.",
+        "Ajoute ensuite un bouton « Mettre en avant » pour entourer la collection. Les cartes doivent rester lisibles sur ordinateur et sur téléphone."
       ]
     },
     {
       "type": "lesson",
-      "id": "boucle",
-      "title": "Crée une carte pour chaque titre",
-      "filename": "script.js",
-      "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nfor (const titre of titres) {\n  const carte = creerCarte(titre);\n  conteneur.appendChild(carte);\n}",
+      "id": "depart",
+      "title": "Préparer le projet · Dans VS Code",
       "paragraphs": [
-        "Dans `script.js`, garde la sélection du conteneur et la définition de `creerCarte()`. Remplace les deux dernières lignes, celles qui créent et ajoutent « Phare », par le code ci-dessous.",
-        "Prévois combien de cartes seront visibles et dans quel ordre. Enregistre et recharge pour vérifier. À chaque passage, la fonction crée une nouvelle carte et la boucle l’ajoute au conteneur."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Vérifie le lien entre la liste et les cartes",
-      "items": [
+        "Ouvre une copie du dossier de J11 ou crée un nouveau dossier. Enregistre les trois exemples dans `index.html`, `style.css` et `script.js`, côte à côte."
+      ],
+      "blocks": [
         {
-          "id": "ajouter",
-          "text": "Ajoute « Grotte » à la fin du tableau. Recharge et vérifie qu’une quatrième carte apparaît."
+          "type": "lesson",
+          "id": "page",
+          "title": "Dans index.html",
+          "filename": "index.html",
+          "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma collection de cartes</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma collection de cartes</h1>\n    <div id=\"cartes\" class=\"cartes\"></div>\n  </body>\n</html>",
+          "paragraphs": [
+            "Repère le `<div>` vide qui recevra les cartes. Le script le retrouve avec `#cartes` et la feuille de style organise son contenu avec `.cartes`."
+          ],
+          "activityLink": {
+            "moduleId": "js-boucles",
+            "blockId": "exemple",
+            "label": "Revoir la boucle sur les titres"
+          }
         },
         {
-          "id": "vide",
-          "text": "Essaie avec un tableau vide. Recharge et observe la page, puis rétablis la liste. Explique pourquoi le titre de la page reste visible quand aucune carte n’est créée."
+          "type": "lesson",
+          "id": "style",
+          "title": "Dans style.css",
+          "filename": "style.css",
+          "code": "body {\n  margin: 16px;\n  font: 1rem/1.5 system-ui, sans-serif;\n}\n\n.cartes {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.carte {\n  box-sizing: border-box;\n  width: 156px;\n  max-width: 100%;\n  padding: 12px;\n  border: 1px solid #7653a5;\n  background-color: #f7f1e6;\n}\n\n@media (max-width: 520px) {\n  .cartes {\n    flex-direction: column;\n  }\n\n  .carte {\n    width: 100%;\n  }\n}",
+          "paragraphs": [
+            "La classe `.cartes` organise la collection. La classe `.carte` donne son apparence à chaque article. Sur un écran de 520 px ou moins, les cartes s’alignent en colonne."
+          ],
+          "activityLink": {
+            "moduleId": "css-adaptation-ecrans",
+            "blockId": "seuil",
+            "label": "Revoir la mise en page sur un petit écran"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans script.js",
+          "filename": "script.js",
+          "code": "const conteneur = document.querySelector('#cartes');\n\nfunction creerCarte(titre) {\n  const carte = document.createElement('article');\n  carte.classList.add('carte');\n\n  const nom = document.createElement('h2');\n  nom.textContent = titre;\n  carte.appendChild(nom);\n\n  return carte;\n}\n\nconst carte = creerCarte('Phare');\nconteneur.appendChild(carte);",
+          "paragraphs": [
+            "Remplace le contenu du script par ce modèle. La fonction `creerCarte()` crée un `<article>` et un `<h2>` avec `createElement()`. Elle remplit le titre, l’ajoute à l’article avec `appendChild()`, puis renvoie l’article avec `return`.",
+            "La constante `carte` de la fonction est locale. À la fin du script, une autre constante reçoit l’article renvoyé. La dernière ligne l’ajoute à la page. Ouvre `index.html` et retrouve « Phare ». Dans l’inspecteur, repère le `<h2>` dans l’article du conteneur."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "boucle",
+          "title": "Crée une carte pour chaque titre",
+          "filename": "script.js",
+          "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nfor (const titre of titres) {\n  const carte = creerCarte(titre);\n  conteneur.appendChild(carte);\n}",
+          "paragraphs": [
+            "Garde le conteneur et la définition de `creerCarte()`. Remplace les deux dernières lignes de `script.js`, à partir de `const carte = creerCarte('Phare');`, par cette boucle et son tableau.",
+            "Enregistre et recharge. La boucle doit ajouter trois articles, dans l’ordre « Phare », « Pont », « Refuge »."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Essaie deux tailles de liste",
+          "items": [
+            {
+              "id": "ajouter",
+              "text": "Ajoute « Grotte » à la fin du tableau. Recharge et vérifie qu’une quatrième carte apparaît."
+            },
+            {
+              "id": "vide",
+              "text": "Essaie avec un tableau vide. Recharge et observe la page, puis rétablis la liste. Explique pourquoi le titre de la page reste visible quand aucune carte n’est créée."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Crée ta propre collection",
+      "title": "Construire le projet",
       "items": [
         {
           "id": "titres",
-          "text": "Reprends les titres de J11 ou choisis-en de nouveaux. Inverse deux titres dans le tableau. Recharge et vérifie que les deux cartes changent de place.",
-          "hints": [
-            "Change l’ordre dans le tableau, puis observe l’ordre dans le conteneur.",
-            "Associe le clic du bouton à une classe sur #cartes. Donne un contour à cette classe dans la feuille de style."
-          ]
+          "text": "Reprends tes titres de J11 ou choisis les tiens. Inverse deux titres dans le tableau. Les deux cartes doivent changer de place.",
+          "hint": "Échange deux textes entre les crochets de `titres`. La boucle crée les articles dans le nouvel ordre."
         },
         {
           "id": "style",
-          "text": "Change une règle de la classe `.carte`, par exemple la couleur de fond ou l’espacement intérieur. Vérifie que le changement s’applique à toute la collection."
+          "text": "Change la couleur de fond ou l’espacement intérieur de toutes les cartes avec une seule règle CSS.",
+          "hint": "Dans `style.css`, change la valeur de `padding` dans `.carte`. Avec `padding: 1rem;`, l’espace entre le titre et la bordure augmente."
         },
         {
           "id": "mettre-en-avant",
-          "text": "Ajoute un bouton « Mettre en avant ». Active-le au clavier avec Tab et Entrée et vérifie qu’un contour apparaît autour de la collection. Les cartes doivent rester visibles dans le même ordre.",
-          "hints": [
-            "Reprends la leçon « Faire réagir un bouton » pour relier le clic à une fonction.",
-            "Crée une classe CSS qui ajoute un `outline`. Dans la fonction, ajoute cette classe au conteneur de la collection."
-          ]
+          "text": "Ajoute le bouton « Mettre en avant ». Relie son clic à une fonction qui donne un contour à toute la collection sans déplacer les cartes.",
+          "hint": "Place un bouton avec `id=\"activer\"` avant le conteneur. Crée une règle `.selection { outline: 2px solid navy; }`. Au clic, appelle une fonction qui exécute `conteneur.classList.add('selection');`."
         },
         {
           "id": "ecrans",
-          "text": "Essaie la collection dans une fenêtre large, puis à 390 px avec le mode responsive du navigateur. Vérifie que tous les titres restent lisibles et que la page ne déborde pas sur le côté."
+          "text": "Rejoins le bouton avec Tab et appuie sur Entrée. Vérifie le contour dans une fenêtre large, puis à 390 px en mode responsive. Les cartes doivent passer en colonne sans déborder.",
+          "hint": "Vérifie la règle `@media (max-width: 520px)`. Elle applique `flex-direction: column` à `.cartes` et `width: 100%` à `.carte`."
         }
-      ]
+      ],
+      "intro": "Personnalise la collection dans les mêmes fichiers. Enregistre et recharge après chaque étape."
     },
     {
       "id": "correction-defi",
       "type": "details",
-      "title": "Comparer avec une solution",
+      "title": "Correction expliquée",
       "blocks": [
         {
           "type": "lesson",
           "id": "solution",
-          "title": "Résultat du défi",
+          "title": "Mettre la collection en avant",
           "paragraphs": [
-            "Après l’échange des titres, la boucle ajoute les articles dans le nouvel ordre. Une règle .carte { padding: 1rem; } touche chaque carte. Avec un bouton d’id activer, document.querySelector('#activer').addEventListener('click', () => conteneur.classList.add('selection')) applique au groupe .selection { outline: 2px solid navy; }. Vérifie le contour à 390 px."
-          ]
+            "La boucle suit l’ordre du tableau. Chaque article reçoit la classe `carte`, donc une seule modification de `.carte` suffit pour changer leur espacement.",
+            "Avant le `<div>`, ajoute `<button type=\"button\" id=\"activer\">Mettre en avant</button>`. Dans `style.css`, ajoute `.selection { outline: 2px solid navy; }`. Complète la fin de `script.js` avec ces lignes.",
+            "La fonction ajoute la classe au conteneur une seule fois, même si tu cliques plusieurs fois. Les articles restent en place."
+          ],
+          "filename": "script.js",
+          "code": "const bouton = document.querySelector('#activer');\n\nfunction mettreEnAvant() {\n  conteneur.classList.add('selection');\n}\n\nbouton.addEventListener('click', mettreEnAvant);"
         }
       ]
     }
@@ -210,5 +227,6 @@
         "url": "https://www.raspberrypi.org/teach/pedagogy"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

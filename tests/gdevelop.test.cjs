@@ -9,6 +9,7 @@ const root = path.resolve(__dirname, '..'),
 runScripts(['generated/catalog.js'], context);
 runScripts(['pedagogy.js'], context);
 const data = context.window.CODECRAFT_DATA;
+const blocksOf = (module) => context.window.CodeCraftPedagogy.blocks(module.blocks);
 const ids = ['gdevelop-projet', 'gdevelop-deplacement', 'gdevelop-objets', 'gdevelop-evenements'];
 
 test('Étapes GDevelop : groupe disponible sans modules futurs et autres parcours inchangés', () => {
@@ -86,7 +87,7 @@ test('GDevelop : fenêtres de schémas titrées, images et légendes conservées
   try {
     let count = 0;
     for (const id of ids) {
-      for (const block of data.modules[id].blocks.filter((block) => block.illustration)) {
+      for (const block of blocksOf(data.modules[id]).filter((block) => block.illustration)) {
         const preview = dom.blocks.createBlock(block, id);
         const figure = preview.querySelector('.game-window');
         assert(figure, id);
@@ -122,10 +123,10 @@ test('GDevelop : quatre leçons réelles dans Jeu vidéo, Scratch conservé', ()
     assert.equal(module.domainId, 'jeux-video');
     assert.equal(module.theme, 'fondations');
     assert(module.masteryCriteria.length >= 3);
-    assert.equal(module.blocks.filter((b) => b.id === 'preparer').length, 1);
+    assert.equal(blocksOf(module).filter((b) => b.id === 'preparer').length, 1);
     for (const skill of [...module.skillIds, ...module.prerequisiteSkills.map((p) => p.skillId)])
       assert(data.skills[skill], skill);
-    for (const block of module.blocks) {
+    for (const block of blocksOf(module)) {
       if (block.illustration) assert(fs.existsSync(path.join(root, block.illustration.src)));
       for (const resource of block.downloads || []) {
         assert(resource.path.startsWith('resources/gdevelop/'));
@@ -143,7 +144,7 @@ test('GDevelop : quatre leçons réelles dans Jeu vidéo, Scratch conservé', ()
       ...module.consolidation,
       ...module.bonusActivities,
     ]) {
-      assert(data.modules[ref.moduleId].blocks.some((b) => b.id === ref.blockId));
+      assert(blocksOf(data.modules[ref.moduleId]).some((b) => b.id === ref.blockId));
     }
     assert.equal(module.nextSteps.length, index === ids.length - 1 ? 0 : 1);
     if (index < ids.length - 1) assert.equal(module.nextSteps[0].moduleId, ids[index + 1]);
@@ -172,6 +173,13 @@ test('GD04 : entrée après GD01, migration ciblée et identifiants initiaux con
       'gd01-autonome',
       'gd01-copie',
     ],
+    'gdevelop-deplacement': [
+      'gd04-reglage',
+      'gd04-verifier',
+      'gd04-trajet',
+      'gd04-choix',
+      'gd04-diagonales',
+    ],
     'gdevelop-objets': [
       'gd02-trois',
       'gd02-image',
@@ -184,7 +192,7 @@ test('GD04 : entrée après GD01, migration ciblée et identifiants initiaux con
   for (const [id, tasks] of Object.entries(existingTasks)) {
     assert.deepEqual(
       Array.from(
-        data.modules[id].blocks.flatMap((b) => b.items || []),
+        blocksOf(data.modules[id]).flatMap((b) => b.items || []),
         (t) => t.id,
       ),
       tasks,
@@ -195,20 +203,51 @@ test('GD04 : entrée après GD01, migration ciblée et identifiants initiaux con
   assert(!JSON.stringify(data.modules['gdevelop-projet'].teacherGuide).includes('non publié'));
 });
 
+test('GD01 et GD04 : trois cartes, un indice direct par tâche et un bonus replié', () => {
+  for (const id of ['gdevelop-projet', 'gdevelop-deplacement']) {
+    const module = data.modules[id];
+    assert.deepEqual(
+      Array.from(module.blocks, (b) => b.id),
+      ['gdevelop-lecture', 'gdevelop-pratique', 'gdevelop-autonomie'],
+    );
+    const [read, practice, solo] = module.blocks;
+    assert(read.illustration);
+    assert(!read.blocks);
+    assert(practice.blocks.some((b) => b.id === 'guide'));
+    assert.deepEqual(
+      Array.from(solo.blocks, (b) => b.id),
+      ['autonomie', 'option', 'bilan'],
+    );
+    assert.equal(solo.blocks[1].type, 'details');
+    assert.equal(solo.blocks[1].blocks[0].id, 'bonus');
+    for (const block of blocksOf(module)) {
+      for (const task of block.items || []) {
+        assert.equal(typeof task.hint, 'string');
+        assert(task.hint.trim());
+      }
+    }
+  }
+});
+
 test('GD04 revu : premier pilotage, comparaison, adaptation puis trajet personnel sans nouvelles règles', () => {
   const module = data.modules['gdevelop-deplacement'];
-  const byId = (id) => module.blocks.find((b) => b.id === id);
-  assert(byId('exemple').paragraphs[1].includes('avant de jouer'));
+  const byId = (id) => blocksOf(module).find((b) => b.id === id);
+  assert.match(byId('preparer').paragraphs[0], /jeu\.json.*centre/);
+  assert.match(byId('exemple').paragraphs[1], /rotation.*diagonales.*quatre directions/);
   assert(byId('exemple').paragraphs[2].includes('Prévois'));
   assert(byId('exemple').paragraphs[3].includes('aucun événement de déplacement'));
-  assert(byId('vitesse').paragraphs.some((p) => p.includes('n’invente pas un résultat')));
+  assert.match(byId('vitesse').paragraphs.join(' '), /vitesse maximale.*120/);
   assert.equal(
     byId('guide').items.length,
     2,
     'Pas de répétition des quatre directions dans l’adaptation',
   );
-  assert(byId('guide').title.includes('Adaptation guidée'));
-  assert(byId('autonomie').intro.includes('aucune cible à créer'));
+  assert.match(
+    byId('guide').items[0].text,
+    /seulement la vitesse maximale.*240.*même départ.*même repère/,
+  );
+  assert.match(byId('guide').items[1].text, /pas de différence.*trajet un peu plus long/);
+  assert.match(byId('gdevelop-autonomie').paragraphs[0], /à l’œil/);
   assert(byId('autonomie').items[0].text.includes('centre'));
   assert(byId('autonomie').items[0].text.includes('changement de direction'));
   assert(byId('autonomie').items[0].text.includes('reviens'));
@@ -217,8 +256,9 @@ test('GD04 revu : premier pilotage, comparaison, adaptation puis trajet personne
       byId('autonomie').items[1].text.includes('explique'),
   );
   assert(byId('bonus').items[0].text.includes('copie complète'));
-  assert.equal(module.blocks.filter((b) => b.code || b.visualScript).length, 0);
-  const ids = module.blocks.flatMap((b) => (b.items || []).map((t) => t.id));
+  assert.match(byId('autonomie').items[1].text, /rouvre.*jeu\.json.*vitesse.*flèches/);
+  assert.equal(blocksOf(module).filter((b) => b.code || b.visualScript).length, 0);
+  const ids = blocksOf(module).flatMap((b) => (b.items || []).map((t) => t.id));
   assert.equal(new Set(ids).size, ids.length);
 });
 
@@ -280,14 +320,19 @@ test('GD03 : maintien opposé, pas de fausse boucle ni de lien futur', () => {
 
 test('Lot revu : entrée ciblée et contraste objet/instance avant les coordonnées', () => {
   const first = data.modules['gdevelop-projet'];
-  const byId = (module, id) => module.blocks.find((block) => block.id === id);
+  const byId = (module, id) => blocksOf(module).find((block) => block.id === id);
   assert.equal(byId(first, 'exemple').paragraphs.length, 3);
   assert(
     !byId(first, 'guide').items.some((task) => task.text.includes('rouvre')),
     'La réouverture complète est concentrée dans le transfert, pas répétée dans le guidé',
   );
   assert(byId(first, 'autonomie').items[0].text.includes('rouvre'));
-  assert(byId(first, 'preparer').text.includes('petite pièce'));
+  assert.match(byId(first, 'gdevelop-lecture').paragraphs[0], /petite pièce.*scène.*aperçu/);
+  assert.match(byId(first, 'kit').paragraphs.join(' '), /extrais.*ZIP.*mon-premier-jeu/);
+  assert.match(
+    byId(first, 'exemple').paragraphs.join(' '),
+    /jeu\.json.*images.*images\/personnage\.png/,
+  );
   const objects = data.modules['gdevelop-objets'];
   const example = byId(objects, 'exemple').paragraphs.join(' ');
   assert(example.includes('déplaces un seul jeton'));

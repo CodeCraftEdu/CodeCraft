@@ -30,221 +30,231 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "comprendre",
-      "title": "Qui crée ? Qui avance ?",
+      "id": "scratch-lecture",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Le modèle original fabrique des copies. Chaque clone lance sa propre pile et possède sa propre position : déplacer un clone ne déplace ni le modèle ni les autres copies.",
-        "Dans notre exemple, trois balles partent de la gauche, l’une après l’autre. Chaque copie avance vers la droite, puis se supprime. Les deux piles ci-dessous appartiennent au même sprite Balle."
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "fabrique",
-      "title": "Créer depuis un modèle caché",
-      "paragraphs": [
-        "Dans Contrôle, répéter 3 fois limite la série à trois créations. La pause de 0,6 seconde sépare les départs ; elle ne règle pas la vitesse des copies.",
-        "Le modèle reste en (-180, 0). Chaque clone copie cette position et la visibilité du modèle. Comme le modèle est caché, la pile des clones doit commencer par montrer.",
-        "Place créer un clone de moi-même dans cette pile de drapeau. Dans la pile de démarrage des clones, une création ferait fabriquer de nouvelles copies par les copies elles-mêmes."
+        "Une balle est déjà en route quand la suivante apparaît. Quelle pile peut continuer à créer des balles pendant que les autres avancent ?"
       ],
-      "shortSteps": [
-        "Au drapeau, cache le modèle et place-le à gauche.",
-        "Crée trois clones, avec une pause entre les créations."
-      ],
-      "visualScript": {
-        "caption": "Balle : le modèle crée la série",
-        "blocks": [
-          {
-            "category": "events",
-            "label": "Événements",
-            "parts": [
-              "quand le ",
-              {
-                "flag": true
-              },
-              " est cliqué"
-            ]
-          },
-          {
-            "category": "looks",
-            "label": "Apparence",
-            "parts": ["cacher"]
-          },
-          {
-            "category": "motion",
-            "label": "Mouvement",
-            "parts": [
-              "aller à x: ",
-              {
-                "value": "-180"
-              },
-              " y: ",
-              {
-                "value": "0"
-              }
-            ]
-          },
-          {
-            "category": "control",
-            "label": "Contrôle",
-            "parts": [
-              "répéter ",
-              {
-                "value": "3"
-              },
-              " fois"
-            ],
-            "children": [
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "créer un clone de ",
-                  {
-                    "choice": "moi-même"
-                  }
-                ]
-              },
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "attendre ",
-                  {
-                    "value": "0.6"
-                  },
-                  " secondes"
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "mouvement",
-      "title": "Déplacer puis supprimer chaque copie",
-      "paragraphs": [
-        "Répéter jusqu’à ce que continue tant que x > 200 est faux. La copie avance donc jusqu’à dépasser 200.",
-        "Supprimer ce clone retire cette copie et arrête ses piles. Cacher la rend seulement invisible : elle existe encore.",
-        "La scène va de x = -240 à x = 240. Ici, la sortie est fixée à x > 200. Scratch retient les sprites près de la scène : attendre une position très éloignée, comme x > 1000, empêcherait la suppression."
-      ],
-      "shortSteps": [
-        "Dans Balle, commence une nouvelle pile avec quand je commence comme un clone, puis ajoute montrer.",
-        "Glisse abscisse x depuis Mouvement dans la comparaison >, depuis Opérateurs. Écris 200 dans l’autre case.",
-        "Dans répéter jusqu’à ce que, fais avancer la copie. Place supprimer ce clone après la boucle."
-      ],
-      "visualScript": {
-        "caption": "Balle : chaque clone suit sa trajectoire",
-        "blocks": [
-          {
-            "category": "control",
-            "label": "Contrôle",
-            "parts": ["quand je commence comme un clone"]
-          },
-          {
-            "category": "looks",
-            "label": "Apparence",
-            "parts": ["montrer"]
-          },
-          {
-            "category": "control",
-            "label": "Contrôle",
-            "parts": [
-              "répéter jusqu’à ce que ",
-              {
-                "condition": [
-                  {
-                    "reporter": "abscisse x",
-                    "category": "motion"
-                  },
-                  " > ",
-                  {
-                    "value": "200"
-                  }
-                ],
-                "operator": true
-              }
-            ],
-            "children": [
-              {
-                "category": "motion",
-                "label": "Mouvement",
-                "parts": [
-                  "ajouter ",
-                  {
-                    "value": "6"
-                  },
-                  " à x"
-                ]
-              },
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "attendre ",
-                  {
-                    "value": "0.03"
-                  },
-                  " secondes"
-                ]
-              }
-            ]
-          },
-          {
-            "category": "control",
-            "label": "Contrôle",
-            "parts": ["supprimer ce clone"]
-          }
-        ]
-      }
-    },
-    {
-      "type": "details",
-      "id": "depannage",
-      "title": "Si les copies ne fonctionnent pas",
       "blocks": [
         {
           "type": "lesson",
-          "id": "verifier",
-          "title": "Où regarder",
+          "id": "comprendre",
+          "title": "Qui crée ? Qui avance ?",
           "paragraphs": [
-            "Les copies restent invisibles ? Place montrer au début de quand je commence comme un clone : elles ont hérité du modèle caché.",
-            "Le modèle avance mais pas les copies ? Place la boucle de déplacement sous quand je commence comme un clone, dans Balle.",
-            "Les copies se multiplient sans arrêt ? Cherche créer un clone dans les piles des copies. Conserve la création dans la pile du modèle.",
-            "Les copies restent à droite ? Vérifie x > 200 et la place de supprimer ce clone après la boucle. Avec x < 200, la boucle se terminerait dès le départ.",
-            "Les copies sont de plus en plus rapprochées ? Compare la pause de création et le déplacement des clones : des départs plus fréquents produisent des copies plus proches, à vitesse égale."
+            "Le modèle original fabrique des copies. Chaque clone lance sa propre pile et possède sa propre position : déplacer un clone ne déplace ni le modèle ni les autres copies.",
+            "Dans notre exemple, trois balles partent de la gauche, l’une après l’autre. Chaque copie avance vers la droite, puis se supprime. Les deux piles ci-dessous appartiennent au même sprite Balle."
           ]
         }
       ]
     },
     {
-      "type": "details",
-      "id": "atelier",
-      "title": "Pour pratiquer : une série de balles",
+      "type": "lesson",
+      "id": "scratch-pratique",
+      "title": "Essayer avec le modèle · Dans Scratch",
+      "paragraphs": [
+        "Sauvegarde le projet ouvert. Utilise la base en ligne ou charge le fichier de départ .sb3 dans Scratch avec le menu Fichier."
+      ],
       "blocks": [
         {
           "type": "lesson",
           "id": "preparer",
           "title": "Un seul sprite à programmer",
           "paragraphs": [
-            "Ouvre le projet de départ puis Voir à l’intérieur. Balle est le disque orange, sans script.",
-            "Dans Balle, construis les deux piles présentées au-dessus : la fabrique au drapeau et le déplacement au démarrage des clones. La ligne à droite marque x = 200.",
-            "Lance le drapeau. Trois copies partent successivement ; le modèle reste caché à gauche. La référence complète permet de comparer les deux piles.",
-            "Pour travailler avec un fichier, télécharge le départ ci-dessous et charge-le depuis le menu Fichier de Scratch. Sauvegarde ton projet actuel avant de le remplacer."
+            "Sélectionne Balle, le disque orange sans script. La ligne de droite marque x = 200. Les deux piles vont sur Balle."
           ],
           "downloads": [
             {
               "label": "Télécharger le départ (.sb3)",
               "path": "assets/scratch/clones-mobiles-depart.sb3",
               "filename": "clones-mobiles-depart.sb3"
-            },
+            }
+          ],
+          "blocks": [
             {
-              "label": "Télécharger l’exemple (.sb3)",
-              "path": "assets/scratch/clones-mobiles-reference.sb3",
-              "filename": "clones-mobiles-reference.sb3"
+              "type": "details",
+              "id": "atelier",
+              "title": "Comparer avec l’exemple après ton essai",
+              "blocks": [
+                {
+                  "type": "lesson",
+                  "id": "reference-complete",
+                  "title": "Le projet terminé",
+                  "paragraphs": [
+                    "Compare les piles avec les tiennes. Sauvegarde ta version avant de charger cet exemple."
+                  ],
+                  "downloads": [
+                    {
+                      "label": "Télécharger l’exemple (.sb3)",
+                      "path": "assets/scratch/clones-mobiles-reference.sb3",
+                      "filename": "clones-mobiles-reference.sb3"
+                    }
+                  ]
+                }
+              ]
             }
           ]
+        },
+        {
+          "type": "lesson",
+          "id": "fabrique",
+          "title": "Créer depuis un modèle caché",
+          "paragraphs": [
+            "Dans Contrôle, répéter 3 fois limite la série à trois créations. La pause de 0,6 seconde sépare les départs ; elle ne règle pas la vitesse des copies.",
+            "Le modèle reste en (-180, 0). Chaque clone copie cette position et la visibilité du modèle. Comme le modèle est caché, la pile des clones doit commencer par montrer.",
+            "Place créer un clone de moi-même dans cette pile de drapeau. Dans la pile de démarrage des clones, une création ferait fabriquer de nouvelles copies par les copies elles-mêmes."
+          ],
+          "shortSteps": [
+            "Au drapeau, cache le modèle et place-le à gauche.",
+            "Crée trois clones, avec une pause entre les créations."
+          ],
+          "visualScript": {
+            "caption": "Balle : le modèle crée la série",
+            "blocks": [
+              {
+                "category": "events",
+                "label": "Événements",
+                "parts": [
+                  "quand le ",
+                  {
+                    "flag": true
+                  },
+                  " est cliqué"
+                ]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": ["cacher"]
+              },
+              {
+                "category": "motion",
+                "label": "Mouvement",
+                "parts": [
+                  "aller à x: ",
+                  {
+                    "value": "-180"
+                  },
+                  " y: ",
+                  {
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter ",
+                  {
+                    "value": "3"
+                  },
+                  " fois"
+                ],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "créer un clone de ",
+                      {
+                        "choice": "moi-même"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre ",
+                      {
+                        "value": "0.6"
+                      },
+                      " secondes"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "mouvement",
+          "title": "Déplacer puis supprimer chaque copie",
+          "paragraphs": [
+            "Répéter jusqu’à ce que continue tant que x > 200 est faux. La copie avance donc jusqu’à dépasser 200.",
+            "Supprimer ce clone retire cette copie et arrête ses piles. Cacher la rend seulement invisible : elle existe encore.",
+            "La scène va de x = -240 à x = 240. Ici, la sortie est fixée à x > 200. Scratch retient les sprites près de la scène : attendre une position très éloignée, comme x > 1000, empêcherait la suppression."
+          ],
+          "shortSteps": [
+            "Dans Balle, commence une nouvelle pile avec quand je commence comme un clone, puis ajoute montrer.",
+            "Glisse abscisse x depuis Mouvement dans la comparaison >, depuis Opérateurs. Écris 200 dans l’autre case.",
+            "Dans répéter jusqu’à ce que, fais avancer la copie. Place supprimer ce clone après la boucle."
+          ],
+          "visualScript": {
+            "caption": "Balle : chaque clone suit sa trajectoire",
+            "blocks": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": ["quand je commence comme un clone"]
+              },
+              {
+                "category": "looks",
+                "label": "Apparence",
+                "parts": ["montrer"]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "répéter jusqu’à ce que ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "abscisse x",
+                        "category": "motion"
+                      },
+                      " > ",
+                      {
+                        "value": "200"
+                      }
+                    ],
+                    "operator": true
+                  }
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "ajouter ",
+                      {
+                        "value": "6"
+                      },
+                      " à x"
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre ",
+                      {
+                        "value": "0.03"
+                      },
+                      " secondes"
+                    ]
+                  }
+                ]
+              },
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": ["supprimer ce clone"]
+              }
+            ]
+          }
         },
         {
           "type": "tasks",
@@ -271,6 +281,35 @@
             }
           ]
         },
+        {
+          "type": "details",
+          "id": "depannage",
+          "title": "Si les copies ne fonctionnent pas",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "verifier",
+              "title": "Où regarder",
+              "paragraphs": [
+                "Les copies restent invisibles ? Place montrer au début de quand je commence comme un clone : elles ont hérité du modèle caché.",
+                "Le modèle avance mais pas les copies ? Place la boucle de déplacement sous quand je commence comme un clone, dans Balle.",
+                "Les copies se multiplient sans arrêt ? Cherche créer un clone dans les piles des copies. Conserve la création dans la pile du modèle.",
+                "Les copies restent à droite ? Vérifie x > 200 et la place de supprimer ce clone après la boucle. Avec x < 200, la boucle se terminerait dès le départ.",
+                "Les copies sont de plus en plus rapprochées ? Compare la pause de création et le déplacement des clones : des départs plus fréquents produisent des copies plus proches, à vitesse égale."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "scratch-autonomie",
+      "title": "Faire seul · Dans Scratch",
+      "paragraphs": [
+        "Fais partir les balles plus souvent sans les faire avancer plus vite. Compare ensuite avec un changement de vitesse."
+      ],
+      "blocks": [
         {
           "type": "tasks",
           "id": "autonomie",
@@ -312,6 +351,14 @@
               ]
             }
           ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "La pause entre les créations règle la fréquence des départs. Le déplacement de chaque clone règle sa vitesse. À la limite, la copie se supprime."
+          ]
         }
       ]
     }
@@ -341,7 +388,7 @@
       "Faire prévoir le résultat de ajouter 6 à x et de x > 200."
     ],
     "preparation": [
-      "Pendant un atelier accompagné, ouvrir fabrique ou mouvement selon la question, puis revenir au projet des élèves. L’activité repliée est indépendante et n’ajoute pas de travail obligatoire à la séance.",
+      "Pendant un atelier accompagné, ouvrir fabrique ou mouvement selon la question, puis revenir au projet des élèves. Le départ se trouve dans la deuxième étape. Réserver la référence repliée à la comparaison après l’essai.",
       "Pour l’activité autonome, ouvrir le départ partagé ou importer le fichier .sb3 : un seul sprite Balle sans scripts. La référence contient deux piles dans ce sprite.",
       "Prévoir l’observation des départs successifs, des positions indépendantes, de la suppression et d’une relance en cours de série."
     ],
@@ -437,5 +484,6 @@
       }
     ]
   },
-  "scratchProjectId": "clones-mobiles"
+  "scratchProjectId": "clones-mobiles",
+  "prerequisitesInContent": true
 }

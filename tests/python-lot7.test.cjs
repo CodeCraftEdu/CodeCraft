@@ -3,10 +3,11 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 const sandbox = { window: {} };
-runScripts(['generated/catalog.js'], sandbox);
-const data = sandbox.window.CODECRAFT_DATA;
+runScripts(['generated/catalog.js', 'pedagogy.js'], sandbox);
+const data = sandbox.window.CODECRAFT_DATA,
+  ui = sandbox.window.CodeCraftPedagogy;
 const ids = ['python-fonctions', 'python-retour', 'python-quiz'];
-const block = (id, name) => data.modules[id].blocks.find((b) => b.id === name);
+const block = (id, name) => ui.blocks(data.modules[id].blocks).find((b) => b.id === name);
 function execute(code, input = '', success = true) {
   const r = spawnSync(process.env.PYTHON_PATH || 'python', ['-X', 'utf8', '-c', code], {
     input,
@@ -22,15 +23,18 @@ test('Python lot 7 : contrats, transfert et aides spécifiques sans solution com
   for (const id of ids) {
     const m = data.modules[id];
     assert.equal(m.prerequisitesInContent, true);
-    assert.equal(m.blocks.filter((b) => b.title === 'Avant de commencer').length, 1);
+    assert.equal(ui.blocks(m.blocks).filter((b) => b.id === 'preparer').length, 1);
     assert(m.masteryCriteria.length >= 4);
     assert.equal(m.teacherGuide.accompaniedActivity.blockId, 'guide');
     assert.equal(m.teacherGuide.independentActivity.blockId, 'autonomie');
     assert(m.teacherGuide.questions.length >= 6);
     assert(m.teacherGuide.notes.includes('manuel'));
-    const allTasks = m.blocks.flatMap((b) => b.items || []).map((t) => t.id);
+    const allTasks = ui
+      .blocks(m.blocks)
+      .flatMap((b) => b.items || [])
+      .map((t) => t.id);
     assert.equal(new Set(allTasks).size, allTasks.length);
-    assert(m.blocks.every((b) => !b.title.includes('—')));
+    assert(ui.blocks(m.blocks).every((b) => !b.title.includes('—')));
   }
   assert.equal(data.modules['python-fonctions'].skillIds[0], 'python.functions');
   assert.equal(data.modules['python-retour'].skillIds[0], 'python.return');
@@ -50,12 +54,19 @@ test('Python lot 7 : contrats, transfert et aides spécifiques sans solution com
     ),
   );
   const quiz = data.modules['python-quiz'];
+  const recovery = block('python-quiz', 'preparer').activityLink;
+  assert.equal(ui.target(recovery).block, block('python-retour', 'deux-issues'));
+  assert.equal(execute(ui.target(recovery).block.code).stdout, '1\n0\n0\n');
   assert.equal(quiz.type, 'project');
-  assert.equal(quiz.blocks.filter((b) => b.code).length, 0);
+  assert.equal(ui.blocks(quiz.blocks).filter((b) => b.code).length, 0);
   assert(!quiz.skillIds.includes('python.lists'));
   assert(!quiz.skillIds.includes('python.random'));
   assert.equal(quiz.nextSteps.length, 0);
-  assert(block('python-quiz', 'autonomie').items.some((t) => t.text.includes('quiz_variante.py')));
+  assert(
+    block('python-quiz', 'variante-question').items.some((t) =>
+      t.text.includes('quiz_variante.py'),
+    ),
+  );
   assert(block('python-quiz', 'bonus').items[0].text.includes('copie'));
 });
 
@@ -66,16 +77,13 @@ test('Python finitions : affectation explicite, titre adapté et bonus indépend
   assert(textHint.includes('`input` renvoie le texte saisi'));
   assert(textHint.includes("l'affectation à `reponse` le conserve"));
   assert(!textHint.includes('input conserve'));
-  assert.equal(
-    block('python-retour', 'autonomie').title,
-    'À toi - créer et réutiliser des résultats',
-  );
+  assert.equal(block('python-retour', 'autonomie').title, 'Faire seul · Dans Thonny');
   assert.deepEqual(
     Array.from(block('python-quiz', 'bonus').items, (t) => t.id),
     ['quatrieme-question'],
   );
   const message = block('python-quiz', 'bonus-message');
-  assert.equal(message.title, 'Bonus - un retour au joueur');
+  assert.equal(message.title, 'Un retour au joueur');
   assert(message.intro.includes('indépendant'));
   assert.equal(message.items[0].id, 'retour-joueur');
   assert(message.items[0].text.includes('avant le `return`'));
@@ -156,7 +164,8 @@ test('Python return : résultats réutilisés, None, noms locaux et deux issues'
 
 test('Python revue 7 : fichiers limités et transfert autonome des deux branches', () => {
   const functions = data.modules['python-fonctions'];
-  const discovery = functions.blocks
+  const discovery = ui
+    .blocks(functions.blocks)
     .filter((b) => b.type === 'lesson')
     .map((b) => b.paragraphs.join(' '))
     .join(' ');

@@ -8,59 +8,98 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
-        "Le serveur associe chaque chemin à une ressource. L’onglet Réseau montre l’adresse appelée, le statut et le contenu reçu."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J28 (.zip)",
-          "path": "resources/web/javascript/j28.zip",
-          "filename": "j28.zip"
-        }
+        "Quand tu suis un lien, le navigateur envoie une requête HTTP au serveur. Le serveur renvoie une réponse qui contient un statut et un contenu.",
+        "Un statut `200` indique ici que le fichier a été trouvé. Avec `404`, le serveur a reçu la demande, mais la ressource demandée est introuvable."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Dans le terminal de ce dossier, lance `python serveur.py` avec Python 3. Garde le terminal ouvert et va sur `http://127.0.0.1:8028/`. Après chaque modification du code, enregistre et recharge la page."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Pour essayer le corrigé, arrête le serveur avec Ctrl+C puis lance `python serveur.py` depuis le dossier `correction`. Recharge la même adresse. Arrête le serveur avec Ctrl+C avant de changer d’exercice."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J28 (.zip)",
+              "path": "resources/web/javascript/j28.zip",
+              "filename": "j28.zip"
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "aide-python",
+          "title": "Comment lancer mon premier serveur Python ?",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "terminal-python",
+              "title": "Ouvre le site sur ton ordinateur",
+              "paragraphs": [
+                "Dans VS Code, ouvre « Terminal → Nouveau terminal » dans `depart`. Tape `python --version`. Si tu lis `Python 3` suivi du numéro de version, lance `python serveur.py`.",
+                "Si la commande est inconnue, essaie `py --version` sous Windows ou `python3 --version` sur Mac et Linux. Utilise le nom qui fonctionne pour lancer le fichier. Si nécessaire, installe Python 3 puis rouvre VS Code.",
+                "Le terminal affiche `http://127.0.0.1:8028/`. Ouvre cette adresse dans ton navigateur. Python sert les fichiers tant que le terminal reste ouvert."
+              ],
+              "externalLink": {
+                "label": "Télécharger Python 3",
+                "url": "https://www.python.org/downloads/"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Suis le lien du départ avec Réseau ouvert. Quel fichier le navigateur a-t-il demandé ?",
-          "hints": ["Compare le nom sur le disque et celui du lien."]
+          "title": "Suis la requête du lien",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre les outils de développement et choisis Réseau. Clique sur « Lire les deux lieux ». Sélectionne la ligne `lieu.json`. Repère la fin de l’adresse et le statut 404."
+            },
+            {
+              "id": "observer1",
+              "text": "Reviens à la page de départ. Dans VS Code, compare l’adresse de la balise `<a>` dans `index.html` au nom du fichier JSON dans le même dossier. Quelle lettre manque ?"
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Corrige le lien dans index.html. Observe les deux requêtes, puis retrouve le JSON directement par son URL.",
-          "hints": [
-            "Compare le nom sur le disque et celui du lien.",
-            "Le fichier s’appelle lieux.json au pluriel."
-          ]
+          "text": "Corrige le lien dans `index.html`. Enregistre, recharge la page et suis le lien. Dans Réseau, tu dois voir le statut 200 et retrouver les deux lieux dans la réponse.",
+          "hint": "Le fichier s’appelle `lieux.json`. Dans la balise `<a>`, écris `href=\"lieux.json\"`."
+        },
+        {
+          "id": "adresse",
+          "text": "Ouvre directement la bonne adresse du fichier dans un nouvel onglet. Tu dois retrouver Phare et Refuge. Quelle partie de l’adresse a changé depuis le premier essai ?",
+          "hint": "Va sur `http://127.0.0.1:8028/lieux.json`. Le nom du fichier change, l’adresse du serveur et le port restent les mêmes."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Répare le lien et vérifie la réponse reçue.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "La première URL mène à un fichier absent. La seconde renvoie la liste et le statut 200. Si la connexion échoue avant tout statut, vérifie le serveur et son adresse.",
-            "Le premier essai donne 404, le second donne les deux lieux."
+            "Un statut 404 prouve que le serveur a répondu. Si la connexion échoue avant toute réponse, vérifie que le serveur fonctionne et que tu utilises la bonne adresse."
           ]
         }
       ]
@@ -69,9 +108,7 @@
   "masteryCriteria": ["Le premier essai donne 404, le second donne les deux lieux."],
   "teacherGuide": {
     "objective": "Explique un statut HTTP à partir d’une requête.",
-    "entryDiagnosis": [
-      "Suis le lien du départ avec Réseau ouvert. Quel fichier le navigateur a-t-il demandé ?"
-    ],
+    "entryDiagnosis": ["Comment distinguer un fichier absent d’un serveur inaccessible ?"],
     "accompaniedActivity": {
       "moduleId": "js-observer-http",
       "blockId": "essai"
@@ -82,15 +119,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Le premier essai donne 404, le second donne les deux lieux.",
-        "answer": "La première URL mène à un fichier absent. La seconde renvoie la liste et le statut 200. Si la connexion échoue avant tout statut, vérifie le serveur et son adresse."
+        "question": "Comment distinguer un fichier absent d’un serveur inaccessible ?",
+        "answer": "Un statut 404 prouve que le serveur a répondu. Si la connexion échoue avant toute réponse, vérifie que le serveur fonctionne et que tu utilises la bonne adresse."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+      "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Dans le terminal de ce dossier, lance `python serveur.py` avec Python 3. Garde le terminal ouvert et va sur `http://127.0.0.1:8028/`. Après chaque modification du code, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "Le serveur associe chaque chemin à une ressource. L’onglet Réseau montre l’adresse appelée, le statut et le contenu reçu."
+      "Quand tu suis un lien, le navigateur envoie une requête HTTP au serveur. Le serveur renvoie une réponse qui contient un statut et un contenu.",
+      "Un statut `200` indique ici que le fichier a été trouvé. Avec `404`, le serveur a reçu la demande, mais la ressource demandée est introuvable."
     ],
     "example": {
       "target": {
@@ -109,9 +147,9 @@
       }
     ],
     "quickConductor": [
-      "Suis le lien du départ avec Réseau ouvert. Quel fichier le navigateur a-t-il demandé ?",
-      "Corrige le lien dans index.html. Observe les deux requêtes, puis retrouve le JSON directement par son URL.",
-      "Le premier essai donne 404, le second donne les deux lieux."
+      "Ouvre les outils de développement et choisis Réseau. Clique sur « Lire les deux lieux ». Sélectionne la ligne `lieu.json`. Repère la fin de l’adresse et le statut 404.",
+      "Répare le lien et vérifie la réponse reçue.",
+      "Ouvre directement la bonne adresse du fichier dans un nouvel onglet. Tu dois retrouver Phare et Refuge. Quelle partie de l’adresse a changé depuis le premier essai ?"
     ],
     "references": [
       {
@@ -125,5 +163,6 @@
       "skillId": "js.remote-data",
       "expectation": "Reconnaître un tableau dans un fichier JSON."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

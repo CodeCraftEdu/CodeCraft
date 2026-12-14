@@ -26,86 +26,104 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir exécuter un fichier, afficher un message et réutiliser une variable. Sinon, reprends Variables et valeurs. Enregistre ton travail précédent et crée `questions.py` sans effacer les autres fichiers.",
-      "moduleLink": {
-        "moduleId": "python-variables",
-        "text": "Revoir les variables"
-      }
-    },
-    {
       "type": "lesson",
       "id": "exemple",
-      "title": "1 - Demander, attendre, utiliser",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "`input` affiche la question entre ses parenthèses, puis attend une réponse. Après avoir exécuté, clique dans la console à la suite de la question, écris ta réponse et appuie sur Entrée. Le programme peut alors continuer.",
-        "Le texte répondu devient la valeur de pseudo. La question reste dans le code ; la réponse vient de la personne qui utilise le programme.",
-        "Dans `print(\"Bienvenue\", pseudo)`, la virgule sépare deux éléments à afficher : un texte et une valeur. `print` ajoute ici un espace entre eux. On ne met pas la virgule entre les guillemets.",
-        "`input` fournit du texte, même si tu réponds avec des chiffres. Nous ne faisons pas encore de calcul avec cette réponse."
+        "`input` affiche une question et attend la touche Entrée. La réponse devient la valeur de `pseudo`. C’est du texte, même si tu réponds avec des chiffres.",
+        "Dans `print(\"Bienvenue\", pseudo)`, la virgule sépare le message et la valeur. Avec la réponse `Nova`, la console affiche `Bienvenue Nova`."
       ],
       "code": "pseudo = input(\"Quel pseudo choisis-tu ? \")\nprint(\"Bienvenue\", pseudo)",
       "filename": "questions.py"
     },
     {
       "type": "lesson",
-      "id": "attente",
-      "title": "2 - Une attente n’est pas une panne",
+      "id": "preparer",
+      "title": "Essayer avec le modèle · Dans Thonny",
       "paragraphs": [
-        "Tant que tu n’as pas validé avec Entrée, la ligne suivante attend. Pour recommencer sans répondre, clique sur Arrêter / redémarrer, puis Exécuter.",
-        "Ne modifie pas le code pour écrire ta réponse : réponds dans la console. Si tu modifies le programme pendant qu’il attend, arrête-le puis relance pour tester la nouvelle version."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé - deux essais différents",
-      "items": [
+        "Crée `questions.py` dans Thonny. Écris les deux lignes du modèle dans l’éditeur et enregistre le fichier."
+      ],
+      "blocks": [
         {
-          "id": "repondre-console",
-          "text": "Exécute le modèle, réponds avec un pseudo fictif dans la console et valide avec Entrée.",
-          "hint": "Le curseur doit être dans la console après la question. Le résultat attendu est Bienvenue suivi du pseudo fourni."
+          "type": "lesson",
+          "id": "attente",
+          "title": "Une attente n’est pas une panne",
+          "paragraphs": [
+            "Clique dans la console après la question, écris ta réponse et appuie sur Entrée. Pour recommencer pendant l’attente, clique sur Arrêter / redémarrer puis sur Exécuter."
+          ]
         },
         {
-          "id": "nouvelle-reponse",
-          "text": "Relance et réponds autrement. Explique ce qui change sans modifier le fichier.",
-          "hint": "La question reste identique ; la valeur de pseudo vient de la nouvelle réponse."
-        },
-        {
-          "id": "changer-question",
-          "text": "Change seulement le texte de la question dans `input`. Relance pour tester.",
-          "hint": "Garde le même nom de variable ; modifie le texte entre guillemets dans `input`, pas la réponse dans le code."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Deux essais différents",
+          "items": [
+            {
+              "id": "repondre-console",
+              "text": "Lance le programme et réponds `Nova` dans la console. Après Entrée, le message doit contenir ce pseudo.",
+              "hint": "Le curseur doit être dans la console après la question. Le résultat attendu est Bienvenue suivi du pseudo fourni."
+            },
+            {
+              "id": "nouvelle-reponse",
+              "text": "Relance et réponds autrement. Explique ce qui change sans modifier le fichier.",
+              "hint": "La question reste identique ; la valeur de pseudo vient de la nouvelle réponse."
+            },
+            {
+              "id": "changer-question",
+              "text": "Change seulement le texte de la question dans `input`. Relance pour tester.",
+              "hint": "Garde le même nom de variable ; modifie le texte entre guillemets dans `input`, pas la réponse dans le code."
+            }
+          ]
         }
-      ]
+      ],
+      "activityLink": {
+        "moduleId": "python-variables",
+        "label": "Revoir les variables"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "À toi - une préférence",
-      "intro": "Enregistre `questions.py`, puis crée `preference.py`. Essaie avant l’indice.",
+      "title": "Faire seul · Dans Thonny",
+      "intro": "Garde `questions.py`. Crée `preference.py` pour que le message final reprenne une activité choisie au clavier.",
       "items": [
         {
           "id": "question-personnelle",
           "text": "Demande une activité préférée, conserve la réponse dans une variable de ton choix et affiche une phrase qui l’utilise.",
-          "hint": "Une affectation avec `input`, puis un `print` contenant un texte et le nom de ta variable, séparés par une virgule. Pas de guillemets autour du nom."
+          "hint": "Essaie `activite = input(\"Quelle activité préfères-tu ? \")` puis `print(\"Ton choix est\", activite)`."
         },
         {
           "id": "tester-preference",
-          "text": "Teste avec deux réponses différentes. Montre où se trouvent la question, la variable et la réponse saisie.",
-          "hint": "Exécute à nouveau pour chaque réponse ; la question est dans le fichier, la saisie dans la console."
+          "text": "Réponds une fois `dessiner` et une fois `courir`. Seule l’activité doit changer dans le message. Montre la question dans le fichier et la réponse dans la console.",
+          "hint": "Exécute le même fichier deux fois. Si tu lis le nom de ta variable, retire ses guillemets dans `print`."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - deux questions",
-      "items": [
+      ],
+      "blocks": [
         {
-          "id": "deux-questions",
-          "text": "Pose deux questions, avec deux noms de variables différents. Réutilise les deux réponses dans les messages finaux.",
-          "hint": "Python attend la première réponse avant de poser la deuxième question. Garde les deux réponses sous des noms différents."
+          "type": "details",
+          "title": "Bonus · Conserver deux réponses",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Deux questions",
+              "items": [
+                {
+                  "id": "deux-questions",
+                  "text": "Pose deux questions, avec deux noms de variables différents. Réutilise les deux réponses dans les messages finaux.",
+                  "hint": "Python attend la première réponse avant de poser la deuxième question. Garde les deux réponses sous des noms différents."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "La question reste dans le fichier. À chaque exécution, `input` attend une nouvelle réponse dans la console."
+          ]
         }
       ]
     }
@@ -239,5 +257,6 @@
         "url": "https://docs.python.org/fr/3/library/functions.html#print"
       }
     ]
-  }
+  },
+  "showTool": false
 }

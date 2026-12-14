@@ -18,81 +18,96 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "page",
-      "title": "Repère le paragraphe",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Dans ton fichier `index.html`, retrouve ce paragraphe. L’attribut `id` donne à l’élément un identifiant unique dans la page.",
-        "Le navigateur représente les éléments de la page sous forme d’arbre, appelé DOM. JavaScript peut retrouver un élément dans cet arbre puis le modifier."
-      ],
-      "code": "<p id=\"message\">Prêt à commencer ?</p>",
-      "filename": "index.html",
-      "activityLink": {
-        "moduleId": "html-parent-enfants",
-        "blockId": "exemple",
-        "label": "Revoir les éléments parents et enfants"
-      }
+        "Le navigateur représente les éléments de la page sous forme d’arbre. Cet arbre s’appelle le DOM.",
+        "`document.querySelector('#message')` cherche le premier élément dont l’identifiant est `message`. Comme en CSS, `#` indique un identifiant. Cet `id` doit être unique dans la page.",
+        "Le résultat de la recherche est gardé dans `message`. La propriété `message.textContent` permet de remplacer le texte du paragraphe affiché. Le fichier HTML garde le texte de départ."
+      ]
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "Sélectionne puis remplace le texte",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
       "paragraphs": [
-        "Remplace le contenu de `script.js` par ces deux lignes. Prévois le texte du paragraphe après le chargement, puis enregistre et recharge.",
-        "`document.querySelector('#message')` cherche le premier élément correspondant au sélecteur. Comme en CSS, `#message` cible l’identifiant `message`. `const message` garde une référence au paragraphe trouvé.",
-        "Le point donne accès à une propriété ou à une méthode. `message.textContent` est une propriété qui contient le texte du paragraphe. `document.querySelector()` est une méthode, une fonction qu’on appelle avec des parenthèses.",
-        "En affectant un nouveau texte à `message.textContent`, tu modifies le paragraphe affiché. Le nom `message` désigne toujours le même paragraphe. Rouvre `index.html` dans ton éditeur et retrouve le texte de départ."
+        "Ouvre tes deux fichiers dans VS Code. Garde le paragraphe suivant dans `index.html`."
       ],
-      "code": "const message = document.querySelector('#message');\nmessage.textContent = 'Bienvenue dans mon site !';",
-      "filename": "script.js"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Vérifie le sélecteur",
-      "items": [
+      "blocks": [
         {
-          "id": "corriger",
-          "text": "Essaie `'#messages'` dans `querySelector`. Recharge et repère l’erreur dans la console. Ici, `querySelector` renvoie `null` parce qu’il ne trouve aucun élément. Rétablis le bon identifiant dans le sélecteur et vérifie que le texte change à nouveau."
+          "type": "lesson",
+          "id": "page",
+          "title": "Dans index.html",
+          "paragraphs": [],
+          "code": "<p id=\"message\">Prêt à commencer ?</p>",
+          "filename": "index.html",
+          "activityLink": {
+            "moduleId": "html-parent-enfants",
+            "blockId": "exemple",
+            "label": "Revoir les éléments parents et enfants"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans script.js",
+          "paragraphs": [
+            "Remplace le contenu de `script.js` par ces deux lignes. Prédis le texte visible, enregistre et actualise."
+          ],
+          "code": "const message = document.querySelector('#message');\nmessage.textContent = 'Bienvenue dans mon site !';",
+          "filename": "script.js"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Corrige une faute dans le sélecteur",
+          "items": [
+            {
+              "id": "corriger",
+              "text": "Essaie `'#messages'` dans `querySelector`. Actualise et repère l’erreur dans la console. Rétablis le bon sélecteur et vérifie que le texte change à nouveau.",
+              "hint": "La recherche renvoie `null` quand aucun élément ne correspond. Compare le sélecteur au `id` dans `index.html`."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Change la cible",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "autre-paragraphe",
-          "text": "Ajoute un second paragraphe avec un autre `id`. Adapte le sélecteur et le nouveau texte dans `script.js`. Recharge et vérifie que seul le deuxième paragraphe change.",
-          "hints": [
-            "Donne au nouveau paragraphe un identifiant distinct.",
-            "Cherche cet identifiant avec son préfixe # dans querySelector."
-          ]
+          "text": "Donne au nouveau paragraphe un identifiant unique. Change le sélecteur et le texte dans le script. Actualise : seul le second paragraphe doit changer.",
+          "hint": "Tu peux ajouter `<p id=\"suite\">À suivre</p>` puis remplacer le sélecteur par `'#suite'`. L’affectation de `textContent` agit uniquement sur le paragraphe trouvé."
         }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "reprise-elements",
-      "title": "Revoir les éléments et les sélecteurs",
-      "paragraphs": [],
-      "activityLink": {
-        "moduleId": "css-classes-couleurs",
-        "blockId": "selecteur-css",
-        "label": "Revoir les classes CSS"
-      }
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Garde le premier paragraphe et ajoute un second en HTML.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Avec <p id=\"suite\">À suivre</p>, document.querySelector('#suite').textContent = 'Bonjour !' modifie uniquement le deuxième paragraphe."
+            "Le sélecteur choisit l’élément et `textContent` modifie son texte affiché."
+          ]
+        },
+        {
+          "type": "details",
+          "id": "reprises",
+          "title": "Revoir les sélecteurs",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "reprise-elements",
+              "title": "Revoir les éléments et les sélecteurs",
+              "paragraphs": [],
+              "activityLink": {
+                "moduleId": "css-classes-couleurs",
+                "blockId": "selecteur-css",
+                "label": "Revoir les classes CSS"
+              }
+            }
           ]
         }
       ]
@@ -155,5 +170,6 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

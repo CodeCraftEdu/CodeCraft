@@ -34,7 +34,7 @@ test('Mission balises : chapitres cumulatifs et navigation distincte des reprise
     assert(active);
     const mandatory = dom.main.querySelector(
       '[data-activity-id="' +
-        ['horizontal', 'collecte', 'contact', 'fabrique', 'declenchement', 'decision', 'limites'][
+        ['horizontal', 'collecte', 'contact', 'fabrique', 'declenchement', 'decision', 'enquete'][
           i
         ] +
         '"]',
@@ -215,7 +215,18 @@ test('Mission Tests : laboratoire de relance isolé, indices repliés et référ
   ]) {
     assert.equal(dom.main.querySelector('[data-activity-id="' + id + '"]').open, false);
   }
-  assert.equal(dom.main.querySelector('[data-activity-id=panne]').closest('details'), null);
+  for (const id of ['methode', 'panne', 'enquete', 'variation', 'recette-finale']) {
+    assert.equal(dom.main.querySelector('[data-activity-id=' + id + ']').closest('details'), null);
+  }
+  for (const id of ['limites', 'seuils', 'comparaison']) {
+    assert.equal(
+      dom.main.querySelector('[data-activity-id=' + id + ']').closest('details').open,
+      false,
+    );
+  }
+  const start = dom.main.querySelector('[data-activity-id=methode]').textContent;
+  assert.match(start, /coche vitesseObstacle/);
+  assert.match(start, /Balise.+puis sélectionne Pilote/);
   const flat = blocks(m.blocks);
   assert.equal(
     flat.find((b) => b.id === 'panne').downloads[0].path,
@@ -422,7 +433,7 @@ test('Mission balises : sinon garde une branche distincte et les schémas valide
   assert.match(branches[1].textContent, /-160/);
   assert.equal(alternate.querySelector(':scope > .scratch-script__otherwise').textContent, 'sinon');
   const invalid = structuredClone(data.modules[ids[1]]);
-  invalid.blocks.find((b) => b.id === 'alternance').visualScript.blocks[0].elseChildren = [
+  blocks(invalid.blocks).find((b) => b.id === 'alternance').visualScript.blocks[0].elseChildren = [
     { category: 'bogus' },
   ];
   assert.throws(
@@ -430,6 +441,6 @@ test('Mission balises : sinon garde une branche distincte et les schémas valide
     /invalid module structure/,
   );
   const badLink = structuredClone(data.modules[ids[2]]);
-  badLink.blocks.find((b) => b.id === 'aide-contact').moduleLink.newTab = 'yes';
+  blocks(badLink.blocks).find((b) => b.id === 'aide-contact').moduleLink.newTab = 'yes';
   assert.throws(() => validateSource('module', badLink, 'invalid-tab.json'), /must be boolean/);
 });

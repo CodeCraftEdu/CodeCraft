@@ -18,48 +18,12 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "1 : Le navigateur doit retrouver un fichier",
-      "paragraphs": [
-        "Tu vas afficher un dessin enregistré dans un dossier et créer un lien qui ouvre ce même dessin. Le résultat attendu est une image visible et un lien qui mène au bon fichier.",
-        "Un fichier contient des données ; un dossier sert à ranger des fichiers. Une extension comme `.html` ou `.png` fait partie du nom et indique un type de fichier. Le dessin fourni est une image PNG.",
-        "Ouvre ton dossier atelier-web dans ton éditeur de texte et garde le navigateur à côté pour tester les chemins.",
-        "Dans CodePen, écrire `images/carre-bleu.png` ne donne pas accès à un dossier de ton ordinateur. Ici, les essais se font dans tes fichiers locaux. Sans accès aux fichiers, tu peux raisonner sur l’arbre, mais l’essai de chargement restera à faire dans cet environnement."
-      ]
-    },
-    {
-      "type": "callout",
-      "id": "ressource",
-      "title": "Récupère le dessin fourni",
-      "tone": "neutral",
-      "text": "Dans Images HTML, télécharge le carré bleu avec « Télécharger l’image ». Le fichier s’appelle `carre-bleu.png`. Reviens ensuite à ces consignes avec le bouton Retour du navigateur.",
-      "moduleLink": {
-        "text": "Images HTML",
-        "moduleId": "html-images"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "arbre",
-      "title": "2 : Ton dossier de départ",
-      "paragraphs": [
-        "Si tu n’as pas encore de dossier de travail, crée atelier-web, ouvre-le dans VS Code avec Fichier → Ouvrir le dossier, puis crée un fichier nommé `index.html`. Son contenu complet est fourni plus bas. Tu n’as pas besoin d’avoir fait le cours précédent pour disposer de ce cadre.",
-        "Crée un dossier images à côté de `index.html` dans atelier-web. Place le fichier téléchargé `carre-bleu.png` dans images. Vérifie son nom exact, y compris le tiret et l’extension.",
-        "Si le téléchargement reste dans Téléchargements, la page ne le trouvera pas avec le chemin demandé. Déplace ou copie le fichier dans images. Ne modifie pas le dessin lui-même.",
-        "L’arbre ci-dessous décrit les dossiers et fichiers, pas le HTML à copier. Les lignes décalées se trouvent à l’intérieur du dossier au-dessus."
-      ],
-      "code": "atelier-web/\n├── index.html\n└── images/\n    └── carre-bleu.png"
-    },
-    {
-      "type": "lesson",
       "id": "chemin",
-      "title": "3 : Lire un chemin relatif",
+      "title": "Comprendre · À observer dans CodeCraft",
       "paragraphs": [
-        "Dans ce document, un chemin relatif part du dossier qui contient `index.html`. `images/carre-bleu.png` signifie : entrer dans images, puis prendre `carre-bleu.png`.",
-        "On utilise / pour séparer les dossiers dans le chemin HTML, même sous Windows. Ne copie pas le chemin complet de ton ordinateur : il ne désignerait pas la même chose sur un autre poste.",
-        "Garde les mêmes lettres, majuscules/minuscules et extensions que les fichiers. Certains systèmes tolèrent une différence de casse, d’autres non. Utilise les noms simples de l’exemple.",
-        "Un chemin ne déplace pas le fichier : il indique où le chercher. Si tu renommes ou déplaces le fichier, les références qui le désignent doivent être adaptées.",
-        "Dans src, le navigateur charge l’image pour l’afficher. Dans href d’un lien a, il attend le clic pour ouvrir la destination. Ici, les deux chemins désignent volontairement le même dessin ; le texte du lien et alt ne sont pas des chemins."
+        "Un chemin relatif part du dossier où se trouve `index.html`. Dans la comparaison, `images/forme.png` veut dire « entre dans le dossier images, puis ouvre le fichier forme.png ».",
+        "Utilise `/` entre les dossiers et reprends le nom exact du fichier, extension comprise. Si tu renommes un fichier, adapte ses chemins dans le HTML.",
+        "Dans <img>, `src` indique le fichier à afficher. Dans <a>, `href` indique le fichier à ouvrir au clic."
       ],
       "demonstration": {
         "type": "web-comparison",
@@ -68,14 +32,14 @@
         "variants": [
           {
             "label": "Le bon chemin",
-            "html": "<pre>atelier/\n├── index.html\n├── style.css\n└── images/\n    └── forme.png</pre><p>index.html → images → forme.png</p>",
+            "html": "<pre>atelier-web/\n├── index.html\n└── images/\n    └── forme.png</pre><p>index.html → images → forme.png</p>",
             "code": "<img src=\"images/forme.png\" alt=\"Une forme\">",
             "feedback": "Entre dans images, puis retrouve `forme.png`. Les noms et extensions doivent correspondre.",
             "css": ""
           },
           {
             "label": "Un dossier oublié",
-            "html": "<pre>atelier/\n├── index.html\n├── style.css\n└── images/\n    └── forme.png</pre><p>index.html → forme.png : aucun fichier à cet endroit</p>",
+            "html": "<pre>atelier-web/\n├── index.html\n└── images/\n    └── forme.png</pre><p>index.html → forme.png : aucun fichier à cet endroit</p>",
             "code": "<img src=\"forme.png\" alt=\"Une forme\">",
             "feedback": "Ce chemin cherche `forme.png` à côté d’`index.html`, alors que le dessin est dans images.",
             "css": ""
@@ -86,149 +50,140 @@
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "Le fichier index.html",
+      "id": "depart",
+      "title": "Essayer avec le modèle · Dans VS Code",
       "paragraphs": [
-        "Copie ce cadre dans ton fichier d’exercice si tu n’en as pas encore. Si tu connais déjà le document complet, tu peux insérer seulement le contenu entre body et /body dans ton cadre existant.",
-        "head contient ici les réglages et le titre d’onglet ; body contient les éléments visibles. Pour comprendre ce cadre en détail, retrouve Structure d’un document HTML depuis le parcours dans le fil d’Ariane.",
-        "Observe la même adresse dans src et href. Le h1, le paragraphe, le lien et l’image utilisent des notions déjà rencontrées. alt décrit le dessin, tandis que le texte du lien annonce ce qui s’ouvrira."
+        "Ouvre ton dossier `atelier-web` dans VS Code. Pour conserver ta première page, travaille dans une copie du dossier."
       ],
-      "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Mes ressources</title>\n</head>\n<body>\n  <h1>Une forme à observer</h1>\n  <p>Mon dessin est rangé dans le dossier images.</p>\n  <img src=\"images/carre-bleu.png\" alt=\"Un carré bleu\">\n  <p><a href=\"images/carre-bleu.png\">Ouvrir le dessin du carré</a></p>\n</body>\n</html>"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé : Suivre le chemin",
-      "intro": "Enregistre `index.html` puis ouvre-le dans le navigateur.",
-      "items": [
+      "blocks": [
         {
-          "id": "verifier-dossiers",
-          "text": "Compare tes fichiers avec l’arbre. Vérifie que le dessin est bien dans images, pas simplement visible dans les téléchargements.",
-          "hints": [
-            "Regarde l’emplacement réel du fichier.",
-            "`index.html` et images doivent être dans le même dossier atelier-web.",
-            "Compare les niveaux de l’arbre.",
-            "Place `carre-bleu.png` dans images puis garde le chemin `images/carre-bleu.png` dans HTML."
+          "type": "lesson",
+          "id": "ressource",
+          "title": "Récupère le dessin fourni",
+          "paragraphs": [
+            "Ouvre la ressource, clique sur « Télécharger l’image » pour récupérer `carre-bleu.png`, puis reviens à ce cours."
+          ],
+          "activityLink": {
+            "label": "Ouvrir la ressource du carré bleu",
+            "moduleId": "html-images",
+            "blockId": "ressource-carre"
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "arbre",
+          "title": "Range le dessin à côté de la page",
+          "paragraphs": [
+            "Crée le dossier `images` au même niveau que `index.html`. Déplace `carre-bleu.png` de Téléchargements vers ce dossier. Compare ton projet avec cet arbre."
+          ],
+          "code": "atelier-web/\n├── index.html\n└── images/\n    └── carre-bleu.png"
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans index.html",
+          "paragraphs": [
+            "Écris le modèle dans le fichier de ta copie. Repère le même chemin dans `src` et `href`."
+          ],
+          "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Mes ressources</title>\n</head>\n<body>\n  <h1>Une forme à observer</h1>\n  <p>Mon dessin est rangé dans le dossier images.</p>\n  <img src=\"images/carre-bleu.png\" alt=\"Un carré bleu\">\n  <p><a href=\"images/carre-bleu.png\">Ouvrir le dessin du carré</a></p>\n</body>\n</html>"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Suis le chemin dans le navigateur",
+          "items": [
+            {
+              "id": "verifier-image",
+              "text": "Enregistre `index.html` et ouvre-le dans le navigateur. Le carré bleu doit s’afficher.",
+              "hint": "Si le carré manque, compare `images/carre-bleu.png` au nom du dossier et à celui du fichier sur ton ordinateur."
+            },
+            {
+              "id": "verifier-lien",
+              "text": "Clique sur « Ouvrir le dessin du carré ». Le navigateur affiche le dessin seul. Reviens ensuite à ta page."
+            }
           ]
-        },
-        {
-          "id": "verifier-image",
-          "text": "Vérifie que le carré s’affiche. Si ce n’est pas le cas, suis le chemin mot par mot depuis `index.html`."
-        },
-        {
-          "id": "verifier-lien",
-          "text": "Clique sur Ouvrir le dessin du carré : le navigateur doit afficher le dessin seul. Reviens à la page avec le bouton Retour."
-        },
-        {
-          "id": "dire-chemin",
-          "text": "Explique le chemin avec tes mots en montrant le dossier de départ, le dossier images et le fichier."
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "Mission autonome : Renommer sans perdre la ressource",
-      "intro": "Garde le dossier images. Tu vas changer un nom, pas le dessin.",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "renommer",
-          "text": "Renomme le fichier `carre-bleu.png` en `forme.png` dans ton dossier. Avant d’actualiser la page, prédis ce qui ne fonctionnera plus."
+          "text": "Renomme `carre-bleu.png` en `forme.png`. Avant d’actualiser, prédis ce qui arrivera à l’image et au lien."
         },
         {
           "id": "adapter",
-          "text": "Adapte le code pour que l’image s’affiche de nouveau et que le lien ouvre le fichier renommé. Ne modifie ni le texte visible du lien ni alt, car le dessin reste le même.",
-          "hints": [
-            "Repère les deux références vers l’ancien nom.",
-            "L’image et le lien ont chacun leur propre chemin.",
-            "Compare src et href avec le nom `forme.png` dans le dossier images.",
-            "Remplace `images/carre-bleu.png` par `images/forme.png` dans src et dans href. Enregistre, actualise et teste le clic."
-          ]
+          "text": "Rétablis l’affichage du carré et le clic sur le lien. Garde le texte du lien et le texte alternatif, puisque le dessin est le même.",
+          "hint": "Dans `src` et `href`, écris `images/forme.png`. Enregistre, actualise et teste le lien."
         },
         {
           "id": "expliquer-transfert",
-          "text": "Explique pourquoi corriger uniquement l’image n’aurait pas réparé le lien."
+          "text": "Montre dans ton dossier le point de départ du chemin. Explique pourquoi modifier une seule référence laisserait l’autre en panne."
         }
-      ]
-    },
-    {
-      "type": "checklist",
-      "id": "verification",
-      "title": "Vérifie ton travail",
-      "items": [
-        {
-          "id": "verifier-exactitude",
-          "text": "Les noms de dossiers, fichiers et extensions correspondent exactement au code."
-        },
-        {
-          "id": "verifier-affichage",
-          "text": "L’image apparaît après enregistrement et actualisation."
-        },
-        {
-          "id": "verifier-clic",
-          "text": "Le lien ouvre bien le dessin, y compris après renommage."
-        },
-        {
-          "id": "verifier-explication",
-          "text": "Je peux retrouver le fichier depuis le dossier de `index.html` et distinguer chemin, alt et texte du lien."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "reparer",
-      "title": "Consolidation : Image absente, quelle cause ?",
-      "intro": "Utilise maintenant ton fichier `images/forme.png`. Crée une erreur volontaire puis répare-la.",
-      "items": [
-        {
-          "id": "fichier-absent",
-          "text": "Remplace uniquement src par `forme.png`. L’image ne se charge plus. Explique où ce chemin cherche le dessin, puis répare-le.",
-          "hints": [
-            "Regarde le dossier qui contient `index.html`.",
-            "Le chemin sans dossier cherche `forme.png` à côté de `index.html`.",
-            "Compare avec l’arbre : le dessin est dans images.",
-            "Rétablis `images/forme.png` dans src ; ne déplace pas le dessin pour masquer l’erreur de chemin."
-          ]
-        },
-        {
-          "id": "diagnostic-ressource",
-          "text": "Si le chemin paraît correct mais que l’image reste absente, ouvre directement le fichier depuis l’explorateur. S’il ne s’ouvre pas non plus, vérifie le téléchargement avant d’accuser le HTML."
-        },
-        {
-          "id": "expliquer-erreur",
-          "text": "Explique la différence entre un fichier absent et un chemin qui cherche au mauvais endroit."
-        }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "bonus-explication",
-      "title": "Bonus : Un niveau de dossier supplémentaire",
-      "paragraphs": [
-        "Facultatif : un chemin peut traverser plusieurs dossiers en les séparant par /. Dans `media/images/forme.png`, on entre d’abord dans media, puis images, puis on ouvre `forme.png`.",
-        "Pour essayer sans perdre ton travail, fais une copie de ton dossier atelier-web avec son contenu. Dans cette copie, crée media puis déplace images à l’intérieur. Garde `index.html` à la racine."
       ],
-      "code": "atelier-web-copie/\n├── index.html\n└── media/\n    └── images/\n        └── forme.png"
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Adapte les deux références",
-      "intro": "Ce bonus n’est pas obligatoire pour continuer vers une feuille de style.",
-      "items": [
+      "intro": "Garde la même image dans le dossier `images`. Tu vas changer son nom.",
+      "blocks": [
         {
-          "id": "bonus-chemins",
-          "text": "Dans la copie du projet, adapte le chemin de l’image et celui du lien, puis vérifie les deux.",
-          "hints": [
-            "Pars du dossier de `index.html`.",
-            "Traverse chaque dossier dans l’ordre.",
-            "Compare avec l’arbre du bonus.",
-            "Utilise `media/images/forme.png` dans src et href."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Le chemin part du dossier de `index.html`. Après un renommage, actualise les deux références qui désignent le dessin, dans `src` et `href`."
           ]
         },
         {
-          "id": "bonus-explication",
-          "text": "Explique le nouveau chemin sans montrer d’abord le code. Garde le projet de base pour l’activité suivante."
+          "type": "details",
+          "id": "aide-chemin",
+          "title": "Le carré ne s’affiche plus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "reparer",
+              "title": "Repère le dossier manquant",
+              "items": [
+                {
+                  "id": "fichier-absent",
+                  "text": "Essaie `src=\"forme.png\"`. Dis où le navigateur cherche le fichier, puis répare le chemin.",
+                  "hint": "Sans `images/`, il cherche à côté de `index.html`. Écris `src=\"images/forme.png\"`."
+                },
+                {
+                  "id": "diagnostic-ressource",
+                  "text": "Si le chemin correspond au dossier mais que l’image manque, ouvre directement le fichier PNG. S’il ne s’ouvre pas, vérifie le téléchargement."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "aide-dossiers",
+          "title": "Traverser deux dossiers",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "bonus-explication",
+              "title": "Une copie du dossier avec media",
+              "paragraphs": [
+                "Dans une copie de `atelier-web`, déplace le dossier `images` dans un nouveau dossier `media`."
+              ],
+              "code": "atelier-web-copie/\n├── index.html\n└── media/\n    └── images/\n        └── forme.png"
+            },
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Adapte les deux chemins",
+              "items": [
+                {
+                  "id": "bonus-chemins",
+                  "text": "Rétablis l’image et le lien depuis `index.html`.",
+                  "hint": "Utilise `media/images/forme.png` dans `src` et `href`."
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -443,5 +398,7 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references"
       }
     ]
-  }
+  },
+  "showTool": false,
+  "prerequisitesInContent": true
 }

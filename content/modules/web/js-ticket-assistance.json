@@ -2,17 +2,26 @@
   "domainId": "web",
   "title": "Projet : traiter un ticket après livraison",
   "type": "project",
-  "objective": "Livre une modification et réponds à une revue.",
+  "objective": "Fais évoluer ton tableau pour repérer les demandes ouvertes et lire les motifs de clôture.",
   "skillIds": ["js.delivery"],
   "showTool": false,
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "objectif",
+      "title": "Ta mission",
       "paragraphs": [
-        "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison.",
-        "Le ticket fourni porte sur un comportement visible après la clôture. La correction conserve le contenu sous forme de texte et adapte le test à la nouvelle règle."
+        "L’équipe veut retrouver les demandes qui restent à traiter sans perdre sa recherche. Ajoute une case « Ouvertes uniquement ». Quand on la décoche, les demandes closes reviennent avec leur motif.",
+        "Pars de la version que tu as livrée. Choisis comment combiner les deux filtres et comment tester le résultat. Le ticket précise ce que l’équipe doit pouvoir faire au clavier."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Préparer le projet · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et lis `ticket.md`. Dans une copie de `depart`, reprends tes trois fichiers de J49 si tu les as. Sinon, la copie contient déjà une version fonctionnelle. Garde un exemplaire intact pour comparer tes changements.",
+        "Ouvre la copie dans VS Code. Avec Python 3, Node.js 22.13 ou plus récent et Chrome, lance `npm ci` puis `npm test`. Les deux tests doivent passer. Le port 8048 doit être libre."
       ],
       "downloads": [
         {
@@ -20,58 +29,96 @@
           "path": "resources/web/javascript/j50.zip",
           "filename": "j50.zip"
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      ],
+      "blocks": [
         {
+          "type": "tasks",
           "id": "essai",
-          "text": "Quel libellé doit rester identique sur une demande ouverte ?",
-          "hints": ["Observe la construction du texte du bouton."]
+          "title": "Reproduis le cas du ticket",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans ta copie, lance `python -m http.server 8043 --bind 127.0.0.1` avec la commande Python 3 de ton poste (`python`, `python3` ou `py -3`). Ouvre `http://127.0.0.1:8043/`. Recherche `port`, puis ferme « Port fermé » avec le motif « Accès <rétabli> »."
+            },
+            {
+              "id": "observer1",
+              "text": "Note les deux boutons et le compteur. Prédis ce qui doit rester quand tu demandes uniquement les demandes ouvertes, puis quand tu réaffiches tout. Garde un second terminal pour les tests."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Construire le projet",
       "items": [
         {
           "id": "essai",
-          "text": "Ouvre ticket.md, prépare ton exemple de résultat, modifie le rendu et le test. Réponds au commentaire simulé dans ta notice ; avec un pair, consigne son retour réel. Rejoue la recette sur ta version.",
-          "hints": [
-            "Observe la construction du texte du bouton.",
-            "Ajoute le motif seulement lorsque le statut vaut Close."
-          ]
+          "text": "Dans `tests/assistance.spec.js`, adapte le scénario de clôture pour vérifier le motif « Accès <rétabli> » après la panne et dans le bouton final. Lance `npm test`. Repère l’attente qui échoue.",
+          "hint": "Dans le scénario de clôture, cherche le bouton « Port fermé (Close, Accès <rétabli>) ». Les contrôles de reprise doivent réussir avant que le test échoue sur ce libellé."
+        },
+        {
+          "id": "rendu",
+          "text": "Fais apparaître « Port fermé (Close, Accès <rétabli>) » après la sauvegarde. Garde « Port <nord> (Ouverte) » intact. Relance les tests.",
+          "hint": "Dans l’expression affectée à `bouton.textContent`, insère `(demande.etat === 'Close' ? ', ' + demande.motif : '')` entre `demande.etat` et la parenthèse finale du libellé."
+        },
+        {
+          "id": "filtre",
+          "text": "Ajoute « Ouvertes uniquement ». Le texte recherché, la case et la dernière sauvegarde doivent agir ensemble sur la liste et son compteur. Choisis où appliquer la règle. Prévois aussi le cas où il ne reste aucune demande.",
+          "hint": "Ajoute une case à cocher dans un `<label>`. Sur `change`, lance `rechercher()`. Si la case est cochée, garde les demandes dont `etat === 'Ouverte'` avec `filter()`. Utilise le même tableau pour les boutons et le compteur."
+        },
+        {
+          "id": "preuve",
+          "text": "Écris un troisième test qui ferme une demande avec la case cochée. Vérifie le résultat restant, puis décoche la case. Le motif et la recherche doivent être conservés. Lance `npm test`.",
+          "hint": "Dans le test, utilise `page.getByLabel('Ouvertes uniquement').check()`, puis reprends la clôture du premier scénario. Vérifie le compteur et le bouton restant avant d’appeler `uncheck()`."
+        },
+        {
+          "id": "clavier",
+          "text": "Au clavier, refais le scénario avec un autre motif. Case cochée, cherche `fermé`. La liste doit être vide et le compteur à zéro. Décoche avec Espace. Quelle demande revient ?",
+          "hint": "Ferme d’abord « Port fermé ». Avec `fermé`, seul ce titre correspond. La demande revient avec son motif dès que le filtre des demandes ouvertes est désactivé."
+        },
+        {
+          "id": "revue",
+          "text": "Dans `README.md`, explique ton choix de filtrage et réponds au commentaire simulé de `ticket.md`. Si tu as un relecteur, distingue son retour réel et ta réponse.",
+          "hint": "Explique pourquoi `textContent` affiche les chevrons comme du texte. Cite le motif exact et le test qui vérifie le bouton après la clôture."
+        },
+        {
+          "id": "livraison",
+          "text": "Présente les changements et les trois résultats de test. Avec `publication.md`, vérifie ta mise à jour dans le projet de J49. Précise ce qui est perdu au rechargement.",
+          "hint": "Dans VS Code, compare chaque fichier modifié à sa copie de départ. Si tu utilises ton dépôt d’exercice, `git diff` montre aussi les changements non indexés. Distingue la démo locale de la version publiée."
         }
-      ]
+      ],
+      "intro": "Travaille dans ta copie. Commence par écrire un scénario qui échoue sur la version de départ."
     },
     {
       "type": "details",
       "id": "correction",
-      "title": "Comparer avec la correction",
+      "title": "Correction expliquée",
       "blocks": [
         {
           "type": "lesson",
           "id": "explication",
           "title": "Pourquoi cela fonctionne",
           "paragraphs": [
-            "Le motif fait partie du texte du bouton après clôture. Le test utilise des chevrons pour vérifier leur affichage et le filtre reste appliqué après sauvegarde.",
-            "Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève."
+            "Dans `correction/script.js`, la recherche renvoie les titres correspondants. Après avoir écarté les réponses périmées, `rechercher()` applique le filtre de statut. Le compteur et les boutons utilisent la même sélection. Décocher la case permet de repartir des données complètes.",
+            "Le bouton reçoit son libellé avec `textContent`. Les chevrons restent visibles. Une demande ouverte conserve son texte initial, une demande close affiche aussi son motif.",
+            "Compare ton scénario à celui de `correction/tests/assistance.spec.js`. La fermeture retire une demande de la liste filtrée sans l’effacer. Quand la case est décochée, elle réapparaît avec son motif. Un rechargement remet la démo à zéro."
           ]
         }
       ]
     }
   ],
   "masteryCriteria": [
-    "Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève."
+    "Combiner texte et statut avant et après une sauvegarde, y compris sans résultat.",
+    "Vérifier au clavier le motif, le compteur et le maintien de la recherche.",
+    "Présenter trois tests réussis, les changements, la réponse de revue et la limite de la version livrée."
   ],
   "teacherGuide": {
-    "objective": "Livre une modification et réponds à une revue.",
-    "entryDiagnosis": ["Quel libellé doit rester identique sur une demande ouverte ?"],
+    "objective": "Fais évoluer ton tableau pour repérer les demandes ouvertes et lire les motifs de clôture.",
+    "entryDiagnosis": [
+      "Comment montrer que la modification respecte aussi les demandes restées ouvertes ?"
+    ],
     "accompaniedActivity": {
       "moduleId": "js-ticket-assistance",
       "blockId": "essai"
@@ -82,15 +129,21 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève.",
-        "answer": "Le motif fait partie du texte du bouton après clôture. Le test utilise des chevrons pour vérifier leur affichage et le filtre reste appliqué après sauvegarde."
+        "question": "Comment montrer que la modification respecte aussi les demandes restées ouvertes ?",
+        "answer": "Avec le filtre `port`, ferme une seule des deux demandes. Vérifie que le bouton « Port <nord> (Ouverte) » reste affiché à côté du bouton qui porte désormais le motif. Les deux libellés doivent conserver leurs chevrons."
+      },
+      {
+        "question": "Comment distinguer un filtre qui masque une demande d’une suppression ?",
+        "answer": "Décocher sans recharger. La demande close revient avec son motif et le texte recherché reste saisi."
       }
     ],
     "preparation": [
-      "Extrais l’archive. Ouvre le terminal dans depart et suis README.md. Lance `npm ci` puis `npm test` pour les essais Chrome. Modifie les fichiers dans depart ; le dossier correction contient une version de comparaison."
+      "Extrais l’archive et lis `ticket.md`. Dans une copie de `depart`, reprends tes trois fichiers de J49 si tu les as. Sinon, la copie contient déjà une version fonctionnelle. Garde un exemplaire intact pour comparer tes changements.",
+      "Ouvre la copie dans VS Code. Avec Python 3, Node.js 22.13 ou plus récent et Chrome, lance `npm ci` puis `npm test`. Les deux tests doivent passer. Le port 8048 doit être libre."
     ],
     "discoverySpeech": [
-      "Le ticket fourni porte sur un comportement visible après la clôture. La correction conserve le contenu sous forme de texte et adapte le test à la nouvelle règle."
+      "L’équipe veut retrouver les demandes qui restent à traiter sans perdre sa recherche. Ajoute une case « Ouvertes uniquement ». Quand on la décoche, les demandes closes reviennent avec leur motif.",
+      "Pars de la version que tu as livrée. Choisis comment combiner les deux filtres et comment tester le résultat. Le ticket précise ce que l’équipe doit pouvoir faire au clavier."
     ],
     "example": {
       "target": {
@@ -106,12 +159,19 @@
           "Observe la construction du texte du bouton.",
           "Ajoute le motif seulement lorsque le statut vaut Close."
         ]
+      },
+      {
+        "symptom": "Le nombre annoncé ne correspond pas aux boutons.",
+        "helps": [
+          "Faire compter les boutons pour une demande ouverte et une close.",
+          "Comparer le tableau parcouru et celui qui fournit la longueur."
+        ]
       }
     ],
     "quickConductor": [
-      "Quel libellé doit rester identique sur une demande ouverte ?",
-      "Ouvre ticket.md, prépare ton exemple de résultat, modifie le rendu et le test. Réponds au commentaire simulé dans ta notice ; avec un pair, consigne son retour réel. Rejoue la recette sur ta version.",
-      "Remettre diff, preuve de test et nature de la revue, puis présenter la version de son dépôt élève."
+      "Faire décrire le besoin et choisir un cas avant de montrer du code.",
+      "Laisser choisir la place du filtre. Demander ce qui se passe après une panne et après une fermeture réussie.",
+      "Faire fermer Atlas, changer la recherche et comparer la liste et le compteur avec et sans filtre. Demander la preuve automatisée et le retour de revue."
     ],
     "references": [
       {
@@ -125,5 +185,6 @@
       "skillId": "js.delivery",
       "expectation": "Retrouver le point d’entrée et les commandes de la version livrée."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

@@ -8,59 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
-        "L’événement submit sert aussi à la validation par Entrée. Avancer change l’indice une fois puis afficher lit ce nouvel état."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J23 (.zip)",
-          "path": "resources/web/javascript/j23.zip",
-          "filename": "j23.zip"
-        }
+        "Quand tu valides le formulaire avec Entrée, l’événement `submit` déclenche deux actions. La fonction `avancer()` traite la réponse, puis `afficher()` lit le nouvel état.",
+        "Après la dernière réponse, l’indice atteint la longueur de la liste. C’est le signal pour afficher le bilan."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Après ton essai, compare ton code avec `correction/script.js` dans l’archive."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J23 (.zip)",
+              "path": "resources/web/javascript/j23.zip",
+              "filename": "j23.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Que se passe-t-il après une réponse si l’indice reste fixe ?",
-          "hints": ["Repère la fin de la fonction."]
+          "title": "Repère la question qui se répète",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Réponds 3 au triangle. Quelle question attends-tu ensuite ? Observe le titre de la question et le numéro affiché."
+            },
+            {
+              "id": "observer1",
+              "text": "Dans la console, compare `partie.score` et `partie.indice`. Le score a augmenté, mais l’indice vaut toujours 0. Repère le commentaire à la fin de `avancer()`."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Complète avancer puis parcours les trois questions au clavier.",
-          "hints": [
-            "Repère la fin de la fonction.",
-            "Incrémente l’indice après le traitement de la question courante."
-          ]
+          "text": "Complète `avancer()`. Recharge et valide 3 avec Entrée. Tu dois arriver au carré, question 2 sur 3.",
+          "hint": "Après le traitement de la réponse, remplace le commentaire par `partie.indice += 1;`. Cette instruction ajoute 1 à l’indice."
+        },
+        {
+          "id": "fin",
+          "text": "Continue avec 4, puis 5 au clavier. Le bilan doit apparaître juste après le pentagone avec 3 sur 3. Retrouve la condition qui évite de lire une quatrième fiche.",
+          "hint": "Dans `afficher()`, `partie.indice === partie.liste.length` devient vrai quand les deux valeurs atteignent 3. La fonction affiche alors le bilan."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Fais avancer le quiz d’une seule question par validation.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Le bilan apparaît dès que l’indice vaut la longueur. L’accès à un nouvel énoncé n’a lieu que si la partie continue.",
-            "La troisième validation ouvre le bilan sans quatrième question."
+            "Traite la réponse avant de changer l’indice. Quand l’indice atteint la longueur du tableau, toutes les questions ont reçu une réponse."
           ]
         }
       ]
@@ -69,7 +87,7 @@
   "masteryCriteria": ["La troisième validation ouvre le bilan sans quatrième question."],
   "teacherGuide": {
     "objective": "Passe au bilan après la dernière réponse.",
-    "entryDiagnosis": ["Que se passe-t-il après une réponse si l’indice reste fixe ?"],
+    "entryDiagnosis": ["Pourquoi faut-il changer l’indice après avoir lu la réponse courante ?"],
     "accompaniedActivity": {
       "moduleId": "js-suite-quiz",
       "blockId": "essai"
@@ -80,15 +98,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? La troisième validation ouvre le bilan sans quatrième question.",
-        "answer": "Le bilan apparaît dès que l’indice vaut la longueur. L’accès à un nouvel énoncé n’a lieu que si la partie continue."
+        "question": "Pourquoi faut-il changer l’indice après avoir lu la réponse courante ?",
+        "answer": "Traite la réponse avant de changer l’indice. Quand l’indice atteint la longueur du tableau, toutes les questions ont reçu une réponse."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+      "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "L’événement submit sert aussi à la validation par Entrée. Avancer change l’indice une fois puis afficher lit ce nouvel état."
+      "Quand tu valides le formulaire avec Entrée, l’événement `submit` déclenche deux actions. La fonction `avancer()` traite la réponse, puis `afficher()` lit le nouvel état.",
+      "Après la dernière réponse, l’indice atteint la longueur de la liste. C’est le signal pour afficher le bilan."
     ],
     "example": {
       "target": {
@@ -107,9 +126,9 @@
       }
     ],
     "quickConductor": [
-      "Que se passe-t-il après une réponse si l’indice reste fixe ?",
-      "Complète avancer puis parcours les trois questions au clavier.",
-      "La troisième validation ouvre le bilan sans quatrième question."
+      "Réponds 3 au triangle. Quelle question attends-tu ensuite ? Observe le titre de la question et le numéro affiché.",
+      "Fais avancer le quiz d’une seule question par validation.",
+      "Continue avec 4, puis 5 au clavier. Le bilan doit apparaître juste après le pentagone avec 3 sur 3. Retrouve la condition qui évite de lire une quatrième fiche."
     ],
     "references": [
       {
@@ -123,5 +142,6 @@
       "skillId": "js.quiz-state",
       "expectation": "Calculer le prochain score à partir d’une réponse."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

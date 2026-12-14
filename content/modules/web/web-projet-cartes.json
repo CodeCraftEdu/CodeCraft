@@ -6,130 +6,81 @@
   "skillIds": ["html.structure", "css.selectors", "css.borders", "css.spacing", "css.hover"],
   "blocks": [
     {
-      "id": "preparer",
-      "type": "callout",
-      "tone": "neutral",
-      "title": "Avant de commencer",
-      "text": "Utilise ton projet ou la base fournie. Conserve ton HTML et ton CSS dans deux fichiers texte, puis ouvre les zones HTML et CSS de CodePen."
-    },
-    {
-      "type": "tasks",
-      "title": "1 : Choisis ta base de travail",
-      "intro": "Si tu as déjà plusieurs cartes, garde une copie puis vérifie-les avec les repères ci-dessous. Sinon, ouvre la base de départ et copie le HTML et le CSS dans leurs zones respectives. Il est normal que les cartes soient empilées à ce stade.",
-      "items": [
-        {
-          "id": "retrouver-projet",
-          "text": "Ouvre ta page de cartes si tu en as une ; sinon, ouvre un nouveau CodePen et utilise la base de départ ci-dessous."
-        }
-      ],
-      "id": "projet"
-    },
-    {
-      "type": "details",
-      "title": "Créer une base de départ si tu n’as pas de cartes",
-      "blocks": [
-        {
-          "type": "lesson",
-          "title": "HTML de départ",
-          "code": "<div class=\"cartes\">\n  <div class=\"carte\">\n    <h2>Carte 1</h2>\n    <p>Premier contenu.</p>\n  </div>\n\n  <div class=\"carte\">\n    <h2>Carte 2</h2>\n    <p>Deuxième contenu.</p>\n  </div>\n\n  <div class=\"carte\">\n    <h2>Carte 3</h2>\n    <p>Troisième contenu.</p>\n  </div>\n</div>",
-          "paragraphs": [
-            "Copie ce code dans la zone HTML. class=\"cartes\" nomme le groupe extérieur ; chaque class=\"carte\" nomme une carte contenant un h2 et un p. Le point de .carte appartient au sélecteur CSS, pas au nom écrit dans class.",
-            "Personnalise les trois titres et leurs paragraphes pour les distinguer. N’ajoute pas encore de règles Flexbox."
-          ],
-          "id": "base-html"
-        },
-        {
-          "type": "lesson",
-          "title": "CSS de départ",
-          "code": ".cartes {\n  max-width: 800px;\n  margin: 20px auto;\n}\n\n.carte {\n  border: 2px solid #24324a;\n  padding: 20px;\n  margin: 10px;\n  border-radius: 12px;\n}\n\n.carte:hover {\n  background-color: #eeeeee;\n}",
-          "paragraphs": [
-            "Copie ce code dans la zone CSS. Les cartes restent les unes sous les autres : on prépare leur contenu et leur apparence, pas encore leur disposition.",
-            "La règle .carte s’applique à chaque élément de cette classe. .carte:hover change le fond pendant le survol à la souris ; un écran tactile peut ne pas reproduire ce comportement."
-          ],
-          "id": "base-css"
-        }
-      ],
-      "id": "secours"
-    },
-    {
       "type": "lesson",
-      "id": "role-checklist",
-      "title": "Comprendre les repères de la base",
+      "id": "preparer",
+      "title": "Ton objectif",
       "paragraphs": [
-        "Dans le HTML, le groupe .cartes entoure trois .carte distinctes ; chaque carte contient son titre et son paragraphe. Vérifie les ouvertures et fermetures des div, pas seulement l’aperçu.",
-        "Dans le CSS, `border` dessine la bordure ; `padding` écarte le contenu de cette bordure, à l’intérieur ; `margin` laisse de l’espace à l’extérieur ; `border-radius` arrondit les coins.",
-        "La checklist vérifie la présence de ces éléments, pas leur maîtrise. Si tu as copié la base, indique-le ; les manipulations qui suivent permettent de commencer à expliquer son fonctionnement."
+        "Prépare trois cartes dans le même groupe. Elles auront chacune un titre, un paragraphe et la même apparence.",
+        "Dans VS Code, ouvre une copie de ton projet avec les deux fichiers reliés. Le contenu se trouve dans `index.html` et les règles dans `style.css`."
       ]
     },
     {
-      "type": "checklist",
-      "title": "2 : Vérifie ta base de cartes",
-      "items": [
-        {
-          "id": "html-structure",
-          "text": "Je repère un groupe .cartes qui contient trois .carte distinctes et je vérifie les fermetures des div."
-        },
-        {
-          "id": "classes",
-          "text": "Dans le HTML, class=\"carte\" correspond au sélecteur .carte du CSS ; je ne confonds pas carte et cartes."
-        },
-        {
-          "id": "trois-cartes",
-          "text": "Je compte trois cartes aux titres et paragraphes personnalisés dans le code et dans l’aperçu."
-        },
-        {
-          "id": "bordures",
-          "text": "Je repère `border` dans .carte et je vois une bordure autour de chacune."
-        },
-        {
-          "id": "padding",
-          "text": "Je repère `padding` : l’espace entre le contenu et la bordure est à l’intérieur de la carte."
-        },
-        {
-          "id": "margin",
-          "text": "Je repère `margin` : l’espace est à l’extérieur de la carte."
-        },
-        {
-          "id": "radius",
-          "text": "Je repère `border-radius` et j’observe les coins arrondis."
-        },
-        {
-          "id": "hover",
-          "text": "Je repère .carte:hover ; je teste le fond au survol si une souris est disponible. Sur tactile, je signale la limite du test."
-        }
+      "type": "lesson",
+      "id": "projet",
+      "title": "Préparer · Dans VS Code",
+      "paragraphs": [
+        "Si tu as déjà trois cartes, garde leurs textes et compare leur structure au modèle. Sinon, utilise la base ci-dessous. Vérifie que tu retrouves trois cartes empilées dans le navigateur.",
+        "Dans le HTML, le groupe `class=\"cartes\"` contient trois éléments `class=\"carte\"`. La règle `.carte` donne la même apparence aux trois."
       ],
-      "id": "verification"
+      "blocks": [
+        {
+          "type": "details",
+          "id": "secours",
+          "title": "Voir le modèle de départ",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "base-html",
+              "title": "Dans index.html",
+              "code": "<div class=\"cartes\">\n  <div class=\"carte\">\n    <h2>Carte 1</h2>\n    <p>Premier contenu.</p>\n  </div>\n\n  <div class=\"carte\">\n    <h2>Carte 2</h2>\n    <p>Deuxième contenu.</p>\n  </div>\n\n  <div class=\"carte\">\n    <h2>Carte 3</h2>\n    <p>Troisième contenu.</p>\n  </div>\n</div>",
+              "paragraphs": [
+                "Place ce modèle dans <body>. Personnalise les titres et les paragraphes des trois cartes."
+              ]
+            },
+            {
+              "type": "lesson",
+              "id": "base-css",
+              "title": "Dans style.css",
+              "code": ".cartes {\n  max-width: 800px;\n  margin: 20px auto;\n}\n\n.carte {\n  border: 2px solid #24324a;\n  padding: 20px;\n  margin: 10px;\n  border-radius: 12px;\n}\n\n.carte:hover {\n  background-color: #eeeeee;\n}",
+              "paragraphs": [
+                "Utilise cette feuille pour donner la même bordure et les mêmes espacements à chaque carte. `.carte:hover` colore le fond au survol avec la souris. Un écran tactile peut réagir autrement."
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "tasks",
-      "title": "Manipule une propriété à la fois",
       "id": "pause",
-      "intro": "Travaille sur une copie et note la valeur de départ pour pouvoir la rétablir.",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "tester-padding",
-          "text": "Dans .carte, change seulement `padding` de 20px à 40px. Compare l’espace intérieur puis rétablis 20px.",
-          "hint": "Observe la distance entre le texte et sa bordure, pas l’espace extérieur entre les cartes."
+          "text": "Dans `.carte`, augmente seulement `padding` et observe l’espace entre le texte et sa bordure. Remets la valeur de départ.",
+          "hint": "Si tu utilises le modèle, passe de `20px` à `40px`."
         },
         {
           "id": "tester-margin",
-          "text": "Change seulement `margin` de 10px à 25px. Compare l’espace extérieur puis rétablis 10px.",
-          "hint": "Garde `padding` inchangé : on compare une seule propriété à la fois."
+          "text": "Augmente seulement `margin` et observe l’espace entre les cartes. Remets la valeur de départ.",
+          "hint": "Avec le modèle, passe de `10px` à `25px`."
         },
         {
           "id": "adapter-carte",
-          "text": "Sans recopier toute la base, ajoute une quatrième carte dans le groupe .cartes. Donne-lui un titre et un paragraphe différents et explique pourquoi la règle .carte s’applique aussi à elle.",
-          "hint": "Ajoute un élément de classe carte avant la fermeture du groupe cartes. Vérifie les div et le résultat."
+          "text": "Ajoute une quatrième carte dans le même groupe, avec ton propre titre et ton propre paragraphe. Vérifie qu’elle prend la même apparence que les autres.",
+          "hint": "Ajoute un élément `<div class=\"carte\">` avant la fermeture du groupe. La règle `.carte` s’applique aussi à cette nouvelle carte."
         }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "transition",
-      "title": "Et ensuite ?",
-      "paragraphs": [
-        "Si tu repères le groupe et ses cartes et que les tests précédents sont faits, conserve le HTML et le CSS. Tu pourras réutiliser cette base pour travailler Parent et enfants, puis Flexbox.",
-        "Garde le HTML et le CSS de tes cartes pour les prochains essais sur Parent et enfants, puis Flexbox."
+      ],
+      "intro": "Ouvre la page dans le navigateur. Après chaque changement, enregistre la feuille et actualise. Note les valeurs de départ pour pouvoir les remettre.",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Le `padding` agit à l’intérieur de la bordure. La `margin` agit à l’extérieur. Garde le dossier pour les essais avec Flexbox."
+          ]
+        }
       ]
     }
   ],
@@ -157,7 +108,7 @@
       "Observer les repères HTML/CSS et proposer un accompagnement sans exiger Flexbox ni un projet précédent."
     ],
     "preparation": [
-      "Prévoir la sauvegarde du travail précédent et vérifier les zones utiles de CodePen sans imposer de compte.",
+      "Vérifier la liaison entre les fichiers et conserver le dossier pour la suite.",
       "Tester l’accès et l’aperçu ; distinguer une difficulté de l’environnement d’une difficulté de compréhension."
     ],
     "why": "Préparer un support stable pour Parent et enfants puis Flexbox, sans assimiler la copie du code de secours à une maîtrise globale du CSS.",
@@ -268,5 +219,6 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:hover"
       }
     ]
-  }
+  },
+  "showTool": false
 }

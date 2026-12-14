@@ -8,59 +8,82 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
-        "Le formulaire édite une fiche sélectionnée dans la liste. La sauvegarde est simulée en mémoire. Une fermeture doit conserver un motif."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J43 (.zip)",
-          "path": "resources/web/javascript/j43.zip",
-          "filename": "j43.zip"
-        }
+        "Dans le tableau d’assistance, une recherche limite la liste des demandes. Quand tu ouvres une fiche, tu peux changer son statut et expliquer pourquoi tu la fermes.",
+        "Une demande peut rester ouverte sans motif. Pour la passer au statut « Close », il faut un motif lisible. Le formulaire lit la saisie avec `trim()`, qui enlève les espaces au début et à la fin."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Après ton essai, compare ton code avec `correction/script.js` dans l’archive."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J43 (.zip)",
+              "path": "resources/web/javascript/j43.zip",
+              "filename": "j43.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Peut-on actuellement fermer Port fermé avec un motif vide ?",
-          "hints": ["Lis le statut choisi et le motif nettoyé."]
+          "title": "Reproduis une clôture sans motif",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Recherche `port`. Ouvre « Port fermé », choisis « Close » et enregistre avec un motif vide. La liste indique que la demande est close. Quelle règle manque ?"
+            },
+            {
+              "id": "observer1",
+              "text": "Dans `fiche.onsubmit`, suis la lecture de `etat` et de `motif` jusqu’à `selection.etat = etat;`. Repère le bloc `if (false)`. Même quand le motif est vide, le programme saute ce bloc."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Écris les critères de recherche, d’ouverture, de sauvegarde et de retour. Implémente la règle du motif et vérifie la liste filtrée.",
-          "hints": [
-            "Lis le statut choisi et le motif nettoyé.",
-            "Teste ensemble la clôture et le motif vide avant de changer la fiche."
-          ]
+          "text": "Remplace la condition provisoire. Essaie de fermer « Port fermé » avec quelques espaces. La fiche doit rester affichée, avec le message « Indique un motif de clôture. » et le curseur dans « Motif ».",
+          "hint": "Écris `if (etat === 'Close' && !motif)`. Après `trim()`, une saisie composée d’espaces donne une chaîne vide. Le `return` empêche la modification de la fiche."
+        },
+        {
+          "id": "sauver",
+          "text": "Saisis « Accès rétabli » et enregistre. Tu dois retrouver les deux résultats de `port`. Seul « Port fermé » a changé de statut. Rouvre sa fiche et retrouve le motif.",
+          "hint": "Garde les affectations à `selection` après le contrôle. La fonction `rechercher()` réutilise le filtre et le focus revient dans le champ de recherche."
+        },
+        {
+          "id": "ouverte",
+          "text": "Ouvre « Port <nord> », conserve « Ouverte » et enregistre sans motif. Compare avec tes prévisions puis recharge. Quelles modifications restent visibles ?",
+          "hint": "Le contrôle exige un motif seulement pour « Close ». La sauvegarde est simulée en mémoire. Un rechargement rétablit les trois demandes d’origine."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Écris ce que tu attends à la recherche, à l’ouverture, à la sauvegarde et au retour. Puis fais respecter la règle de clôture.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Le contrôle doit précéder toute écriture dans la demande. Une sauvegarde réussie réaffiche la liste à partir du filtre courant.",
-            "Une clôture vide laisse la fiche ouverte et donne le focus au motif."
+            "Vérifie les valeurs du formulaire avant de modifier la demande. En cas de refus, garde la fiche ouverte. Après une sauvegarde réussie, actualise la liste avec le filtre courant."
           ]
         }
       ]
@@ -69,7 +92,9 @@
   "masteryCriteria": ["Une clôture vide laisse la fiche ouverte et donne le focus au motif."],
   "teacherGuide": {
     "objective": "Définis le parcours d’une demande, de la recherche à la clôture.",
-    "entryDiagnosis": ["Peut-on actuellement fermer Port fermé avec un motif vide ?"],
+    "entryDiagnosis": [
+      "À quel moment peut-on modifier la demande sans risquer une clôture invalide ?"
+    ],
     "accompaniedActivity": {
       "moduleId": "js-tableau-assistance",
       "blockId": "essai"
@@ -80,15 +105,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Une clôture vide laisse la fiche ouverte et donne le focus au motif.",
-        "answer": "Le contrôle doit précéder toute écriture dans la demande. Une sauvegarde réussie réaffiche la liste à partir du filtre courant."
+        "question": "À quel moment peut-on modifier la demande sans risquer une clôture invalide ?",
+        "answer": "Vérifie les valeurs du formulaire avant de modifier la demande. En cas de refus, garde la fiche ouverte. Après une sauvegarde réussie, actualise la liste avec le filtre courant."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+      "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "Le formulaire édite une fiche sélectionnée dans la liste. La sauvegarde est simulée en mémoire. Une fermeture doit conserver un motif."
+      "Dans le tableau d’assistance, une recherche limite la liste des demandes. Quand tu ouvres une fiche, tu peux changer son statut et expliquer pourquoi tu la fermes.",
+      "Une demande peut rester ouverte sans motif. Pour la passer au statut « Close », il faut un motif lisible. Le formulaire lit la saisie avec `trim()`, qui enlève les espaces au début et à la fin."
     ],
     "example": {
       "target": {
@@ -107,9 +133,9 @@
       }
     ],
     "quickConductor": [
-      "Peut-on actuellement fermer Port fermé avec un motif vide ?",
-      "Écris les critères de recherche, d’ouverture, de sauvegarde et de retour. Implémente la règle du motif et vérifie la liste filtrée.",
-      "Une clôture vide laisse la fiche ouverte et donne le focus au motif."
+      "Recherche `port`. Ouvre « Port fermé », choisis « Close » et enregistre avec un motif vide. La liste indique que la demande est close. Quelle règle manque ?",
+      "Écris ce que tu attends à la recherche, à l’ouverture, à la sauvegarde et au retour. Puis fais respecter la règle de clôture.",
+      "Ouvre « Port <nord> », conserve « Ouverte » et enregistre sans motif. Compare avec tes prévisions puis recharge. Quelles modifications restent visibles ?"
     ],
     "references": [
       {
@@ -123,5 +149,6 @@
       "skillId": "js.modules-tests",
       "expectation": "Lancer, tester et documenter un projet à plusieurs fichiers."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

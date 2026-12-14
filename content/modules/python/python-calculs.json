@@ -30,22 +30,11 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir exécuter un fichier, afficher une variable et réutiliser une réponse de `input`. Si tu hésites sur un point, reprends le module correspondant. Enregistre tes anciens programmes et crée `calculs.py` sans les effacer. Commence par des nombres fixes : la question viendra ensuite.",
-      "moduleLink": {
-        "moduleId": "python-variables",
-        "text": "Revoir les variables"
-      }
-    },
-    {
       "type": "lesson",
       "id": "exemple",
-      "title": "1 - Nombre ou texte ?",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "12 est un nombre. \"12\" est du texte : les guillemets changent la façon dont Python utilise la valeur, même si `print` les affiche de manière semblable.",
-        "Avec deux nombres, + additionne. Avec deux textes, + les colle : \"12\" + \"3\" donne le texte 123, pas le nombre 15. Prédis les trois lignes avant d’exécuter le modèle."
+        "Repère la place des guillemets. Avec deux nombres, `+` additionne. Avec deux textes, il les colle. Quand le signe lui-même est entre les guillemets, il fait partie du texte."
       ],
       "code": "print(12 + 3)\nprint(\"12\" + \"3\")\nprint(\"12 + 3\")",
       "filename": "calculs.py",
@@ -53,124 +42,153 @@
     },
     {
       "type": "lesson",
-      "id": "operations",
-      "title": "2 - Calculer et conserver",
+      "id": "preparer",
+      "title": "Essayer avec le modèle · Dans Thonny",
       "paragraphs": [
-        "Avec des nombres, + additionne. Le calcul à droite de = est effectué, puis son résultat devient la valeur de total.",
-        "Dans `print`, le nom sans guillemets utilise cette valeur. Prédis le total avant d’exécuter : changer points suffit pour calculer un autre résultat."
+        "Crée `calculs.py`. Recopie les trois lignes de la première carte et exécute le fichier."
       ],
-      "code": "points = 4\nbonus = 3\ntotal = points + bonus\nprint(\"Total :\", total)",
-      "filename": "calculs.py",
-      "consoleOutput": "Total : 7"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé - prévoir les résultats",
-      "items": [
+      "blocks": [
         {
-          "id": "texte-nombre",
-          "text": "Prédis puis exécute les trois lignes du premier modèle. Explique pourquoi elles ne donnent pas le même résultat.",
-          "hint": "Tu dois lire 15, 123 et 12 + 3. Les deux dernières lignes travaillent avec du texte."
+          "type": "lesson",
+          "id": "operations",
+          "title": "Calculer et conserver",
+          "paragraphs": [
+            "Ajoute ces quatre lignes une seule fois, sous les trois premières. La console ci-dessous montre la nouvelle ligne qui apparaît à la fin."
+          ],
+          "code": "points = 4\nbonus = 3\ntotal = points + bonus\nprint(\"Total :\", total)",
+          "filename": "calculs.py",
+          "consoleOutput": "Total : 7"
         },
         {
-          "id": "modifier-total",
-          "text": "Exécute le deuxième modèle, puis change points à 10. Prédis le nouveau total avant de relancer.",
-          "hint": "La ligne total utilise la valeur de points ; le nouveau total est 13."
-        }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "conversion",
-      "title": "3 - Une réponse utilisable dans un calcul",
-      "paragraphs": [
-        "Un entier est un nombre sans partie décimale, comme 0, 5 ou -2. `input` fournit du texte : `int` transforme le texte \"12\" en entier 12. On conserve d’abord la réponse, puis on la convertit ; les deux étapes sont visibles.",
-        "Réponds avec un entier écrit en chiffres, sans unité, virgule ni point. Le programme n’accepte pas cinq, 5 pièces ou 2.5 : `int` provoque une `ValueError` et arrête cet essai. Ce modèle n’est pas une saisie protégée ; le module suivant apprend à lire cette erreur."
-      ],
-      "code": "reponse = input(\"Combien de pièces ? Entier uniquement : \")\npieces = int(reponse)\ntotal = pieces + 2\nprint(\"Avec le bonus :\", total)",
-      "filename": "calculs.py"
-    },
-    {
-      "type": "tasks",
-      "id": "saisie",
-      "title": "Teste la conversion",
-      "items": [
+          "type": "tasks",
+          "id": "guide",
+          "title": "Prévoir les résultats",
+          "items": [
+            {
+              "id": "texte-nombre",
+              "text": "Dans les trois premières lignes de la console, retrouve l’addition, les deux textes collés et le calcul affiché tel quel.",
+              "hint": "Tu dois lire 15, 123 et 12 + 3. Les deux dernières lignes travaillent avec du texte."
+            },
+            {
+              "id": "modifier-total",
+              "text": "Exécute le fichier. Passe `points` de `4` à `10`. Quel total prévois-tu ? Relance et compare la dernière ligne.",
+              "hint": "Le calcul utilise maintenant `10 + 3`. Tu dois lire `Total : 13` une seule fois."
+            }
+          ]
+        },
         {
-          "id": "deux-entiers",
-          "text": "Teste le modèle avec 5 puis avec 0. Prédis chaque total et montre où le texte devient un entier.",
-          "hint": "Les totaux sont 7 et 2. `int(reponse)` effectue la conversion ; `input` seul ne le fait pas."
+          "type": "lesson",
+          "id": "conversion",
+          "title": "Une réponse utilisable dans un calcul",
+          "paragraphs": [
+            "Ajoute ces lignes à la fin de `calculs.py`. Un entier est un nombre sans partie décimale, comme `0`, `5` ou `-2`. `input` donne du texte. `int` convertit ici ce texte en entier.",
+            "Dans la console, tape un entier en chiffres. Avec `cinq` ou `5 pièces`, la conversion provoque une `ValueError` et le programme s’arrête."
+          ],
+          "code": "reponse = input(\"Combien de pièces ? Entier uniquement : \")\npieces = int(reponse)\ntotal = pieces + 2\nprint(\"Avec le bonus :\", total)",
+          "filename": "calculs.py"
+        },
+        {
+          "type": "tasks",
+          "id": "saisie",
+          "title": "Teste la conversion",
+          "items": [
+            {
+              "id": "deux-entiers",
+              "text": "Relance avec `5`, puis avec `0`. Regarde la dernière ligne de chaque essai. Où la réponse devient-elle un entier ?",
+              "hint": "`pieces = int(reponse)` donne le nombre de pièces. Avec le bonus de 2, tu obtiens 7 puis 2."
+            }
+          ]
         }
-      ]
+      ],
+      "activityLink": {
+        "moduleId": "python-variables",
+        "label": "Revoir les variables"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "À toi - un total de points",
-      "intro": "Enregistre `calculs.py` puis crée `points.py`. Essaie sans recopier le modèle complet.",
+      "title": "Faire seul · Dans Thonny",
+      "intro": "Enregistre `calculs.py` puis crée `points.py`. Ton programme doit ajouter quatre points au nombre saisi dans la console.",
       "items": [
         {
           "id": "total-personnel",
           "text": "Demande un nombre entier de points, ajoute un bonus fixe de 4 et affiche le total. La question doit annoncer le format attendu.",
-          "hint": "Conserve le texte de `input`, transforme-le avec `int`, puis additionne 4 à la valeur numérique. Utilise des noms adaptés aux points."
+          "hint": "Demande un entier avec `input`. Si tu as appelé la réponse `texte`, écris `points = int(texte)` puis `print(points + 4)`."
         },
         {
           "id": "preuve-calcul",
-          "text": "Teste avec 3 puis 10, et modifie le bonus à 1. Explique la différence entre la réponse textuelle et le nombre utilisé.",
+          "text": "Avec `3` puis `10`, tu dois obtenir `7` puis `14`. Passe le bonus à `1` et refais les essais. Quelle ligne transforme le texte en nombre ? Remets le bonus à `4` et enregistre.",
           "hint": "Avec le bonus 4, attends 7 et 14. Avec le bonus 1, attends 4 et 11. Relance pour chaque test."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - deux valeurs numériques",
-      "items": [
-        {
-          "id": "deux-valeurs",
-          "text": "Dans un nouveau fichier, demande deux entiers et affiche leur somme. Teste 2 et 7, puis 0 et 4.",
-          "hint": "Deux noms distincts, deux `input` et deux conversions `int`. Additionne les nombres, pas les textes."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "exploration",
-      "title": "Pour explorer - autres opérations et écritures",
+      ],
       "blocks": [
         {
-          "type": "lesson",
-          "id": "autres-operations",
-          "title": "Soustraire, multiplier, diviser",
-          "paragraphs": [
-            "Cette exploration est facultative : l’addition et la conversion suffisent pour continuer le parcours. Crée `operations.py` sans remplacer `calculs.py`.",
-            "- soustrait, * multiplie et / divise. Prédis puis teste ces trois lignes : tu dois lire 6, 16 et 4.0. La division donne ici une écriture décimale ; ne divise pas par zéro."
-          ],
-          "code": "print(8 - 2)\nprint(8 * 2)\nprint(8 / 2)",
-          "filename": "operations.py",
-          "consoleOutput": "6\n16\n4.0"
+          "type": "details",
+          "title": "Bonus · Additionner deux saisies",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Deux valeurs numériques",
+              "items": [
+                {
+                  "id": "deux-valeurs",
+                  "text": "Dans un nouveau fichier, demande deux entiers et affiche leur somme. Teste 2 et 7, puis 0 et 4.",
+                  "hint": "Deux noms distincts, deux `input` et deux conversions `int`. Additionne les nombres, pas les textes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "exploration",
+          "title": "Pour aller plus loin · Autres opérations",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "autres-operations",
+              "title": "Soustraire, multiplier, diviser",
+              "paragraphs": [
+                "Cette exploration est facultative : l’addition et la conversion suffisent pour continuer le parcours. Crée `operations.py` sans remplacer `calculs.py`.",
+                "- soustrait, * multiplie et / divise. Prédis puis teste ces trois lignes : tu dois lire 6, 16 et 4.0. La division donne ici une écriture décimale ; ne divise pas par zéro."
+              ],
+              "code": "print(8 - 2)\nprint(8 * 2)\nprint(8 / 2)",
+              "filename": "operations.py",
+              "consoleOutput": "6\n16\n4.0"
+            },
+            {
+              "type": "lesson",
+              "id": "priorites",
+              "title": "Grouper un calcul",
+              "paragraphs": [
+                "La multiplication et la division passent avant l’addition et la soustraction. Des parenthèses donnent la priorité à un groupe. Prédis puis compare les deux résultats : 20 et 14."
+              ],
+              "code": "print((2 + 3) * 4)\nprint(2 + 3 * 4)",
+              "filename": "operations.py",
+              "consoleOutput": "20\n14"
+            },
+            {
+              "type": "lesson",
+              "id": "ecriture-courte",
+              "title": "Réunir saisie et conversion",
+              "paragraphs": [
+                "Dans `operations.py`, observe comment `int(input(...))` réunit la saisie et la conversion. `int` reçoit le texte de la réponse. Une entrée non convertible provoque toujours une `ValueError`."
+              ],
+              "code": "pieces = int(input(\"Pièces, entier uniquement : \"))\nprint(pieces)",
+              "filename": "operations.py"
+            }
+          ]
         },
         {
           "type": "lesson",
-          "id": "priorites",
-          "title": "Grouper un calcul",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "La multiplication et la division passent avant l’addition et la soustraction. Des parenthèses donnent la priorité à un groupe. Prédis puis compare les deux résultats : 20 et 14."
-          ],
-          "code": "print((2 + 3) * 4)\nprint(2 + 3 * 4)",
-          "filename": "calculs.py",
-          "consoleOutput": "20\n14"
-        },
-        {
-          "type": "lesson",
-          "id": "ecriture-courte",
-          "title": "Réunir saisie et conversion",
-          "paragraphs": [
-            "Après avoir compris les deux étapes séparées, `int`(`input(...)`) peut les réunir. Il convertit le résultat de `input`, pas le texte de la question. Cette écriture ne protège toujours pas des entrées invalides.",
-            "Dans un fichier distinct, teste 5 : la valeur numérique affichée doit être 5. La forme en deux lignes reste tout aussi correcte."
-          ],
-          "code": "pieces = int(input(\"Pièces, entier uniquement : \"))\nprint(pieces)",
-          "filename": "calculs.py"
+            "`input` fournit toujours du texte. Pour calculer avec un nombre entier saisi au clavier, convertis cette réponse avec `int`."
+          ]
         }
       ]
     }
@@ -301,5 +319,6 @@
         "url": "https://docs.python.org/fr/3/library/functions.html#int"
       }
     ]
-  }
+  },
+  "showTool": false
 }

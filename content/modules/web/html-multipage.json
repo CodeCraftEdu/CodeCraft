@@ -21,38 +21,13 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "environnement",
-      "title": "Ici, on travaille avec des fichiers",
-      "text": "Pour ce cours, travaille avec des fichiers dans un éditeur comme VS Code et ouvre-les dans ton navigateur. Tu peux retrouver la création d’un fichier dans Structure d’un document HTML.",
-      "moduleLink": {
-        "moduleId": "html-document",
-        "text": "Structure d’un document HTML"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "depart",
-      "title": "1 : Deux pages, deux fichiers",
-      "paragraphs": [
-        "Résultat attendu : tu peux aller de l’accueil à une page de découvertes, puis revenir par un lien présent sur la page, sans dépendre du bouton Retour du navigateur.",
-        "Crée un NOUVEAU dossier mini-navigation, pour garder tes exercices précédents. Dans ton éditeur, crée puis enregistre deux fichiers distincts avec les noms ci-dessous. Affiche les extensions dans l’explorateur si nécessaire : `decouvertes.html`.txt n’est pas le fichier demandé.",
-        "Les noms de fichiers sont ici en minuscules, sans espace ni accent. Respecte exactement leur écriture, même si ton ordinateur tolère parfois des différences de majuscules. Le texte visible peut, lui, avoir des accents.",
-        "Chaque fichier possède son propre document complet, son title pour l’onglet et son h1 visible. Ne colle pas les deux documents à la suite dans un même fichier. Travaille sans IA."
-      ],
-      "code": "mini-navigation/\n├── index.html\n└── decouvertes.html"
-    },
-    {
       "type": "lesson",
       "id": "liens",
-      "title": "2 : Une destination depuis la page actuelle",
+      "title": "Comprendre · À observer dans CodeCraft",
       "paragraphs": [
-        "Dans href, `decouvertes.html` désigne ici un fichier situé dans le même dossier que la page contenant le lien. Le navigateur cherche la destination depuis cette page, pas depuis ton éditeur.",
-        "Le texte Découvertes annonce la destination ; modifier seulement ce texte ne change pas le fichier ouvert. Pour revenir, href=\"`index.html`\" vise le fichier d’accueil.",
-        "N’écris pas le chemin complet de ton ordinateur ni un / au début : nous utilisons des fichiers voisins avec leurs noms et extensions. Un chemin relatif reste valable si le dossier complet est déplacé en conservant cette organisation.",
-        "Cliquer charge l’autre document. Un lien ne crée pas un fichier, ne recopie pas son contenu et ne fabrique pas automatiquement un lien de retour : il faut écrire celui-ci sur la deuxième page."
+        "Dans la comparaison, une page mène à l’autre. Dans le code, `href=\"decouvertes.html\"` demande au navigateur d’ouvrir le fichier voisin. Le texte « Découvertes » annonce cette destination.",
+        "Pour revenir à l’accueil, la seconde page a son propre lien vers `index.html`. Chaque fichier a aussi son propre titre d’onglet <title> et son titre visible <h1>."
       ],
-      "code": "<a href=\"decouvertes.html\">Découvertes</a>",
       "demonstration": {
         "type": "web-comparison",
         "title": "Deux pages : faire l’aller et le retour",
@@ -78,203 +53,147 @@
     },
     {
       "type": "lesson",
-      "id": "navigation",
-      "title": "3 : Retrouver les mêmes choix",
+      "id": "depart",
+      "title": "Essayer avec le modèle · Dans VS Code",
       "paragraphs": [
-        "nav regroupe les principaux liens de navigation. C’est un conteneur HTML qui s’ouvre et se ferme ; les liens sont placés à l’intérieur. Il ne crée pas de boutons ni de mise en page automatiquement.",
-        "Dans notre petite navigation, les deux pages proposent Accueil et Découvertes dans le même ordre. Un lien vers la page déjà affichée est possible ; il la recharge simplement.",
-        "Le menu est écrit dans chaque fichier HTML. Une modification de ce menu dans un fichier ne se recopie pas toute seule dans l’autre. Nous vérifierons les deux.",
-        "La disposition proposée est volontairement simple : aucun CSS n’est nécessaire pour apprendre à passer d’un fichier à l’autre."
+        "Crée un dossier `mini-navigation`, ouvre-le dans VS Code et crée les deux fichiers ci-dessous. Écris leurs noms en minuscules et avec l’extension `.html`."
       ],
-      "code": "<nav>\n  <a href=\"index.html\">Accueil</a>\n  <a href=\"decouvertes.html\">Découvertes</a>\n</nav>"
-    },
-    {
-      "type": "lesson",
-      "id": "accueil",
-      "title": "index.html : Le document d’accueil",
-      "paragraphs": [
-        "Copie uniquement ce document dans `index.html`, puis enregistre. Son titre d’onglet et son titre visible permettront de reconnaître la page."
-      ],
-      "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Accueil du carnet</title>\n</head>\n<body>\n  <h1>Mon carnet</h1>\n  <nav>\n    <a href=\"index.html\">Accueil</a>\n    <a href=\"decouvertes.html\">Découvertes</a>\n  </nav>\n  <p>Bienvenue dans mon carnet de découvertes.</p>\n</body>\n</html>"
-    },
-    {
-      "type": "lesson",
-      "id": "seconde",
-      "title": "decouvertes.html : Le deuxième document",
-      "paragraphs": [
-        "Copie ce document dans `decouvertes.html`, pas à la suite du précédent. Enregistre aussi ce fichier."
-      ],
-      "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Découvertes du carnet</title>\n</head>\n<body>\n  <h1>Mes découvertes</h1>\n  <nav>\n    <a href=\"index.html\">Accueil</a>\n    <a href=\"decouvertes.html\">Découvertes</a>\n  </nav>\n  <p>Je compare des formes et je note mes idées.</p>\n</body>\n</html>"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé : Faire l’aller et le retour",
-      "intro": "Ouvre `index.html` depuis ton dossier dans un navigateur. Si le double-clic ouvre l’éditeur, utilise Ouvrir avec et choisis ton navigateur.",
-      "items": [
+      "activityLink": {
+        "label": "Revoir la création d’un fichier HTML",
+        "moduleId": "html-document",
+        "blockId": "depart"
+      },
+      "blocks": [
         {
-          "id": "aller",
-          "text": "Clique sur Découvertes dans la page. Vérifie le nom `decouvertes.html` dans la barre d’adresse, le titre de l’onglet et le h1 Mes découvertes."
-        },
-        {
-          "id": "retour",
-          "text": "Clique sur Accueil dans la deuxième page. Vérifie que tu retrouves `index.html` et Mon carnet, sans utiliser le bouton Retour du navigateur."
-        },
-        {
-          "id": "direct",
-          "text": "Ferme cet onglet de test ou ouvre un nouvel onglet, puis ouvre directement `decouvertes.html` depuis le dossier. Utilise son lien Accueil : il doit fonctionner sans historique préalable."
-        },
-        {
-          "id": "texte-lien",
-          "text": "Dans les deux fichiers, remplace seulement le texte visible Découvertes par Mes idées, sans toucher à href. Enregistre, actualise et vérifie que le lien ouvre toujours `decouvertes.html`.",
-          "hints": [
-            "Repère ce qui se trouve entre <a> et </a>.",
-            "Ce sont les mots du lien, pas l’adresse.",
-            "Compare les guillemets de href au texte visible.",
-            "Change seulement les mots, garde href=\"`decouvertes.html`\" dans les deux menus."
+          "type": "lesson",
+          "id": "navigation",
+          "title": "Retrouve le menu dans les deux fichiers",
+          "paragraphs": [
+            "Chaque page place les liens « Accueil » et « Découvertes » dans <nav>, dans le même ordre. Pour changer un lien du menu, modifie-le dans les deux fichiers."
           ]
         },
         {
-          "id": "expliquer",
-          "text": "Explique pourquoi la deuxième page a besoin de son propre lien de retour et pourquoi changer le titre ne renomme pas le fichier."
+          "type": "lesson",
+          "id": "accueil",
+          "title": "Dans index.html",
+          "paragraphs": [],
+          "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Accueil du carnet</title>\n</head>\n<body>\n  <h1>Mon carnet</h1>\n  <nav>\n    <a href=\"index.html\">Accueil</a>\n    <a href=\"decouvertes.html\">Découvertes</a>\n  </nav>\n  <p>Bienvenue dans mon carnet de découvertes.</p>\n</body>\n</html>"
+        },
+        {
+          "type": "lesson",
+          "id": "seconde",
+          "title": "Dans decouvertes.html",
+          "paragraphs": [],
+          "code": "<!doctype html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Découvertes du carnet</title>\n</head>\n<body>\n  <h1>Mes découvertes</h1>\n  <nav>\n    <a href=\"index.html\">Accueil</a>\n    <a href=\"decouvertes.html\">Découvertes</a>\n  </nav>\n  <p>Je compare des formes et je note mes idées.</p>\n</body>\n</html>"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Fais l’aller et le retour",
+          "items": [
+            {
+              "id": "aller",
+              "text": "Enregistre les deux fichiers et ouvre `index.html` dans ton navigateur. Clique sur « Découvertes » et retrouve `decouvertes.html` dans l’adresse."
+            },
+            {
+              "id": "retour",
+              "text": "Clique sur « Accueil » dans la seconde page. Puis ouvre directement `decouvertes.html` depuis ton dossier et refais le retour avec le lien de la page."
+            },
+            {
+              "id": "texte-lien",
+              "text": "Dans les deux menus, remplace « Découvertes » par « Mes idées ». Enregistre et teste le clic : le fichier ouvert est toujours `decouvertes.html`.",
+              "hint": "Change le texte entre <a> et </a> en gardant le même `href`."
+            }
+          ]
         }
-      ]
+      ],
+      "code": "mini-navigation/\n├── index.html\n└── decouvertes.html"
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "Mission autonome : Renommer sans perdre les chemins",
-      "intro": "Travaille dans une copie du dossier mini-navigation. Essaie avant d’ouvrir les indices.",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "renommer",
-          "text": "Renomme `decouvertes.html` en `idees.html` dans le dossier de copie, en gardant `index.html`. Ne modifie pas encore les liens."
-        },
-        {
-          "id": "predire",
-          "text": "Avant de cliquer, prédis ce qui arrivera à l’ancien lien. Ouvre `index.html` de la copie et observe : l’ancien nom ne désigne plus un fichier présent."
+          "text": "Renomme `decouvertes.html` en `idees.html`. Avant de tester l’ancien lien, prédis ce qui va arriver."
         },
         {
           "id": "reparer-menus",
-          "text": "Répare les destinations nécessaires dans les DEUX menus, sans recréer un fichier vide avec l’ancien nom. Conserve le lien Accueil.",
-          "hints": [
-            "Ouvre les deux documents dans l’éditeur.",
-            "Recherche l’ancien nom dans les attributs href.",
-            "Un menu peut encore pointer vers l’ancien fichier même si l’autre a été corrigé.",
-            "Dans `index.html` et `idees.html`, remplace href=\"`decouvertes.html`\" par href=\"`idees.html`\". Garde href=\"`index.html`\"."
-          ]
+          "text": "Corrige les liens dans les deux menus et conserve le retour vers « Accueil ».",
+          "hint": "Dans les deux fichiers, remplace `href=\"decouvertes.html\"` par `href=\"idees.html\"`. Garde le lien vers `index.html`."
         },
         {
           "id": "nouveau-contenu",
-          "text": "Choisis un autre sujet pour la deuxième page. Modifie son title, son h1 et son paragraphe ; donne au lien un texte qui annonce ce sujet dans les deux menus."
+          "text": "Choisis un nouveau sujet pour la seconde page. Adapte <title>, <h1> et le paragraphe, puis donne aux deux menus un texte de lien qui annonce ce sujet."
         },
         {
           "id": "parcours-complet",
-          "text": "Teste tous les liens depuis chaque page, puis ouvre `idees.html` directement et reviens à l’accueil par son lien. Explique la différence entre nom de fichier, titre de l’onglet et texte du lien."
+          "text": "Teste le menu depuis chaque page. Ouvre ensuite `idees.html` directement et retourne à l’accueil avec son lien."
         }
-      ]
-    },
-    {
-      "type": "checklist",
-      "id": "verification",
-      "title": "Vérifie ton travail",
-      "items": [
-        {
-          "id": "verifier-1",
-          "text": "Chaque page est un fichier HTML complet et enregistré ; les deux noms sont distincts."
-        },
-        {
-          "id": "verifier-2",
-          "text": "Le menu apparaît dans les deux pages, dans le même ordre, avec des textes compréhensibles."
-        },
-        {
-          "id": "verifier-3",
-          "text": "Chaque href désigne le bon fichier, avec son nom exact et son extension."
-        },
-        {
-          "id": "verifier-4",
-          "text": "Je peux aller, revenir et démarrer depuis la deuxième page sans dépendre de l’historique."
-        },
-        {
-          "id": "verifier-5",
-          "text": "Après le renommage, j’ai contrôlé les liens dans tous les fichiers concernés."
-        },
-        {
-          "id": "verifier-6",
-          "text": "Je peux expliquer une réparation sans seulement recopier l’exemple."
-        }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "panne",
-      "title": "Consolidation : Un lien visible, mais une destination absente",
-      "paragraphs": [
-        "Dans une copie de ta version réparée, remplace seulement le lien vers `idees.html` de `index.html` par celui-ci. Le texte reste correct ; l’adresse comporte une faute.",
-        "Teste le lien. Selon le navigateur, une page d’erreur ou une indication de fichier introuvable apparaît. Pour réparer, reviens à l’éditeur et au fichier ; une erreur de navigation n’a pas supprimé ton travail."
       ],
-      "code": "<a href=\"idee.html\">Mes idées</a>"
-    },
-    {
-      "type": "tasks",
-      "id": "reparer",
-      "title": "Réparer en cherchant la cause",
-      "intro": "Ne change pas au hasard le titre ou le texte du lien.",
-      "items": [
-        {
-          "id": "corriger-fichier",
-          "text": "Compare href au fichier réellement présent. Corrige uniquement la référence, enregistre puis rouvre `index.html` et reteste.",
-          "hints": [
-            "Regarde les noms dans ton dossier.",
-            "Une lettre manque dans l’adresse.",
-            "Compare `idee.html` et `idees.html`.",
-            "Rétablis href=\"`idees.html`\". Changer Mes idées n’aurait pas corrigé la destination."
-          ]
-        },
-        {
-          "id": "retour-manquant",
-          "text": "Dans une autre copie, enlève le lien Accueil de `idees.html`. Ouvre cette page directement, constate l’absence de retour dans la page puis rétablis-le.",
-          "hints": [
-            "Le bouton Retour du navigateur n’est pas le menu du site.",
-            "La page peut être la première visitée.",
-            "Vise `index.html`, qui est au même niveau.",
-            "Ajoute <a href=\"index.html\">Accueil</a> dans nav de `idees.html`."
-          ]
-        },
-        {
-          "id": "diagnostic",
-          "text": "Explique la différence entre un lien vers un fichier absent et l’absence de lien de retour. Dans le premier cas, le lien existe mais sa destination ne convient pas ; dans le second, l’action manque dans la page."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "bonus-detail",
-      "title": "Bonus facultatif : Une troisième destination",
+      "intro": "Fais une copie du dossier pour garder le modèle avant de personnaliser tes pages.",
       "blocks": [
         {
-          "type": "tasks",
-          "id": "bonus",
-          "title": "Ajouter une page sans modifier l’organisation des dossiers",
-          "intro": "Si les deux pages fonctionnent et que tu peux expliquer les liens, fais une nouvelle copie du dossier.",
-          "items": [
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Chaque `href` est lu depuis le fichier où il est écrit. Si le nom de la destination change, corrige toutes les références qui l’utilisent."
+          ]
+        },
+        {
+          "type": "details",
+          "id": "aide-navigation",
+          "title": "Le lien ne mène plus à la page",
+          "blocks": [
             {
-              "id": "troisieme",
-              "text": "Crée `observations.html` dans le même dossier en copiant le cadre d’une page existante. Change title, h1 et paragraphe ; ne garde pas un deuxième accueil déguisé."
+              "type": "lesson",
+              "id": "panne",
+              "title": "Repère le nom incorrect",
+              "paragraphs": [
+                "Dans cet extrait, le dossier contient `idees.html`. Compare ce nom à la destination du lien."
+              ],
+              "code": "<a href=\"idee.html\">Mes idées</a>"
             },
             {
-              "id": "ajouter-menu",
-              "text": "Ajoute un lien Observations vers ce fichier dans les trois menus, en conservant Accueil et le lien vers `idees.html`.",
-              "hints": [
-                "Le nouveau fichier est voisin des deux autres.",
-                "Le nouveau lien doit aussi exister dans la nouvelle page.",
-                "Vérifie chaque nav séparément.",
-                "Ajoute <a href=\"observations.html\">Observations</a> dans les trois nav, dans le même ordre."
+              "type": "tasks",
+              "id": "reparer",
+              "title": "Rétablis le chemin ou le retour",
+              "items": [
+                {
+                  "id": "corriger-fichier",
+                  "text": "Corrige le lien pour ouvrir `idees.html`.",
+                  "hint": "Rétablis `href=\"idees.html\"` sans changer le texte du lien."
+                },
+                {
+                  "id": "retour-manquant",
+                  "text": "Dans une copie, retire puis rétablis le lien Accueil de la seconde page. Teste depuis cette page ouverte directement.",
+                  "hint": "Écris `<a href=\"index.html\">Accueil</a>` dans son menu."
+                }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "bonus-detail",
+          "title": "Ajouter une troisième page",
+          "blocks": [
             {
-              "id": "tester-trois",
-              "text": "Depuis chacune des trois pages, teste toutes les destinations, puis ouvre `observations.html` directement. Aucun passage par l’accueil ne doit être nécessaire pour retrouver les autres pages."
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Relie la page Observations",
+              "items": [
+                {
+                  "id": "troisieme",
+                  "text": "Crée `observations.html` à côté des autres fichiers. Donne-lui son propre titre et son propre contenu."
+                },
+                {
+                  "id": "ajouter-menu",
+                  "text": "Ajoute « Observations » dans les trois menus et teste les destinations depuis chaque page."
+                }
+              ]
             }
           ]
         }
@@ -565,5 +484,7 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav"
       }
     ]
-  }
+  },
+  "showTool": false,
+  "prerequisitesInContent": true
 }

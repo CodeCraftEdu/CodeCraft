@@ -8,59 +8,82 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
-        "Lance `node --test` pour exécuter les fichiers `*.test.js`. Dans `favoris.test.js`, un test vérifie déjà que retirer `a` de `['a', 'b']` laisse `['b']`. Tu vas ajouter un autre cas, celui où l’identifiant demandé est absent."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J39 (.zip)",
-          "path": "resources/web/javascript/j39.zip",
-          "filename": "j39.zip"
-        }
+        "Un test automatisé prépare une situation, exécute une action puis compare le résultat à la valeur attendue. Avec `assert.deepEqual()`, tu peux comparer le contenu de deux tableaux.",
+        "Pour vérifier qu’un retrait préserve les autres livres, il faut au moins deux favoris. Avec un seul livre, tout vider et retirer ce livre donnent le même résultat."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre `depart` dans VS Code. Dans le terminal de ce dossier, vérifie la version avec `node --version`. Utilise Node.js 22.13 ou plus récent. Après chaque modification, enregistre et relance `node --test`."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Compare ton travail avec `correction/favoris.js` et `correction/favoris.test.js`."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J39 (.zip)",
+              "path": "resources/web/javascript/j39.zip",
+              "filename": "j39.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Pourquoi un test avec un seul livre manquerait-il une suppression de tous les livres ?",
-          "hints": ["Vérifie node --version. Ouvre le test des règles."]
+          "title": "Lis le test qui échoue",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Lance `node --test`. Dans `favoris.test.js`, retrouve le test « retirer un favori conserve les autres ». En retirant `'a'` de `['a', 'b']`, quelle valeur devrait rester ?"
+            },
+            {
+              "id": "observer1",
+              "text": "Compare le tableau attendu et le tableau vide obtenu. Dans `favoris.js`, lis la méthode `retirer(id)`. L’appel `clear()` efface tout l’ensemble."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Lance node --test dans depart, lis le cas qui échoue et corrige le retrait. Ajoute ensuite un test où tu retires un identifiant absent d’une collection de deux livres.",
-          "hints": [
-            "Vérifie node --version. Ouvre le test des règles.",
-            "Pour le nouveau test, crée les favoris `['a', 'b']`, retire `z` et vérifie que la liste contient encore `a` et `b`."
-          ]
+          "text": "Corrige `retirer(id)`. Vérifie que le retrait de `'a'` laisse `['b']` et que les autres tests passent.",
+          "hint": "Remplace `favoris.clear();` par `favoris.delete(id);`. Seul l’identifiant reçu est recherché dans l’ensemble."
+        },
+        {
+          "id": "absent",
+          "text": "Dans `favoris.test.js`, ajoute un test distinct qui retire `'z'` de deux favoris. Les deux doivent rester dans l’ordre initial.",
+          "hint": "Duplique le dernier test et change son nom. Garde `creerFavoris(['a', 'b'])`, appelle `favoris.retirer('z');` puis vérifie `assert.deepEqual(favoris.liste(), ['a', 'b']);`."
+        },
+        {
+          "id": "temoin",
+          "text": "Rétablis temporairement `clear()` et relance. Le nouveau test doit échouer. Remets ensuite ta correction et vérifie que toute la suite passe.",
+          "hint": "Exécute `node --test favoris.test.js` pour isoler les tests de retrait, puis `node --test` pour vérifier aussi le stockage."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Répare le retrait puis ajoute un test pour un identifiant absent.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "clear vide l’ensemble. delete(id) retire la seule valeur demandée. Un test à deux livres distingue les comportements.",
-            "Le test ajouté passe après correction et échoue si clear revient."
+            "Choisis des données qui permettent de distinguer deux comportements. Un favori restant révèle une suppression trop large. Un identifiant absent vérifie que l’ensemble peut rester intact."
           ]
         }
       ]
@@ -69,9 +92,7 @@
   "masteryCriteria": ["Le test ajouté passe après correction et échoue si clear revient."],
   "teacherGuide": {
     "objective": "Écris un test qui protège le retrait d’un seul favori.",
-    "entryDiagnosis": [
-      "Pourquoi un test avec un seul livre manquerait-il une suppression de tous les livres ?"
-    ],
+    "entryDiagnosis": ["Quel défaut passerait inaperçu avec un seul favori ?"],
     "accompaniedActivity": {
       "moduleId": "js-tests-regles",
       "blockId": "essai"
@@ -82,15 +103,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Le test ajouté passe après correction et échoue si clear revient.",
-        "answer": "clear vide l’ensemble. delete(id) retire la seule valeur demandée. Un test à deux livres distingue les comportements."
+        "question": "Quel défaut passerait inaperçu avec un seul favori ?",
+        "answer": "Choisis des données qui permettent de distinguer deux comportements. Un favori restant révèle une suppression trop large. Un identifiant absent vérifie que l’ensemble peut rester intact."
       }
     ],
     "preparation": [
-      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+      "Extrais l’archive et ouvre `depart` dans VS Code. Dans le terminal de ce dossier, vérifie la version avec `node --version`. Utilise Node.js 22.13 ou plus récent. Après chaque modification, enregistre et relance `node --test`."
     ],
     "discoverySpeech": [
-      "Lance `node --test` pour exécuter les fichiers `*.test.js`. Dans `favoris.test.js`, un test vérifie déjà que retirer `a` de `['a', 'b']` laisse `['b']`. Tu vas ajouter un autre cas, celui où l’identifiant demandé est absent."
+      "Un test automatisé prépare une situation, exécute une action puis compare le résultat à la valeur attendue. Avec `assert.deepEqual()`, tu peux comparer le contenu de deux tableaux.",
+      "Pour vérifier qu’un retrait préserve les autres livres, il faut au moins deux favoris. Avec un seul livre, tout vider et retirer ce livre donnent le même résultat."
     ],
     "example": {
       "target": {
@@ -109,9 +131,9 @@
       }
     ],
     "quickConductor": [
-      "Pourquoi un test avec un seul livre manquerait-il une suppression de tous les livres ?",
-      "Lance node --test dans depart, lis le cas qui échoue et corrige le retrait. Ajoute ensuite un test où tu retires un identifiant absent d’une collection de deux livres.",
-      "Le test ajouté passe après correction et échoue si clear revient."
+      "Lance `node --test`. Dans `favoris.test.js`, retrouve le test « retirer un favori conserve les autres ». En retirant `'a'` de `['a', 'b']`, quelle valeur devrait rester ?",
+      "Répare le retrait puis ajoute un test pour un identifiant absent.",
+      "Rétablis temporairement `clear()` et relance. Le nouveau test doit échouer. Remets ensuite ta correction et vérifie que toute la suite passe."
     ],
     "references": [
       {
@@ -125,5 +147,6 @@
       "skillId": "js.quiz-state",
       "expectation": "Écrire une assertion pour une règle de calcul."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

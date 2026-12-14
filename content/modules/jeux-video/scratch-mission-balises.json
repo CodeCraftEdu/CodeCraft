@@ -22,498 +22,58 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Reprendre ton véhicule",
+      "id": "scratch-lecture",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Ouvre ta sauvegarde `mission-01.sb3`. Vérifie les quatre directions, le départ (0, -100) et les limites. Tu conserves toute la pile de Pilote : le score et la balise auront leurs propres piles.",
-        "Si cette sauvegarde manque, la reprise ci-dessous fournit la fin de Commandes. Charge-la depuis Fichier et teste les commandes avant d’ajouter le score. Ouvrir un fichier remplace le projet affiché ; sauvegarde d’abord ton travail actuel.",
-        "Le but sera d’activer six balises. Une activation donne un point et envoie la balise de l’autre côté. À six points, les piles s’arrêtent immédiatement ; le drapeau recommence une partie."
-      ],
-      "downloads": [
-        {
-          "label": "Reprendre depuis la fin de Commandes (.sb3)",
-          "path": "assets/scratch/mission/mission-commandes.sb3",
-          "filename": "mission-commandes.sb3"
-        }
+        "La balise doit rapporter un seul point par rencontre. Si elle restait sous le véhicule, la boucle retrouverait le contact au tour suivant. La déplacer de l’autre côté permet de séparer deux activations."
       ]
     },
     {
       "type": "lesson",
-      "id": "variable",
-      "title": "Créer le compteur commun",
+      "id": "scratch-pratique",
+      "title": "Essayer avec le modèle · Dans Scratch",
       "paragraphs": [
-        "Dans Variables, clique sur Créer une variable. Nomme-la score et choisis Pour tous les sprites : Balise pourra ajouter un point et la scène pourra lire le résultat. Coche score pour afficher le compteur.",
-        "Clique sur la miniature de la scène, à droite des personnages. Le code que tu écris maintenant appartient à la scène. Mettre score à 0 remplace sa valeur au départ ; ajouter 1 à score sera l’action de Balise, au contact."
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "initialisation",
-      "title": "Initialiser sur la scène",
-      "shortSteps": [
-        "Sur la scène, construis un drapeau suivi de mettre score à 0 depuis Variables.",
-        "Ajoute basculer sur l’arrière-plan secteur1 depuis Apparence. Ce décor est déjà dans la base.",
-        "Lance le drapeau : le compteur vaut 0. Clique ensuite sur Balise pour programmer les activations ; tu reviendras compléter la scène."
+        "Sauvegarde le travail ouvert avant de charger un fichier. Reprends tes commandes. Garde la pile de Pilote, puis passe de la scène à Balise en suivant les titres. Utilise le fichier de reprise seulement si ta sauvegarde manque."
       ],
-      "paragraphs": [],
-      "visualScript": {
-        "caption": "Initialiser sur la scène",
-        "blocks": [
-          {
-            "category": "events",
-            "label": "Événements",
-            "parts": [
-              "quand le ",
-              {
-                "flag": true
-              },
-              " est cliqué"
-            ]
-          },
-          {
-            "category": "variables",
-            "label": "Variables",
-            "parts": [
-              "mettre ",
-              {
-                "choice": "score"
-              },
-              " à ",
-              {
-                "value": "0"
-              }
-            ]
-          },
-          {
-            "category": "looks",
-            "label": "Apparence",
-            "parts": [
-              "basculer sur l’arrière-plan ",
-              {
-                "choice": "secteur1"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "depart-balise",
-      "title": "Préparer Balise sans compter un ancien contact",
-      "shortSteps": [
-        "Sur Balise, ajoute un drapeau, puis aller à x: -160 y: 0.",
-        "Depuis Contrôle, prends attendre jusqu’à ce que. Glisse non depuis Opérateurs dans sa condition, puis touche Pilote ? depuis Capteurs à l’intérieur de non.",
-        "Le bloc attend que Balise et Pilote soient séparés. Ainsi, si l’ancienne partie s’est arrêtée au contact, ce contact ne donne pas un point au nouveau départ."
-      ],
-      "paragraphs": [
-        "L’attente suspend seulement la pile de Balise. La pile de Pilote continue à se lancer et replace le véhicule au départ."
-      ],
-      "visualScript": {
-        "caption": "Préparer Balise sans compter un ancien contact",
-        "blocks": [
-          {
-            "category": "events",
-            "label": "Événements",
-            "parts": [
-              "quand le ",
-              {
-                "flag": true
-              },
-              " est cliqué"
-            ]
-          },
-          {
-            "category": "motion",
-            "label": "Mouvement",
-            "parts": [
-              "aller à x: ",
-              {
-                "value": "-160"
-              },
-              " y: ",
-              {
-                "value": "0"
-              }
-            ]
-          },
-          {
-            "category": "control",
-            "label": "Contrôle",
-            "parts": [
-              "attendre jusqu’à ce que ",
-              {
-                "condition": [
-                  "non ",
-                  {
-                    "condition": [
-                      "touche ",
-                      {
-                        "choice": "Pilote"
-                      },
-                      " ?"
-                    ]
-                  }
-                ],
-                "operator": true
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "alternance",
-      "title": "Choisir l’autre position",
-      "shortSteps": [
-        "Ce si … sinon se trouve dans Contrôle. La branche du haut s’exécute quand la condition est vraie ; la branche sinon s’exécute quand elle est fausse. Une seule branche est choisie.",
-        "Dans la comparaison < depuis Opérateurs, glisse abscisse x depuis Mouvement et saisis 0. Ici, l’abscisse est celle de Balise, puisque tu programmes Balise.",
-        "Si Balise est à gauche de 0, elle va en (160, 0). Sinon, elle va en (-160, 0). Tu vas placer ce bloc après l’ajout du point dans le si de contact."
-      ],
-      "paragraphs": [],
-      "visualScript": {
-        "caption": "Choisir l’autre position",
-        "blocks": [
-          {
-            "category": "control",
-            "label": "Contrôle",
-            "parts": [
-              "si ",
-              {
-                "condition": [
-                  {
-                    "reporter": "abscisse x",
-                    "category": "motion"
-                  },
-                  " < ",
-                  {
-                    "value": "0"
-                  }
-                ],
-                "operator": true
-              },
-              " alors"
-            ],
-            "children": [
-              {
-                "category": "motion",
-                "label": "Mouvement",
-                "parts": [
-                  "aller à x: ",
-                  {
-                    "value": "160"
-                  },
-                  " y: ",
-                  {
-                    "value": "0"
-                  }
-                ]
-              }
-            ],
-            "elseChildren": [
-              {
-                "category": "motion",
-                "label": "Mouvement",
-                "parts": [
-                  "aller à x: ",
-                  {
-                    "value": "-160"
-                  },
-                  " y: ",
-                  {
-                    "value": "0"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "collecte",
-      "title": "Compter puis changer de côté",
-      "shortSteps": [
-        "Sous l’attente de séparation initiale, toujours dans Balise, ajoute cette boucle répéter indéfiniment.",
-        "Dans le si touche Pilote ?, ajoute 1 à score puis place ton si … sinon de changement de côté. Le si de position est à l’intérieur du si de contact.",
-        "Place la pause de 0.03 seconde après le si de contact, dans la boucle.",
-        "Rejoins la balise : score passe à 1 et la balise change de côté. Reste immobile : aucun autre point. Rejoins l’autre côté : score passe à 2."
-      ],
-      "paragraphs": [
-        "Les deux positions sont assez éloignées pour séparer les costumes fournis. Le changement de côté empêche le même contact de donner plusieurs points."
-      ],
-      "visualScript": {
-        "caption": "Compter puis changer de côté",
-        "blocks": [
-          {
-            "category": "control",
-            "label": "Contrôle",
-            "parts": ["répéter indéfiniment"],
-            "children": [
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "si ",
-                  {
-                    "condition": [
-                      "touche ",
-                      {
-                        "choice": "Pilote"
-                      },
-                      " ?"
-                    ]
-                  },
-                  " alors"
-                ],
-                "children": [
-                  {
-                    "category": "variables",
-                    "label": "Variables",
-                    "parts": [
-                      "ajouter ",
-                      {
-                        "value": "1"
-                      },
-                      " à ",
-                      {
-                        "choice": "score"
-                      }
-                    ]
-                  },
-                  {
-                    "category": "control",
-                    "label": "Contrôle",
-                    "parts": [
-                      "si ",
-                      {
-                        "condition": [
-                          {
-                            "reporter": "abscisse x",
-                            "category": "motion"
-                          },
-                          " < ",
-                          {
-                            "value": "0"
-                          }
-                        ],
-                        "operator": true
-                      },
-                      " alors"
-                    ],
-                    "children": [
-                      {
-                        "category": "motion",
-                        "label": "Mouvement",
-                        "parts": [
-                          "aller à x: ",
-                          {
-                            "value": "160"
-                          },
-                          " y: ",
-                          {
-                            "value": "0"
-                          }
-                        ]
-                      }
-                    ],
-                    "elseChildren": [
-                      {
-                        "category": "motion",
-                        "label": "Mouvement",
-                        "parts": [
-                          "aller à x: ",
-                          {
-                            "value": "-160"
-                          },
-                          " y: ",
-                          {
-                            "value": "0"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "attendre ",
-                  {
-                    "value": "0.03"
-                  },
-                  " seconde"
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "victoire",
-      "title": "Arrêter au sixième point",
-      "shortSteps": [
-        "Reviens sur la scène. Après le choix de secteur1, ajoute cette boucle de surveillance.",
-        "Dans > depuis Opérateurs, glisse le bloc orange score depuis Variables et saisis 5. score > 5 devient vrai dès six points.",
-        "Place stop tout depuis Contrôle dans le si. La pause de 0.03 seconde est après le si, dans la boucle.",
-        "Atteins six points : le compteur reste à 6 et les flèches ne déplacent plus Pilote. Relance : score revient à 0 et Balise repart à gauche."
-      ],
-      "paragraphs": [],
-      "visualScript": {
-        "caption": "Arrêter au sixième point",
-        "blocks": [
-          {
-            "category": "control",
-            "label": "Contrôle",
-            "parts": ["répéter indéfiniment"],
-            "children": [
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "si ",
-                  {
-                    "condition": [
-                      {
-                        "reporter": "score",
-                        "category": "variables"
-                      },
-                      " > ",
-                      {
-                        "value": "5"
-                      }
-                    ],
-                    "operator": true
-                  },
-                  " alors"
-                ],
-                "children": [
-                  {
-                    "category": "control",
-                    "label": "Contrôle",
-                    "parts": [
-                      "stop ",
-                      {
-                        "choice": "tout"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "attendre ",
-                  {
-                    "value": "0.03"
-                  },
-                  " seconde"
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "type": "tasks",
-      "id": "essais",
-      "title": "Vérifier une partie",
-      "items": [
-        {
-          "id": "sans-contact",
-          "text": "Reste loin de Balise : le score reste à 0."
-        },
-        {
-          "id": "activation",
-          "text": "Active une balise et relâche les touches : un seul point, puis déplacement de la balise à l’autre position."
-        },
-        {
-          "id": "six",
-          "text": "Atteins cinq points : les commandes fonctionnent encore. Au sixième, toutes les piles s’arrêtent."
-        },
-        {
-          "id": "rejouer",
-          "text": "Relance après la victoire puis après deux points : score 0, Balise à gauche et Pilote au départ."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "variation",
-      "title": "Essayer une partie plus courte",
-      "items": [
-        {
-          "id": "sauver",
-          "text": "Sauvegarde la version principale sous `mission-02.sb3` : sa victoire reste à six points."
-        },
-        {
-          "id": "deux",
-          "text": "Dans le projet ouvert, remplace score > 5 par score > 1. Note combien d’activations termineront la partie, puis joue. Compare le résultat avec ta prévision et explique-le."
-        },
-        {
-          "id": "retour",
-          "text": "Sauvegarde cet essai sous `mission-02-essai.sb3`, puis recharge `mission-02.sb3`. Vérifie score > 5 sur la scène : tu poursuivras avec une victoire à six points."
-        }
-      ],
-      "intro": "Repère la sauvegarde principale que tu télécharges avant l’essai, même si son nom reçoit un suffixe. Tu modifieras ensuite le projet ouvert, puis tu rechargeras ce fichier pour poursuivre."
-    },
-    {
-      "type": "details",
-      "id": "verification-variation",
-      "title": "Vérifier après ton essai",
       "blocks": [
         {
           "type": "lesson",
-          "id": "resultat-variation",
-          "title": "Le seuil de victoire",
+          "id": "depart",
+          "title": "Reprendre ton véhicule",
           "paragraphs": [
-            "La partie se termine à la deuxième activation : le score augmente de 1 et 2 est la première valeur supérieure à 1.",
-            "Après la comparaison, recharge ta sauvegarde principale avec score > 5 pour poursuivre le jeu à six points."
+            "Ouvre ta sauvegarde `mission-01.sb3`. Vérifie les quatre directions, le départ (0, -100) et les limites. Tu conserves toute la pile de Pilote : le score et la balise auront leurs propres piles.",
+            "Si cette sauvegarde manque, la reprise ci-dessous fournit la fin de Commandes. Charge-la depuis Fichier et teste les commandes avant d’ajouter le score. Ouvrir un fichier remplace le projet affiché ; sauvegarde d’abord ton travail actuel.",
+            "Le but sera d’activer six balises. Une activation donne un point et envoie la balise de l’autre côté. À six points, les piles s’arrêtent immédiatement ; le drapeau recommence une partie."
+          ],
+          "downloads": [
+            {
+              "label": "Reprendre depuis la fin de Commandes (.sb3)",
+              "path": "assets/scratch/mission/mission-commandes.sb3",
+              "filename": "mission-commandes.sb3"
+            }
           ]
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "depannage",
-      "title": "Si le score ne réagit pas comme prévu",
-      "blocks": [
+        },
         {
           "type": "lesson",
-          "id": "chercher",
-          "title": "Un symptôme, une vérification",
+          "id": "variable",
+          "title": "Créer le compteur commun",
           "paragraphs": [
-            "Le compteur monte tout seul ? Dans Balise, ajouter 1 à score doit être à l’intérieur du si touche Pilote ?, avant le changement de côté.",
-            "Le compteur revient sans cesse à 0 ? Sur la scène, mettre score à 0 est avant la boucle, pas dedans.",
-            "La balise reste collée au véhicule ? Vérifie les deux positions et le si … sinon. Ses deux branches ne sont pas deux si placés l’un après l’autre.",
-            "La partie finit au mauvais score ? Vérifie le bloc score glissé dans la comparaison et le nombre 5 ; taper le mot score ne lit pas la variable."
+            "Dans Variables, clique sur Créer une variable. Nomme-la score et choisis Pour tous les sprites : Balise pourra ajouter un point et la scène pourra lire le résultat. Coche score pour afficher le compteur.",
+            "Clique sur la miniature de la scène, à droite des personnages. Le code que tu écris maintenant appartient à la scène. Mettre score à 0 remplace sa valeur au départ ; ajouter 1 à score sera l’action de Balise, au contact."
           ]
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "modeles",
-      "title": "Comparer les deux piles nouvelles",
-      "blocks": [
+        },
         {
           "type": "lesson",
-          "id": "modele-scene",
-          "title": "Scène : initialisation et victoire",
+          "id": "initialisation",
+          "title": "Initialiser sur la scène",
           "shortSteps": [
-            "Cette pile appartient à la scène, pas à Pilote. La remise à zéro et le décor restent avant la boucle."
+            "Sur la scène, construis un drapeau suivi de mettre score à 0 depuis Variables.",
+            "Ajoute basculer sur l’arrière-plan secteur1 depuis Apparence. Ce décor est déjà dans la base.",
+            "Lance le drapeau : le compteur vaut 0. Clique ensuite sur Balise pour programmer les activations ; tu reviendras compléter la scène."
           ],
           "paragraphs": [],
           "visualScript": {
-            "caption": "Scène : initialisation et victoire",
+            "caption": "Initialiser sur la scène",
             "blocks": [
               {
                 "category": "events",
@@ -549,71 +109,24 @@
                     "choice": "secteur1"
                   }
                 ]
-              },
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": ["répéter indéfiniment"],
-                "children": [
-                  {
-                    "category": "control",
-                    "label": "Contrôle",
-                    "parts": [
-                      "si ",
-                      {
-                        "condition": [
-                          {
-                            "reporter": "score",
-                            "category": "variables"
-                          },
-                          " > ",
-                          {
-                            "value": "5"
-                          }
-                        ],
-                        "operator": true
-                      },
-                      " alors"
-                    ],
-                    "children": [
-                      {
-                        "category": "control",
-                        "label": "Contrôle",
-                        "parts": [
-                          "stop ",
-                          {
-                            "choice": "tout"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "category": "control",
-                    "label": "Contrôle",
-                    "parts": [
-                      "attendre ",
-                      {
-                        "value": "0.03"
-                      },
-                      " seconde"
-                    ]
-                  }
-                ]
               }
             ]
           }
         },
         {
           "type": "lesson",
-          "id": "modele-balise",
-          "title": "Balise : activation et alternance",
+          "id": "depart-balise",
+          "title": "Préparer Balise sans compter un ancien contact",
           "shortSteps": [
-            "Cette pile appartient à Balise. Le si … sinon de position est dans le si de contact."
+            "Sur Balise, ajoute un drapeau, puis aller à x: -160 y: 0.",
+            "Depuis Contrôle, prends attendre jusqu’à ce que. Glisse non depuis Opérateurs dans sa condition, puis touche Pilote ? depuis Capteurs à l’intérieur de non.",
+            "Le bloc attend que Balise et Pilote soient séparés. Ainsi, si l’ancienne partie s’est arrêtée au contact, ce contact ne donne pas un point au nouveau départ."
           ],
-          "paragraphs": [],
+          "paragraphs": [
+            "L’attente suspend seulement la pile de Balise. La pile de Pilote continue à se lancer et replace le véhicule au départ."
+          ],
           "visualScript": {
-            "caption": "Balise : activation et alternance",
+            "caption": "Préparer Balise sans compter un ancien contact",
             "blocks": [
               {
                 "category": "events",
@@ -661,7 +174,95 @@
                     "operator": true
                   }
                 ]
-              },
+              }
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "alternance",
+          "title": "Choisir l’autre position",
+          "shortSteps": [
+            "Ce si … sinon se trouve dans Contrôle. La branche du haut s’exécute quand la condition est vraie ; la branche sinon s’exécute quand elle est fausse. Une seule branche est choisie.",
+            "Dans la comparaison < depuis Opérateurs, glisse abscisse x depuis Mouvement et saisis 0. Ici, l’abscisse est celle de Balise, puisque tu programmes Balise.",
+            "Si Balise est à gauche de 0, elle va en (160, 0). Sinon, elle va en (-160, 0). Tu vas placer ce bloc après l’ajout du point dans le si de contact."
+          ],
+          "paragraphs": [],
+          "visualScript": {
+            "caption": "Choisir l’autre position",
+            "blocks": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": [
+                  "si ",
+                  {
+                    "condition": [
+                      {
+                        "reporter": "abscisse x",
+                        "category": "motion"
+                      },
+                      " < ",
+                      {
+                        "value": "0"
+                      }
+                    ],
+                    "operator": true
+                  },
+                  " alors"
+                ],
+                "children": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "aller à x: ",
+                      {
+                        "value": "160"
+                      },
+                      " y: ",
+                      {
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ],
+                "elseChildren": [
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "aller à x: ",
+                      {
+                        "value": "-160"
+                      },
+                      " y: ",
+                      {
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "collecte",
+          "title": "Compter puis changer de côté",
+          "shortSteps": [
+            "Sous l’attente de séparation initiale, toujours dans Balise, ajoute cette boucle répéter indéfiniment.",
+            "Dans le si touche Pilote ?, ajoute 1 à score puis place ton si … sinon de changement de côté. Le si de position est à l’intérieur du si de contact.",
+            "Place la pause de 0.03 seconde après le si de contact, dans la boucle.",
+            "Rejoins la balise : score passe à 1 et la balise change de côté. Reste immobile : aucun autre point. Rejoins l’autre côté : score passe à 2."
+          ],
+          "paragraphs": [
+            "Les deux positions sont assez éloignées pour séparer les costumes fournis. Le changement de côté empêche le même contact de donner plusieurs points."
+          ],
+          "visualScript": {
+            "caption": "Compter puis changer de côté",
+            "blocks": [
               {
                 "category": "control",
                 "label": "Contrôle",
@@ -771,40 +372,475 @@
         },
         {
           "type": "lesson",
-          "id": "reference",
-          "title": "Référence terminée",
-          "paragraphs": [
-            "Sauvegarde ton projet avant d’ouvrir la référence. La pile de Pilote est celle du chapitre Commandes."
+          "id": "victoire",
+          "title": "Arrêter au sixième point",
+          "shortSteps": [
+            "Reviens sur la scène. Après le choix de secteur1, ajoute cette boucle de surveillance.",
+            "Dans > depuis Opérateurs, glisse le bloc orange score depuis Variables et saisis 5. score > 5 devient vrai dès six points.",
+            "Place stop tout depuis Contrôle dans le si. La pause de 0.03 seconde est après le si, dans la boucle.",
+            "Atteins six points : le compteur reste à 6 et les flèches ne déplacent plus Pilote. Relance : score revient à 0 et Balise repart à gauche."
           ],
-          "downloads": [
+          "paragraphs": [],
+          "visualScript": {
+            "caption": "Arrêter au sixième point",
+            "blocks": [
+              {
+                "category": "control",
+                "label": "Contrôle",
+                "parts": ["répéter indéfiniment"],
+                "children": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "reporter": "score",
+                            "category": "variables"
+                          },
+                          " > ",
+                          {
+                            "value": "5"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "children": [
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "stop ",
+                          {
+                            "choice": "tout"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre ",
+                      {
+                        "value": "0.03"
+                      },
+                      " seconde"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "tasks",
+          "id": "essais",
+          "title": "Vérifier une partie",
+          "items": [
             {
-              "label": "Télécharger la référence Balises (.sb3)",
-              "path": "assets/scratch/mission/mission-balises.sb3",
-              "filename": "mission-balises.sb3"
+              "id": "sans-contact",
+              "text": "Reste loin de Balise : le score reste à 0."
+            },
+            {
+              "id": "activation",
+              "text": "Active une balise et relâche les touches : un seul point, puis déplacement de la balise à l’autre position."
+            },
+            {
+              "id": "six",
+              "text": "Atteins cinq points : les commandes fonctionnent encore. Au sixième, toutes les piles s’arrêtent."
+            },
+            {
+              "id": "rejouer",
+              "text": "Relance après la victoire puis après deux points : score 0, Balise à gauche et Pilote au départ."
             }
           ]
         }
       ]
     },
     {
-      "type": "callout",
-      "id": "aide-variable",
-      "title": "Revoir les variables dans un autre onglet",
-      "text": "Revoir les variables dans un autre onglet si mettre et ajouter restent confondus. Ferme cet onglet pour revenir ici ; le prochain chapitre se suit depuis Mission balises.",
-      "moduleLink": {
-        "moduleId": "scratch-variables",
-        "text": "Revoir les variables dans un autre onglet",
-        "newTab": true
-      },
-      "presentation": "compact"
-    },
-    {
       "type": "lesson",
-      "id": "reprise",
-      "title": "Conserver la version du prochain chapitre",
+      "id": "scratch-autonomie",
+      "title": "Faire seul · Dans Scratch",
       "paragraphs": [
-        "Garde `mission-02.sb3` avec les trois piles : Pilote, Balise et scène. Le score démarre à 0 ; la victoire reste à six points. Balise alterne entre (-160, 0) et (160, 0), avec une seule activation par contact.",
-        "Obstacle est encore caché. Au prochain chapitre, il deviendra un danger qui retire une vie. Tu garderas les commandes, la collecte et la surveillance de la scène."
+        "Essaie une victoire plus rapide sur une copie. Le déplacement et le gain par contact doivent rester les mêmes."
+      ],
+      "blocks": [
+        {
+          "type": "tasks",
+          "id": "variation",
+          "title": "Essayer une partie plus courte",
+          "items": [
+            {
+              "id": "sauver",
+              "text": "Sauvegarde la version principale sous `mission-02.sb3` : sa victoire reste à six points."
+            },
+            {
+              "id": "deux",
+              "text": "Dans le projet ouvert, remplace score > 5 par score > 1. Note combien d’activations termineront la partie, puis joue. Compare le résultat avec ta prévision et explique-le."
+            },
+            {
+              "id": "retour",
+              "text": "Sauvegarde cet essai sous `mission-02-essai.sb3`, puis recharge `mission-02.sb3`. Vérifie score > 5 sur la scène : tu poursuivras avec une victoire à six points."
+            }
+          ],
+          "intro": "Repère la sauvegarde principale que tu télécharges avant l’essai, même si son nom reçoit un suffixe. Tu modifieras ensuite le projet ouvert, puis tu rechargeras ce fichier pour poursuivre."
+        },
+        {
+          "type": "details",
+          "id": "verification-variation",
+          "title": "Vérifier après ton essai",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "resultat-variation",
+              "title": "Le seuil de victoire",
+              "paragraphs": [
+                "La partie se termine à la deuxième activation : le score augmente de 1 et 2 est la première valeur supérieure à 1.",
+                "Après la comparaison, recharge ta sauvegarde principale avec score > 5 pour poursuivre le jeu à six points."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "depannage",
+          "title": "Si le score ne réagit pas comme prévu",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "chercher",
+              "title": "Un symptôme, une vérification",
+              "paragraphs": [
+                "Le compteur monte tout seul ? Dans Balise, ajouter 1 à score doit être à l’intérieur du si touche Pilote ?, avant le changement de côté.",
+                "Le compteur revient sans cesse à 0 ? Sur la scène, mettre score à 0 est avant la boucle, pas dedans.",
+                "La balise reste collée au véhicule ? Vérifie les deux positions et le si … sinon. Ses deux branches ne sont pas deux si placés l’un après l’autre.",
+                "La partie finit au mauvais score ? Vérifie le bloc score glissé dans la comparaison et le nombre 5 ; taper le mot score ne lit pas la variable."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "details",
+          "id": "modeles",
+          "title": "Comparer les deux piles nouvelles",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "modele-scene",
+              "title": "Scène : initialisation et victoire",
+              "shortSteps": [
+                "Cette pile appartient à la scène, pas à Pilote. La remise à zéro et le décor restent avant la boucle."
+              ],
+              "paragraphs": [],
+              "visualScript": {
+                "caption": "Scène : initialisation et victoire",
+                "blocks": [
+                  {
+                    "category": "events",
+                    "label": "Événements",
+                    "parts": [
+                      "quand le ",
+                      {
+                        "flag": true
+                      },
+                      " est cliqué"
+                    ]
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "score"
+                      },
+                      " à ",
+                      {
+                        "value": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "basculer sur l’arrière-plan ",
+                      {
+                        "choice": "secteur1"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": ["répéter indéfiniment"],
+                    "children": [
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              {
+                                "reporter": "score",
+                                "category": "variables"
+                              },
+                              " > ",
+                              {
+                                "value": "5"
+                              }
+                            ],
+                            "operator": true
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "control",
+                            "label": "Contrôle",
+                            "parts": [
+                              "stop ",
+                              {
+                                "choice": "tout"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "attendre ",
+                          {
+                            "value": "0.03"
+                          },
+                          " seconde"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "lesson",
+              "id": "modele-balise",
+              "title": "Balise : activation et alternance",
+              "shortSteps": [
+                "Cette pile appartient à Balise. Le si … sinon de position est dans le si de contact."
+              ],
+              "paragraphs": [],
+              "visualScript": {
+                "caption": "Balise : activation et alternance",
+                "blocks": [
+                  {
+                    "category": "events",
+                    "label": "Événements",
+                    "parts": [
+                      "quand le ",
+                      {
+                        "flag": true
+                      },
+                      " est cliqué"
+                    ]
+                  },
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "aller à x: ",
+                      {
+                        "value": "-160"
+                      },
+                      " y: ",
+                      {
+                        "value": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre jusqu’à ce que ",
+                      {
+                        "condition": [
+                          "non ",
+                          {
+                            "condition": [
+                              "touche ",
+                              {
+                                "choice": "Pilote"
+                              },
+                              " ?"
+                            ]
+                          }
+                        ],
+                        "operator": true
+                      }
+                    ]
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": ["répéter indéfiniment"],
+                    "children": [
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "si ",
+                          {
+                            "condition": [
+                              "touche ",
+                              {
+                                "choice": "Pilote"
+                              },
+                              " ?"
+                            ]
+                          },
+                          " alors"
+                        ],
+                        "children": [
+                          {
+                            "category": "variables",
+                            "label": "Variables",
+                            "parts": [
+                              "ajouter ",
+                              {
+                                "value": "1"
+                              },
+                              " à ",
+                              {
+                                "choice": "score"
+                              }
+                            ]
+                          },
+                          {
+                            "category": "control",
+                            "label": "Contrôle",
+                            "parts": [
+                              "si ",
+                              {
+                                "condition": [
+                                  {
+                                    "reporter": "abscisse x",
+                                    "category": "motion"
+                                  },
+                                  " < ",
+                                  {
+                                    "value": "0"
+                                  }
+                                ],
+                                "operator": true
+                              },
+                              " alors"
+                            ],
+                            "children": [
+                              {
+                                "category": "motion",
+                                "label": "Mouvement",
+                                "parts": [
+                                  "aller à x: ",
+                                  {
+                                    "value": "160"
+                                  },
+                                  " y: ",
+                                  {
+                                    "value": "0"
+                                  }
+                                ]
+                              }
+                            ],
+                            "elseChildren": [
+                              {
+                                "category": "motion",
+                                "label": "Mouvement",
+                                "parts": [
+                                  "aller à x: ",
+                                  {
+                                    "value": "-160"
+                                  },
+                                  " y: ",
+                                  {
+                                    "value": "0"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "category": "control",
+                        "label": "Contrôle",
+                        "parts": [
+                          "attendre ",
+                          {
+                            "value": "0.03"
+                          },
+                          " seconde"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "lesson",
+              "id": "reference",
+              "title": "Référence terminée",
+              "paragraphs": [
+                "Sauvegarde ton projet avant d’ouvrir la référence. La pile de Pilote est celle du chapitre Commandes."
+              ],
+              "downloads": [
+                {
+                  "label": "Télécharger la référence Balises (.sb3)",
+                  "path": "assets/scratch/mission/mission-balises.sb3",
+                  "filename": "mission-balises.sb3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "id": "aide-variable",
+          "title": "Revoir les variables dans un autre onglet",
+          "text": "Revoir les variables dans un autre onglet si mettre et ajouter restent confondus. Ferme cet onglet pour revenir ici ; le prochain chapitre se suit depuis Mission balises.",
+          "moduleLink": {
+            "moduleId": "scratch-variables",
+            "text": "Revoir les variables dans un autre onglet",
+            "newTab": true
+          },
+          "presentation": "compact"
+        },
+        {
+          "type": "lesson",
+          "id": "reprise",
+          "title": "Conserver la version du prochain chapitre",
+          "paragraphs": [
+            "Garde `mission-02.sb3` avec les trois piles : Pilote, Balise et scène. Le score démarre à 0 ; la victoire reste à six points. Balise alterne entre (-160, 0) et (160, 0), avec une seule activation par contact.",
+            "Obstacle est encore caché. Au prochain chapitre, il deviendra un danger qui retire une vie. Tu garderas les commandes, la collecte et la surveillance de la scène."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Le score mémorise les activations. La position de Balise change après chaque point. Le seuil de victoire indique quand arrêter la partie."
+          ]
+        }
       ]
     }
   ],
@@ -900,5 +936,6 @@
         "url": "https://scratch.mit.edu/projects/editor/"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

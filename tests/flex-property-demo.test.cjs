@@ -3,9 +3,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
-const context = { window: {} };
-runScripts(['generated/catalog.js'], context);
-const configs = context.window.CODECRAFT_DATA.modules['css-flexbox'].blocks
+const context = { window: {}, URLSearchParams };
+runScripts(['generated/catalog.js', 'pedagogy.js'], context);
+const { CODECRAFT_DATA: data, CodeCraftPedagogy: ui } = context.window;
+const configs = ['css-flexbox', 'css-flexbox-alignement']
+  .flatMap((id) => ui.blocks(data.modules[id].blocks))
   .filter((b) => b.demonstration?.type === 'flex-property')
   .map((b) => b.demonstration);
 class Node {

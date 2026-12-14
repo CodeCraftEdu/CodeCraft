@@ -8,11 +8,19 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "objectif",
+      "title": "Ta mission",
       "paragraphs": [
-        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
-        "Le ZIP comprend deux projets indépendants. Commence dans depart ; ensuite ouvre bibliotheque-inconnue en suivant son propre README, avec une collection aux champs différents."
+        "Livre une bibliothèque dans laquelle les favoris et le compteur restent cohérents après un rechargement. Fournis une notice et des tests qu’une autre personne pourra utiliser depuis une copie neuve.",
+        "Une autre bibliothèque te confie des fiches de livres. Son écran doit fonctionner avec le prochain arrivage, même si deux livres portent le même titre. Chaque bibliothèque garde ses propres favoris."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Préparer le projet · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive dans un dossier neuf. Ouvre ce dossier dans VS Code et lis `depart/README.md`. Lance `python -m http.server 8034 --bind 127.0.0.1` dans le dossier qui contient `depart` et `bibliotheque-inconnue`. Ouvre `http://127.0.0.1:8034/depart/` dans une nouvelle fenêtre privée."
       ],
       "downloads": [
         {
@@ -20,59 +28,89 @@
           "path": "resources/web/javascript/j42.zip",
           "filename": "j42.zip"
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      ],
+      "blocks": [
         {
+          "type": "tasks",
           "id": "essai",
-          "text": "Quelle partie du premier projet doit changer pour que le favori survive au rechargement ?",
-          "hints": ["Trouve la frontière entre vue et stockage, puis entre source et vue."]
+          "title": "Repère la sauvegarde manquante",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Active « Atlas des îles » avec Tab et Entrée. Le compteur passe à 1. Recharge. Pourquoi le bouton et le compteur reviennent-ils à leur état initial ?"
+            },
+            {
+              "id": "observer1",
+              "text": "Dans un second terminal ouvert dans `depart`, vérifie `node --version` puis lance `node --test` avec Node.js 22.13 ou plus récent. Les tests passent. Dans `interface.js`, suis le clic depuis le changement de sélection jusqu’à la mise à jour du compteur. Où manque l’appel à `sauver()` ?"
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Construire le projet",
       "items": [
         {
           "id": "essai",
-          "text": "Livre le README, les tests et la persistance. En solo, adapte la seconde base et teste sa première fiche. Compare avec reprise-corrigee. Avec un pair, échangez les notices et intégrez un retour concret.",
-          "hints": [
-            "Trouve la frontière entre vue et stockage, puis entre source et vue.",
-            "Relie sauver au clic. Dans la seconde base, convertis isbn et libelle en id et titre."
-          ]
+          "text": "Dans `depart/interface.js`, enregistre les favoris après chaque ajout ou retrait. Enregistre le script et recharge. Ajoute un livre et recharge à nouveau. Le compteur doit rester à 1. Retire ce livre et vérifie que le compteur reste à 0 après rechargement.",
+          "hint": "Dans `bouton.onclick`, remplace le commentaire par `sauver(localStorage, favoris.liste());`. Le chargement lit déjà les données avec `charger(localStorage)`."
+        },
+        {
+          "id": "livrer",
+          "text": "Dans `depart`, lance les tests et complète `README.md` avec les prérequis, les commandes de démarrage et un essai au clavier. Vérifie depuis une copie neuve du dossier que la notice suffit pour lancer la page et les tests.",
+          "hint": "Indique Python 3, Node.js 22.13 ou plus récent, la commande du serveur depuis la copie et `node --test` dans un deuxième terminal. Pour éviter un conflit de port, utilise 8035 pour la copie et ouvre `http://127.0.0.1:8035/`. Vérifie que le premier favori survit au rechargement."
+        },
+        {
+          "id": "reprendre",
+          "text": "Ouvre `http://127.0.0.1:8034/bibliotheque-inconnue/`. Lis sa notice et compare une fiche à ce que lit `interface.js`. Dans `source.js`, ajoute un ouvrage de ton choix avec un ISBN distinct entre guillemets et écris la fonction `adapter` décrite dans la notice. Vérifie les deux boutons, dont « Oiseaux du nord ».",
+          "hint": "Exporte `function adapter(ouvrages)` et renvoie `ouvrages.map(item => ({ id: item.isbn, titre: item.libelle }))`. La dernière ligne devient `export const livres = adapter(ouvrages);`."
+        },
+        {
+          "id": "tester",
+          "text": "Dans `source.test.js`, vérifie le titre et l’identifiant du premier livre. Ajoute ton propre cas avec deux livres de même titre. Lance `node --test`, puis `node verification.mjs` dans cette bibliothèque. Explique comment tu distingues les deux livres.",
+          "hint": "Importe `adapter` et `livres` depuis `./source.js`. Teste `livres[0]` avec `assert.deepEqual`. Donne ensuite à `adapter` deux fiches nommées « Atlas » et vérifie que les deux identifiants restent distincts et dans le bon ordre."
+        },
+        {
+          "id": "independance",
+          "text": "Dans les deux onglets sur le port 8034, garde uniquement le premier livre dans la première bibliothèque et le deuxième dans la seconde. Recharge les deux pages. Chacune doit afficher un favori différent avec un compteur à 1.",
+          "hint": "Dans les deux fichiers `stockage.js`, compare les clés `favoris` et `favoris-bibliotheque-inconnue`. Les deux pages partagent la même origine et doivent conserver deux clés distinctes."
+        },
+        {
+          "id": "retour",
+          "text": "En solo, compare ta solution à `reprise-corrigee`. Avec un camarade ou un prof, échangez vos notices et vos données de test. Améliore ta notice à partir d’une difficulté rencontrée et note ce que ton essai a permis de vérifier.",
+          "hint": "Fais rejouer la sélection et le rechargement en suivant uniquement la notice. Si une commande ou le dossier de départ est ambigu, précise-le puis reteste depuis la copie."
         }
-      ]
+      ],
+      "intro": "Termine la première bibliothèque. Pour la seconde, choisis comment convertir les données et prouve que ta solution accepte un autre catalogue."
     },
     {
       "type": "details",
       "id": "correction",
-      "title": "Comparer avec la correction",
+      "title": "Correction expliquée",
       "blocks": [
         {
           "type": "lesson",
           "id": "explication",
           "title": "Pourquoi cela fonctionne",
           "paragraphs": [
-            "Les deux reprises touchent des frontières différentes. La sauvegarde rend le premier projet durable ; un adaptateur traduit les fiches du second.",
-            "Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9."
+            "Dans `correction/interface.js`, le clic met d’abord à jour les favoris, puis enregistre leur liste. Les tests de stockage peuvent réussir sans cet appel, car ils appellent directement `sauver()`. L’essai sur la page vérifie le lien avec le bouton.",
+            "Dans `reprise-corrigee/source.js`, la fonction lit chaque fiche reçue et garde son ISBN comme identifiant. Deux ouvrages intitulés « Atlas » restent distincts. Le test de `source.test.js` compare les deux objets dans l’ordre et couvre aussi le catalogue vide.",
+            "Pour essayer les solutions, ouvre `/correction/` et `/reprise-corrigee/` sur le même serveur. Chaque solution partage sa clé avec le projet correspondant. Arrête les serveurs avec Ctrl+C à la fin."
           ]
         }
       ]
     }
   ],
   "masteryCriteria": [
-    "Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9."
+    "Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9.",
+    "Deux ouvrages de même titre gardent leurs identifiants et leur ordre sur un autre jeu de données. Les deux sélections restent indépendantes après rechargement."
   ],
   "teacherGuide": {
     "objective": "Livre ta bibliothèque puis adapte une seconde base depuis sa notice.",
     "entryDiagnosis": [
-      "Quelle partie du premier projet doit changer pour que le favori survive au rechargement ?"
+      "Pourquoi les tests de stockage réussissent-ils même si le premier projet perd les favoris au rechargement ?"
     ],
     "accompaniedActivity": {
       "moduleId": "js-projet-bibliotheque",
@@ -84,15 +122,20 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9.",
-        "answer": "Les deux reprises touchent des frontières différentes. La sauvegarde rend le premier projet durable ; un adaptateur traduit les fiches du second."
+        "question": "Pourquoi les tests de stockage réussissent-ils même si le premier projet perd les favoris au rechargement ?",
+        "answer": "Les tests appellent directement `sauver()`. Ils vérifient la sauvegarde, mais le clic dans `interface.js` doit encore la déclencher. Le rechargement permet de vérifier ce lien."
+      },
+      {
+        "question": "Si les deux ouvrages s’appellent « Atlas », que doit enregistrer le clic ?",
+        "answer": "L’identifiant issu de l’ISBN. Le titre est identique et l’ordre des ouvrages peut changer."
       }
     ],
     "preparation": [
-      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+      "Extrais l’archive dans un dossier neuf. Ouvre ce dossier dans VS Code et lis `depart/README.md`. Lance `python -m http.server 8034 --bind 127.0.0.1` dans le dossier qui contient `depart` et `bibliotheque-inconnue`. Ouvre `http://127.0.0.1:8034/depart/` dans une nouvelle fenêtre privée."
     ],
     "discoverySpeech": [
-      "Le ZIP comprend deux projets indépendants. Commence dans depart ; ensuite ouvre bibliotheque-inconnue en suivant son propre README, avec une collection aux champs différents."
+      "Livre une bibliothèque dans laquelle les favoris et le compteur restent cohérents après un rechargement. Fournis une notice et des tests qu’une autre personne pourra utiliser depuis une copie neuve.",
+      "Une autre bibliothèque te confie des fiches de livres. Son écran doit fonctionner avec le prochain arrivage, même si deux livres portent le même titre. Chaque bibliothèque garde ses propres favoris."
     ],
     "example": {
       "target": {
@@ -110,12 +153,19 @@
           "Trouve la frontière entre vue et stockage, puis entre source et vue.",
           "Relie sauver au clic. Dans la seconde base, convertis isbn et libelle en id et titre."
         ]
+      },
+      {
+        "symptom": "Le deuxième favori disparaît après rechargement.",
+        "helps": [
+          "Lance `node verification.mjs` et retrouve la fiche signalée.",
+          "Vérifie le nom `isbn` dans la source et le champ `id` après conversion. Chaque identifiant doit être un texte non vide et unique."
+        ]
       }
     ],
     "quickConductor": [
-      "Quelle partie du premier projet doit changer pour que le favori survive au rechargement ?",
-      "Livre le README, les tests et la persistance. En solo, adapte la seconde base et teste sa première fiche. Compare avec reprise-corrigee. Avec un pair, échangez les notices et intégrez un retour concret.",
-      "Sur une copie propre, le premier favori revient et le second projet affiche Oiseaux du nord avec l’identifiant z9."
+      "Faire reproduire la perte du favori alors que les tests passent.",
+      "Donner la notice du second catalogue et laisser choisir la conversion. Demander un test avec deux titres identiques avant de lancer la vérification fournie.",
+      "Inverser l’ordre des fiches. Demander de prédire quel bouton sera enfoncé après rechargement et de l’expliquer."
     ],
     "references": [
       {
@@ -129,5 +179,6 @@
       "skillId": "js.modules-tests",
       "expectation": "Protéger la correction d’une règle avec un test de régression."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

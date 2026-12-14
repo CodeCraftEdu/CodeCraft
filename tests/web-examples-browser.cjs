@@ -9,7 +9,16 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
   for (const module of Object.values(data.modules))
     for (const resource of module.resources || []) resource.imageURL = origin + resource.path;
   await navigate('index.html', '', 'CodeCraft');
-  const block = (id, activity) => data.modules[id].blocks.find((b) => b.id === activity);
+  const block = (id, activity) => {
+    const find = (blocks) => {
+      for (const entry of blocks) {
+        if (entry.id === activity) return entry;
+        const match = entry.blocks && find(entry.blocks);
+        if (match) return match;
+      }
+    };
+    return find(data.modules[id].blocks);
+  };
   const mountExample = async (html, cssText) => {
     await evaluate('document.getElementById("pedagogy-test")?.remove()');
     await evaluate(
@@ -310,10 +319,7 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
     );
     assert.deepEqual(await boxGeometry(), { ...baseBox, outside: margin, inside: padding });
   }
-  await mountExample(
-    block('css-decouverte', 'html').code,
-    block('css-decouverte', 'regle').code + block('css-decouverte', 'paragraphes').code,
-  );
+  await mountExample(block('css-decouverte', 'html').code, block('css-decouverte', 'regle').code);
   assert.deepEqual(
     await exampleEval(
       'return [style(doc.querySelector("h1")).color, style(doc.querySelector("h1")).backgroundColor, ...Array.from(doc.querySelectorAll("p"),p=>style(p).backgroundColor)];',
@@ -362,16 +368,366 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
     ),
     Array(3).fill(['rgb(0, 0, 0)', 'rgb(255, 255, 255)']),
   );
-  // Le cadre local fourni donne le même résultat après insertion des extraits.
-  const local = block('css-decouverte', 'projet-local')
-    .blocks[0].code.replace(
-      '/* Colle les règles CSS ici. */',
-      block('css-decouverte', 'regle').code,
-    )
-    .replace('<!-- Colle le contenu HTML ici. -->', block('css-decouverte', 'html').code);
-  await mountExample(local, '');
-  assert.equal(await exampleEval('return style(doc.querySelector("h1")).color;'), 'rgb(0, 0, 255)');
+  await navigate('index.html', '#module/css-decouverte?parcours=web-css', 'Découvrir le CSS');
+  assert.deepEqual(
+    await evaluate(
+      "Array.from(document.querySelectorAll('.lesson-page > .content-card'), el => el.dataset.activityId)",
+    ),
+    ['demarrer', 'essayer', 'mission'],
+  );
+  assert.equal(await evaluate("document.querySelectorAll('[data-activity-id=bilan]').length"), 1);
+  assert.equal(
+    await evaluate(
+      "document.querySelector('[data-activity-id=mission] details[data-activity-id=reparer]').open",
+    ),
+    false,
+  );
+  await screenshot('css-decouverte-pilote');
+
+  for (const [id, steps, practice, help, next] of [
+    [
+      'css-classes-couleurs',
+      ['comprendre', 'essayer', 'defi'],
+      'essayer',
+      'aide-classe',
+      'web-affiche-numerique',
+    ],
+    [
+      'web-affiche-numerique',
+      ['projet', 'realisation', 'prolongements'],
+      'projet',
+      'exemple',
+      'css-quiz-classes',
+    ],
+  ]) {
+    await navigate('index.html', '#module/' + id + '?parcours=web-css', data.modules[id].title);
+    assert.deepEqual(
+      await evaluate(
+        "Array.from(document.querySelectorAll('.lesson-page > .content-card'), el => el.dataset.activityId)",
+      ),
+      steps,
+    );
+    assert.equal(
+      await evaluate(`document.querySelector('[data-activity-id="${practice}"] a').href`),
+      'https://codepen.io/pen',
+    );
+    assert.equal(await evaluate("document.querySelectorAll('[data-activity-id=bilan]').length"), 1);
+    assert.ok(
+      (
+        await evaluate(
+          'document.querySelector(".site-footer--course .module-navigation__next").hash',
+        )
+      ).includes('#module/' + next),
+    );
+    const helpSelector = `details[data-activity-id="${help}"]`;
+    assert.equal(await evaluate(`document.querySelector('${helpSelector}').open`), false);
+    await evaluate(`document.querySelector('${helpSelector} > summary').focus()`);
+    for (const type of ['keyDown', 'keyUp'])
+      await call('Input.dispatchKeyEvent', {
+        type,
+        key: 'Enter',
+        code: 'Enter',
+        windowsVirtualKeyCode: 13,
+        text: type === 'keyDown' ? '\r' : undefined,
+      });
+    assert.equal(await evaluate(`document.querySelector('${helpSelector}').open`), true);
+    await evaluate(
+      `document.querySelector('${helpSelector}').open = false; document.querySelector('[data-activity-id="${steps[1]}"]').scrollIntoView()`,
+    );
+    await screenshot(id + '-pilote');
+  }
+
+  await evaluate('document.querySelector(".course-footer__action").click()');
+  await wait('location.hash === "#module/css-quiz-classes?parcours=web-css"');
+  await wait('document.querySelectorAll(".quiz-answer").length === 9');
+  assert.equal(
+    await evaluate('document.querySelector(".course-footer__action").hash'),
+    '#module/css-feuille-style?parcours=web-css',
+  );
+  for (const [question, correct] of [1, 2, 0].entries()) {
+    const card = `document.querySelectorAll('.quiz-answers')[${question}].parentElement`;
+    for (const choice of [0, 1, 2]) {
+      await evaluate(`${card}.querySelectorAll('.quiz-answer')[${choice}].focus()`);
+      for (const type of ['keyDown', 'keyUp'])
+        await call('Input.dispatchKeyEvent', {
+          type,
+          key: 'Enter',
+          code: 'Enter',
+          windowsVirtualKeyCode: 13,
+          text: type === 'keyDown' ? '\r' : undefined,
+        });
+      assert.equal(
+        await evaluate(`${card}.querySelector('[role=status]').textContent.startsWith("Exact.")`),
+        choice === correct,
+      );
+      assert.equal(await evaluate(`${card}.querySelectorAll('[aria-pressed=true]').length`), 1);
+      assert.ok(await evaluate(`${card}.querySelector('iframe').srcdoc.includes('<body>')`));
+    }
+  }
+  await evaluate(
+    "document.querySelectorAll('.quiz-answers')[1].parentElement.scrollIntoView({behavior: 'instant'})",
+  );
+  await screenshot('quiz-css');
+  await call('Emulation.setDeviceMetricsOverride', {
+    width: 390,
+    height: 850,
+    mobile: true,
+    deviceScaleFactor: 1,
+  });
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate(
+    "document.querySelectorAll('.quiz-answers')[1].parentElement.scrollIntoView({behavior: 'instant'})",
+  );
+  await screenshot('quiz-css-mobile');
+  await call('Emulation.clearDeviceMetricsOverride');
+
+  for (const [id, opening, tool] of [
+    ['css-feuille-style', 'liaison', 'VS Code'],
+    ['css-textes-lisibles', 'notions', 'CodePen'],
+    ['css-boites-espacements', 'couches', 'CodePen'],
+    ['css-dimensions-images', 'proportions', 'CodePen'],
+  ]) {
+    await navigate('index.html', '#module/' + id + '?parcours=web-css', data.modules[id].title);
+    assert.deepEqual(
+      await evaluate(
+        "Array.from(document.querySelectorAll('.lesson-page > .content-card'), el => el.dataset.activityId)",
+      ),
+      [opening, 'essayer', 'mission'],
+    );
+    assert.match(
+      await evaluate("document.querySelector('[data-activity-id=essayer] > h2').textContent"),
+      new RegExp(tool),
+    );
+    assert.equal(
+      await evaluate(
+        'document.querySelector(\'[data-activity-id=essayer] a[href^="https://codepen.io/"]\')?.pathname ?? null',
+      ),
+      tool === 'CodePen' ? '/pen' : null,
+    );
+    assert.equal(await evaluate("document.querySelectorAll('[data-activity-id=bilan]').length"), 1);
+    const hint = '[data-activity-id=mission] > .task-list .task-item details';
+    await evaluate(`document.querySelector('${hint} > summary').focus()`);
+    for (const type of ['keyDown', 'keyUp'])
+      await call('Input.dispatchKeyEvent', {
+        type,
+        key: 'Enter',
+        code: 'Enter',
+        windowsVirtualKeyCode: 13,
+        text: type === 'keyDown' ? '\r' : undefined,
+      });
+    assert.equal(await evaluate(`document.querySelector('${hint}').open`), true);
+    assert.equal(await evaluate(`document.querySelector('${hint} details')`), null);
+    await evaluate(
+      "document.querySelector('[data-activity-id=mission]').scrollIntoView({ behavior: 'instant' })",
+    );
+    await screenshot(id + '-pilote');
+  }
+
+  await evaluate('document.querySelector(".course-footer__action").click()');
+  await wait('location.hash === "#module/css-quiz-espacements-dimensions?parcours=web-css"');
+  await wait('document.querySelectorAll(".quiz-answer").length === 9');
+  for (const [question, correct] of [1, 2, 0].entries()) {
+    const card = `document.querySelectorAll('.quiz-answers')[${question}].parentElement`;
+    for (const choice of [(correct + 1) % 3, correct]) {
+      await evaluate(`${card}.querySelectorAll('.quiz-answer')[${choice}].focus()`);
+      for (const type of ['keyDown', 'keyUp'])
+        await call('Input.dispatchKeyEvent', {
+          type,
+          key: 'Enter',
+          code: 'Enter',
+          windowsVirtualKeyCode: 13,
+          text: type === 'keyDown' ? '\r' : undefined,
+        });
+      assert.equal(
+        await evaluate(`${card}.querySelector('[role=status]').textContent.startsWith("Exact.")`),
+        choice === correct,
+      );
+      assert.equal(await evaluate(`${card}.querySelectorAll('[aria-pressed=true]').length`), 1);
+      if (question < 2)
+        assert.equal(await evaluate(`${card}.querySelector('iframe').hidden`), false);
+    }
+  }
+  await evaluate(
+    "document.querySelectorAll('.quiz-answers')[1].parentElement.scrollIntoView({ behavior: 'instant' })",
+  );
+  await screenshot('css-quiz-espacements-dimensions');
+  await evaluate('document.querySelector(".course-footer__action").click()');
+  await wait('location.hash === "#module/web-carte-personnelle?parcours=web-css"');
+  await wait('document.querySelector("[data-activity-id=realisation]") !== null');
+  assert.deepEqual(
+    await evaluate(
+      "Array.from(document.querySelectorAll('.lesson-page > .content-card'), el => el.dataset.activityId)",
+    ),
+    ['intention', 'preparer', 'realisation'],
+  );
+  assert.match(
+    await evaluate("document.querySelector('[data-activity-id=preparer] > h2').textContent"),
+    /VS Code/,
+  );
+  await evaluate('document.querySelector("[data-activity-id=illustration] > summary").click()');
+  await wait('document.querySelector("[data-activity-id=source-image] img")?.naturalWidth === 160');
+  assert.equal(
+    await evaluate(
+      'document.querySelector("[data-activity-id=source-image] a[download]").download',
+    ),
+    'cercle-orange.png',
+  );
+  await call('Emulation.setDeviceMetricsOverride', {
+    width: 390,
+    height: 850,
+    mobile: true,
+    deviceScaleFactor: 1,
+  });
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate(
+    "document.querySelector('[data-activity-id=realisation]').scrollIntoView({ behavior: 'instant' })",
+  );
+  await screenshot('web-carte-personnelle-pilote');
+  await call('Emulation.clearDeviceMetricsOverride');
+
+  await evaluate('document.getElementById("pedagogy-test")?.remove()');
+  for (const [id, steps, practice, local] of [
+    ['html-titres-paragraphes', ['cours', 'preparer', 'autonome'], 'autonome'],
+    ['html-listes', ['cours', 'preparer', 'defi'], 'defi'],
+    ['html-mini-page-fondations', ['preparer', 'defi'], 'defi'],
+    ['html-liens', ['cours', 'preparer', 'autonome'], 'autonome'],
+    ['html-revision', ['preparer', 'consigne'], 'consigne'],
+    ['html-images', ['cours', 'essayer', 'mission'], 'mission'],
+    ['html-mini-page', ['defi', 'exigences'], 'exigences'],
+    ['html-document', ['comprendre', 'depart', 'mission'], 'mission', true],
+    ['html-fichiers-chemins', ['chemin', 'depart', 'mission'], 'mission', true],
+    ['html-parent-enfants', ['relations', 'essayer', 'defi'], 'defi', true],
+    ['html-zones', ['roles', 'depart', 'mission'], 'mission', true],
+    ['html-formulaires', ['comprendre', 'essayer', 'defi'], 'defi', true],
+  ]) {
+    await navigate('index.html', '#module/' + id + '?parcours=web-html', data.modules[id].title);
+    assert.deepEqual(
+      await evaluate(
+        "Array.from(document.querySelectorAll('.lesson-page > .content-card'), el => el.dataset.activityId)",
+      ),
+      steps,
+    );
+    const pen = await evaluate(
+      `document.querySelector('.lesson-page a[href^="https://codepen.io/"]')?.href ?? null`,
+    );
+    assert.equal(pen, local ? null : 'https://codepen.io/pen');
+    if (local)
+      assert.match(
+        await evaluate(
+          `document.querySelector('[data-activity-id="${steps[1]}"] > h2').textContent`,
+        ),
+        /Dans VS Code/,
+      );
+    const hint = `[data-activity-id=${practice}] .task-list details`;
+    await evaluate(`document.querySelector('${hint} > summary').focus()`);
+    for (const type of ['keyDown', 'keyUp'])
+      await call('Input.dispatchKeyEvent', {
+        type,
+        key: 'Enter',
+        code: 'Enter',
+        windowsVirtualKeyCode: 13,
+        text: type === 'keyDown' ? '\r' : undefined,
+      });
+    assert.equal(await evaluate(`document.querySelector('${hint}').open`), true);
+    assert.equal(await evaluate(`document.querySelector('${hint} details')`), null);
+    if (id === 'html-images') {
+      await wait(
+        'Array.from(document.querySelectorAll("[data-activity-id=essayer] .image-resource img")).filter(img => img.naturalWidth === 160).length === 2',
+      );
+      await evaluate(
+        "document.querySelector('[data-activity-id=essayer]').scrollIntoView({ behavior: 'instant' })",
+      );
+      await screenshot('html-images-pilote');
+    }
+    if (id === 'html-fichiers-chemins') {
+      assert.equal(
+        await evaluate('document.querySelector("[data-activity-id=ressource] a").hash'),
+        '#module/html-images?parcours=web-html&activite=ressource-carre',
+      );
+      await evaluate(
+        "document.querySelector('[data-activity-id=depart]').scrollIntoView({ behavior: 'instant' })",
+      );
+      await screenshot('html-fichiers-chemins-pilote');
+    }
+  }
+
+  await navigate(
+    'index.html',
+    '#module/web-projet-cartes?parcours=web-mise-en-page',
+    data.modules['web-projet-cartes'].title,
+  );
+  const cardsModel = '[data-activity-id=secours]';
+  assert.equal(await evaluate(`document.querySelector('${cardsModel}').open`), false);
+  await evaluate(`document.querySelector('${cardsModel} > summary').click()`);
+  assert.equal(await evaluate(`document.querySelectorAll('${cardsModel} .code-editor').length`), 2);
+
+  await navigate(
+    'index.html',
+    '#module/css-flexbox?parcours=web-mise-en-page',
+    data.modules['css-flexbox'].title,
+  );
+  assert.deepEqual(
+    await evaluate(
+      "Array.from(document.querySelectorAll('.lesson-page > .content-card'), el => el.dataset.activityId)",
+    ),
+    ['cours', 'essayer', 'mission'],
+  );
+  const axes = '[data-activity-id=axes-demo]';
+  assert.equal(await evaluate(`document.querySelector('${axes}').open`), false);
+  await evaluate(`document.querySelector('${axes} > summary').focus()`);
+  for (const type of ['keyDown', 'keyUp'])
+    await call('Input.dispatchKeyEvent', {
+      type,
+      key: 'Enter',
+      code: 'Enter',
+      windowsVirtualKeyCode: 13,
+      text: type === 'keyDown' ? '\r' : undefined,
+    });
+  assert.equal(await evaluate(`document.querySelector('${axes}').open`), true);
+  assert.equal(
+    await evaluate(`(() => {
+      const demo = document.querySelector('${axes}');
+      const control = demo.querySelector('select');
+      control.value = 'column';
+      control.dispatchEvent(new Event('change'));
+      return getComputedStyle(demo.querySelector('.flex-property-demo__cards')).flexDirection;
+    })()`),
+    'column',
+  );
+  assert.match(
+    await evaluate('document.querySelector("[data-activity-id=essayer] > h2").textContent'),
+    /Dans VS Code/,
+  );
+  await evaluate(`document.querySelector('${axes}').scrollIntoView({ behavior: 'instant' })`);
+  await screenshot('flexbox-pilote');
+  await evaluate('document.querySelector(".course-footer__action").click()');
+  await wait(
+    'location.hash === "#module/css-flexbox-alignement?parcours=web-mise-en-page" && document.querySelector("[data-activity-id=retour-ligne-demo]")',
+  );
+  assert.equal(await evaluate("document.querySelectorAll('.flex-property-demo').length"), 3);
+  await evaluate("document.querySelector('[data-activity-id=retour-ligne-demo] summary').click()");
+  await screenshot('flexbox-alignement');
+  const cardsHtml = block('web-projet-cartes', 'base-html').code;
+  const cardsCss = block('css-flexbox', 'apparence').code;
+  const layout = block('css-flexbox-alignement', 'apparence').code;
+  await mountExample(cardsHtml, cardsCss + layout + '.cartes {flex-wrap: wrap;}');
+  const cardRows = (width) =>
+    exampleEval(
+      `
+    const group=doc.querySelector('.cartes');
+    doc.defaultView.frameElement.width = 700;
+    group.style.maxWidth = '${width}px';
+    return Array.from(group.children, el=>el.offsetTop);
+  `,
+    );
+  const wide = await cardRows(520);
+  assert.equal(new Set(wide).size, 1);
+  const narrow = await cardRows(519);
+  assert.equal(narrow[0], narrow[1]);
+  assert.ok(narrow[2] > narrow[1]);
   await evaluate('document.getElementById("pedagogy-test").remove()');
+  await evaluate('document.querySelector(".course-footer__action").click()');
+  await wait('location.hash === "#module/web-collection-cartes?parcours=web-mise-en-page"');
 
   const files = path.join(profile, 'local-project');
   fs.mkdirSync(path.join(files, 'images'), { recursive: true });
@@ -379,11 +735,34 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
   fs.copyFileSync(path.resolve(__dirname, '../assets/exercices/carre-bleu.png'), image);
   const htmlFile = path.join(files, 'index.html');
   const source = block('html-fichiers-chemins', 'exemple').code;
-  fs.writeFileSync(htmlFile, source);
   const openFile = async () => {
     await call('Page.navigate', { url: pathToFileURL(htmlFile).href });
     await wait('document.readyState === "complete" && location.protocol === "file:"');
   };
+  const documentSource = block('html-document', 'exemple').code;
+  fs.writeFileSync(htmlFile, documentSource);
+  await openFile();
+  await wait(
+    'document.title === "Mon carnet" && document.querySelector("h1")?.textContent === "Ma page locale"',
+  );
+  const renamedTab = documentSource.replace(
+    '<title>Mon carnet</title>',
+    '<title>Carnet des idées</title>',
+  );
+  fs.writeFileSync(htmlFile, renamedTab);
+  await openFile();
+  await wait(
+    'document.title === "Carnet des idées" && document.querySelector("h1")?.textContent === "Ma page locale"',
+  );
+  fs.writeFileSync(
+    htmlFile,
+    renamedTab.replace('<h1>Ma page locale</h1>', '<h1>Mes découvertes</h1>'),
+  );
+  await openFile();
+  await wait(
+    'document.title === "Carnet des idées" && document.querySelector("h1")?.textContent === "Mes découvertes"',
+  );
+  fs.writeFileSync(htmlFile, source);
   await openFile();
   await wait('document.querySelector("img")?.naturalWidth === 160');
   assert.equal(await evaluate('document.querySelector("a").href'), pathToFileURL(image).href);
@@ -396,6 +775,8 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
   await openFile();
   await wait('document.querySelector("img")?.naturalWidth === 160');
   await screenshot('local-image-path');
+  await evaluate('document.querySelector("a").click()');
+  await wait('location.pathname.endsWith("/images/forme.png")');
   fs.writeFileSync(htmlFile, block('css-feuille-style', 'html').code);
   fs.writeFileSync(path.join(files, 'style.css'), block('css-feuille-style', 'css').code);
   await openFile();
@@ -408,6 +789,15 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
   await call('Page.reload', { ignoreCache: true });
   await wait('getComputedStyle(document.querySelector("h1")).color === "rgb(0, 128, 0)"');
   await screenshot('local-stylesheet');
+  fs.renameSync(path.join(files, 'style.css'), path.join(files, 'theme.css'));
+  await call('Page.reload', { ignoreCache: true });
+  await wait('getComputedStyle(document.querySelector("h1")).color === "rgb(0, 0, 0)"');
+  fs.writeFileSync(
+    htmlFile,
+    block('css-feuille-style', 'html').code.replace('style.css', 'theme.css'),
+  );
+  await openFile();
+  await wait('getComputedStyle(document.querySelector("h1")).color === "rgb(0, 128, 0)"');
 
   const responsive = 'css-adaptation-ecrans';
   const responsiveHTML = block(responsive, 'html').code;
@@ -485,22 +875,135 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
   await setWidth(390);
   await navigate(
     'index.html',
+    '#module/web-collection-cartes?parcours=web-mise-en-page',
+    data.modules['web-collection-cartes'].title,
+  );
+  assert.deepEqual(
+    await evaluate(
+      "Array.from(document.querySelectorAll('.lesson-page > .content-card'), el => el.dataset.activityId)",
+    ),
+    ['projet', 'preparer', 'realisation'],
+  );
+  assert.equal(
+    await evaluate(
+      'document.querySelector("[data-activity-id=verification]").closest("[data-activity-id=realisation]") !== null',
+    ),
+    true,
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await navigate(
+    'index.html',
     '#module/' + responsive + '?parcours=web-avances&activite=seuil',
     data.modules[responsive].title,
   );
+  assert.deepEqual(
+    await evaluate(
+      "Array.from(document.querySelectorAll('.lesson-page > .content-card'), el => el.dataset.activityId)",
+    ),
+    ['comprendre', 'preparation', 'defi'],
+  );
+  assert.equal(await evaluate('document.activeElement.dataset.activityId'), 'seuil');
   assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
   await screenshot('web-adaptation-ecrans-390');
 
+  const navigation = 'html-multipage';
+  const miniSite = 'web-mini-site';
+  const siteFolder = path.join(files, 'mini-site');
+  fs.mkdirSync(path.join(siteFolder, 'images'), { recursive: true });
+  fs.copyFileSync(
+    path.resolve(__dirname, '../assets/exercices/carre-bleu.png'),
+    path.join(siteFolder, 'images/carre-bleu.png'),
+  );
+  const homePath = path.join(siteFolder, 'index.html');
+  const discoveryPath = path.join(siteFolder, 'decouvertes.html');
+  const ideasPath = path.join(siteFolder, 'idees.html');
+  const homeHTML = block(navigation, 'accueil').code;
+  const discoveryHTML = block(navigation, 'seconde').code;
+  const openSitePage = async (file) => {
+    const address = pathToFileURL(file).href;
+    await call('Page.navigate', { url: address });
+    await wait(
+      `document.readyState === "complete" && location.href === ${JSON.stringify(address)}`,
+    );
+  };
+  const followSiteLink = async (name) => {
+    await evaluate(`document.querySelector('nav a[href="${name}"]').click()`);
+    await wait(`document.readyState === "complete" && location.pathname.endsWith("/${name}")`);
+  };
+  fs.writeFileSync(homePath, homeHTML);
+  fs.writeFileSync(discoveryPath, discoveryHTML);
+  await openSitePage(homePath);
+  await followSiteLink('decouvertes.html');
+  assert.equal(await evaluate('document.querySelector("h1").textContent'), 'Mes découvertes');
+  await followSiteLink('index.html');
+  fs.renameSync(discoveryPath, ideasPath);
+  assert.equal(
+    await evaluate('document.querySelector("nav a:last-child").getAttribute("href")'),
+    'decouvertes.html',
+  );
+  assert.equal(fs.existsSync(discoveryPath), false);
+  const sharedLink = block(miniSite, 'liaison').code;
+  for (const [file, html] of [
+    [homePath, homeHTML],
+    [ideasPath, discoveryHTML],
+  ]) {
+    let page = html
+      .replace('</head>', sharedLink + '\n</head>')
+      .replace('<h1>', '<h1 class="titre">')
+      .replaceAll('decouvertes.html', 'idees.html');
+    if (file === ideasPath)
+      page = page.replace(
+        '</body>',
+        '<img src="images/carre-bleu.png" alt="Un carré bleu">\n</body>',
+      );
+    fs.writeFileSync(file, page);
+  }
+  const siteStyles = path.join(siteFolder, 'style.css');
+  const sharedRules = block(miniSite, 'partage').code;
+  fs.writeFileSync(siteStyles, sharedRules);
+  await openSitePage(ideasPath);
+  await wait('document.querySelector("img")?.naturalWidth === 160');
+  await followSiteLink('index.html');
+  assert.equal(
+    await evaluate('getComputedStyle(document.querySelector("h1")).color'),
+    'rgb(0, 0, 128)',
+  );
+  await followSiteLink('idees.html');
+  assert.equal(
+    await evaluate('getComputedStyle(document.querySelector("h1")).color'),
+    'rgb(0, 0, 128)',
+  );
+  fs.writeFileSync(siteStyles, sharedRules.replace('navy', 'darkgreen'));
+  for (const file of [homePath, ideasPath]) {
+    await openSitePage(file);
+    await wait('getComputedStyle(document.querySelector("h1")).color === "rgb(0, 100, 0)"');
+  }
+
+  await navigate(
+    'index.html',
+    '#module/web-mini-site?parcours=web-mini-site&activite=source-image',
+    data.modules[miniSite].title,
+  );
+  await wait('document.querySelector("[data-activity-id=source-image] img")?.naturalWidth === 160');
+  assert.equal(
+    await evaluate('document.querySelector("[data-activity-id=aide-image]").open'),
+    true,
+  );
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  await evaluate(
+    'document.querySelector("[data-activity-id=realisation]").scrollIntoView({behavior:"instant"})',
+  );
+  await screenshot('web-mini-site-pilote-390');
+
   const formLesson = 'html-formulaires';
   const classes = 'css-classes-couleurs';
-  fs.writeFileSync(
-    htmlFile,
+  const formPage =
     '<!doctype html><html lang="fr"><meta charset="utf-8">' +
-      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<link rel="stylesheet" href="style.css"><h1 class="titre">Un robot</h1>' +
-      block(formLesson, 'exemple').code +
-      '<a class="lien-menu" href="#suite">Continuer</a></html>',
-  );
+    '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<link rel="stylesheet" href="style.css"><h1 class="titre">Un robot</h1>' +
+    block(formLesson, 'exemple').code +
+    '<a class="lien-menu" href="#suite">Continuer</a></html>';
+  fs.writeFileSync(htmlFile, formPage);
   fs.writeFileSync(
     cssFile,
     block(classes, 'inspecteur-css').code + '\n' + block(classes, 'focus-clavier').code,
@@ -524,6 +1027,20 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
     'document.querySelector("input").value = "Bip"; document.querySelector("form").requestSubmit()',
   );
   await wait('new URLSearchParams(location.search).get("robot") === "Bip"');
+  const colorHint = block(formLesson, 'defi').items.find(
+    (item) => item.id === 'ajouter-couleur',
+  ).hint;
+  const additionalField = Array.from(colorHint.matchAll(/`([^`]+)`/g), (match) => match[1]);
+  fs.writeFileSync(htmlFile, formPage.replace('<button', additionalField.join('\n') + '\n<button'));
+  await openFile();
+  await wait('document.querySelectorAll("form input").length === 2');
+  await evaluate('document.querySelector("label[for=couleur-robot]").click()');
+  assert.equal(await evaluate('document.activeElement.id'), 'couleur-robot');
+  await evaluate(
+    'document.querySelector("#nom-robot").value = "Bip"; document.querySelector("#couleur-robot").value = "orange"; document.querySelector("form").requestSubmit()',
+  );
+  await wait('new URLSearchParams(location.search).get("couleur") === "orange"');
+  assert.equal(await evaluate('new URLSearchParams(location.search).get("robot")'), 'Bip');
   await navigate(
     'index.html',
     '#module/' + formLesson + '?parcours=web-html',
@@ -544,6 +1061,12 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
   fs.writeFileSync(jsFile, block('js-premier-script', 'exemple').code);
   await openFile();
   assert.deepEqual(await evaluate('window.lessonLogs'), ['Le script fonctionne.']);
+  fs.appendFileSync(jsFile, "\nconsole.log('Deuxième message.');");
+  await openFile();
+  assert.deepEqual(await evaluate('window.lessonLogs'), [
+    'Le script fonctionne.',
+    'Deuxième message.',
+  ]);
   const variables = 'js-valeurs-variables';
   fs.writeFileSync(
     jsFile,
@@ -551,6 +1074,12 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
   );
   await openFile();
   assert.deepEqual(await evaluate('window.lessonLogs'), ['Bienvenue !', 2, 3, 5, '23']);
+  fs.appendFileSync(
+    jsFile,
+    '\nlet total = 4;\ntotal = total + 3;\nconsole.log(total);\ntotal = total + 2;\nconsole.log(total);',
+  );
+  await openFile();
+  assert.deepEqual(await evaluate('window.lessonLogs.slice(-2)'), [7, 9]);
   await call('Page.removeScriptToEvaluateOnNewDocument', captureLog);
 
   const message = () => evaluate('document.querySelector("#message").textContent');
@@ -559,6 +1088,14 @@ withBrowser(async ({ call, evaluate, wait, navigate, origin, screenshot, profile
   fs.writeFileSync(jsFile, block('js-modifier-texte', 'exemple').code);
   await openFile();
   assert.equal(await message(), welcome);
+  fs.writeFileSync(htmlFile, jsPage.replace('</body>', '<p id="suite">À suivre</p></body>'));
+  fs.writeFileSync(
+    jsFile,
+    block('js-modifier-texte', 'exemple').code.replace('#message', '#suite'),
+  );
+  await openFile();
+  assert.equal(await message(), initial);
+  assert.equal(await evaluate('document.querySelector("#suite").textContent'), welcome);
 
   const clickLesson = 'js-reagir-clic';
   const clickScript = block(clickLesson, 'exemple').code;
@@ -624,6 +1161,49 @@ recommencer.addEventListener('click', restaurerMessage);`,
   assert.equal(await evaluate('document.activeElement.id'), 'recommencer');
   await press(' ', 'Space', 32, ' ');
   assert.equal(await message(), initial);
+
+  const pilotLessons = data.pathways['web-javascript'].chapters
+    .slice(0, 4)
+    .flatMap((chapter) => chapter.moduleIds);
+  for (const id of pilotLessons) {
+    await navigate(
+      'index.html',
+      '#module/' + id + '?parcours=web-javascript',
+      data.modules[id].title,
+    );
+    assert.deepEqual(
+      await evaluate(
+        "Array.from(document.querySelectorAll('.lesson-page > .content-card'), el => el.dataset.activityId)",
+      ),
+      id === 'js-generer-cartes'
+        ? ['objectif', 'depart', 'defi', 'correction-defi']
+        : ['comprendre', 'essayer', 'defi'],
+    );
+    const hint = '[data-activity-id=defi] > .task-list details';
+    await evaluate(`document.querySelector('${hint} > summary').focus()`);
+    await press('Enter', 'Enter', 13, '\r');
+    assert.equal(await evaluate(`document.querySelector('${hint}').open`), true);
+    assert.equal(await evaluate(`document.querySelector('${hint} details')`), null);
+    if (id === 'js-generer-cartes') {
+      await evaluate(
+        "document.querySelector('[data-activity-id=correction-defi] > summary').focus()",
+      );
+      await press('Enter', 'Enter', 13, '\r');
+      assert.ok(
+        await evaluate("document.querySelector('[data-activity-id=correction-defi]').open"),
+      );
+      await evaluate(
+        "document.querySelector('[data-activity-id=solution]').scrollIntoView({behavior:'instant'})",
+      );
+      await screenshot('web-javascript-collection-correction-390');
+    }
+    if (id === 'js-conditions' || id === 'js-lire-saisie') {
+      await evaluate(
+        `document.querySelector('${hint}').scrollIntoView({block: 'center', behavior: 'instant'})`,
+      );
+      await screenshot(id + '-pilote');
+    }
+  }
 
   await navigate(
     'index.html',
@@ -946,6 +1526,27 @@ function remettreAZero() {
   );
   assert.deepEqual(await collection(), expectedColumn(4));
   assert.deepEqual(await cardTitles(), extended);
+
+  const cardPage = block(cards, 'page').code;
+  fs.writeFileSync(
+    htmlFile,
+    cardPage.replace(
+      '<div id="cartes"',
+      '<button type="button" id="activer">Mettre en avant</button><div id="cartes"',
+    ),
+  );
+  fs.appendFileSync(cssFile, '\n.selection { outline: 2px solid navy; }');
+  fs.appendFileSync(jsFile, '\n' + block(cards, 'solution').code);
+  await openFile();
+  await press('Tab', 'Tab', 9);
+  await press('Enter', 'Enter', 13, '\r');
+  assert.equal(
+    await evaluate("getComputedStyle(document.querySelector('#cartes')).outlineWidth"),
+    '2px',
+  );
+  assert.deepEqual(await cardTitles(), extended);
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+  fs.writeFileSync(htmlFile, cardPage);
 
   await navigate(
     'index.html',

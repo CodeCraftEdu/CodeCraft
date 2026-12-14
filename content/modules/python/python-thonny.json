@@ -14,19 +14,12 @@
   "prerequisitesInContent": true,
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Ouvre Thonny et garde CodeCraft à côté. Pour l’installer, utilise le bouton Télécharger Thonny et choisis la version adaptée à ton ordinateur."
-    },
-    {
       "type": "lesson",
       "id": "reperes",
-      "title": "1 - Où écrire et où lire ?",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Dans l’éditeur, en haut, tu écris les instructions du programme. Dans la console, en bas, tu lis les résultats. Si elle est masquée, utilise Affichage → Console.",
-        "Exécuter (triangle vert) lance le fichier ouvert dans l’éditeur. Arrêter / redémarrer (carré rouge) interrompt un programme et remet la console à zéro. La disposition peut varier : le schéma sert de repère.",
-        "Si tu vois >>> dans la console, cela signifie que Python attend une instruction. Ce symbole est affiché automatiquement : ne le recopie pas dans ton fichier. Pour ces activités, écris le code dans l’éditeur."
+        "Dans Thonny, les instructions du fichier se trouvent dans l’éditeur. La console affiche leur résultat. Repère le même message dans les deux zones du schéma.",
+        "Le signe `>>>` apparaît quand la console attend une instruction. Thonny l’ajoute lui-même. Seule la ligne qui commence par `print` va dans le fichier."
       ],
       "codeDiagram": {
         "filename": "bonjour.py",
@@ -52,58 +45,72 @@
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "2 - Ton premier fichier",
+      "id": "preparer",
+      "title": "Essayer avec le modèle · Dans Thonny",
       "paragraphs": [
-        "Choisis Fichier → Nouveau. Dans l’éditeur vide, écris la ligne ci-dessous avec des guillemets droits et les deux parenthèses. `print` affiche le message placé entre guillemets ; tu le découvriras plus en détail ensuite.",
-        "Choisis Fichier → Enregistrer sous, crée ou choisis un dossier pour tes programmes, puis nomme le fichier `bonjour.py`. .py indique un fichier Python. Si Thonny demande où enregistrer, choisis Cet ordinateur.",
-        "Clique sur Exécuter, ou utilise F5. Dans la console, tu dois lire Bonjour ! : le message affiché est le résultat, pas une nouvelle instruction à recopier."
+        "Ouvre Thonny et garde CodeCraft à côté. Si tu dois installer Thonny, choisis la version adaptée à ton ordinateur."
       ],
-      "code": "print(\"Bonjour !\")",
-      "actionSteps": [
+      "blocks": [
         {
-          "title": "Écrire",
-          "paragraphIndex": 0,
-          "showCode": true
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Ton premier fichier",
+          "paragraphs": [
+            "Choisis Fichier → Nouveau. Dans l’éditeur, écris cette ligne avec les deux parenthèses et les guillemets droits.",
+            "Choisis Fichier → Enregistrer sous, puis Cet ordinateur si Thonny te le demande. Crée ou choisis un dossier pour tes programmes. Nomme le fichier `bonjour.py`. La fin `.py` indique un fichier Python.",
+            "Clique sur le triangle vert Exécuter ou appuie sur F5. Si la console est masquée, ouvre Affichage → Console. Le carré rouge Arrêter / redémarrer interrompt le programme et redémarre Python."
+          ],
+          "code": "print(\"Bonjour !\")",
+          "actionSteps": [
+            {
+              "title": "Écrire",
+              "paragraphIndex": 0,
+              "showCode": true
+            },
+            {
+              "title": "Enregistrer",
+              "paragraphIndex": 1
+            },
+            {
+              "title": "Exécuter",
+              "paragraphIndex": 2,
+              "output": "Bonjour !"
+            }
+          ]
         },
         {
-          "title": "Enregistrer",
-          "paragraphIndex": 1
-        },
-        {
-          "title": "Exécuter",
-          "paragraphIndex": 2,
-          "output": "Bonjour !"
+          "type": "tasks",
+          "id": "guide",
+          "title": "Modifier puis retrouver le message",
+          "items": [
+            {
+              "id": "premier-fichier",
+              "text": "Regarde la console. Vois-tu `Bonjour !` sur une ligne, sans les guillemets ?",
+              "hint": "Si tu ne vois rien, sélectionne l’onglet `bonjour.py` puis appuie sur F5."
+            },
+            {
+              "id": "modifier-message",
+              "text": "Remplace Bonjour ! par un autre message. Enregistre avec Ctrl+S (Cmd+S sur Mac), puis exécute à nouveau.",
+              "hint": "Modifie seulement le texte entre guillemets. Modifier le fichier n’exécute pas automatiquement le nouveau code."
+            },
+            {
+              "id": "rouvrir-fichier",
+              "text": "Enregistre, ferme le fichier, puis utilise Fichier → Ouvrir pour retrouver `bonjour.py` et le relancer.",
+              "hint": "Note le dossier choisi. Un onglet fermé n’efface pas un fichier enregistré. Ne ferme pas sans enregistrer tes modifications."
+            }
+          ]
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé - écrire, lancer, retrouver",
-      "items": [
-        {
-          "id": "premier-fichier",
-          "text": "Crée `bonjour.py`, écris le modèle et exécute-le.",
-          "hint": "Écris dans l’éditeur du haut. Si la ligne échoue, compare les guillemets et parenthèses. Demande de l’aide pour l’installation ou le clavier si nécessaire."
-        },
-        {
-          "id": "modifier-message",
-          "text": "Remplace Bonjour ! par un autre message. Enregistre avec Ctrl+S (Cmd+S sur Mac), puis exécute à nouveau.",
-          "hint": "Modifie seulement le texte entre guillemets. Modifier le fichier n’exécute pas automatiquement le nouveau code."
-        },
-        {
-          "id": "rouvrir-fichier",
-          "text": "Enregistre, ferme le fichier, puis utilise Fichier → Ouvrir pour retrouver `bonjour.py` et le relancer.",
-          "hint": "Note le dossier choisi. Un onglet fermé n’efface pas un fichier enregistré. Ne ferme pas sans enregistrer tes modifications."
-        }
-      ]
+      ],
+      "externalLink": {
+        "label": "Télécharger Thonny",
+        "url": "https://thonny.org/"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "À toi - créer et retrouver un fichier",
-      "intro": "Essaie sans démonstration. Garde `bonjour.py` : tu vas créer un autre fichier, pas le remplacer.",
+      "title": "Faire seul · Dans Thonny",
+      "intro": "Garde `bonjour.py`. Dans un nouveau fichier, prépare un message différent que tu pourras retrouver après avoir fermé l’onglet.",
       "items": [
         {
           "id": "retrouver-seul",
@@ -112,20 +119,37 @@
         },
         {
           "id": "distinguer-zones",
-          "text": "Montre où se trouve ton code et où apparaît son résultat. Explique ce qu’il faut faire après une modification.",
-          "hint": "Éditeur → instructions ; console → résultat ; enregistrer puis exécuter."
+          "text": "Montre où tu as écrit le message et où tu l’as lu. Après une modification, quelles commandes utilises-tu ?",
+          "hint": "Écris dans l’éditeur. Enregistre avec Ctrl+S ou Cmd+S, puis appuie sur F5. Lis le résultat dans la console."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - garder deux essais",
-      "items": [
+      ],
+      "blocks": [
         {
-          "id": "deuxieme-fichier",
-          "text": "Ouvre `bonjour.py` et `accueil.py`. Avant de lancer chacun, repère son nom dans l’onglet et prédis le message affiché. Modifie seulement `accueil.py` et vérifie que `bonjour.py` garde son message.",
-          "hint": "Le fichier actif est celui dont l’onglet est sélectionné. Enregistre ta modification ; deux fichiers différents conservent deux programmes distincts."
+          "type": "details",
+          "title": "Bonus · Comparer deux fichiers",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Garder deux essais",
+              "items": [
+                {
+                  "id": "deuxieme-fichier",
+                  "text": "Ouvre `bonjour.py` et `accueil.py`. Avant de lancer chacun, repère son nom dans l’onglet et prédis le message affiché. Modifie seulement `accueil.py` et vérifie que `bonjour.py` garde son message.",
+                  "hint": "Le fichier actif est celui dont l’onglet est sélectionné. Enregistre ta modification ; deux fichiers différents conservent deux programmes distincts."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Écris dans l’éditeur, enregistre le fichier puis exécute-le. La console montre le résultat du fichier que tu viens de lancer."
+          ]
         }
       ]
     }
@@ -250,5 +274,6 @@
         "url": "https://thonny.org/"
       }
     ]
-  }
+  },
+  "showTool": false
 }

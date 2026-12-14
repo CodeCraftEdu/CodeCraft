@@ -45,141 +45,180 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Enregistre tes autres fichiers et crée `quiz.py`, sans les remplacer. Il faut pouvoir fournir deux arguments, conserver un résultat, préparer un texte et cumuler des points ; si nécessaire, reprends Renvoyer un résultat. Le score repart à zéro à chaque lancement.",
-      "moduleLink": {
-        "moduleId": "python-retour",
-        "text": "Renvoyer un résultat"
-      }
+      "type": "lesson",
+      "id": "contrat",
+      "title": "Ta mission",
+      "paragraphs": [
+        "Crée un quiz de trois questions sur un thème de ton choix, sans demander de renseignements personnels. Chaque réponse juste rapporte un point. Un mot différent ou une réponse vide rapporte zéro.",
+        "Accepte les majuscules et les espaces aux bords. Garde les accents et les espaces intérieurs. À la fin de la partie, affiche un seul score sur 3."
+      ]
     },
     {
       "type": "lesson",
-      "id": "contrat",
-      "title": "Un quiz personnel, une règle claire",
+      "id": "preparer",
+      "title": "Préparer dans Thonny",
       "paragraphs": [
-        "Choisis un thème et trois questions avec une réponse courte chacune, sans renseignements personnels. Définis une seule fonction `poser_question(question, attendue)` : les arguments donnent le texte à demander et la réponse attendue.",
-        "Dans le corps, `input(question)` renvoie le texte saisi. Conserve-le dans une variable locale `reponse`, puis conserve les résultats de `strip` et de `lower` dans deux autres variables. Compare le texte préparé à attendue, donnée en minuscules sans espace aux bords : renvoie 1 s'il correspond, 0 sinon.",
-        "La règle tolère les majuscules et les espaces aux bords, pas les fautes, accents différents ni espaces au milieu. Une réponse vide est refusée car tes réponses attendues sont non vides.",
-        "Initialise le score à zéro dans le programme, hors de la fonction et avant les appels. Chaque appel renvoie des points que tu ajoutes au score. Trois appels posent trois questions ; après le dernier ajout, affiche les points sur 3."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "plan",
-      "title": "1 - Prépare les questions",
-      "intro": "Note ton plan avant de coder.",
-      "items": [
+        "Crée `quiz.py`. Reprends la fonction de `mon_point.py` sans les appels de test. Si tu n’as plus ce fichier, le lien ci-dessous mène au modèle. Recopie uniquement la définition, de `def` à `return 0`."
+      ],
+      "blocks": [
         {
-          "id": "choisir-questions",
-          "text": "Écris tes trois questions et leurs réponses attendues, simples et non vides, en minuscules sans espace aux bords. Annonce la règle de saisie à la personne qui joue.",
-          "hint": "Ne mélange pas correction orthographique et préparation de la casse."
+          "type": "tasks",
+          "id": "plan",
+          "title": "Prépare les questions",
+          "items": [
+            {
+              "id": "choisir-questions",
+              "text": "Choisis trois questions. Prépare des réponses courtes, non vides, en minuscules et sans espace aux bords. Annonce la règle au joueur.",
+              "hint": "Par exemple, à la question « Quelle est la capitale du Japon ? », associe `\"tokyo\"`."
+            },
+            {
+              "id": "prevoir-tests",
+              "text": "Pour la première question, prévois un essai juste, un faux, un vide et un avec des majuscules et des espaces aux bords.",
+              "hint": "Pour `\"tokyo\"`, essaie `tokyo`, `paris`, Entrée seule puis `TOKYO` entouré d’espaces."
+            }
+          ]
         },
         {
-          "id": "prevoir-tests",
-          "text": "Prévois une réponse correcte, une fausse, une vide et des variantes de casse/bords pour une de tes questions.",
-          "hint": "Écris les résultats attendus avant de lancer."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Une question avant le score",
+          "intro": "Commence par la première question. Garde un seul appel pendant cet essai.",
+          "items": [
+            {
+              "id": "fonction-question",
+              "text": "Renomme la fonction `poser_question(question, attendue)`. Le premier paramètre contient la question à afficher et non la réponse du joueur.",
+              "hint": "Commence par `def poser_question(question, attendue):`. Garde la comparaison et les deux retours dans le corps."
+            },
+            {
+              "id": "saisie-locale",
+              "text": "Dans la fonction, lis la réponse au clavier avant la comparaison. À l’extérieur, garde le résultat d’un appel dans `points` puis affiche-le.",
+              "hint": "Écris `reponse = input(question)` avant le test. En dehors de la fonction, essaie `points = poser_question(\"Capitale du Japon ? \", \"tokyo\")` puis `print(points)`."
+            },
+            {
+              "id": "preparer-reponse",
+              "text": "Avant le test, retire les espaces aux bords puis passe en minuscules. Compare ce texte à `attendue`.",
+              "hint": "Écris `sans_bords = reponse.strip()` puis `normalisee = sans_bords.lower()`. La comparaison porte sur `normalisee`, pas sur `reponse`."
+            },
+            {
+              "id": "verifier-question",
+              "text": "Rejoue tes quatre essais dans la console. Tu dois obtenir 1, 0, 0 puis 1.",
+              "hint": "Si la dernière réponse échoue, vérifie que la condition est `if normalisee == attendue:` et que le mot attendu est en minuscules."
+            },
+            {
+              "id": "debut-score",
+              "text": "Place `score = 0` avant l’appel et `score = score + points` après. Remplace le dernier affichage par `print(score)`. Ne conserve pas un ancien appel de test en plus. Vérifie 1 puis 0 et enregistre `quiz.py`.",
+              "hint": "Garde un seul appel à `poser_question`. Chaque partie doit afficher une seule question et son score."
+            }
+          ]
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "2 - Une question avant le score",
-      "intro": "Fais évoluer `quiz.py` : une fonction et un appel de test d'abord, puis un programme qui compte ses points.",
-      "items": [
-        {
-          "id": "fonction-question",
-          "text": "Reprends ta comparaison à deux paramètres de `mon_point.py`. Adapte sa définition en `poser_question(question, attendue)` : le premier paramètre contient maintenant la question à afficher, et non la réponse du joueur. Garde attendue comme second paramètre.",
-          "hint": "Avant, `reponse` venait du premier argument. Maintenant, question vient du premier argument et `reponse` sera créée dans le corps grâce à la saisie."
-        },
-        {
-          "id": "saisie-locale",
-          "text": "Avant la comparaison, pose la question reçue et conserve le texte saisi dans `reponse`. Fais un premier essai avec une comparaison exacte, sans préparation du texte. Appelle une seule fois la fonction et conserve le résultat avant de l'afficher.",
-          "hint": "Utilise `reponse` = `input(question)`. Compare `reponse` à attendue ; chaque branche doit renvoyer 1 ou 0. Le premier argument est le texte de la question, le second la réponse attendue."
-        },
-        {
-          "id": "preparer-reponse",
-          "text": "Ajoute `strip` puis `lower` en deux étapes avant la comparaison. Compare désormais le texte préparé à attendue. Prévois les valeurs intermédiaires pour une réponse avec des majuscules et des espaces aux bords.",
-          "hint": "Conserve `reponse.strip()` dans `sans_bords`, puis `sans_bords.lower()` dans normalisee. La comparaison porte sur normalisee, pas sur `reponse`."
-        },
-        {
-          "id": "verifier-question",
-          "text": "Relance la question avec la bonne réponse, une mauvaise, vide, des majuscules et des espaces aux bords. Prévois les résultats et explique les deux arguments, la réponse locale et l'entier renvoyé.",
-          "hint": "Le résultat est un nombre ; un affichage juste/faux ne remplace pas `return`."
-        },
-        {
-          "id": "debut-score",
-          "text": "Enregistre la version de test. Remplace ensuite la partie située après la définition par : score = 0, un seul appel conservé dans points, score = score + points, puis affichage du score. Ne conserve pas un ancien appel de test en plus. Relance avec juste puis faux : attends 1 puis 0.",
-          "hint": "L'initialisation précède l'appel ; une seule question doit être posée par lancement à cette étape."
-        }
-      ]
+      ],
+      "activityLink": {
+        "moduleId": "python-retour",
+        "blockId": "deux-issues",
+        "label": "Retrouver la fonction qui attribue un point"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "3 - Ton quiz de trois questions",
-      "intro": "Continue dans `quiz.py` avec tes textes ; essaie sans regarder un programme complet.",
+      "title": "Construire ton projet",
+      "intro": "Rouvre `quiz.py`. Quand une seule question donne 1 pour une réponse juste et 0 pour une fausse, passe aux trois questions.",
       "items": [
         {
           "id": "trois-appels",
-          "text": "Pars de ton programme qui compte une question. Garde son premier appel et son addition ; ajoute deux appels avec leurs additions pour atteindre exactement trois questions. Affiche le bilan sur 3 après le dernier ajout.",
-          "hint": "Compte les appels présents hors de la définition : trois, pas trois nouveaux appels ajoutés au premier. score = 0 reste une seule fois avant eux."
+          "text": "Garde le premier appel et son addition. Avant le bilan, ajoute deux appels avec leur addition. Affiche le score sur 3 une seule fois.",
+          "hint": "Réutilise `points` pour chaque appel et ajoute sa valeur au score avant la question suivante. Garde `score = 0` une seule fois au début."
         },
         {
           "id": "tester-parties",
-          "text": "Teste trois réponses justes, trois fausses puis un mélange avec une réponse vide. Prévois et vérifie les scores 3, 0 et celui du mélange. Note les aides utilisées.",
-          "hint": "Le total ajoute les trois résultats 1 ou 0, y compris le premier et le dernier."
+          "text": "Teste trois bonnes réponses, puis trois mauvaises. Rejoue avec une juste, une vide et une fausse. Attends 3, 0 puis 1.",
+          "hint": "Si une quatrième question apparaît, cherche un ancien appel de test. Si le score ne dépasse pas 1, vérifie où tu le remets à zéro."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "tasks",
+          "id": "presentation",
+          "title": "Montre et explique",
+          "items": [
+            {
+              "id": "expliquer-score",
+              "text": "Montre comment une réponse devient un point. Pourquoi le score repart-il à zéro à la partie suivante ?",
+              "hint": "Suis la réponse dans la fonction puis le nombre renvoyé dans `points`. Chaque lancement exécute à nouveau `score = 0`."
+            },
+            {
+              "id": "limites-quiz",
+              "text": "Montre une réponse acceptée malgré les majuscules puis une réponse refusée à cause d’un espace au milieu.",
+              "hint": "`strip`/`lower` ne corrigent ni fautes ni espaces internes ; les limites sont annoncées."
+            }
+          ]
         },
         {
-          "id": "modifier-question",
-          "text": "Enregistre puis crée `quiz_variante.py`. Change une question et sa réponse attendue. Teste la nouvelle réponse, l'ancienne et les autres questions ; mets à jour tout message de correction éventuel.",
-          "hint": "Le texte demandé et attendue sont deux arguments distincts. Une ancienne réponse différente doit être refusée."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "presentation",
-      "title": "4 - Montre et explique",
-      "intro": "Les essais et l'explication comptent ensemble, pas les cases cochées.",
-      "items": [
-        {
-          "id": "expliquer-score",
-          "text": "Montre les paramètres, les variables locales, le retour et le total extérieur. Explique pourquoi deux parties relancées ne partagent pas leur score.",
-          "hint": "Chaque lancement réexécute score = 0 ; aucune donnée n'est enregistrée."
+          "type": "details",
+          "id": "developper-variante-question",
+          "title": "Variante · Remplacer une question",
+          "blocks": [
+            {
+              "type": "tasks",
+              "title": "Vérifier le changement",
+              "id": "variante-question",
+              "items": [
+                {
+                  "id": "modifier-question",
+                  "text": "Avec Enregistrer sous, crée `quiz_variante.py`. Change une question et sa réponse. Teste le nouveau mot, l’ancien et les questions inchangées.",
+                  "hint": "Modifie les deux arguments du même appel. Le nouveau mot doit rapporter 1 et l’ancien 0."
+                }
+              ]
+            }
+          ]
         },
         {
-          "id": "limites-quiz",
-          "text": "Explique quelles différences la règle tolère et refuse. Présente une modification personnelle et ses tests, en précisant modèles, indices ou aide reçue.",
-          "hint": "`strip`/`lower` ne corrigent ni fautes ni espaces internes ; les limites sont annoncées."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - une quatrième question",
-      "intro": "Facultatif ; conserve le quiz sur 3.",
-      "items": [
+          "type": "details",
+          "title": "Bonus · Passer à quatre questions",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Une quatrième question",
+              "intro": "Conserve le quiz sur 3.",
+              "items": [
+                {
+                  "id": "quatrieme-question",
+                  "text": "Dans une copie `quiz_quatre.py`, ajoute une question avec un nouvel appel, sans recopier la définition. Actualise les points après cet appel et le bilan sur 4 ; teste quatre justes puis une fausse.",
+                  "hint": "Change le nombre total annoncé, pas la valeur d'un point."
+                }
+              ]
+            }
+          ]
+        },
         {
-          "id": "quatrieme-question",
-          "text": "Dans une copie `quiz_quatre.py`, ajoute une question avec un nouvel appel, sans recopier la définition. Actualise les points après cet appel et le bilan sur 4 ; teste quatre justes puis une fausse.",
-          "hint": "Change le nombre total annoncé, pas la valeur d'un point."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus-message",
-      "title": "Bonus - un retour au joueur",
-      "intro": "Facultatif et indépendant de la quatrième question ; tu peux garder ton quiz sur 3.",
-      "items": [
+          "type": "details",
+          "title": "Bonus · Indiquer si la réponse est juste",
+          "id": "aide-bonus-message",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus-message",
+              "title": "Un retour au joueur",
+              "intro": "Cet essai est indépendant de la quatrième question. Pars de ton quiz sur 3.",
+              "items": [
+                {
+                  "id": "retour-joueur",
+                  "text": "Si tu souhaites un message juste/faux, ajoute-le dans chaque branche avant le `return` correspondant. Reteste les scores pour vérifier que l'affichage n'a pas remplacé le résultat renvoyé.",
+                  "hint": "`return` termine l'appel : un message placé après lui dans la même branche ne sera pas affiché."
+                }
+              ]
+            }
+          ]
+        },
         {
-          "id": "retour-joueur",
-          "text": "Si tu souhaites un message juste/faux, ajoute-le dans chaque branche avant le `return` correspondant. Reteste les scores pour vérifier que l'affichage n'a pas remplacé le résultat renvoyé.",
-          "hint": "`return` termine l'appel : un message placé après lui dans la même branche ne sera pas affiché."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "La même fonction pose chaque question et renvoie 1 ou 0. Le programme initialise le score une seule fois par partie et ajoute chaque résultat une seule fois."
+          ]
         }
       ]
     }
@@ -188,7 +227,7 @@
     "Créer des questions personnelles et annoncer une règle de réponse testée, y compris vide.",
     "Réutiliser une fonction à deux paramètres et renvoyer 1 ou 0 sur chaque issue.",
     "Conserver et cumuler les résultats hors de la fonction sans réinitialiser le score entre les questions.",
-    "Modifier une question, retester les scores et expliquer variables locales, limites et aides utilisées."
+    "Expliquer le score et les limites de la comparaison. En variante, modifier une question et vérifier les deux réponses."
   ],
   "consolidation": [
     {
@@ -236,7 +275,7 @@
       "Initialiser et actualiser un total."
     ],
     "preparation": [
-      "Créer les fichiers annoncés dans Thonny ; sauvegarder le travail précédent et conserver les variantes importantes avec Enregistrer sous.",
+      "Prévoir quiz.py. Si mon_point.py manque, reprendre la définition de attribuer_point depuis le lien du cours. Garder les appels de test hors du nouveau fichier.",
       "Relancer le fichier entier : ne pas dépendre des définitions ou variables restées dans une ancienne console.",
       "Observer une prédiction avant de montrer l'indice ; distinguer aide aux fichiers/clavier et aide au raisonnement."
     ],
@@ -341,8 +380,8 @@
     "quickConductor": [
       "Vérifier les prérequis et sauvegarder.",
       "Lire un exemple ou le cahier des charges.",
-      "Vérifier comparaison exacte puis préparation textuelle et retours ; remplacer le programme de test par un appel compté.",
-      "Ajouter deux appels, prédire et tester les scores, puis modifier une question et vérifier nouvelle et ancienne réponse.",
+      "Reprendre le test à une question. Vérifier 1, 0, 0 et 1 pour juste, faux, vide et juste avec espaces aux bords et majuscules. Puis faire compter cet unique appel.",
+      "Ajouter deux appels, prédire et tester les scores 3, 0 et 1. Proposer le changement de question en variante.",
       "Noter les tests, explications et aides ; choisir manuellement une reprise."
     ],
     "references": [
@@ -351,5 +390,6 @@
         "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
       }
     ]
-  }
+  },
+  "showTool": false
 }

@@ -55,279 +55,126 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "reprise",
-      "title": "Avant le projet",
-      "text": "Le projet réutilise des notions déjà expliquées. Si tu ne sais pas encore adapter la carte et son image, reprends Dimensions et images dans une carte, puis reviens avec Retour dans le navigateur. Retrouve les autres leçons depuis le parcours dans le fil d’Ariane : tu n’as pas à tout refaire.",
-      "moduleLink": {
-        "text": "Dimensions et images dans une carte",
-        "moduleId": "css-dimensions-images"
-      }
-    },
-    {
       "type": "lesson",
       "id": "intention",
-      "title": "1 : Une création personnelle, sans données personnelles",
+      "title": "Ton objectif",
       "paragraphs": [
-        "Crée une carte qui présente une idée, un lieu imaginaire, une activité ou un objet inventé. Personnel signifie que tu fais tes choix : ne mets ni nom complet, ni photo de toi, ni adresse, ni autre information privée.",
-        "Résultat attendu : une seule carte illustrée, avec un titre, deux courts paragraphes et une présentation lisible. Elle tient dans les largeurs que tu testes, sans déformer son image.",
-        "Ce n’est ni une course ni un concours de décoration. Tu peux garder des couleurs simples et utiliser le dessin fourni. Ce qui compte : choisir, expliquer et modifier ton code.",
-        "Concentre-toi sur le contenu de ta carte, ses couleurs et ses espacements."
-      ]
-    },
-    {
-      "type": "checklist",
-      "id": "cahier-charges",
-      "title": "Cahier des charges : Ce que ta carte doit contenir",
-      "items": [
-        {
-          "id": "exigence-1",
-          "text": "Un conteneur avec une classe CSS, qui regroupe tout le contenu de la carte."
-        },
-        {
-          "id": "exigence-2",
-          "text": "Un h1 qui présente clairement ton thème, à l’intérieur du conteneur."
-        },
-        {
-          "id": "exigence-3",
-          "text": "Deux courts paragraphes sur ce thème, avec un style commun grâce à une classe réutilisée."
-        },
-        {
-          "id": "exigence-4",
-          "text": "Une image chargée, avec une classe pour ses dimensions et un alt que tu rédiges pour la décrire."
-        },
-        {
-          "id": "exigence-5",
-          "text": "Un texte lisible sur son fond, une taille et un interligne choisis pour lire facilement."
-        },
-        {
-          "id": "exigence-6",
-          "text": "De l’espace entre le contenu et le bord de la carte ; une bordure simple est facultative."
-        },
-        {
-          "id": "exigence-7",
-          "text": "Une largeur de carte choisie, limitée à l’espace disponible, et une image qui garde ses proportions."
-        },
-        {
-          "id": "exigence-8",
-          "text": "Une vérification dans un aperçu large puis plus étroit, et une modification expliquée sans recopier une solution complète."
-        }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "organisation",
-      "title": "2 : Choisir ton environnement",
-      "paragraphs": [
-        "Dans CodePen : crée un nouveau Pen, avec le contenu dans HTML et les règles dans CSS. Tu peux aussi partir d’une copie de ton exercice Dimensions, mais il faudra changer le contenu, ajouter le second paragraphe et justifier tes choix.",
-        "En local : fais une copie de ton dossier HTML/CSS. Garde le cadre complet, sa ligne link et les fichiers associés ; remplace le contenu de body et adapte la feuille. Enregistre les deux fichiers et actualise `index.html`. La gestion des fichiers n’est pas une nouvelle exigence si tu choisis CodePen.",
-        "Les cours restent consultables : essayer seul ne signifie pas rester bloqué sans aide. Note simplement ce que tu as repris et ce que tu as pu faire sans modèle."
+        "Crée une carte pour présenter une idée, un lieu imaginaire ou un objet inventé. Garde tes informations privées et tes photos personnelles hors de la page.",
+        "Ta carte contient un titre, deux courts paragraphes et une image décrite par un texte alternatif. Le texte se lit facilement et la carte peut rétrécir sans déformer le dessin."
       ]
     },
     {
       "type": "tasks",
       "id": "preparer",
-      "title": "Préparer le message avant de coder",
-      "intro": "Pas besoin de dessiner une maquette détaillée.",
+      "title": "Préparer · Dans VS Code",
+      "intro": "Ouvre une copie du dossier créé dans « Relier une feuille de style ». Garde la balise <link> dans <head>. Vide le contenu de <body> et les règles de la feuille CSS pour repartir avec deux fichiers déjà reliés.",
       "items": [
         {
           "id": "choisir-theme",
-          "text": "Choisis un thème et écris les mots du titre, puis deux phrases ou petits paragraphes qui vont ensemble."
+          "text": "Choisis ton thème et écris le titre et les deux paragraphes de ta carte."
         },
         {
           "id": "choisir-image",
-          "text": "Choisis le dessin fourni ou une image déjà disponible dans tes fichiers d’exercice et autorisée à être utilisée. Le dessin générique suffit : aucune recherche sur Internet n’est demandée."
-        },
-        {
-          "id": "planifier",
-          "text": "Explique le regroupement prévu : la carte est parent du titre, des paragraphes et de l’image. Choisis des noms de classes compréhensibles."
-        },
-        {
-          "id": "petit-essai",
-          "text": "Si tu pars d’une copie de Dimensions, change seulement la largeur souhaitée et prédis l’effet sur l’image. Si ce test bloque, reprends ce réglage avant de construire le reste."
+          "text": "Choisis une image de tes exercices ou prends le cercle orange fourni ci-dessous."
         }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "ressource-intro",
-      "title": "Une illustration disponible sans recherche",
-      "paragraphs": [
-        "Tu peux choisir un thème comme « Un signal orange » avec ce dessin. Dans CodePen, copie le lien de l’image dans `src`. Décris ensuite le dessin dans `alt`.",
-        "En local, télécharge le dessin dans images à côté de `index.html` et utilise `images/cercle-orange.png`. Pour le carré ou une aide à la source, le cours Dimensions et le module Images restent accessibles dans les reprises.",
-        "Tu n’as pas besoin d’inventer un nouveau chemin si la source que tu utilisais fonctionne déjà. Rédige toutefois alt pour l’image réellement présente."
-      ]
-    },
-    {
-      "type": "reference",
-      "id": "source-image",
-      "moduleId": "html-images",
-      "blockId": "ressource-cercle"
-    },
-    {
-      "type": "tasks",
-      "id": "realisation",
-      "title": "3 : Réaliser ta carte",
-      "intro": "Essaie chaque étape avant d’ouvrir son indice. Aucun code complet de projet n’est fourni ici.",
-      "items": [
-        {
-          "id": "assembler",
-          "text": "Crée le conteneur et place le titre, les deux paragraphes et l’image à l’intérieur. Vérifie les fermetures avant de passer au style.",
-          "hints": [
-            "Repère l’ouverture et la fermeture du conteneur.",
-            "Les quatre éléments sont ses enfants directs ; img n’a pas de balise fermante.",
-            "Le deuxième paragraphe doit rester avant la fermeture du conteneur.",
-            "Reprends l’exemple Parent et enfants si l’imbrication reste floue, puis reviens avec tes propres textes."
-          ]
-        },
-        {
-          "id": "cibler",
-          "text": "Relie tes classes aux règles CSS. Donne la même classe aux deux paragraphes pour pouvoir régler leur texte ensemble.",
-          "hints": [
-            "Compare chaque attribut class à son sélecteur.",
-            "Le point appartient au sélecteur CSS, pas au nom écrit dans class.",
-            "Deux paragraphes peuvent partager une classe.",
-            "Reprends Classes et couleurs seulement si tu ne retrouves pas la règle qui les sélectionne."
-          ]
-        },
-        {
-          "id": "lire",
-          "text": "Choisis des couleurs contrastées et une taille/interligne lisibles. Tu peux garder du texte noir sur blanc. Le titre doit rester repérable.",
-          "hints": [
-            "Lis réellement les deux paragraphes.",
-            "Ne change qu’un réglage à la fois.",
-            "Une couleur du fond et la couleur des lettres sont deux choix distincts.",
-            "Reprends le cours Rendre les textes lisibles pour comparer taille et interligne, sans recopier tous les styles."
-          ]
-        },
-        {
-          "id": "espacer",
-          "text": "Laisse respirer le contenu à l’intérieur de la carte. Ajoute une bordure simple seulement si elle sert ta présentation.",
-          "hints": [
-            "Localise l’espace qui manque par rapport au bord.",
-            "Ne confonds pas marge extérieure et espace intérieur.",
-            "Une bordure n’est pas nécessaire pour appliquer un `padding`.",
-            "Reprends Boîtes et espacements si tu ne sais pas choisir entre `padding` et `margin`."
-          ]
-        },
-        {
-          "id": "dimensionner",
-          "text": "Choisis la largeur souhaitée et garde une limite pour l’aperçu étroit. Adapte ton image en conservant sa forme ; laisse la carte grandir avec le texte.",
-          "hints": [
-            "Vérifie quelle règle cible la carte et quelle règle cible l’image.",
-            "La largeur du contenu exclut l’espace intérieur et la bordure.",
-            "Une hauteur arbitraire peut écraser l’image.",
-            "Retourne à Dimensions pour vérifier les règles de largeur, leur limite et la hauteur automatique ; ajuste tes propres classes."
-          ]
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "verifier",
-      "title": "4 : Vérifier puis expliquer",
-      "intro": "Le résultat visuel et l’explication comptent ensemble.",
-      "items": [
-        {
-          "id": "check-contenu",
-          "text": "Relis le cahier des charges : titre, deux paragraphes, conteneur, image et alt. Corrige sans ajouter d’informations personnelles."
-        },
-        {
-          "id": "check-largeurs",
-          "text": "Élargis l’aperçu au-delà de 400px puis rétrécis-le autour de 260px. La bordure droite de la carte et l’image restent visibles sans défilement horizontal dans ces essais."
-        },
-        {
-          "id": "check-forme",
-          "text": "Vérifie la forme de l’image aux deux largeurs : un cercle reste rond, un carré reste carré. Une image absente demande d’abord un contrôle de src."
-        },
-        {
-          "id": "check-texte",
-          "text": "Ajoute temporairement une phrase avec des mots ordinaires. Le texte et la carte doivent grandir en hauteur ; ne cache pas les mots qui dépassent."
-        },
-        {
-          "id": "check-transfert",
-          "text": "Sans changer le nombre de paragraphes ni agrandir les lettres, donne davantage d’air entre leurs lignes. Puis rends la carte un peu moins large sans déformer son image. Explique les règles choisies."
-        },
-        {
-          "id": "check-presentation",
-          "text": "Présente brièvement ton thème et une décision HTML puis une décision CSS. Dis aussi quelle aide tu as utilisée. Si tu es en cours, montre le résultat au professeur ; seul, compare aux critères puis choisis ta reprise ou ta suite."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "consolider",
-      "title": "Consolidation : Reprendre seulement le point fragile",
-      "intro": "N’efface pas tout le projet. Garde une copie et choisis le symptôme qui correspond.",
-      "items": [
-        {
-          "id": "source-absente",
-          "text": "L’image est absente : vérifie le lien ou le chemin dans `src`, puis la description dans `alt`. Reprends Images si tu ne distingues pas ces rôles.",
-          "hints": [
-            "Le problème peut être le chargement, pas la taille.",
-            "Compare src au fichier ou à la source copiée.",
-            "Ne colle pas la description dans l’adresse.",
-            "Utilise la reprise Images au bas du module et reviens à ta carte après un essai réussi."
-          ]
-        },
-        {
-          "id": "dessin-deforme",
-          "text": "L’image s’affiche mais sa forme est écrasée : repère une hauteur imposée et reviens à la consolidation de Dimensions.",
-          "hints": [
-            "Compare forme d’origine et forme affichée.",
-            "Une largeur adaptée n’empêche pas une hauteur incorrecte.",
-            "Teste une hauteur automatique sans modifier src.",
-            "Utilise le lien vers la panne du cercle ovale ; rapporte ensuite la correction à ta propre classe d’image."
-          ]
-        },
-        {
-          "id": "texte-serre",
-          "text": "Les lignes se serrent, ou le texte colle au bord : distingue l’interligne de l’espace intérieur avant de choisir la reprise.",
-          "hints": [
-            "Pointe l’endroit précis où il manque de l’air.",
-            "Entre les lignes d’un paragraphe : interligne ; autour du contenu : `padding`.",
-            "Changer la taille des lettres ou la marge extérieure ne répond pas toujours au besoin.",
-            "Choisis le cours Lisibilité ou Boîtes, fais un seul essai puis reviens à ta carte."
-          ]
-        },
-        {
-          "id": "carte-large",
-          "text": "La carte dépasse : vérifie sa largeur, sa limite et ce qui est compris dans cette largeur. Reprends Dimensions, sans ajouter de règle pour cacher le contenu."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "bonus-detail",
-      "title": "Bonus facultatif : Deux cartes, deux usages",
+      ],
       "blocks": [
         {
-          "type": "tasks",
-          "id": "bonus",
-          "title": "Comparer sans nouvelle mise en page",
-          "intro": "À faire seulement si tu peux déjà expliquer ton projet.",
-          "items": [
+          "type": "details",
+          "id": "illustration",
+          "title": "Utiliser le cercle orange",
+          "blocks": [
             {
-              "id": "copie",
-              "text": "Fais deux copies de ton Pen ou dossier. Garde les mêmes textes et la même image."
+              "type": "lesson",
+              "id": "ressource-intro",
+              "title": "Ajouter l’image à la carte",
+              "paragraphs": [
+                "Utilise « Copier le lien » et colle l’adresse dans `src`. Tu peux aussi placer le fichier dans un dossier `images` à côté de `index.html` et écrire `src=\"images/cercle-orange.png\"`."
+              ]
             },
             {
-              "id": "variantes",
-              "text": "Dans une version, choisis une carte plus compacte ; dans l’autre, plus large et plus aérée. Ne change que les largeurs, espacements et réglages de texte déjà appris."
-            },
-            {
-              "id": "justifier",
-              "text": "Compare à une même largeur d’aperçu, puis teste les deux à une largeur plus étroite. Justifie l’usage de chaque version. Tu n’as pas à les placer côte à côte ni à apprendre Flexbox pour ce bonus."
+              "type": "reference",
+              "id": "source-image",
+              "moduleId": "html-images",
+              "blockId": "ressource-cercle"
             }
           ]
         }
       ]
     },
     {
-      "type": "callout",
-      "id": "suite",
-      "title": "Après cette carte",
-      "text": "Si tu peux modifier et expliquer ta carte avec peu d’aide, conserve-la comme point de départ. Relier plusieurs pages puis Mon mini-site permettent de poursuivre avec des fichiers locaux si leurs prérequis sont compris. Tu peux aussi approfondir ta carte ou explorer Flexbox selon les besoins. Ce projet ne valide rien automatiquement : l’orientation reste un choix pédagogique."
+      "type": "tasks",
+      "id": "realisation",
+      "title": "Faire seul · Dans le même projet",
+      "intro": "Écris le contenu dans <body>, puis règle sa présentation dans la feuille CSS reliée. Enregistre les fichiers et actualise la page pour voir tes changements.",
+      "items": [
+        {
+          "id": "assembler",
+          "text": "Place le titre <h1>, les deux paragraphes et l’image dans un conteneur. Décris le dessin dans le texte alternatif.",
+          "hint": "Ouvre la carte avec `<div class=\"carte\">` et ferme-la après son contenu. Dans <img>, renseigne `src` et `alt`."
+        },
+        {
+          "id": "lire",
+          "text": "Donne le même style aux deux paragraphes. Choisis une taille, un interligne et des couleurs qui facilitent la lecture.",
+          "hint": "Donne `class=\"lecture\"` aux deux paragraphes. Dans `.lecture`, essaie `font-size: 18px` et `line-height: 1.5`."
+        },
+        {
+          "id": "espacer",
+          "text": "Laisse de la place entre le contenu et le bord de la carte. Ajoute une bordure si elle te plaît.",
+          "hint": "Dans `.carte`, essaie `padding: 16px`."
+        },
+        {
+          "id": "dimensionner",
+          "text": "Choisis une largeur pour la carte. Rétrécis la fenêtre jusqu’à environ 260 pixels. La carte doit tenir dans la fenêtre et le dessin garder sa forme.",
+          "hint": "Sur la carte, essaie `width: 320px`, `max-width: 100%` et `box-sizing: border-box`. Sur l’image, essaie `width: 100%` et `height: auto`."
+        },
+        {
+          "id": "check-transfert",
+          "text": "Ajoute une phrase puis espace davantage les lignes sans grossir les lettres. Regarde la carte grandir et explique quelle propriété a changé l’interligne."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "details",
+          "id": "aide-carte",
+          "title": "Un réglage bloque ?",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "consolider",
+              "title": "Repère le symptôme",
+              "paragraphs": [
+                "Image absente. Compare `src` au chemin du fichier ou au lien copié.",
+                "Image écrasée. Rétablis `height: auto` sur l’image.",
+                "Carte qui dépasse. Vérifie `max-width: 100%` et `box-sizing: border-box` sur la carte."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "La carte fixe l’espace disponible. Les paragraphes partagent une même règle et l’image conserve sa forme quand la largeur change."
+          ]
+        },
+        {
+          "type": "details",
+          "id": "bonus-detail",
+          "title": "Comparer deux versions de ta carte",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "bonus",
+              "title": "Compacte ou aérée ?",
+              "paragraphs": [
+                "Fais une copie du dossier et garde la même image et les mêmes textes. Modifie la largeur et les espacements, puis ouvre les deux versions à la même taille pour comparer."
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "masteryCriteria": [
@@ -599,11 +446,11 @@
       "Faire expliquer src/alt, la classe du conteneur et le parent de l’image. Proposer une reprise ciblée si un élément manque.",
       "Demander comment changer l’air entre les lignes, puis l’air entre texte et bordure : attendu line-height puis padding, pas le même réglage.",
       "Demander une modification de largeur qui garde l’image proportionnée. Une réussite accompagnée signale le niveau d’aide, pas une interdiction d’accéder au projet.",
-      "Vérifier l’accès aux deux panneaux ou à la feuille locale ; ne pas confondre une difficulté de fichier avec les compétences de présentation."
+      "Vérifier que la page charge la feuille de style avant d’observer les choix de présentation."
     ],
     "preparation": [
       "Garder le cahier des charges et les reprises visibles. Le cercle fourni suffit : ne pas ajouter une recherche d’image comme travail préalable.",
-      "Préparer un nouveau Pen ou une copie du projet précédent. Aucune publication, photo personnelle, adresse ni identité d’élève dans le contenu.",
+      "Préparer une copie du projet dans VS Code, avec des contenus et des images sans données personnelles.",
       "Préparer deux largeurs d’aperçu et une demande de modification. Les consignes essentielles sont écrites ; le partage d’écran reste facultatif."
     ],
     "why": "Le jalon réunit des notions déjà travaillées pour observer des choix, une vérification et une adaptation. Il ne constitue pas une certification automatique ni une fin de séance imposée.",
@@ -653,7 +500,7 @@
       },
       {
         "question": "Le projet impose-t-il un fichier local ?",
-        "answer": "Non. CodePen convient. Si l’élève choisit les fichiers, observer la liaison et les chemins séparément, avec les reprises existantes."
+        "answer": "Oui. Reprendre le dossier de la leçon sur la feuille de style et vérifier la liaison dans le navigateur."
       },
       {
         "question": "Un résultat conforme suffit-il à déclarer toutes les compétences Acquis ?",
@@ -746,5 +593,7 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-height"
       }
     ]
-  }
+  },
+  "showTool": false,
+  "prerequisitesInContent": true
 }

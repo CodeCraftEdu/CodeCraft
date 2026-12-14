@@ -6,26 +6,13 @@
   "skillIds": ["html.lists"],
   "blocks": [
     {
-      "id": "preparer",
-      "type": "callout",
-      "title": "Avant de commencer",
-      "text": "Repère la balise ouvrante, le texte et la fermeture ; retrouve ces repères dans Titres et paragraphes au besoin. Ouvre la zone HTML et l’aperçu de CodePen. Pour garder ton travail, copie ton code dans un fichier texte avant de fermer l’onglet ou de commencer un autre essai.",
-      "moduleLink": {
-        "moduleId": "html-titres-paragraphes",
-        "text": "Titres et paragraphes"
-      }
-    },
-    {
       "id": "cours",
       "type": "lesson",
-      "title": "Comprendre une liste HTML",
+      "title": "Comprendre · À observer dans CodeCraft",
       "paragraphs": [
-        "Une liste non ordonnée utilise la balise <ul>. Elle permet de regrouper des éléments sans les numéroter.",
-        "Chaque élément de la liste utilise une balise <li>.",
-        "Les éléments <li> sont placés à l’intérieur du <ul>, entre sa balise ouvrante et sa balise fermante.",
-        "Les retours à la ligne et l’indentation aident à lire le code, mais ne créent pas les éléments. Vérifie chaque li dans ul, pas seulement les puces visibles dans l’aperçu."
+        "Compare le paragraphe et la liste à puces. Dans le deuxième exemple, <ul> regroupe les éléments. Chaque élément a ses propres balises <li> et </li> à l’intérieur de la liste.",
+        "Le navigateur crée les puces à partir des <li>. L’indentation rend le code plus facile à lire."
       ],
-      "code": "<ul>\n  <li>Jeux</li>\n  <li>Sport</li>\n  <li>Musique</li>\n</ul>",
       "demonstration": {
         "type": "web-comparison",
         "title": "Une liste se construit avec des éléments",
@@ -50,44 +37,65 @@
       }
     },
     {
-      "type": "tasks",
-      "title": "Exercice guidé : Après les titres et paragraphes",
-      "items": [
-        {
-          "id": "liste-trois",
-          "text": "Crée une liste avec trois éléments.",
-          "hint": "La liste utilise <ul>. Chaque élément utilise <li>.",
-          "syntax": "<ul>\n  <li>Jeux</li>\n  <li>Sport</li>\n  <li>Musique</li>\n</ul>"
-        },
-        {
-          "id": "modifier-li",
-          "text": "Remplace les trois éléments par trois choses que tu aimes."
-        },
-        {
-          "id": "quatrieme-li",
-          "text": "Ajoute seul un quatrième li avant </ul>. Vérifie que l’aperçu contient quatre éléments et que les trois premiers sont conservés.",
-          "hint": "Regarde comment sont écrits les trois autres éléments."
-        }
+      "id": "preparer",
+      "type": "lesson",
+      "title": "Essayer avec le modèle · Dans CodePen",
+      "paragraphs": [
+        "Colle ce modèle dans le panneau HTML, après les titres et les paragraphes de ta page.",
+        "Pour garder ton code avant de fermer le Pen ou de commencer un autre essai, copie-le dans un fichier texte."
       ],
-      "id": "guide",
-      "intro": "Garde tes titres et paragraphes. Ajoute la liste après leur dernière balise fermante, sans effacer le travail précédent."
+      "externalLink": {
+        "label": "Ouvrir un Pen",
+        "url": "https://codepen.io/pen"
+      },
+      "filename": "Panneau HTML",
+      "code": "<ul>\n  <li>Jeux</li>\n  <li>Sport</li>\n  <li>Musique</li>\n</ul>",
+      "blocks": [
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Modifie la liste",
+          "items": [
+            {
+              "id": "modifier-li",
+              "text": "Remplace les trois textes par trois choses que tu aimes."
+            },
+            {
+              "id": "quatrieme-li",
+              "text": "Ajoute un quatrième élément avant </ul> et compte les quatre puces dans l’aperçu.",
+              "hint": "Ajoute une ligne comme `<li>Lecture</li>` entre le dernier </li> et </ul>."
+            }
+          ],
+          "intro": "Garde tes titres et tes paragraphes du premier exercice."
+        }
+      ]
     },
     {
-      "id": "defi",
       "type": "tasks",
-      "title": "Petit défi autonome",
+      "id": "defi",
+      "title": "Faire seul · Dans le même Pen",
       "items": [
         {
           "id": "nouvelle-liste",
-          "text": "Crée une nouvelle liste sur un autre sujet avec au moins quatre éléments, sans regarder l’exemple sauf si tu bloques."
+          "text": "Crée une liste de quatre éléments, par exemple quatre objets à emporter.",
+          "hint": "Ouvre <ul>, écris quatre lignes avec <li> et </li>, puis ferme </ul>."
         },
         {
           "id": "expliquer-liste",
-          "text": "Montre où chaque liste commence et finit, puis compte ses li dans le code et ses éléments dans l’aperçu. Explique la différence entre ul et li.",
-          "hint": "Chaque ul possède sa fermeture ; chaque élément utilise son propre li à l’intérieur."
+          "text": "Compte les éléments de chaque liste dans l’aperçu. Dans le code, vérifie que chaque <li> se trouve entre <ul> et </ul>."
         }
       ],
-      "intro": "Conserve la première liste. Ajoute une seconde liste, sur un autre sujet, après sa fermeture."
+      "intro": "Conserve la première liste. Commence une seconde liste après sa fermeture, sur un autre sujet.",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Un <ul> contient une liste à puces. Un <li> correspond à un seul élément de cette liste."
+          ]
+        }
+      ]
     }
   ],
   "theme": "fondations",
@@ -222,5 +230,6 @@
         "url": "https://html.spec.whatwg.org/multipage/grouping-content.html#the-ul-element"
       }
     ]
-  }
+  },
+  "showTool": false
 }

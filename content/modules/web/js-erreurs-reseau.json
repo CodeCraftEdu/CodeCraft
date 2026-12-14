@@ -8,59 +8,82 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
-        "Un statut 404 arrive avec une réponse HTTP. Un échec de connexion rejette la promesse. Une erreur de syntaxe JSON peut survenir après une réponse 200. catch reçoit l’erreur."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J31 (.zip)",
-          "path": "resources/web/javascript/j31.zip",
-          "filename": "j31.zip"
-        }
+        "Un fichier absent, un texte JSON illisible et une coupure réseau peuvent tous empêcher la recherche. L’onglet Réseau aide à repérer à quelle étape le chargement s’arrête.",
+        "Une réponse HTTP 404 arrive jusqu’à `fetch()`. La propriété `reponse.ok` vaut alors `false`. Dans le bloc `try`, `throw new Error()` permet d’interrompre le traitement et de transmettre un message au bloc `catch`."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Dans le terminal de ce dossier, lance `python serveur.py` avec Python 3. Garde le terminal ouvert et va sur `http://127.0.0.1:8028/`. Après chaque modification du code, enregistre et recharge la page."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Pour essayer le corrigé, arrête le serveur avec Ctrl+C puis lance `python serveur.py` depuis le dossier `correction`. Recharge la même adresse. Arrête le serveur avec Ctrl+C avant de changer d’exercice."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J31 (.zip)",
+              "path": "resources/web/javascript/j31.zip",
+              "filename": "j31.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Choisis Fichier absent. Pourquoi une tentative de lecture JSON peut-elle masquer le statut ?",
-          "hints": ["Examine le statut avant json()."]
+          "title": "Observe une réponse en erreur",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre Réseau. Choisis « Fichier absent » puis « Rechercher ». La requête indique 404. Compare ce nombre au message affiché par la page."
+            },
+            {
+              "id": "observer1",
+              "text": "Dans `rechercher()`, repère le commentaire avant `reponse.json()`. Le programme tente de lire la page d’erreur comme du JSON. Cette deuxième erreur masque la cause initiale."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Rétablis le contrôle de ok. Compare Fichier absent et JSON illisible. Passe hors connexion dans Réseau, cherche, rétablis la connexion et recommence.",
-          "hints": [
-            "Examine le statut avant json().",
-            "Lance une erreur portant reponse.status quand ok est faux."
-          ]
+          "text": "Dans `script.js`, vérifie `reponse.ok` avant de lire le JSON. Relance « Fichier absent ». Le message doit maintenant contenir « HTTP 404 ».",
+          "hint": "Remplace le commentaire par `if (!reponse.ok) throw new Error('HTTP ' + reponse.status);`. Le bloc `catch` affichera ce message."
+        },
+        {
+          "id": "json",
+          "text": "Choisis « JSON illisible » et relance. Tu dois retrouver un statut 200 dans Réseau et un message d’échec dans la page. Quelle opération échoue ?",
+          "hint": "La requête a réussi. C’est la lecture par `reponse.json()` qui échoue, car le texte reçu ne respecte pas la syntaxe JSON."
+        },
+        {
+          "id": "reseau",
+          "text": "Reviens à « Service local » avec le champ vide. Simule une connexion hors ligne dans Réseau et lance la recherche sans recharger la page. Rétablis la connexion et relance. Les deux lieux doivent réapparaître.",
+          "hint": "Hors connexion, `fetch()` échoue avant de recevoir un statut HTTP. Remets le profil réseau en ligne, puis utilise le même bouton « Rechercher »."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Rends la cause de l’échec visible et vérifie que le formulaire permet de réessayer.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "L’erreur est interceptée dans catch. La région de statut est déjà présente et reçoit le diagnostic, le formulaire reste utilisable.",
-            "404, texte JSON illisible et panne réseau aboutissent à un échec ; un nouvel essai en ligne rend deux fiches."
+            "Vérifie d’abord si le serveur a répondu, puis le statut, puis la lecture des données. Après une erreur, garde le formulaire utilisable pour un nouvel essai."
           ]
         }
       ]
@@ -72,7 +95,7 @@
   "teacherGuide": {
     "objective": "Distingue une erreur HTTP, une panne réseau et des données illisibles.",
     "entryDiagnosis": [
-      "Choisis Fichier absent. Pourquoi une tentative de lecture JSON peut-elle masquer le statut ?"
+      "Comment distinguer une erreur HTTP d’un JSON illisible et d’une panne de connexion ?"
     ],
     "accompaniedActivity": {
       "moduleId": "js-erreurs-reseau",
@@ -84,15 +107,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? 404, texte JSON illisible et panne réseau aboutissent à un échec ; un nouvel essai en ligne rend deux fiches.",
-        "answer": "L’erreur est interceptée dans catch. La région de statut est déjà présente et reçoit le diagnostic, le formulaire reste utilisable."
+        "question": "Comment distinguer une erreur HTTP d’un JSON illisible et d’une panne de connexion ?",
+        "answer": "Vérifie d’abord si le serveur a répondu, puis le statut, puis la lecture des données. Après une erreur, garde le formulaire utilisable pour un nouvel essai."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+      "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Dans le terminal de ce dossier, lance `python serveur.py` avec Python 3. Garde le terminal ouvert et va sur `http://127.0.0.1:8028/`. Après chaque modification du code, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "Un statut 404 arrive avec une réponse HTTP. Un échec de connexion rejette la promesse. Une erreur de syntaxe JSON peut survenir après une réponse 200. catch reçoit l’erreur."
+      "Un fichier absent, un texte JSON illisible et une coupure réseau peuvent tous empêcher la recherche. L’onglet Réseau aide à repérer à quelle étape le chargement s’arrête.",
+      "Une réponse HTTP 404 arrive jusqu’à `fetch()`. La propriété `reponse.ok` vaut alors `false`. Dans le bloc `try`, `throw new Error()` permet d’interrompre le traitement et de transmettre un message au bloc `catch`."
     ],
     "example": {
       "target": {
@@ -111,9 +135,9 @@
       }
     ],
     "quickConductor": [
-      "Choisis Fichier absent. Pourquoi une tentative de lecture JSON peut-elle masquer le statut ?",
-      "Rétablis le contrôle de ok. Compare Fichier absent et JSON illisible. Passe hors connexion dans Réseau, cherche, rétablis la connexion et recommence.",
-      "404, texte JSON illisible et panne réseau aboutissent à un échec ; un nouvel essai en ligne rend deux fiches."
+      "Ouvre Réseau. Choisis « Fichier absent » puis « Rechercher ». La requête indique 404. Compare ce nombre au message affiché par la page.",
+      "Rends la cause de l’échec visible et vérifie que le formulaire permet de réessayer.",
+      "Reviens à « Service local » avec le champ vide. Simule une connexion hors ligne dans Réseau et lance la recherche sans recharger la page. Rétablis la connexion et relance. Les deux lieux doivent réapparaître."
     ],
     "references": [
       {
@@ -127,5 +151,6 @@
       "skillId": "js.remote-data",
       "expectation": "Attendre la réponse HTTP, puis décoder ses données."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

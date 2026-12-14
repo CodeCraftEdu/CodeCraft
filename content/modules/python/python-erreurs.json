@@ -38,125 +38,150 @@
   ],
   "blocks": [
     {
-      "type": "callout",
+      "type": "lesson",
+      "id": "comprendre",
+      "paragraphs": [
+        "Si Python affiche `NameError` pour un nom, commence par la dernière ligne du message. Repère le nom en cause et le numéro de ligne dans ton fichier. Compare ce nom à celui qui a reçu la valeur.",
+        "Même si Python va au bout du fichier, le résultat peut être faux. Pour le savoir, choisis un exemple dont tu connais déjà la réponse."
+      ],
+      "title": "Comprendre · À lire dans CodeCraft"
+    },
+    {
+      "type": "lesson",
       "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir relancer un fichier, utiliser une variable, prévoir une addition et convertir une réponse entière. Sinon, reprends Nombres et calculs. Les exemples incorrects sont volontaires : utilise un fichier distinct pour chacun, sans effacer tes programmes précédents.",
-      "moduleLink": {
+      "title": "Essayer avec le modèle · Dans Thonny",
+      "paragraphs": [
+        "Crée `diagnostic.py` pour les essais. Dans ce seul fichier, teste un exemple à la fois. Corrige-le avant de le remplacer par le suivant."
+      ],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Lire avant de modifier",
+          "paragraphs": [
+            "Lance ces lignes. Quel nom Python ne reconnaît-il pas ? Compare son orthographe à la première ligne. Corrige et relance pour obtenir `7`."
+          ],
+          "code": "points = 5\nbonus = 2\nprint(point + bonus)",
+          "filename": "diagnostic.py"
+        },
+        {
+          "type": "lesson",
+          "id": "syntaxe",
+          "title": "Une instruction impossible à lire",
+          "paragraphs": [
+            "Remplace le contenu de `diagnostic.py` par cette ligne incomplète. Une `SyntaxError` signale que Python ne peut pas lire le programme. Quelle paire de signes reste ouverte ?"
+          ],
+          "code": "print(\"Bonjour !)",
+          "filename": "diagnostic.py"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Une cause à la fois",
+          "items": [
+            {
+              "id": "nom-incoherent",
+              "text": "Dans le premier exemple, quel nom as-tu corrigé pour obtenir `7` ?",
+              "hint": "La première ligne définit `points`. Écris `print(points + bonus)` avec le même nom."
+            },
+            {
+              "id": "guillemet-manquant",
+              "text": "Corrige la ligne du second exemple. Relance pour obtenir `Bonjour !`.",
+              "hint": "Le guillemet fermant va avant la parenthèse. Écris `print(\"Bonjour !\")`."
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "resultat",
+          "title": "Un calcul accepté, un résultat inattendu",
+          "paragraphs": [
+            "Remplace le contenu par ce calcul. On veut ajouter 2 à 5. Prédis le résultat du programme puis lance-le. Pourquoi Python accepte-t-il cette ligne ? Corrige le signe, relance puis teste avec 8 points."
+          ],
+          "code": "points = 5\nbonus = 2\nprint(points - bonus)",
+          "filename": "diagnostic.py"
+        },
+        {
+          "type": "lesson",
+          "id": "conversion",
+          "title": "Une valeur non convertible",
+          "paragraphs": [
+            "Remplace le calcul par le modèle suivant. Enregistre `diagnostic.py` et garde-le pour la suite. Lance-le avec `5` puis avec `cinq`. Quelle ligne interrompt le programme ?",
+            "`int` ne peut pas convertir `cinq` en entier. Lire l’erreur n’est pas la gérer. Après la `ValueError`, relance avec `5` pour retrouver `7`."
+          ],
+          "code": "reponse = input(\"Points, entier uniquement : \")\npoints = int(reponse)\nprint(points + 2)",
+          "filename": "diagnostic.py"
+        }
+      ],
+      "activityLink": {
         "moduleId": "python-calculs",
-        "text": "Revoir nombres et calculs"
+        "label": "Revoir nombres et calculs"
       }
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "1 - Lire avant de modifier",
-      "paragraphs": [
-        "Crée `diagnostic_nom.py` pour ce premier exemple. Ce modèle est volontairement incorrect : la dernière ligne devrait afficher 7, mais le nom utilisé ne correspond pas au nom défini. Exécute-le pour observer le message.",
-        "Dans la console, lis la dernière ligne du message : `NameError` indique qu’un nom n’est pas défini. Repère ensuite le numéro de ligne et le nom du fichier signalés, puis regarde cette ligne dans l’éditeur. Le numéro dépend de ton propre fichier.",
-        "La ligne signalée indique où Python a rencontré le problème ; sa cause peut être plus haut. Compare les noms, corrige seulement celui qui est incohérent, puis relance le fichier entier. Ne recopie pas le message d’erreur dans l’éditeur."
-      ],
-      "code": "points = 5\nbonus = 2\nprint(point + bonus)",
-      "filename": "diagnostic_nom.py"
-    },
-    {
-      "type": "lesson",
-      "id": "syntaxe",
-      "title": "2 - Une instruction impossible à lire",
-      "paragraphs": [
-        "Enregistre ton premier essai, puis crée `diagnostic_syntaxe.py`. Ce modèle incorrect produit une `SyntaxError` : il manque un guillemet fermant. Python ne peut pas lire l’instruction et n’exécute pas le fichier.",
-        "Regarde les guillemets et les parenthèses par paires. L’indicateur dans le message aide à chercher, mais ne promet pas de pointer exactement le caractère manquant. Corrige une cause et reteste."
-      ],
-      "code": "print(\"Bonjour !)",
-      "filename": "diagnostic_syntaxe.py"
-    },
-    {
-      "type": "lesson",
-      "id": "conversion",
-      "title": "3 - Une valeur non convertible",
-      "paragraphs": [
-        "Enregistre tes essais et crée `diagnostic_conversion.py`. Ce modèle est correct pour une réponse entière. Essaie 5, puis relance avec cinq : la conversion produit une `ValueError`. Le texte fourni ne représente pas l’entier attendu.",
-        "Avec cette entrée invalide, la ligne après `int` n’est pas exécutée. Pour vérifier le diagnostic, relance avec 5 : le résultat doit être 7. Les mots exacts du message peuvent varier selon la version de Python.",
-        "Lire l’erreur n’est pas la gérer : ce programme s’arrête toujours pour une mauvaise entrée. Nous n’ajoutons pas encore de nouvelle tentative ni de try/except."
-      ],
-      "code": "reponse = input(\"Points, entier uniquement : \")\npoints = int(reponse)\nprint(points + 2)",
-      "filename": "diagnostic_conversion.py"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé - une cause à la fois",
-      "items": [
-        {
-          "id": "nom-incoherent",
-          "text": "Dans `diagnostic_nom.py`, teste le modèle `NameError`, repère la ligne et corrige le nom. Vérifie que le résultat devient 7.",
-          "hint": "points est défini, point ne l’est pas. La correction ne demande pas de nouvelle variable."
-        },
-        {
-          "id": "guillemet-manquant",
-          "text": "Dans `diagnostic_syntaxe.py`, corrige le modèle `SyntaxError`. Explique ce qui manquait et vérifie le message Bonjour !.",
-          "hint": "Le texte doit se terminer par un guillemet avant la parenthèse fermante."
-        }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "resultat",
-      "title": "4 - Sans message d’erreur, mais faux",
-      "paragraphs": [
-        "Crée `diagnostic_resultat.py` et garde tes essais précédents. L’objectif est d’ajouter un bonus de 2 aux 5 points, donc d’afficher 7. Le signe - soustrait : ce modèle fait une soustraction au lieu de l’addition demandée. Prévois le résultat puis corrige le signe.",
-        "Une exécution sans erreur n’est pas une preuve de réussite. Compare toujours la sortie au résultat attendu, puis teste une autre valeur après la correction."
-      ],
-      "code": "points = 5\nbonus = 2\nprint(points - bonus)",
-      "filename": "diagnostic_resultat.py"
-    },
-    {
-      "type": "lesson",
       "id": "mission",
-      "title": "Un programme à diagnostiquer",
+      "title": "Faire seul · Dans Thonny",
       "paragraphs": [
-        "Dans `correction.py`, l’objectif est d’ajouter 3 à 10, puis d’afficher la valeur de message. Ce modèle contient volontairement deux défauts. Prédis ce qui devrait s’afficher selon l’objectif avant de le tester."
+        "Crée `correction.py`. Le fichier ci-dessous devrait ajouter 3 à 10 puis afficher le contenu de `message`. Il contient deux défauts."
       ],
       "code": "print(10 - 3)\nmessage = \"Bonjour\"\nprint(mesage)",
-      "filename": "correction.py"
-    },
-    {
-      "type": "tasks",
-      "id": "autonomie",
-      "title": "À toi - retrouver l’intention",
-      "intro": "Crée `correction.py` pour le modèle à diagnostiquer. Conserve les fichiers des exemples guidés ; essaie avant les indices.",
-      "items": [
+      "filename": "correction.py",
+      "blocks": [
         {
-          "id": "deux-defauts",
-          "text": "Saisis les trois lignes du modèle à diagnostiquer. Annonce les résultats attendus selon l’objectif, puis exécute le fichier.",
-          "hint": "Selon la consigne, tu attends 13 puis Bonjour. Compare ces attentes à la sortie et au message d’erreur."
+          "type": "tasks",
+          "id": "autonomie",
+          "title": "Isoler les deux défauts",
+          "intro": "Travaille dans `correction.py`. Corrige une cause à la fois.",
+          "items": [
+            {
+              "id": "deux-defauts",
+              "text": "Recopie les trois lignes. Annonce les deux résultats attendus puis exécute le fichier.",
+              "hint": "Selon la consigne, tu attends 13 puis Bonjour. Compare ces attentes à la sortie et au message d’erreur."
+            },
+            {
+              "id": "diagnostic-correction",
+              "text": "Repère le message d’erreur et corrige sa cause. Compare ensuite la première sortie à l’objectif et corrige l’autre défaut. Relance après chaque changement.",
+              "hint": "Compare le nom défini au nom utilisé, puis vérifie si le calcul ajoute réellement 3."
+            },
+            {
+              "id": "retour-test",
+              "text": "Remplace `10` par `4`. Après la correction, tu dois lire `7` puis `Bonjour`. Pourquoi le premier calcul faux n’a-t-il déclenché aucune erreur ?",
+              "hint": "Une soustraction est une instruction valide même lorsqu’elle ne correspond pas à l’objectif."
+            },
+            {
+              "id": "diagnostic-saisie",
+              "text": "Rouvre `diagnostic.py`. Choisis une réponse qui fait échouer la conversion et une autre qui réussit. Prévois les deux résultats puis relance pour chacun.",
+              "hint": "Avec `huit`, la conversion s’arrête sur `int`. Avec `8`, l’addition donne `10`."
+            }
+          ]
         },
         {
-          "id": "diagnostic-correction",
-          "text": "Repère le message d’erreur et corrige sa cause. Compare ensuite la première sortie à l’objectif et corrige l’autre défaut. Relance après chaque changement.",
-          "hint": "Compare le nom défini au nom utilisé, puis vérifie si le calcul ajoute réellement 3."
+          "type": "details",
+          "title": "Bonus · Raconter une correction",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Expliquer une correction",
+              "items": [
+                {
+                  "id": "journal",
+                  "text": "Sur un exemple déjà testé, note le résultat attendu, le symptôme, la cause, la correction et un test qui la vérifie. Explique-les sans ouvrir l’indice.",
+                  "hint": "Distingue le nom de l’erreur et sa cause précise dans ce programme. Une correction doit être suivie d’un nouvel essai."
+                }
+              ]
+            }
+          ]
         },
         {
-          "id": "retour-test",
-          "text": "Remplace 10 par 4, prédis le nouveau résultat et vérifie-le. Explique pourquoi le premier calcul faux n’a pas produit de message d’erreur.",
-          "hint": "Une soustraction est une instruction valide même lorsqu’elle ne correspond pas à l’objectif."
-        },
-        {
-          "id": "diagnostic-saisie",
-          "text": "Rouvre `diagnostic_conversion.py`. Choisis une réponse qui fait échouer ce programme et une autre qui le fait réussir. Avant les essais, prédis ce qui se passera ; puis explique la ligne concernée, la cause et le résultat de l’essai réussi.",
-          "hint": "Observe le format demandé par la question et le rôle de chaque ligne. Relance pour chaque réponse ; lire une erreur ne signifie pas l’intercepter."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - expliquer une correction",
-      "items": [
-        {
-          "id": "journal",
-          "text": "Sur un exemple déjà testé, note le résultat attendu, le symptôme, la cause, la correction et un test qui la vérifie. Explique-les sans ouvrir l’indice.",
-          "hint": "Distingue le nom de l’erreur et sa cause précise dans ce programme. Une correction doit être suivie d’un nouvel essai."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Localise la ligne concernée, corrige une cause et relance. Compare aussi le résultat à ce que le programme devait faire."
+          ]
         }
       ]
     }
@@ -210,7 +235,7 @@
       "Vérifier que l’élève relance le bon fichier après modification."
     ],
     "preparation": [
-      "Prévoir diagnostic_nom.py, diagnostic_syntaxe.py, diagnostic_conversion.py et diagnostic_resultat.py pour conserver les exemples séparément, puis correction.py pour l’autonomie.",
+      "Faire évoluer diagnostic.py du nom incorrect à la conversion. Garder cette dernière version pour le test autonome après correction.py.",
       "Tester les trois catégories d’erreur ; le numéro de ligne dépend du fichier réel.",
       "Prévoir un calcul valide mais contraire à l’objectif ; ne pas introduire try/except."
     ],
@@ -273,7 +298,7 @@
     "quickConductor": [
       "Faire prévoir la sortie.",
       "Lire et corriger un nom.",
-      "Comparer syntaxe et conversion dans des fichiers distincts.",
+      "Corriger la syntaxe puis le calcul faux avant de passer à la conversion.",
       "Chercher un résultat faux sans exception.",
       "Corriger deux défauts successifs puis faire choisir et expliquer un essai de saisie invalide et un essai valide sans dicter la cause."
     ],
@@ -283,5 +308,6 @@
         "url": "https://docs.python.org/fr/3/tutorial/errors.html"
       }
     ]
-  }
+  },
+  "showTool": false
 }

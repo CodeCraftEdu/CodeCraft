@@ -26,287 +26,323 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "preparer",
-      "title": "1 : Dix secondes pour cliquer",
+      "id": "scratch-lecture",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Sauvegarde ton travail précédent avant de choisir Fichier → Nouveau, puis garde le chat. Cet essai est un petit défi de clics, pas encore un jeu complet. Il ne nécessite ni clones ni ancien projet. Tout le code est placé dans le chat.",
-        "Dans Variables, crée score et duree pour tous les sprites. Score compte les clics, duree contient la durée autorisée en secondes. Garde score affiché.",
-        "Dans Capteurs (bleu clair), le bloc ovale chronomètre donne le temps écoulé. Glisse cet ovale dans une case : ne tape pas le mot chronomètre au clavier. Réinitialiser le chronomètre repart de zéro pour tout le projet. On le fait une seule fois au début de la partie, pas à chaque clic.",
-        "Dans Opérateurs (vert), < compare deux nombres : chronomètre < duree signifie qu’il reste du temps. > signifie strictement supérieur : chronomètre > duree devient vrai juste après la limite. Glisse les ovales chronomètre et duree dans les deux cases de ces comparaisons.",
-        "Dans Contrôle, attendre jusqu’à ce que attend que sa condition soit vraie. Dans Apparence, mettre la taille à 100 % de la taille initiale retrouve la taille de départ ; 50 % donnera un chat plus petit."
+        "Le chat est encore visible pendant le message de fin. Faut-il compter un clic reçu à cet instant ? Le chronomètre mesure le temps écoulé. La règle du clic décide si le point compte."
       ]
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "2 : Démarrer, compter et terminer",
-      "shortSteps": [
-        "Construis la pile de drapeau : score = 0, duree = 10, position (0, 0), taille 100 %, puis réinitialiser le chronomètre.",
-        "Ajoute attendre jusqu’à ce que chronomètre > duree, dire Terminé ! pendant 2 secondes, puis stop tout.",
-        "À côté, construis quand ce sprite est cliqué → si chronomètre < duree alors ajouter 1 à score. Lance et clique sur le chat."
-      ],
+      "id": "scratch-pratique",
+      "title": "Essayer avec le modèle · Dans Scratch",
       "paragraphs": [
-        "Quand ce sprite est cliqué est un événement jaune : il démarre une pile pour chaque clic sur le chat. Ajouter 1 doit rester à l’intérieur du si.",
-        "Pendant les dix premières secondes, les clics donnent des points. À dix secondes exactement, chronomètre < duree est faux : les clics ne comptent plus, même pendant le message final de deux secondes.",
-        "Le message apparaît dès que le temps dépasse dix secondes, puis stop tout arrête les scripts. Le chronomètre de Scratch peut continuer à avancer : c’est le score qui reste bloqué. Au drapeau suivant, score et chronomètre repartent de zéro.",
-        "Si tu coches chronomètre dans Capteurs, sa valeur s’affiche sur la scène pour observer les essais. Le temps concerne tout le projet, pas un chronomètre différent par sprite."
+        "Prépare une partie de dix secondes. Sur le chat, sépare le départ au drapeau de la réaction au clic."
       ],
-      "visualScript": {
-        "caption": "Dans le chat : une partie et des clics autorisés",
-        "note": "Les comparaisons sont des blocs verts ; chronomètre et duree sont des valeurs glissées dans leurs cases.",
-        "stacks": [
-          {
-            "caption": "Démarrer puis terminer",
-            "blocks": [
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "preparer",
+          "title": "Dix secondes pour cliquer",
+          "paragraphs": [
+            "Sauvegarde ton travail précédent avant de choisir Fichier → Nouveau, puis garde le chat. Cet essai est un petit défi de clics, pas encore un jeu complet. Il ne nécessite ni clones ni ancien projet. Tout le code est placé dans le chat.",
+            "Dans Variables, crée score et duree pour tous les sprites. Score compte les clics, duree contient la durée autorisée en secondes. Garde score affiché.",
+            "Dans Capteurs (bleu clair), le bloc ovale chronomètre donne le temps écoulé. Glisse cet ovale dans une case : ne tape pas le mot chronomètre au clavier. Réinitialiser le chronomètre repart de zéro pour tout le projet. On le fait une seule fois au début de la partie, pas à chaque clic.",
+            "Dans Opérateurs (vert), < compare deux nombres : chronomètre < duree signifie qu’il reste du temps. > signifie strictement supérieur : chronomètre > duree devient vrai juste après la limite. Glisse les ovales chronomètre et duree dans les deux cases de ces comparaisons.",
+            "Dans Contrôle, attendre jusqu’à ce que attend que sa condition soit vraie. Dans Apparence, mettre la taille à 100 % de la taille initiale retrouve la taille de départ ; 50 % donnera un chat plus petit."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Démarrer, compter et terminer",
+          "shortSteps": [
+            "Construis la pile de drapeau : score = 0, duree = 10, position (0, 0), taille 100 %, puis réinitialiser le chronomètre.",
+            "Ajoute attendre jusqu’à ce que chronomètre > duree, dire Terminé ! pendant 2 secondes, puis stop tout.",
+            "À côté, construis quand ce sprite est cliqué → si chronomètre < duree alors ajouter 1 à score. Lance et clique sur le chat."
+          ],
+          "paragraphs": [
+            "Quand ce sprite est cliqué est un événement jaune : il démarre une pile pour chaque clic sur le chat. Ajouter 1 doit rester à l’intérieur du si.",
+            "Pendant les dix premières secondes, les clics donnent des points. À dix secondes exactement, chronomètre < duree est faux : les clics ne comptent plus, même pendant le message final de deux secondes.",
+            "Le message apparaît dès que le temps dépasse dix secondes, puis stop tout arrête les scripts. Le chronomètre de Scratch peut continuer à avancer : c’est le score qui reste bloqué. Au drapeau suivant, score et chronomètre repartent de zéro.",
+            "Si tu coches chronomètre dans Capteurs, sa valeur s’affiche sur la scène pour observer les essais. Le temps concerne tout le projet, pas un chronomètre différent par sprite."
+          ],
+          "visualScript": {
+            "caption": "Dans le chat : une partie et des clics autorisés",
+            "note": "Les comparaisons sont des blocs verts ; chronomètre et duree sont des valeurs glissées dans leurs cases.",
+            "stacks": [
               {
-                "category": "events",
-                "label": "Événements",
-                "parts": [
-                  "quand le ",
+                "caption": "Démarrer puis terminer",
+                "blocks": [
                   {
-                    "flag": true
-                  },
-                  " est cliqué"
-                ],
-                "explanation": "Une nouvelle partie."
-              },
-              {
-                "category": "variables",
-                "label": "Variables",
-                "parts": [
-                  "mettre ",
-                  {
-                    "choice": "score"
-                  },
-                  " à ",
-                  {
-                    "value": "0"
-                  }
-                ],
-                "explanation": "Effacer les anciens points."
-              },
-              {
-                "category": "variables",
-                "label": "Variables",
-                "parts": [
-                  "mettre ",
-                  {
-                    "choice": "duree"
-                  },
-                  " à ",
-                  {
-                    "value": "10"
-                  }
-                ],
-                "explanation": "La limite choisie pour cet essai."
-              },
-              {
-                "category": "motion",
-                "label": "Mouvement",
-                "parts": [
-                  "aller à x: ",
-                  {
-                    "value": "0"
-                  },
-                  " y: ",
-                  {
-                    "value": "0"
-                  }
-                ],
-                "explanation": "Retrouver le centre."
-              },
-              {
-                "category": "looks",
-                "label": "Apparence",
-                "parts": [
-                  "mettre la taille à ",
-                  {
-                    "value": "100"
-                  },
-                  " % de la taille initiale"
-                ],
-                "explanation": "Retrouver une taille connue."
-              },
-              {
-                "category": "sensing",
-                "label": "Capteurs",
-                "parts": ["réinitialiser le chronomètre"],
-                "explanation": "Le départ du temps, une seule fois."
-              },
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "attendre jusqu’à ce que ",
-                  {
-                    "condition": [
+                    "category": "events",
+                    "label": "Événements",
+                    "parts": [
+                      "quand le ",
                       {
-                        "value": "chronomètre"
+                        "flag": true
                       },
-                      " > ",
-                      {
-                        "value": "duree"
-                      }
+                      " est cliqué"
                     ],
-                    "operator": true
-                  }
-                ],
-                "explanation": "Attendre la fin du temps."
-              },
-              {
-                "category": "looks",
-                "label": "Apparence",
-                "parts": [
-                  "dire ",
-                  {
-                    "value": "Terminé !"
+                    "explanation": "Une nouvelle partie."
                   },
-                  " pendant ",
-                  {
-                    "value": "2"
-                  },
-                  " secondes"
-                ],
-                "explanation": "Les points sont déjà bloqués par la condition de clic."
-              },
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "stop ",
-                  {
-                    "choice": "tout"
-                  }
-                ],
-                "explanation": "Arrêter les scripts de la partie."
-              }
-            ]
-          },
-          {
-            "caption": "Un clic pendant le temps autorisé",
-            "blocks": [
-              {
-                "category": "events",
-                "label": "Événements",
-                "parts": ["quand ce sprite est cliqué"],
-                "explanation": "Le clic sur le chat déclenche cette pile."
-              },
-              {
-                "category": "control",
-                "label": "Contrôle",
-                "parts": [
-                  "si ",
-                  {
-                    "condition": [
-                      {
-                        "value": "chronomètre"
-                      },
-                      " < ",
-                      {
-                        "value": "duree"
-                      }
-                    ],
-                    "operator": true
-                  },
-                  " alors"
-                ],
-                "explanation": "Ne compter que les clics avant la limite.",
-                "children": [
                   {
                     "category": "variables",
                     "label": "Variables",
                     "parts": [
-                      "ajouter ",
+                      "mettre ",
                       {
-                        "value": "1"
+                        "choice": "score"
                       },
                       " à ",
                       {
-                        "choice": "score"
+                        "value": "0"
                       }
                     ],
-                    "explanation": "Un clic autorisé vaut un point."
+                    "explanation": "Effacer les anciens points."
+                  },
+                  {
+                    "category": "variables",
+                    "label": "Variables",
+                    "parts": [
+                      "mettre ",
+                      {
+                        "choice": "duree"
+                      },
+                      " à ",
+                      {
+                        "value": "10"
+                      }
+                    ],
+                    "explanation": "La limite choisie pour cet essai."
+                  },
+                  {
+                    "category": "motion",
+                    "label": "Mouvement",
+                    "parts": [
+                      "aller à x: ",
+                      {
+                        "value": "0"
+                      },
+                      " y: ",
+                      {
+                        "value": "0"
+                      }
+                    ],
+                    "explanation": "Retrouver le centre."
+                  },
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "mettre la taille à ",
+                      {
+                        "value": "100"
+                      },
+                      " % de la taille initiale"
+                    ],
+                    "explanation": "Retrouver une taille connue."
+                  },
+                  {
+                    "category": "sensing",
+                    "label": "Capteurs",
+                    "parts": ["réinitialiser le chronomètre"],
+                    "explanation": "Le départ du temps, une seule fois."
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "attendre jusqu’à ce que ",
+                      {
+                        "condition": [
+                          {
+                            "value": "chronomètre"
+                          },
+                          " > ",
+                          {
+                            "value": "duree"
+                          }
+                        ],
+                        "operator": true
+                      }
+                    ],
+                    "explanation": "Attendre la fin du temps."
+                  },
+                  {
+                    "category": "looks",
+                    "label": "Apparence",
+                    "parts": [
+                      "dire ",
+                      {
+                        "value": "Terminé !"
+                      },
+                      " pendant ",
+                      {
+                        "value": "2"
+                      },
+                      " secondes"
+                    ],
+                    "explanation": "Les points sont déjà bloqués par la condition de clic."
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "stop ",
+                      {
+                        "choice": "tout"
+                      }
+                    ],
+                    "explanation": "Arrêter les scripts de la partie."
+                  }
+                ]
+              },
+              {
+                "caption": "Un clic pendant le temps autorisé",
+                "blocks": [
+                  {
+                    "category": "events",
+                    "label": "Événements",
+                    "parts": ["quand ce sprite est cliqué"],
+                    "explanation": "Le clic sur le chat déclenche cette pile."
+                  },
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "value": "chronomètre"
+                          },
+                          " < ",
+                          {
+                            "value": "duree"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "explanation": "Ne compter que les clics avant la limite.",
+                    "children": [
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "1"
+                          },
+                          " à ",
+                          {
+                            "choice": "score"
+                          }
+                        ],
+                        "explanation": "Un clic autorisé vaut un point."
+                      }
+                    ]
                   }
                 ]
               }
             ]
-          }
-        ]
-      },
-      "code": "quand le drapeau vert est cliqué\n  mettre score à 0\n  mettre duree à 10\n  aller à x: 0 y: 0\n  mettre la taille à 100 % de la taille initiale\n  réinitialiser le chronomètre\n  attendre jusqu’à ce que <chronomètre > duree>\n  dire Terminé ! pendant 2 secondes\n  stop tout\n\nquand ce sprite est cliqué\n  si <chronomètre < duree> alors\n    ajouter 1 à score"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Vérifier la limite",
-      "items": [
-        {
-          "id": "cliquer",
-          "text": "Lance, clique plusieurs fois sur le chat, puis continue pendant Terminé ! : les points ne doivent plus augmenter.",
-          "hint": "La condition du clic bloque le score avant que stop tout soit exécuté."
+          },
+          "code": "quand le drapeau vert est cliqué\n  mettre score à 0\n  mettre duree à 10\n  aller à x: 0 y: 0\n  mettre la taille à 100 % de la taille initiale\n  réinitialiser le chronomètre\n  attendre jusqu’à ce que <chronomètre > duree>\n  dire Terminé ! pendant 2 secondes\n  stop tout\n\nquand ce sprite est cliqué\n  si <chronomètre < duree> alors\n    ajouter 1 à score"
         },
         {
-          "id": "relancer",
-          "text": "Relance le drapeau. Vérifie score = 0, le chat au centre et une nouvelle durée complète.",
-          "hint": "Cherche les remises à zéro au début de la pile, pas dans celle du clic."
-        },
-        {
-          "id": "expliquer",
-          "text": "Montre ce qui mesure le temps, ce qui fixe la limite et ce qui autorise un point. Explique sans simplement relire les blocs."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "autonomie",
-      "title": "Comparer deux difficultés",
-      "intro": "Change un seul réglage par essai pour comprendre son effet, sans imposer un score à atteindre.",
-      "items": [
-        {
-          "id": "temps",
-          "text": "Dans la pile de départ, passe duree de 10 à 15, teste, puis à 5 et teste. Prédis ce qui change sans toucher la taille.",
-          "hint": "Il y a plus ou moins de temps pour cliquer ; un clic vaut toujours un point."
-        },
-        {
-          "id": "taille",
-          "text": "Remets duree à 10. Dans la même pile, passe la taille de 100 à 50 %. Compare en relançant entre les essais.",
-          "hint": "Le chat est plus petit, mais le temps reste identique. Le réglage de la pile remplace la taille au lancement."
-        },
-        {
-          "id": "choisir",
-          "text": "Choisis une version facile et une version plus difficile. Explique les réglages choisis et vérifie pour chacune que le score s’arrête à la limite."
-        },
-        {
-          "id": "sauver",
-          "text": "Sauvegarde ton essai. Un bon score ne prouve pas à lui seul que tu comprends le chronomètre ou les conditions."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "bonus",
-      "title": "Bonus facultatif : plus difficile en cours de partie",
-      "blocks": [
-        {
-          "type": "lesson",
-          "id": "progressif",
-          "title": "Une cible qui rétrécit",
-          "paragraphs": [
-            "Seulement si le temps, les conditions et les piles parallèles sont compris : travaille dans une copie avec duree = 10 et taille = 100 au départ.",
-            "Ajoute une troisième pile dans le chat : drapeau → attendre 5 secondes → si chronomètre < duree alors mettre la taille à 50 % de la taille initiale. Ne remets ni score ni chronomètre à zéro dans cette pile.",
-            "Pendant les cinq premières secondes, la cible est grande ; ensuite elle rétrécit si la partie continue. La limite reste dix secondes. Relancer doit retrouver la grande taille grâce à la première pile.",
-            "Essaie duree = 4 : la condition empêche le rétrécissement après la fin du temps. Explique pourquoi avant de tester."
-          ],
-          "code": "quand le drapeau vert est cliqué\n  attendre 5 secondes\n  si <chronomètre < duree> alors\n    mettre la taille à 50 % de la taille initiale"
+          "type": "tasks",
+          "id": "guide",
+          "title": "Vérifier la limite",
+          "items": [
+            {
+              "id": "cliquer",
+              "text": "Lance, clique plusieurs fois sur le chat, puis continue pendant Terminé ! : les points ne doivent plus augmenter.",
+              "hint": "La condition du clic bloque le score avant que stop tout soit exécuté."
+            },
+            {
+              "id": "relancer",
+              "text": "Relance le drapeau. Vérifie score = 0, le chat au centre et une nouvelle durée complète.",
+              "hint": "Cherche les remises à zéro au début de la pile, pas dans celle du clic."
+            },
+            {
+              "id": "expliquer",
+              "text": "Montre ce qui mesure le temps, ce qui fixe la limite et ce qui autorise un point. Explique sans simplement relire les blocs."
+            }
+          ]
         }
       ]
     },
     {
       "type": "lesson",
-      "id": "suite",
-      "title": "Consolider avant de poursuivre",
+      "id": "scratch-autonomie",
+      "title": "Faire seul · Dans Scratch",
       "paragraphs": [
-        "Tu peux réutiliser une limite de temps dans un jeu que tu comprends déjà, mais ce transfert est facultatif. Déboguer son jeu propose ensuite une méthode pour chercher les erreurs. Reprends les essais ci-dessus si le score continue après la limite ou si le redémarrage ne fonctionne pas."
+        "Prépare une version facile et une version difficile. Pour comparer, garde la taille du chat fixe quand tu changes la durée, puis fais l’inverse."
+      ],
+      "blocks": [
+        {
+          "type": "tasks",
+          "id": "autonomie",
+          "title": "Comparer deux difficultés",
+          "intro": "Change un seul réglage par essai pour comprendre son effet, sans imposer un score à atteindre.",
+          "items": [
+            {
+              "id": "temps",
+              "text": "Dans la pile de départ, passe duree de 10 à 15, puis à 5. Avant chaque essai, annonce quand les clics cesseront de compter. Garde la même taille.",
+              "hint": "Il y a plus ou moins de temps pour cliquer ; un clic vaut toujours un point."
+            },
+            {
+              "id": "taille",
+              "text": "Remets duree à 10. Dans la même pile, passe la taille de 100 à 50 %. Compare en relançant entre les essais.",
+              "hint": "Le chat est plus petit, mais le temps reste identique. Le réglage de la pile remplace la taille au lancement."
+            },
+            {
+              "id": "choisir",
+              "text": "Choisis une version facile et une version plus difficile. Explique les réglages choisis et vérifie pour chacune que le score s’arrête à la limite."
+            },
+            {
+              "id": "sauver",
+              "text": "Sauvegarde tes deux réglages dans des fichiers .sb3 distincts."
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "suite",
+          "title": "Un dernier essai",
+          "paragraphs": [
+            "Rouvre la version difficile. Vérifie qu’une nouvelle partie te laisse bien toute la durée choisie."
+          ]
+        },
+        {
+          "type": "details",
+          "id": "bonus",
+          "title": "Bonus facultatif : plus difficile en cours de partie",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "progressif",
+              "title": "Une cible qui rétrécit",
+              "paragraphs": [
+                "Seulement si le temps, les conditions et les piles parallèles sont compris : travaille dans une copie avec duree = 10 et taille = 100 au départ.",
+                "Ajoute une troisième pile dans le chat : drapeau → attendre 5 secondes → si chronomètre < duree alors mettre la taille à 50 % de la taille initiale. Ne remets ni score ni chronomètre à zéro dans cette pile.",
+                "Pendant les cinq premières secondes, la cible est grande ; ensuite elle rétrécit si la partie continue. La limite reste dix secondes. Relancer doit retrouver la grande taille grâce à la première pile.",
+                "Essaie duree = 4 : la condition empêche le rétrécissement après la fin du temps. Explique pourquoi avant de tester."
+              ],
+              "code": "quand le drapeau vert est cliqué\n  attendre 5 secondes\n  si <chronomètre < duree> alors\n    mettre la taille à 50 % de la taille initiale"
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "La durée limite le temps pour marquer. La taille change la précision nécessaire. Le chronomètre et le score doivent repartir à zéro à chaque partie."
+          ]
+        }
       ]
     }
   ],
@@ -480,5 +516,6 @@
         "url": "https://scratch.mit.edu/ideas"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

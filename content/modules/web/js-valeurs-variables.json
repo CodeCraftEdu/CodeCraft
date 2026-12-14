@@ -14,64 +14,74 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "Donne un nom à une valeur",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Reprends le dossier de la leçon précédente. Remplace le contenu de `script.js` par cet exemple. Prévois les trois valeurs affichées, puis enregistre et recharge la page.",
-        "`const` donne un nom à une valeur qu’on ne réaffecte pas. Ici, `message` désigne un texte. `let` permet de donner une nouvelle valeur à un même nom. Ici, `points` commence à 2.",
-        "Dans `points = points + 1`, JavaScript lit d’abord la valeur actuelle de `points` et lui ajoute 1. Le signe `=` affecte ensuite le résultat à `points`. Les deux appels à `console.log(points)` affichent les valeurs successives, 2 puis 3."
-      ],
-      "code": "const message = 'Bienvenue !';\nconsole.log(message);\n\nlet points = 2;\nconsole.log(points);\npoints = points + 1;\nconsole.log(points);",
-      "filename": "script.js"
+        "`const` donne un nom à une valeur qu’on ne réaffecte pas. Avec `let`, tu peux changer la valeur associée à ce nom.",
+        "Dans `points = points + 1`, JavaScript calcule d’abord `points + 1`. Le signe `=` affecte ensuite le résultat à `points`.",
+        "Avec deux nombres, `+` fait une addition. Avec deux textes, il les met bout à bout. Les guillemets font de `'2'` un texte."
+      ]
     },
     {
       "type": "lesson",
-      "id": "texte-nombre",
-      "title": "Compare un texte et un nombre",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
       "paragraphs": [
-        "Prévois le résultat de chaque ligne. Ajoute-les à la fin du script et recharge la page.",
-        "Avec deux nombres, `+` fait une addition. Avec deux textes, `+` les met bout à bout. Les guillemets font de `'2'` et `'3'` des textes."
+        "Ouvre le dossier de la leçon précédente et garde `index.html`. Remplace le contenu de `script.js` par ce modèle."
       ],
-      "code": "console.log(2 + 3);\nconsole.log('2' + '3');",
-      "filename": "script.js"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Change les points de départ",
-      "items": [
+      "blocks": [
         {
-          "id": "modifier",
-          "text": "Fais démarrer `points` à 5 et ajoute 2 au lieu de 1. Vérifie que la console affiche 5 puis 7. Recharge à nouveau et retrouve les deux mêmes valeurs."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans script.js",
+          "paragraphs": [
+            "Prédis les trois valeurs affichées, puis enregistre et actualise. La console doit afficher « Bienvenue ! », puis 2 et 3."
+          ],
+          "code": "const message = 'Bienvenue !';\nconsole.log(message);\n\nlet points = 2;\nconsole.log(points);\npoints = points + 1;\nconsole.log(points);",
+          "filename": "script.js"
+        },
+        {
+          "type": "lesson",
+          "id": "texte-nombre",
+          "title": "Ajoute deux calculs à la fin du script",
+          "paragraphs": [
+            "Prédis le résultat de chaque ligne. Enregistre et actualise, puis compare `5` et `'23'`."
+          ],
+          "code": "console.log(2 + 3);\nconsole.log('2' + '3');",
+          "filename": "script.js"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Change les points de départ",
+          "items": [
+            {
+              "id": "modifier",
+              "text": "Fais démarrer `points` à 5 et ajoute 2 au lieu de 1. Vérifie que la console affiche 5 puis 7. Actualise encore et retrouve les deux mêmes valeurs."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Affiche un total",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "total",
-          "text": "Dans `script.js`, crée une variable `total` qui commence à 4. Ajoute-lui 3, puis 2. Affiche sa valeur après chaque ajout et vérifie les résultats.",
-          "hints": [
-            "La valeur doit pouvoir changer.",
-            "Après chaque addition, affiche total, puis repars de cette valeur pour l’addition suivante."
-          ]
+          "text": "Crée `total` avec la valeur 4. Ajoute 3 puis 2. Affiche le total après chaque ajout et compare avec ta prédiction.",
+          "hint": "Commence avec `let total = 4;`. Après `total = total + 3;`, affiche 7 avec `console.log(total);`. Après `total = total + 2;`, le même affichage donne 9, car le calcul repart de 7."
         }
-      ]
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Ajoute un nouveau calcul à la fin de ton script.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Avec let total = 4, puis total = total + 3, le premier affichage donne 7. Après total = total + 2, le second donne 9."
+            "Avec `let`, tu peux réaffecter une valeur. Lis le calcul à droite de `=` avant de mettre à jour la variable de gauche."
           ]
         }
       ]
@@ -132,5 +142,6 @@
         "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

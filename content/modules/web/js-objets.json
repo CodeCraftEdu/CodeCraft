@@ -14,91 +14,99 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "objet",
-      "title": "Lis deux informations sur un lieu",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Reprends la page de la leçon précédente. Dans son script, retrouve comment le texte « Phare » passe du tableau au titre d’une carte. Tu vas maintenant afficher aussi sa catégorie.",
-        "Ouvre la console de cette page. Prévois les deux mots que le code va afficher, puis exécute les trois lignes ensemble.",
-        "Les accolades regroupent les propriétés du lieu dans un objet. Dans `categorie: 'Littoral'`, `categorie` est le nom de la propriété et `'Littoral'` est sa valeur. Le point dans `lieu.categorie` permet de lire cette valeur. Si tu écris la catégorie en premier dans l’objet, quelle expression te donne toujours le titre ?"
-      ],
-      "filename": "Console du navigateur",
-      "code": "const lieu = { titre: 'Phare', categorie: 'Littoral' };\nconsole.log(lieu.titre);\nconsole.log(lieu.categorie);",
-      "activityLink": {
-        "moduleId": "js-generer-cartes",
-        "blockId": "boucle",
-        "label": "Retrouver la collection de J12"
-      }
+        "Pour afficher un titre et une catégorie sur la même carte, réunis ces deux informations dans un objet. Les accolades délimitent l’objet. Chaque propriété possède un nom et une valeur.",
+        "Dans `categorie: 'Littoral'`, la propriété s’appelle `categorie` et sa valeur est `'Littoral'`. Si l’objet s’appelle `lieu`, tu lis cette valeur avec `lieu.categorie`."
+      ]
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "Affiche le titre et la catégorie du phare",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
       "paragraphs": [
-        "Garde les fichiers `index.html` et `style.css` de ta collection. Remplace le contenu de `script.js` par cet exemple, puis recharge la page. La carte affiche « Phare » en titre et « Littoral » juste en dessous.",
-        "Suis l’appel `creerCarte(phare)`. La fonction reçoit l’objet dans le paramètre `lieu`. Elle lit `lieu.titre` pour remplir le `<h2>`, puis `lieu.categorie` pour remplir le `<p>`. Les deux éléments sont ajoutés au même article."
+        "Ouvre une copie de la collection de J12. Si tu as ajouté le bouton « Mettre en avant », retire-le de cette copie. Tu vas remplacer le script qui gérait son clic."
       ],
-      "filename": "script.js",
-      "code": "const conteneur = document.querySelector('#cartes');\n\nfunction creerCarte(lieu) {\n  const carte = document.createElement('article');\n  carte.classList.add('carte');\n\n  const nom = document.createElement('h2');\n  nom.textContent = lieu.titre;\n  carte.appendChild(nom);\n\n  const categorie = document.createElement('p');\n  categorie.textContent = lieu.categorie;\n  carte.appendChild(categorie);\n\n  return carte;\n}\n\nconst phare = { titre: 'Phare', categorie: 'Littoral' };\nconteneur.appendChild(creerCarte(phare));"
-    },
-    {
-      "type": "lesson",
-      "id": "collection",
-      "title": "Parcours un tableau de lieux",
-      "paragraphs": [
-        "Dans `script.js`, garde le conteneur et la fonction. Remplace les deux dernières lignes, à partir de `const phare`, par le code ci-dessous.",
-        "Les crochets délimitent le tableau. Chaque paire d’accolades contient les informations d’un lieu. Au deuxième passage de la boucle, quel objet reçoit la fonction ? Prévois les deux textes de la deuxième carte, puis recharge la page pour les vérifier."
-      ],
-      "filename": "script.js",
-      "code": "const lieux = [\n  { titre: 'Phare', categorie: 'Littoral' },\n  { titre: 'Pont', categorie: 'Rivière' },\n  { titre: 'Refuge', categorie: 'Montagne' },\n];\n\nfor (const lieu of lieux) {\n  const carte = creerCarte(lieu);\n  conteneur.appendChild(carte);\n}"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Change la catégorie du pont",
-      "items": [
+      "blocks": [
         {
-          "id": "modifier",
-          "text": "Dans l’objet du pont, remplace « Rivière » par « Canal ». Prévois la ligne de la carte qui va changer. Recharge et retrouve « Canal » sous le titre « Pont »."
+          "type": "lesson",
+          "id": "objet",
+          "title": "Lis les propriétés dans la console",
+          "paragraphs": [
+            "Ouvre `index.html` et la console du navigateur. Prévois les deux mots affichés, puis exécute les trois lignes ensemble. Tu dois lire « Phare », puis « Littoral ». Si tu inverses les propriétés dans l’objet, `lieu.titre` donne toujours « Phare »."
+          ],
+          "filename": "Console du navigateur",
+          "code": "const lieu = { titre: 'Phare', categorie: 'Littoral' };\nconsole.log(lieu.titre);\nconsole.log(lieu.categorie);",
+          "activityLink": {
+            "moduleId": "js-generer-cartes",
+            "blockId": "boucle",
+            "label": "Retrouver la collection de J12"
+          }
         },
         {
-          "id": "lire",
-          "text": "Dans la console, saisis `lieux[1]` pour examiner le deuxième objet. Lis ensuite `lieux[1].categorie`. Quelle valeur retrouves-tu à la fois dans la console et sur la carte ?"
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Affiche le titre et la catégorie du phare",
+          "paragraphs": [
+            "Garde `index.html` et `style.css`. Remplace le contenu de `script.js` par ce modèle. Enregistre et recharge. Tu dois voir une seule carte, avec « Phare » en titre et « Littoral » en dessous.",
+            "Suis l’appel `creerCarte(phare)`. La fonction reçoit l’objet dans le paramètre `lieu`. Elle lit `lieu.titre` pour remplir le `<h2>` et `lieu.categorie` pour remplir le `<p>`. Les deux éléments rejoignent le même article."
+          ],
+          "filename": "script.js",
+          "code": "const conteneur = document.querySelector('#cartes');\n\nfunction creerCarte(lieu) {\n  const carte = document.createElement('article');\n  carte.classList.add('carte');\n\n  const nom = document.createElement('h2');\n  nom.textContent = lieu.titre;\n  carte.appendChild(nom);\n\n  const categorie = document.createElement('p');\n  categorie.textContent = lieu.categorie;\n  carte.appendChild(categorie);\n\n  return carte;\n}\n\nconst phare = { titre: 'Phare', categorie: 'Littoral' };\nconteneur.appendChild(creerCarte(phare));"
+        },
+        {
+          "type": "lesson",
+          "id": "collection",
+          "title": "Parcours un tableau de lieux",
+          "paragraphs": [
+            "Garde le conteneur et la fonction. À partir de `const phare`, remplace les deux dernières lignes de `script.js` par ce tableau et cette boucle.",
+            "Quel objet reçoit la fonction au deuxième passage ? Enregistre et recharge. Les cartes apparaissent dans l’ordre « Phare », « Pont », « Refuge ». Sous « Pont », tu dois lire « Rivière »."
+          ],
+          "filename": "script.js",
+          "code": "const lieux = [\n  { titre: 'Phare', categorie: 'Littoral' },\n  { titre: 'Pont', categorie: 'Rivière' },\n  { titre: 'Refuge', categorie: 'Montagne' },\n];\n\nfor (const lieu of lieux) {\n  const carte = creerCarte(lieu);\n  conteneur.appendChild(carte);\n}"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Change la catégorie du pont",
+          "items": [
+            {
+              "id": "modifier",
+              "text": "Dans l’objet du pont, remplace « Rivière » par « Canal ». Prévois la ligne de la carte qui va changer. Recharge et retrouve « Canal » sous le titre « Pont »."
+            },
+            {
+              "id": "lire",
+              "text": "Dans la console, saisis `lieux[1]` pour examiner le deuxième objet. Lis ensuite `lieux[1].categorie`. Quelle valeur retrouves-tu à la fois dans la console et sur la carte ?"
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Ajoute un lieu et déplace sa carte",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "ajouter",
-          "text": "Choisis un quatrième lieu et une catégorie déjà utilisée. Ajoute ton objet à la fin du tableau, puis recharge. Vérifie le titre et la catégorie de la quatrième carte.",
-          "hints": [
-            "Repère les deux propriétés utilisées par creerCarte.",
-            "Choisis une catégorie présente dans le tableau et déplace l’objet complet avec ses accolades."
-          ]
+          "text": "Ajoute une fiche à la fin du tableau. Enregistre et recharge. La quatrième carte doit afficher les deux informations de ton lieu.",
+          "hint": "Ajoute `{ titre: 'Dune', categorie: 'Littoral' },` juste après la fiche du refuge, avant le crochet qui termine le tableau."
         },
         {
           "id": "deplacer",
-          "text": "Déplace cet objet en tête du tableau. Recharge et montre où sont passés son titre et sa catégorie. Explique pourquoi une seule modification du tableau a déplacé les deux textes.",
-          "hints": [
-            "Déplace ensemble les deux propriétés entre accolades. Une virgule sépare deux objets voisins dans le tableau."
-          ]
+          "text": "Déplace cette fiche en tête du tableau. Recharge. Pourquoi le titre et la catégorie passent-ils ensemble sur la première carte ?",
+          "hint": "Déplace tout l’objet avec ses accolades et sa virgule. La boucle transmet les deux propriétés à `creerCarte()` au même passage."
         }
-      ]
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Choisis un quatrième lieu et une catégorie déjà présente dans ta collection.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Ajoute { titre: 'Dune', categorie: 'Littoral' } en quatrième position. Lorsque tu le déplaces en tête, la boucle donne ce même objet à creerCarte en premier. Dune et Littoral apparaissent ensemble avant Phare."
+            "Tu retrouves un objet du tableau par son indice, puis une propriété par son nom. Dans le modèle, `lieux[1].categorie` donne la catégorie du deuxième lieu."
           ]
         }
       ]
@@ -172,5 +180,6 @@
         "url": "https://www.raspberrypi.org/teach/pedagogy/"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

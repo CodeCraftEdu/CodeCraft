@@ -18,67 +18,81 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "page",
-      "title": "Prépare le mini-quiz",
-      "filename": "index.html",
-      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mini-quiz</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Mini-quiz</h1>\n    <p>Combien de côtés a un hexagone ?</p>\n    <button type=\"button\" id=\"verifier\">Vérifier</button>\n    <p id=\"resultat\" role=\"status\"></p>\n  </body>\n</html>",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Crée un dossier et enregistre les deux exemples dans `index.html` et `script.js`. La réponse à vérifier est écrite dans le script. Le bouton lance la vérification."
+        "Dans le mini-quiz, la question est « Combien de côtés a un hexagone ? ». Pour choisir le message à afficher, le programme compare la réponse au nombre `6`.",
+        "Dans `const reponse = 5`, le signe `=` donne une valeur à la constante. Le test `reponse === 6` compare la valeur et le type. Son résultat est un booléen. Si le test vaut `true`, le bloc `if` s’exécute. S’il vaut `false`, c’est le bloc `else` qui s’exécute."
       ]
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "Choisis entre deux résultats",
-      "filename": "script.js",
-      "code": "const resultat = document.querySelector('#resultat');\nconst bouton = document.querySelector('#verifier');\n\nfunction verifier() {\n  const reponse = 5;\n  if (reponse === 6) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nbouton.addEventListener('click', verifier);",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
       "paragraphs": [
-        "Lis le script et prévois le message que le bouton affichera. Ouvre `index.html` et vérifie ta prévision.",
-        "Dans `const reponse = 5`, le signe `=` donne la valeur 5 à `reponse`. La comparaison `reponse === 6` donne un booléen, `true` si la réponse est égale à 6, `false` sinon.",
-        "`if` exécute son bloc quand la condition est vraie. `else` exécute l’autre bloc quand la condition est fausse. Avec `===`, le type compte aussi. Le texte `'6'` et le nombre `6` sont différents."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Essaie les deux branches",
-      "items": [
+        "Crée un dossier pour le mini-quiz. Copie les deux exemples dans `index.html` et `script.js`, côte à côte."
+      ],
+      "blocks": [
         {
-          "id": "nombres",
-          "text": "Remplace 5 par 6, puis par 7. À chaque essai, prévois le message, enregistre, recharge et clique sur « Vérifier »."
+          "type": "lesson",
+          "id": "page",
+          "title": "Dans index.html",
+          "filename": "index.html",
+          "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mini-quiz</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Mini-quiz</h1>\n    <p>Combien de côtés a un hexagone ?</p>\n    <button type=\"button\" id=\"verifier\">Vérifier</button>\n    <p id=\"resultat\" role=\"status\"></p>\n  </body>\n</html>",
+          "paragraphs": [
+            "Le bouton « Vérifier » lance la vérification. Le paragraphe vide recevra le message du quiz."
+          ]
         },
         {
-          "id": "texte",
-          "text": "Écris `'6'` avec les guillemets à la place de `6`. Prévois le résultat puis teste. Explique ce que les guillemets changent."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans script.js",
+          "filename": "script.js",
+          "code": "const resultat = document.querySelector('#resultat');\nconst bouton = document.querySelector('#verifier');\n\nfunction verifier() {\n  const reponse = 5;\n  if (reponse === 6) {\n    resultat.textContent = 'Bien joué, un hexagone a six côtés.';\n  } else {\n    resultat.textContent = 'Essaie encore. Compte les côtés.';\n  }\n}\n\nbouton.addEventListener('click', verifier);",
+          "paragraphs": [
+            "La réponse est écrite dans la fonction `verifier()`. Avec `const reponse = 5`, quel message prévois-tu ?"
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Teste les deux branches",
+          "items": [
+            {
+              "id": "nombres",
+              "text": "Enregistre les fichiers, ouvre `index.html` et clique sur « Vérifier ». Tu dois lire « Essaie encore. Compte les côtés. ». Remplace `5` par `6` dans la constante. Enregistre, recharge et clique à nouveau. Le quiz doit te féliciter."
+            },
+            {
+              "id": "texte",
+              "text": "Remplace le nombre `6` par le texte `'6'` dans la constante. Garde `reponse === 6` dans le test. Prévois le message puis refais l’essai. Pourquoi le quiz te demande-t-il de recommencer ?"
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Crée une autre question",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "adapter",
-          "text": "Écris une question de calcul dans `index.html`. Dans `script.js`, adapte la réponse attendue et les deux messages. Vérifie que chaque message correspond à ta question en essayant une réponse correcte et une réponse incorrecte.",
-          "hints": [
-            "Choisis une question dont tu connais le résultat.",
-            "Adapte ensemble la constante de comparaison et le texte de réussite."
-          ]
+          "text": "Écris ta question dans `index.html`. Dans `script.js`, adapte le test et les deux messages à ton calcul.",
+          "hint": "Pour « Combien font 4 + 3 ? », écris `if (reponse === 7)`. Affiche « Oui, la somme vaut 7. » dans le bloc `if` et « Essaie encore. Additionne les deux nombres. » dans le bloc `else`."
+        },
+        {
+          "id": "tester",
+          "text": "Donne à `reponse` le bon résultat, puis un autre nombre. À chaque essai, enregistre, recharge et clique sur « Vérifier ». Tu dois obtenir le message de réussite, puis celui qui invite à recommencer."
         }
-      ]
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Transforme le mini-quiz en question de calcul.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Pour « Combien font 4 + 3 ? », compare reponse === 7. Avec reponse = 7, affiche « Oui, la somme vaut 7. » Avec 6, la branche else invite à recommencer."
+            "Avec `===`, le nombre `6` et le texte `'6'` sont différents. Le résultat de la comparaison détermine lequel des deux blocs s’exécute."
           ]
         }
       ]
@@ -139,5 +153,6 @@
         "url": "https://www.raspberrypi.org/teach/pedagogy"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

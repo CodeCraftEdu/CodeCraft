@@ -36,6 +36,16 @@ withBrowser(async ({ navigate, call, evaluate, wait, pause, screenshot, origin }
         await evaluate('document.documentElement.scrollWidth <= innerWidth'),
         id + '/' + width,
       );
+      if (width < 500) {
+        assert(
+          await evaluate(
+            'document.querySelector(' +
+              JSON.stringify('[data-activity-id="' + focus + '"]') +
+              ').getBoundingClientRect().top >= document.querySelector(".student-sidebar__open").getBoundingClientRect().bottom',
+          ),
+          id + ' : titre sous le menu à ' + width,
+        );
+      }
       await screenshot(id + '-' + width);
     }
     await call('Emulation.clearDeviceMetricsOverride');
@@ -83,6 +93,18 @@ withBrowser(async ({ navigate, call, evaluate, wait, pause, screenshot, origin }
     assert.deepEqual(file.signature, [80, 75, 3, 4]);
     await evaluate('document.querySelector("[data-activity-id=modeles] summary").click()');
     assert(await evaluate('document.querySelector("[data-activity-id=modeles]").open'));
+    const extras = {
+      'scratch-mission-messages': ['envoi-unique'],
+      'scratch-mission-etats': ['diagnostic'],
+      'scratch-mission-tests': ['limites', 'comparaison'],
+    };
+    for (const activity of extras[id] || []) {
+      const panel =
+        'document.querySelector("[data-activity-id=' + activity + ']").closest("details")';
+      assert.equal(await evaluate(panel + '.open'), false);
+      await evaluate(panel + '.querySelector("summary").click()');
+      assert.equal(await evaluate(panel + '.open'), true);
+    }
     if (id.endsWith('clones')) {
       for (const width of [1280, 320]) {
         await call('Emulation.setDeviceMetricsOverride', {

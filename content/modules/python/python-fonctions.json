@@ -26,24 +26,12 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Enregistre tes essais précédents et crée `fonctions.py` dans Thonny, sans les remplacer. Il faut pouvoir expliquer un affichage et une variable ; sinon, reprends Variables et valeurs. Fais évoluer ce fichier pendant la découverte et les essais guidés.",
-      "moduleLink": {
-        "moduleId": "python-variables",
-        "text": "Variables et valeurs"
-      }
-    },
-    {
       "type": "lesson",
       "id": "exemple",
-      "title": "1 - Définir n'est pas appeler",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "`def` définit un bloc réutilisable. annoncer est le nom choisi ; les parenthèses sont vides ici, les deux-points annoncent le corps indenté. Les deux instructions du corps ne s'exécutent pas au moment où cette définition est rencontrée.",
-        "`annoncer()` appelle la fonction : ses deux messages s'affichent dans l'ordre, puis le programme reprend après l'appel. Ici, Préparation s'affiche avant ces messages, puis Fin. Les lignes non indentées sont hors du corps.",
-        "Prévois les affichages, puis ajoute un second appel avant Fin : les deux instructions sont réutilisées sans les recopier. Change ensuite un message dans le corps et vérifie qu'il change lors des deux appels.",
-        "Retire provisoirement les appels, sans supprimer la définition : les messages du corps ne s'affichent plus. Restaure ensuite un appel. Relance toujours le fichier entier, avec la définition avant son premier appel."
+        "`def annoncer():` définit une fonction. Les instructions décalées constituent son corps. Elles attendent que le programme appelle la fonction avec `annoncer()`.",
+        "Repère `Préparation` dans la console. Pourquoi ce message apparaît-il avant les deux lignes écrites plus haut dans la fonction ?"
       ],
       "code": "def annoncer():\n    print(\"Prépare ton matériel\")\n    print(\"Départ de la visite\")\n\nprint(\"Préparation\")\nannoncer()\nprint(\"Fin\")",
       "filename": "fonctions.py",
@@ -51,61 +39,75 @@
     },
     {
       "type": "lesson",
-      "id": "parametre",
-      "title": "2 - Une valeur différente à chaque appel",
+      "id": "preparer",
+      "title": "Essayer avec le modèle · Dans Thonny",
       "paragraphs": [
-        "Dans `fonctions.py`, remplace la version précédente par ce modèle après avoir terminé ses essais. nom est un paramètre : il reçoit la valeur fournie entre les parenthèses à chaque appel. Dans `saluer(\"Nova\")`, \"Nova\" est l'argument ; ce n'est pas le nom du paramètre.",
-        "Le corps est écrit une seule fois mais s'exécute deux fois avec des valeurs différentes. Modifier un argument ne demande pas de recopier ou de modifier le corps."
+        "Crée `fonctions.py` et lance le modèle. Retire provisoirement la ligne `annoncer()` puis relance. Quelles lignes disparaissent ? Rétablis l’appel avant la suite."
       ],
-      "code": "def saluer(nom):\n    print(\"Bonjour\", nom)\n\nsaluer(\"Nova\")\nsaluer(\"Orion\")",
-      "filename": "fonctions.py",
-      "consoleOutput": "Bonjour Nova\nBonjour Orion"
-    },
-    {
-      "type": "lesson",
-      "id": "deux-parametres",
-      "title": "3 - Deux paramètres, un ordre",
-      "paragraphs": [
-        "Fais évoluer `fonctions.py` vers ce modèle. Les virgules séparent les deux paramètres puis les deux arguments. Le premier argument donne nom, le second donne role ; l'ordre compte.",
-        "Prévois les deux phrases. Inverse provisoirement les arguments du premier appel, explique le résultat puis restaure leur ordre. Un argument manquant ou en trop provoque ici `TypeError` ; corrige l'appel, pas le nombre de messages."
-      ],
-      "code": "def presenter(nom, role):\n    print(nom, \"est\", role)\n\npresenter(\"Nova\", \"pilote\")\npresenter(\"Orion\", \"guide\")",
-      "filename": "fonctions.py",
-      "consoleOutput": "Nova est pilote\nOrion est guide"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Vérifie tes appels",
-      "intro": "Continue avec presenter dans `fonctions.py`. Garde seulement le diagnostic incorrect dans une copie.",
-      "items": [
+      "blocks": [
         {
-          "id": "double-appel",
-          "text": "Ajoute un troisième appel de presenter avec un autre nom et un autre rôle. Prévois les trois phrases puis explique pourquoi le corps est exécuté trois fois.",
-          "hint": "Trois appels séparés, pas trois copies du `print` du corps."
+          "type": "lesson",
+          "id": "parametre",
+          "title": "Une valeur différente à chaque appel",
+          "paragraphs": [
+            "Dans `fonctions.py`, remplace le premier essai par ce modèle. `nom` est un paramètre. À chaque appel, il reçoit la valeur passée entre parenthèses, appelée argument.",
+            "Prédis les deux messages. Remplace `Bonjour` par `Salut` dans le corps et relance. Les deux appels utilisent la même définition."
+          ],
+          "code": "def saluer(nom):\n    print(\"Bonjour\", nom)\n\nsaluer(\"Nova\")\nsaluer(\"Orion\")",
+          "filename": "fonctions.py",
+          "consoleOutput": "Bonjour Nova\nBonjour Orion"
         },
         {
-          "id": "changer-argument",
-          "text": "Change seulement le premier argument du premier appel. Vérifie que les deux autres messages ne changent pas.",
-          "hint": "Chaque appel donne une nouvelle valeur au paramètre."
+          "type": "lesson",
+          "id": "deux-parametres",
+          "title": "Deux paramètres, un ordre",
+          "paragraphs": [
+            "Dans `fonctions.py`, remplace le modèle précédent par celui-ci. Le premier argument donne le nom et le second donne le rôle. Les virgules séparent les deux valeurs.",
+            "Lance les deux appels. Change un mot commun dans le corps et prédis les deux phrases avant de relancer."
+          ],
+          "code": "def presenter(nom, role):\n    print(nom, \"est\", role)\n\npresenter(\"Nova\", \"pilote\")\npresenter(\"Orion\", \"guide\")",
+          "filename": "fonctions.py",
+          "consoleOutput": "Nova est pilote\nOrion est guide"
         },
         {
-          "id": "argument-manquant",
-          "text": "Enregistre `fonctions.py` puis crée `diagnostic_appel.py` avec Enregistrer sous. Enlève le second argument du premier appel de presenter. Lis `TypeError`, corrige puis relance le fichier entier.",
-          "hint": "L'appel doit fournir deux arguments dans ce modèle."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Vérifie tes appels",
+          "intro": "Garde `presenter` dans `fonctions.py`. Modifie un seul appel à la fois.",
+          "items": [
+            {
+              "id": "double-appel",
+              "text": "Ajoute un troisième appel de `presenter` avec un autre nom et un autre rôle. Prévois les trois phrases puis relance.",
+              "hint": "Sous les deux premiers appels, écris par exemple `presenter(\"Iris\", \"médecin\")`."
+            },
+            {
+              "id": "changer-argument",
+              "text": "Change seulement le premier argument du premier appel. Vérifie que les deux autres messages ne changent pas.",
+              "hint": "Chaque appel donne une nouvelle valeur au paramètre."
+            },
+            {
+              "id": "argument-manquant",
+              "text": "Dans `fonctions.py`, retire le second argument du premier appel de `presenter`. Relance et lis la `TypeError`. Rétablis cet argument, teste et enregistre.",
+              "hint": "Avec `def presenter(nom, role):`, chaque appel doit fournir deux valeurs, par exemple `presenter(\"Nova\", \"pilote\")`."
+            }
+          ]
         }
-      ]
+      ],
+      "activityLink": {
+        "moduleId": "python-variables",
+        "label": "Variables et valeurs"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "À toi - une fonction personnelle",
-      "intro": "Crée `ma_presentation.py` avec des noms et rôles fictifs. Essaie sans recopier le modèle entier.",
+      "title": "Faire seul · Dans Thonny",
+      "intro": "Enregistre `fonctions.py` puis crée `ma_presentation.py`. Présente trois personnages fictifs avec la même fonction. Tu dois lire deux messages par appel.",
       "items": [
         {
           "id": "fonction-personnelle",
           "text": "Définis une fonction à deux paramètres qui affiche deux messages de ton choix, dont au moins un utilise les deux valeurs reçues. Appelle-la pour trois couples de valeurs différents.",
-          "hint": "Sépare le corps unique et les trois appels."
+          "hint": "Commence par `def annoncer(nom, role):`. Décale tes deux `print`. Reviens à gauche pour les appels comme `annoncer(\"Iris\", \"médecin\")`."
         },
         {
           "id": "modifier-corps",
@@ -114,21 +116,37 @@
         },
         {
           "id": "expliquer-appels",
-          "text": "Montre une définition, un appel, un paramètre et un argument ; explique l'ordre sans parler de trois fonctions différentes.",
-          "hint": "La même fonction est réutilisée."
+          "text": "Sur ton programme, montre la définition, un appel, un paramètre et la valeur qu’il reçoit.",
+          "hint": "Dans `def annoncer(nom, role):`, `nom` est un paramètre. Dans `annoncer(\"Iris\", \"médecin\")`, `\"Iris\"` est son argument."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - appeler pendant un parcours",
-      "intro": "Seulement si listes et `for` sont compris ; garde la version précédente.",
-      "items": [
+      ],
+      "blocks": [
         {
-          "id": "parcours-fonction",
-          "text": "Dans une copie, reprends la petite fonction saluer de la découverte. Définis une liste de trois noms fictifs et parcours-la avec `for` pour appeler saluer sur chaque valeur. Explique où sont la définition, la boucle et les appels.",
-          "hint": "La définition est avant la boucle ; l'appel est dans le bloc `for`."
+          "type": "details",
+          "title": "Bonus · Réutiliser ta fonction",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Appeler pendant un parcours",
+              "items": [
+                {
+                  "id": "parcours-fonction",
+                  "text": "Dans une copie, reprends la petite fonction saluer de la découverte. Définis une liste de trois noms fictifs et parcours-la avec `for` pour appeler saluer sur chaque valeur. Explique où sont la définition, la boucle et les appels.",
+                  "hint": "La définition est avant la boucle ; l'appel est dans le bloc `for`."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "La définition décrit le travail. Chaque appel l’exécute avec ses arguments. Modifier le corps affecte tous les appels."
+          ]
         }
       ]
     }
@@ -188,7 +206,7 @@
       "Distinguer nom et valeur."
     ],
     "preparation": [
-      "Prévoir fonctions.py, qui évolue de la découverte aux essais guidés ; conserver le fichier précédent du parcours. Réserver diagnostic_appel.py au diagnostic et ma_presentation.py à la création autonome.",
+      "Faire évoluer fonctions.py, restaurer le deuxième argument après le diagnostic et réserver ma_presentation.py au programme personnel.",
       "Relancer le fichier entier : ne pas dépendre des définitions ou variables restées dans une ancienne console.",
       "Observer une prédiction avant de montrer l'indice ; distinguer aide aux fichiers/clavier et aide au raisonnement."
     ],
@@ -248,7 +266,7 @@
     },
     "differentiation": [
       "Reprendre une seule notion fragile sans exiger un bonus ni un projet antérieur entièrement terminé.",
-      "Faire évoluer le même fichier pour le guidé ; réserver les copies aux variantes et diagnostics.",
+      "Tester puis corriger l’appel incomplet directement dans le fichier guidé.",
       "Distinguer réussite autonome, avec modèle ou avec aide ; ne pas conclure à la maîtrise sur le seul rendu."
     ],
     "commonErrors": [
@@ -294,5 +312,6 @@
         "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
       }
     ]
-  }
+  },
+  "showTool": false
 }

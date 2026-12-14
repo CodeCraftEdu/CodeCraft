@@ -9,6 +9,16 @@ L’utilisateur demande de préserver son usage Codex. Rechercher le résultat u
 - Pour une petite modification, privilégier une lecture ciblée, une modification et une validation groupée. Régénérer le catalogue et vérifier le formatage une fois sur le résultat final. Si le rendu doit être examiné, une seule capture ciblée suffit généralement ; recommencer seulement si un problème ou un changement visuel le justifie.
 - Ne pas multiplier les tests, captures, recherches Internet ou analyses annexes sans besoin concret. Après les contrôles adaptés ci-dessous, terminer. Les modifications fonctionnelles conservent leurs vérifications nécessaires.
 
+## Lancer le serveur local
+
+Pour une demande simple de lancement de CodeCraft sur Windows, exécuter une seule ligne PowerShell depuis la racine du dépôt. Lancer la commande hors du sandbox pour que le navigateur puisse joindre le serveur.
+
+```powershell
+Start-Process -FilePath (Get-Command python.exe).Source -ArgumentList '-u -m http.server 8002 --bind 127.0.0.1' -WorkingDirectory (Get-Location).Path -WindowStyle Hidden
+```
+
+Ouvrir [CodeCraft en local](http://127.0.0.1:8002/). Avant d’annoncer que le serveur fonctionne, vérifier que cette adresse renvoie la page CodeCraft depuis une commande séparée hors du sandbox. Si elle répond déjà, réutiliser le serveur. En cas d’échec, signaler le résultat au lieu d’empiler les lancements. Sur ce poste, IPv6 sur le port 8001 a donné des délais d’attente malgré des processus à l’écoute.
+
 ## Direction artistique
 
 Pour toute création d’image ou modification visuelle du site, lire la section « Référence visuelle validée » de `docs/direction-visuelle.md`. Elle fixe la DA PS1 minimaliste choisie par l’utilisateur : grandes formes simples, textures peintes douces, créatures non humaines sans traits de visage et skyboxes peintes très présentes. La référence approuvée est conservée dans le dépôt ; s’y appuyer avant d’ajouter des détails ou de réinterpréter le style.

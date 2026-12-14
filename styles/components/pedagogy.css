@@ -388,6 +388,13 @@
 [data-task-id] {
   scroll-margin-top: 1rem;
 }
+@media (max-width: 960px) {
+  /* Laisser le bouton du sommaire au-dessus de la cible d'un lien Scratch. */
+  .lesson-page > [data-activity-id^='scratch-'],
+  .lesson-page > [data-activity-id^='scratch-'] :is([data-activity-id], [data-task-id]) {
+    scroll-margin-top: 68px;
+  }
+}
 .teacher-guide-section {
   margin-block: 1.5rem;
   padding-block: 0.5rem;

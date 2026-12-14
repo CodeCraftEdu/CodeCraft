@@ -8,11 +8,19 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "objectif",
+      "title": "Ta mission",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
-        "La nouvelle tentative doit recevoir les fiches manquées dans leur ordre. Le redémarrage complet recharge toutes les questions."
+        "Crée un quiz de trois questions. À la fin, le joueur peut refaire uniquement les questions manquées, dans leur ordre de départ. La nouvelle tentative commence avec zéro point.",
+        "Après un sans-faute, le bouton « Revoir mes erreurs » disparaît. Le bouton « Recommencer » doit toujours relancer le quiz complet."
+      ]
+    },
+    {
+      "type": "lesson",
+      "id": "depart",
+      "title": "Préparer le projet · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
       ],
       "downloads": [
         {
@@ -20,47 +28,66 @@
           "path": "resources/web/javascript/j26.zip",
           "filename": "j26.zip"
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      ],
+      "blocks": [
         {
+          "type": "tasks",
           "id": "essai",
-          "text": "Dans le quiz de départ, saisis 0, 4 et 5. Clique sur « Revoir mes erreurs ». Combien de questions reviennent ? D’après le bilan de cette partie, laquelle devrait revenir ?",
-          "hints": ["Cherche la liste constituée dans avancer."]
+          "title": "Reproduis le problème",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Avec les questions du modèle, joue 0, 4, 5. Le bilan donne 2 sur 3. Dans la console, examine `partie.erreurs`. Quelle question contient cette liste ?"
+            },
+            {
+              "id": "observer1",
+              "text": "Active « Revoir mes erreurs ». Tu obtiens trois questions alors que seul le triangle devrait revenir. Dans `script.js`, compare les deux appels à `commencer()` associés aux boutons."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Construire le projet",
       "items": [
         {
           "id": "essai",
-          "text": "Modifie « Revoir mes erreurs » pour reprendre seulement les questions ratées. Puis remplace les trois questions de géométrie par tes propres questions et complète les trois essais de `verification.md`. Vérifie que « Recommencer » relance toujours tout le quiz.",
-          "hints": [
-            "Cherche la liste constituée dans avancer.",
-            "Passe cette liste à commencer lors du second essai."
-          ]
+          "text": "Corrige le bouton « Revoir mes erreurs ». Rejoue 0, 4, 5 et active-le. Le triangle doit s’afficher seul. Réponds 3 pour obtenir 1 sur 1.",
+          "hint": "Dans `seconde.onclick`, écris `partie = commencer(partie.erreurs);` avant `afficher();`. Garde `commencer(questions)` pour « Recommencer »."
+        },
+        {
+          "id": "nouvelle",
+          "text": "Choisis « Recommencer » et joue 3, 0, 0. À la deuxième tentative, tu dois retrouver le carré puis le pentagone. Réponds 4 et 5 pour obtenir 2 sur 2.",
+          "hint": "Vérifie que `commencer(liste)` crée une nouvelle partie avec `score: 0` et `erreurs: []`. Les erreurs de la partie précédente servent uniquement de liste de départ."
+        },
+        {
+          "id": "questions",
+          "text": "Remplace les trois fiches de géométrie par tes questions. Choisis trois réponses entières et mets le titre de la page en accord avec ton thème.",
+          "hint": "Garde les propriétés `texte` et `valeur`. Pour une question sur une semaine, tu peux écrire `{ texte: 'Jours dans une semaine ?', valeur: 7 }`. Le nombre reste sans guillemets."
+        },
+        {
+          "id": "grille",
+          "text": "Ouvre `verification.md`. Joue les parties A, B et C au clavier et note les bilans et les questions rejouées. Termine par un sans-faute.",
+          "hint": "Tu dois obtenir 2 sur 3, puis 1 sur 3 et enfin 3 sur 3. Au dernier bilan, seul « Recommencer » reste disponible."
         }
-      ]
+      ],
+      "intro": "Répare le deuxième essai avant d’écrire tes propres questions."
     },
     {
       "type": "details",
       "id": "correction",
-      "title": "Comparer avec la correction",
+      "title": "Correction expliquée",
       "blocks": [
         {
           "type": "lesson",
           "id": "explication",
           "title": "Pourquoi cela fonctionne",
           "paragraphs": [
-            "L’argument est évalué avant de remplacer partie. Le nouvel état possède un score et une liste d’erreurs neufs.",
-            "Deux parties différentes proposent deux secondes tentatives différentes. Un sans-faute masque le bouton."
+            "Ouvre `correction/index.html` pour rejouer les trois formes. Compare les deux actions de fin de partie dans `correction/script.js`.",
+            "Dans `commencer(partie.erreurs)`, JavaScript lit la liste des erreurs avant de remplacer `partie`. La nouvelle partie reçoit ces questions, un score nul et sa propre liste d’erreurs vide.",
+            "Le bouton « Recommencer » transmet toujours `questions`. Le bilan masque le second essai quand il n’y a aucune erreur."
           ]
         }
       ]
@@ -72,7 +99,7 @@
   "teacherGuide": {
     "objective": "Livre un quiz qui adapte le deuxième essai aux erreurs de la partie.",
     "entryDiagnosis": [
-      "Dans le quiz de départ, saisis 0, 4 et 5. Clique sur « Revoir mes erreurs ». Combien de questions reviennent ? D’après le bilan de cette partie, laquelle devrait revenir ?"
+      "Pourquoi les questions de la seconde tentative changent-elles entre A et B ?"
     ],
     "accompaniedActivity": {
       "moduleId": "js-projet-quiz",
@@ -84,15 +111,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Deux parties différentes proposent deux secondes tentatives différentes. Un sans-faute masque le bouton.",
-        "answer": "L’argument est évalué avant de remplacer partie. Le nouvel état possède un score et une liste d’erreurs neufs."
+        "question": "Pourquoi les questions de la seconde tentative changent-elles entre A et B ?",
+        "answer": "La partie A laisse le triangle dans `partie.erreurs`. La partie B repart de zéro et conserve le carré puis le pentagone. Le bouton transmet cette nouvelle sélection à `commencer()`."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+      "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "La nouvelle tentative doit recevoir les fiches manquées dans leur ordre. Le redémarrage complet recharge toutes les questions."
+      "Crée un quiz de trois questions. À la fin, le joueur peut refaire uniquement les questions manquées, dans leur ordre de départ. La nouvelle tentative commence avec zéro point.",
+      "Après un sans-faute, le bouton « Revoir mes erreurs » disparaît. Le bouton « Recommencer » doit toujours relancer le quiz complet."
     ],
     "example": {
       "target": {
@@ -111,9 +139,9 @@
       }
     ],
     "quickConductor": [
-      "Dans le quiz de départ, saisis 0, 4 et 5. Clique sur « Revoir mes erreurs ». Combien de questions reviennent ? D’après le bilan de cette partie, laquelle devrait revenir ?",
-      "Modifie « Revoir mes erreurs » pour reprendre seulement les questions ratées. Puis remplace les trois questions de géométrie par tes propres questions et complète les trois essais de `verification.md`. Vérifie que « Recommencer » relance toujours tout le quiz.",
-      "Deux parties différentes proposent deux secondes tentatives différentes. Un sans-faute masque le bouton."
+      "Avec les questions du modèle, joue 0, 4, 5. Le bilan donne 2 sur 3. Dans la console, examine `partie.erreurs`. Quelle question contient cette liste ?",
+      "Répare le deuxième essai avant d’écrire tes propres questions.",
+      "Ouvre `verification.md`. Joue les parties A, B et C au clavier et note les bilans et les questions rejouées. Termine par un sans-faute."
     ],
     "references": [
       {
@@ -127,5 +155,6 @@
       "skillId": "js.quiz-state",
       "expectation": "Vérifier par assertion le score et la dernière réponse d’une partie."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

@@ -35,7 +35,7 @@ function removeChromeProfile(chromeProfile, directory) {
 async function withBrowser(run, { fixtures = {} } = {}) {
   const root = path.resolve(__dirname, '../..');
   const allowed =
-    /^(?:index\.html|prof(?:-conducteur-historique)?\.html|generated\/catalog\.js|[a-z][a-z-]*\.(?:js|css)|src\/student\/[a-z-]+\.mjs|styles\/[a-z/-]+\.css|images\/[a-zA-Z0-9_.-]+\.(?:png|svg)|assets\/[a-z/-]+\.(?:png|svg|webp|sb3))$/;
+    /^(?:index\.html|prof(?:-conducteur-historique)?\.html|generated\/catalog\.js|[a-z][a-z-]*\.(?:js|css)|src\/student\/[a-z-]+\.mjs|styles\/[a-z/-]+\.css|images\/[a-zA-Z0-9_.-]+\.(?:png|svg)|assets\/[a-z/-]+\.(?:png|svg|webp|sb3)|resources\/gdevelop\/(?:kit-depart\.zip|kit\/NOTICE\.txt))$/;
   const server = http.createServer((request, response) => {
     const name = new URL(request.url, 'http://localhost').pathname.slice(1);
     if (Object.hasOwn(fixtures, name)) {
@@ -58,6 +58,8 @@ async function withBrowser(run, { fixtures = {} } = {}) {
       '.webp': 'image/webp',
       '.svg': 'image/svg+xml',
       '.sb3': 'application/zip',
+      '.zip': 'application/zip',
+      '.txt': 'text/plain; charset=utf-8',
     }[path.extname(name)];
     response.setHeader('Content-Type', mime);
     response.setHeader('Cache-Control', 'no-store');

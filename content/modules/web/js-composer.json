@@ -8,56 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction.",
-        "Un adaptateur traduit les noms de champs en un format connu par la vue. La fonction passée à map reçoit chaque fiche source."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J37 (.zip)",
-          "path": "resources/web/javascript/j37.zip",
-          "filename": "j37.zip"
-        }
+        "Un fournisseur de livres utilise les champs `code` et `nom`. La bibliothèque attend `id` et `titre`. Un adaptateur traduit les fiches du fournisseur dans le format de la bibliothèque.",
+        "La méthode `map()` applique une fonction à chaque fiche et rassemble les objets produits dans un nouveau tableau. L’ordre du catalogue est conservé."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre `depart` dans VS Code. Dans le terminal de ce dossier, lance `python -m http.server 8034 --bind 127.0.0.1`. Ouvre `http://127.0.0.1:8034/` et garde le terminal ouvert. Enregistre et recharge après chaque changement."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Après tes essais, compare `source.js` avec la version du dossier `correction`. Pour arrêter le serveur, utilise Ctrl+C dans son terminal."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J37 (.zip)",
+              "path": "resources/web/javascript/j37.zip",
+              "filename": "j37.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Compare les clés du catalogue et celles lues dans interface.js.",
-          "hints": ["Relève le couple code et nom."]
+          "title": "Compare les deux formats",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans `source.js`, lis la première fiche du catalogue. Dans `interface.js`, retrouve les propriétés que le bouton utilise pour son texte et son identifiant."
+            },
+            {
+              "id": "observer1",
+              "text": "Compare ces noms avec la dernière ligne de `source.js`. Que vaut `fiche.titre` si la fiche ne possède que `code` et `nom` ? C’est la raison pour laquelle les titres manquent."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Rétablis les titres en modifiant seulement source.js. Ajoute un livre au même format.",
-          "hints": ["Relève le couple code et nom.", "Fais correspondre code à id et nom à titre."]
+          "text": "Rétablis « Les marées » et « Le grand large ». Sélectionne un seul des deux titres et vérifie que les boutons restent indépendants.",
+          "hint": "Écris `export const livres = catalogue.map(fiche => ({ id: fiche.code, titre: fiche.nom }));`. Les parenthèses autour de l’objet permettent à la fonction fléchée de renvoyer cette fiche."
+        },
+        {
+          "id": "ajouter",
+          "text": "Ajoute un ouvrage au format du fournisseur. Vérifie que le troisième titre apparaît et possède son propre bouton.",
+          "hint": "Ajoute `{ code: 'm3', nom: 'La côte' }` dans `catalogue`. Le nouvel identifiant doit être différent de `'m1'` et `'m2'`."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Adapte uniquement `source.js` pour que la page accepte les nouveaux livres.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "L’adaptateur construit une fiche par entrée et laisse la gestion des favoris indépendante de la source.",
-            "Les marées et Le grand large apparaissent, avec deux identifiants distincts."
+            "Le module source transforme les données à l’entrée. L’interface peut continuer à lire `livre.id` et `livre.titre` pour chaque fournisseur."
           ]
         }
       ]
@@ -68,7 +89,7 @@
   ],
   "teacherGuide": {
     "objective": "Branche une nouvelle source sur la bibliothèque.",
-    "entryDiagnosis": ["Compare les clés du catalogue et celles lues dans interface.js."],
+    "entryDiagnosis": ["Quel fichier doit changer si le fournisseur renomme ses champs ?"],
     "accompaniedActivity": {
       "moduleId": "js-composer",
       "blockId": "essai"
@@ -79,15 +100,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Les marées et Le grand large apparaissent, avec deux identifiants distincts.",
-        "answer": "L’adaptateur construit une fiche par entrée et laisse la gestion des favoris indépendante de la source."
+        "question": "Quel fichier doit changer si le fournisseur renomme ses champs ?",
+        "answer": "Le module source transforme les données à l’entrée. L’interface peut continuer à lire `livre.id` et `livre.titre` pour chaque fournisseur."
       }
     ],
     "preparation": [
-      "Extrais l’archive et ouvre le README de depart. Lance `python -m http.server 8034 --bind 127.0.0.1` dans ce dossier. Ouvre `http://127.0.0.1:8034/`. Pour les tests utilise un second terminal dans le même dossier. Compare ensuite avec correction."
+      "Extrais l’archive et ouvre `depart` dans VS Code. Dans le terminal de ce dossier, lance `python -m http.server 8034 --bind 127.0.0.1`. Ouvre `http://127.0.0.1:8034/` et garde le terminal ouvert. Enregistre et recharge après chaque changement."
     ],
     "discoverySpeech": [
-      "Un adaptateur traduit les noms de champs en un format connu par la vue. La fonction passée à map reçoit chaque fiche source."
+      "Un fournisseur de livres utilise les champs `code` et `nom`. La bibliothèque attend `id` et `titre`. Un adaptateur traduit les fiches du fournisseur dans le format de la bibliothèque.",
+      "La méthode `map()` applique une fonction à chaque fiche et rassemble les objets produits dans un nouveau tableau. L’ordre du catalogue est conservé."
     ],
     "example": {
       "target": {
@@ -103,9 +125,9 @@
       }
     ],
     "quickConductor": [
-      "Compare les clés du catalogue et celles lues dans interface.js.",
-      "Rétablis les titres en modifiant seulement source.js. Ajoute un livre au même format.",
-      "Les marées et Le grand large apparaissent, avec deux identifiants distincts."
+      "Dans `source.js`, lis la première fiche du catalogue. Dans `interface.js`, retrouve les propriétés que le bouton utilise pour son texte et son identifiant.",
+      "Adapte uniquement `source.js` pour que la page accepte les nouveaux livres.",
+      "Ajoute un ouvrage au format du fournisseur. Vérifie que le troisième titre apparaît et possède son propre bouton."
     ],
     "references": [
       {
@@ -119,5 +141,6 @@
       "skillId": "js.modules-tests",
       "expectation": "Suivre les imports depuis le point d’entrée jusqu’au rendu."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

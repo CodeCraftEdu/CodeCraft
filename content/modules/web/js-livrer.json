@@ -8,59 +8,82 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais l’archive. Ouvre `publication.md` et suis « Essai local sous un sous-dossier ». Travaille dans la copie `assistance` pour tester le chargement du script et préparer tes fichiers à publier.",
-        "Sur un site de projet, un chemin commençant par / repart à la racine de l’hôte. Un chemin relatif suit le dossier de la page."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J49 (.zip)",
-          "path": "resources/web/javascript/j49.zip",
-          "filename": "j49.zip"
-        }
+        "Un projet peut être servi dans un sous-dossier comme `/assistance/`. Une adresse qui commence par `/` repart à la racine du site. Une adresse relative comme `script.js` part du dossier de la page.",
+        "Tester sous le chemin prévu pour la publication permet de repérer une erreur invisible quand la page est à la racine."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre `publication.md`. Dans un dossier de travail vide, copie `depart` et nomme la copie `assistance`. Depuis le dossier qui contient cette copie, lance `python -m http.server 8043 --bind 127.0.0.1` avec Python 3. Pour les commandes manuelles, remplace `python` par `python3` ou `py -3` si c’est ainsi que tu lances Python 3."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Compare le chemin du script avec `correction/index.html`. Arrête le serveur local avec Ctrl+C après les essais."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J49 (.zip)",
+              "path": "resources/web/javascript/j49.zip",
+              "filename": "j49.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Si la page est servie sous /assistance/, où /script.js cherche-t-il le fichier ?",
-          "hints": ["Observe l’adresse demandée dans Réseau."]
+          "title": "Observe le chargement du script",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Ouvre `http://127.0.0.1:8043/assistance/`. Dans les outils de développement, choisis Réseau et recharge. La page apparaît, mais la liste de demandes reste vide."
+            },
+            {
+              "id": "observer1",
+              "text": "Repère la requête `/script.js` et son statut 404. Dans `assistance/index.html`, compare le chemin du script et celui de `style.css`. Quel dossier manque dans la requête en erreur ?"
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Suis publication.md. Corrige le chemin et prépare le dépôt de ton exercice, sa notice et une courte démo. Vérifie l’URL de ton projet dans une deuxième session.",
-          "hints": [
-            "Observe l’adresse demandée dans Réseau.",
-            "Utilise script.js comme chemin relatif."
-          ]
+          "text": "Corrige l’adresse du script et recharge la même page. Vérifie que `/assistance/script.js` répond 200 et que les demandes apparaissent.",
+          "hint": "Dans `assistance/index.html`, remplace `src=\"/script.js\"` par `src=\"script.js\"`. Le navigateur cherche alors le fichier à côté de la page."
+        },
+        {
+          "id": "demo",
+          "text": "Recherche `port` et ferme une demande au clavier avec un motif. Recharge la page. Dans ton fichier `README.md`, indique comment lancer cette démo et ce qui arrive à la sauvegarde.",
+          "hint": "Note l’adresse locale complète, le dossier de lancement et le résultat. La sauvegarde en mémoire disparaît au rechargement."
+        },
+        {
+          "id": "livrer",
+          "text": "Suis `publication.md` pour préparer ton dépôt personnel d’exercice. Après publication, ouvre son adresse dans une fenêtre privée, rejoue la démo et note l’adresse, la version et le résultat observé.",
+          "hint": "Utilise les trois fichiers corrigés de `assistance`. Vérifie le chargement de `index.html`, `style.css` et `script.js` dans Réseau. Si tu as uniquement fait l’essai local, indique que la vérification publique reste à faire."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Répare la copie puis prépare la livraison de ton projet d’exercice.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Le script se charge depuis le même répertoire que la page. Un nouvel onglet privé permet de vérifier la version accessible à une autre personne.",
-            "Présenter l’URL du projet élève et distinguer contrôle local et vérification publique."
+            "Une page peut s’afficher alors que son script manque. Vérifie l’adresse réellement demandée et son statut sur le chemin de diffusion, puis rejoue une action complète."
           ]
         }
       ]
@@ -72,7 +95,7 @@
   "teacherGuide": {
     "objective": "Vérifie les chemins de l’application sous un sous-dossier.",
     "entryDiagnosis": [
-      "Si la page est servie sous /assistance/, où /script.js cherche-t-il le fichier ?"
+      "Pourquoi le même chemin absolu peut-il fonctionner à la racine et échouer sous `/assistance/` ?"
     ],
     "accompaniedActivity": {
       "moduleId": "js-livrer",
@@ -84,15 +107,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Présenter l’URL du projet élève et distinguer contrôle local et vérification publique.",
-        "answer": "Le script se charge depuis le même répertoire que la page. Un nouvel onglet privé permet de vérifier la version accessible à une autre personne."
+        "question": "Pourquoi le même chemin absolu peut-il fonctionner à la racine et échouer sous `/assistance/` ?",
+        "answer": "Une page peut s’afficher alors que son script manque. Vérifie l’adresse réellement demandée et son statut sur le chemin de diffusion, puis rejoue une action complète."
       }
     ],
     "preparation": [
-      "Extrais l’archive. Ouvre `publication.md` et suis « Essai local sous un sous-dossier ». Travaille dans la copie `assistance` pour tester le chargement du script et préparer tes fichiers à publier."
+      "Extrais l’archive et ouvre `publication.md`. Dans un dossier de travail vide, copie `depart` et nomme la copie `assistance`. Depuis le dossier qui contient cette copie, lance `python -m http.server 8043 --bind 127.0.0.1` avec Python 3. Pour les commandes manuelles, remplace `python` par `python3` ou `py -3` si c’est ainsi que tu lances Python 3."
     ],
     "discoverySpeech": [
-      "Sur un site de projet, un chemin commençant par / repart à la racine de l’hôte. Un chemin relatif suit le dossier de la page."
+      "Un projet peut être servi dans un sous-dossier comme `/assistance/`. Une adresse qui commence par `/` repart à la racine du site. Une adresse relative comme `script.js` part du dossier de la page.",
+      "Tester sous le chemin prévu pour la publication permet de repérer une erreur invisible quand la page est à la racine."
     ],
     "example": {
       "target": {
@@ -111,9 +135,9 @@
       }
     ],
     "quickConductor": [
-      "Si la page est servie sous /assistance/, où /script.js cherche-t-il le fichier ?",
-      "Suis publication.md. Corrige le chemin et prépare le dépôt de ton exercice, sa notice et une courte démo. Vérifie l’URL de ton projet dans une deuxième session.",
-      "Présenter l’URL du projet élève et distinguer contrôle local et vérification publique."
+      "Ouvre `http://127.0.0.1:8043/assistance/`. Dans les outils de développement, choisis Réseau et recharge. La page apparaît, mais la liste de demandes reste vide.",
+      "Répare la copie puis prépare la livraison de ton projet d’exercice.",
+      "Suis `publication.md` pour préparer ton dépôt personnel d’exercice. Après publication, ouvre son adresse dans une fenêtre privée, rejoue la démo et note l’adresse, la version et le résultat observé."
     ],
     "references": [
       {
@@ -127,5 +151,6 @@
       "skillId": "js.delivery",
       "expectation": "Exécuter un test de bout en bout sur le tableau de demandes."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

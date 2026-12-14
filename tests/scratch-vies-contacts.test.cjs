@@ -41,7 +41,7 @@ test('supports Scratch : départs et exemples en ligne accessibles, fichiers loc
   }
 });
 
-test('support vies : explication directe et activité repliée, liens internes utilisables', () => {
+test('support vies : explication directe et référence repliée, liens internes utilisables', () => {
   const dom = studentDom();
   try {
     dom.window.HTMLElement.prototype.scrollIntoView = () => {};
@@ -54,7 +54,7 @@ test('support vies : explication directe et activité repliée, liens internes u
     assert.equal(main.querySelector('[data-activity-id="atelier"]').open, false);
     assert.equal(main.querySelector('[data-activity-id="depannage"]').open, false);
     dom.navigate('#module/scratch-vies-contacts?parcours=scratch-debutants&activite=autonomie');
-    assert.equal(main.querySelector('[data-activity-id="atelier"]').open, true);
+    assert.equal(main.querySelector('[data-activity-id="atelier"]').open, false);
     assert(main.querySelector('[data-activity-id="autonomie"]'));
     dom.navigate('#module/scratch-vies-contacts?parcours=scratch-debutants&activite=modele');
     const model = main.querySelector('[data-activity-id="modele"]');

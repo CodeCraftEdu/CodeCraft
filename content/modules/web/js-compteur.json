@@ -22,76 +22,87 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "page",
-      "title": "Prépare le compteur",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Crée un dossier avec `index.html` et `script.js`. Enregistre les deux exemples et ouvre `index.html`.",
-        "Le nombre affiché est dans un `<span>` pour que le script puisse remplacer seulement cette partie du message. Le rôle `status` permet aux lecteurs d’écran d’annoncer la mise à jour."
-      ],
-      "filename": "index.html",
-      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Compteur de points</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Compteur de points</h1>\n    <p role=\"status\">Points : <span id=\"total\">0</span></p>\n    <button id=\"ajouter\" type=\"button\">Ajouter un point</button>\n  </body>\n</html>"
+        "Le compteur a deux valeurs à suivre : celle que le script garde dans `points` et celle affichée dans la page.",
+        "`let points = 0` initialise la variable au chargement. Comme elle est déclarée en dehors de la fonction, chaque clic reprend la valeur laissée par le précédent.",
+        "Dans la fonction, `points = points + 1` met la variable à jour. Ensuite, `total.textContent = points` affiche le nouveau total."
+      ]
     },
     {
       "type": "lesson",
-      "id": "exemple",
-      "title": "Suis les points à chaque clic",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
       "paragraphs": [
-        "Lis le script. Prévois le nombre affiché au départ et après chacun des trois premiers clics. Essaie dans le navigateur et compare.",
-        "`let points = 0` initialise le total au chargement. La variable est déclarée en dehors de la fonction, donc chaque clic retrouve la valeur laissée par le clic précédent.",
-        "Dans la fonction, `points = points + 1` change la valeur. Ensuite, `total.textContent = points` affiche la nouvelle valeur."
+        "Dans un nouveau dossier VS Code, crée `index.html` et `script.js` côte à côte."
       ],
-      "filename": "script.js",
-      "code": "let points = 0;\nconst total = document.querySelector('#total');\nconst ajouter = document.querySelector('#ajouter');\n\nfunction ajouterPoint() {\n  points = points + 1;\n  total.textContent = points;\n}\n\najouter.addEventListener('click', ajouterPoint);"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Modifie le nombre de points",
-      "items": [
+      "blocks": [
         {
-          "id": "increment",
-          "text": "Ajoute 2 au lieu de 1. Recharge et vérifie que deux clics donnent 4. Remets ensuite l’ajout à 1."
+          "type": "lesson",
+          "id": "page",
+          "title": "Dans index.html",
+          "paragraphs": [
+            "Le total est dans un <span> pour que le script ne remplace que le nombre. `role=\"status\"` permet à un lecteur d’écran d’annoncer la mise à jour."
+          ],
+          "filename": "index.html",
+          "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Compteur de points</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Compteur de points</h1>\n    <p role=\"status\">Points : <span id=\"total\">0</span></p>\n    <button id=\"ajouter\" type=\"button\">Ajouter un point</button>\n  </body>\n</html>"
         },
         {
-          "id": "recharger",
-          "text": "Après plusieurs clics, recharge la page. Repère la ligne qui fait repartir la variable de zéro."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans script.js",
+          "paragraphs": [
+            "Prévois le nombre affiché au départ et après les trois premiers clics. Enregistre puis ouvre `index.html` pour comparer."
+          ],
+          "filename": "script.js",
+          "code": "let points = 0;\nconst total = document.querySelector('#total');\nconst ajouter = document.querySelector('#ajouter');\n\nfunction ajouterPoint() {\n  points = points + 1;\n  total.textContent = points;\n}\n\najouter.addEventListener('click', ajouterPoint);"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Change le nombre de points ajoutés",
+          "items": [
+            {
+              "id": "increment",
+              "text": "Ajoute 2 points au lieu de 1. Actualise et vérifie que deux clics donnent 4. Remets ensuite l’ajout à 1."
+            },
+            {
+              "id": "recharger",
+              "text": "Après plusieurs clics, recharge la page. Repère la ligne qui fait repartir la variable de zéro."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Ajoute le bouton Remettre à zéro",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "bouton",
-          "text": "Ajoute un bouton « Remettre à zéro » avec un nouvel `id`. Relie-le à une fonction qui affecte 0 à `points`, puis affiche cette valeur.",
-          "hints": [
-            "Distingue le nombre retenu par le programme et le nombre visible.",
-            "Dans la fonction de remise à zéro, affecte d’abord 0 à points, puis copie points dans total.textContent."
-          ]
+          "text": "Ajoute un bouton « Remettre à zéro » et relie-le à une fonction. À chaque remise à zéro, modifie la valeur du compteur et son affichage.",
+          "hint": "Donne au bouton `id=\"zero\"` et associe sa fonction au clic avec `addEventListener`. Dans la fonction, écris `points = 0;`, puis `total.textContent = points;`. Le prochain clic repart de la valeur 0."
         },
         {
           "id": "tester",
-          "text": "Ajoute deux points, remets à zéro, puis ajoute un point. Tu dois voir successivement 0, 1, 2, 0, 1. Recommence avec Tab et Espace."
+          "text": "Avec Tab et Espace, ajoute deux points, remets à zéro, puis ajoute un point. Tu dois voir 0, 1, 2, 0, 1."
         },
         {
           "id": "diagnostic",
-          "text": "Si le nombre passe de 0 à 3 après la remise à zéro, cherche quelle ligne met à jour la variable et quelle ligne change le texte affiché."
+          "text": "Si le compteur passe de 0 à 3 au dernier clic, repère l’instruction qui manque dans la fonction de remise à zéro.",
+          "hint": "Si seul le texte affiche 0, la variable vaut encore 2. Vérifie que `points = 0;` s’exécute avant la mise à jour du texte."
         }
-      ]
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Garde le bouton « Ajouter un point ». Tu vas ajouter une deuxième action qui remet le compteur à zéro.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Ajoute un bouton d’id zero. Dans son écouteur de clic, écris points = 0 puis total.textContent = points. Le clic suivant donne 1, car ajouterPoint repart de la nouvelle valeur."
+            "Pour remettre un compteur à zéro, change d’abord la variable, puis mets son affichage à jour."
           ]
         }
       ]
@@ -150,5 +161,6 @@
         "url": "https://www.raspberrypi.org/blog/primm-talk-in-programming-lessons-research-seminar/"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

@@ -10,10 +10,10 @@ test('fin de cours : résumé avant le bonus replié et navigation contextualis�
   const dom = studentDom(data);
   t.after(() => dom.close());
   dom.navigate('#module/html-titres-paragraphes?parcours=web-debutants');
-  const checkpoint = dom.main.querySelector('.lesson-checkpoint');
+  const checkpoint = dom.main.querySelector('[data-activity-id=bilan]');
   const bonus = dom.main.querySelector('details.support-card--done');
   const next = dom.main.querySelector('.module-navigation__next');
-  assert.equal(checkpoint.querySelector('h2').textContent, 'À retenir');
+  assert.equal(checkpoint.querySelector('h3').textContent, 'À retenir');
   assert.equal(bonus.querySelector('summary').textContent, 'Pour aller plus loin');
   assert.equal(bonus.open, false);
   assert.equal(bonus.querySelector('p').textContent, data.modules['html-titres-paragraphes'].bonus);
@@ -145,6 +145,14 @@ test('Web : partie principale en entrée directe et compatibilité des anciens p
       routes.pathwayStartUrl('web-avances'),
     );
     assert.equal(dom.window.document.activeElement.dataset.activityId, 'defi');
+    dom.navigate('#module/css-flexbox?parcours=web-mise-en-page&activite=retour-ligne');
+    assert.equal(
+      dom.window.location.hash,
+      '#module/css-flexbox-alignement?parcours=web-mise-en-page&activite=retour-ligne',
+    );
+    assert.equal(dom.window.document.activeElement.dataset.activityId, 'retour-ligne');
+    dom.navigate('#module/css-flexbox?parcours=web-avances&activite=mission&tache=mission-wrap');
+    assert.equal(dom.window.document.activeElement.dataset.taskId, 'mission-wrap');
     dom.navigate('#fondations?activite=exemple');
     assert.equal(
       dom.window.location.hash,
@@ -171,4 +179,43 @@ test('Web : partie principale en entrée directe et compatibilité des anciens p
   } finally {
     dom.close();
   }
+});
+
+test('contact : préparer un seul brouillon, conserver les accents et les retours à la ligne', (t) => {
+  const { readFileSync } = require('node:fs');
+  const { JSDOM } = require('jsdom');
+  const { bindGlobals } = require('./helpers/fixtures.cjs');
+  const { createContactPage } = require('../src/student/contact.mjs');
+  const dom = new JSDOM(readFileSync(require.resolve('../index.html'), 'utf8'));
+  const location = { href: '' };
+  const restore = bindGlobals({ document: dom.window.document, window: { location } });
+  t.after(() => {
+    restore();
+    dom.window.close();
+  });
+  const page = createContactPage();
+  dom.window.document.body.append(page);
+  const form = page.querySelector('form');
+  const subject = form.elements.namedItem('subject');
+  const message = form.elements.namedItem('message');
+  assert.equal(form.checkValidity(), false);
+  subject.value = 'CSS & HTML ? #1';
+  message.value = '   ';
+  form.requestSubmit();
+  assert.equal(location.href, '');
+  assert.equal(message.validity.customError, true);
+  message.value = 'Bonjour,\nUne idée ? &cc=test@example.org + 50 %';
+  message.dispatchEvent(new dom.window.Event('input'));
+  form.requestSubmit();
+  const draft = new URL(location.href);
+  assert.equal(draft.protocol, 'mailto:');
+  assert.equal(draft.pathname, 'admin.codecraft@gmail.com');
+  assert.deepEqual(
+    [...draft.searchParams],
+    [
+      ['subject', subject.value],
+      ['body', message.value.replace('\n', '\r\n')],
+    ],
+  );
+  assert.match(page.querySelector('[role="status"]').textContent, /copiez/);
 });

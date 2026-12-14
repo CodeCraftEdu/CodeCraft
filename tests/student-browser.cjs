@@ -457,6 +457,38 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
     assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
     await evaluate('window.scrollTo({ top: 0, behavior: "instant" })');
     await screenshot('python-sommaire-390');
+    await open('python-variables', '?parcours=python-debutants');
+    const hint = '[data-task-id="remplacer-valeur"] details';
+    await evaluate(`document.querySelector('${hint} summary').focus()`);
+    await key('Enter', 13);
+    await wait(`document.querySelector('${hint}').open`);
+    assert.equal(await evaluate(`document.querySelectorAll('${hint} > p').length`), 1);
+    await evaluate(
+      `document.querySelector('${hint}').scrollIntoView({block:'center',behavior:'instant'})`,
+    );
+    await screenshot('python-indice-390');
+    await key('Enter', 13);
+    await wait(`!document.querySelector('${hint}').open`);
+    await open(
+      'python-variables',
+      '?parcours=python-debutants&activite=bonus&tache=reutiliser-valeur',
+    );
+    await wait('document.activeElement.dataset.taskId === "reutiliser-valeur"');
+    assert.ok(await evaluate('document.activeElement.closest("details").open'));
+    // Les liens d'origine continuent à ouvrir les variantes désormais repliées.
+    await open(
+      'python-retour',
+      '?parcours=python-debutants&activite=autonomie&tache=modifier-bonus',
+    );
+    await wait('document.activeElement.dataset.taskId === "modifier-bonus"');
+    assert.ok(await evaluate('document.activeElement.closest("details").open'));
+    await open('python-quiz', '?parcours=python-debutants');
+    await evaluate('document.querySelector("[data-activity-id=preparer] a").focus()');
+    await key('Enter', 13);
+    await wait('document.activeElement.dataset.activityId === "deux-issues"');
+    assert.ok(
+      await evaluate("location.hash.startsWith('#module/python-retour?parcours=python-debutants')"),
+    );
     await open('python-affichage', '?parcours=python-debutants');
     for (const width of [1280, 320]) {
       await call('Emulation.setDeviceMetricsOverride', {
@@ -545,7 +577,7 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
       );
       assert.ok(
         await evaluate(
-          `Math.abs(document.querySelector('.support-grid').getBoundingClientRect().width - document.querySelector('.lesson-checkpoint').getBoundingClientRect().width) < 1`,
+          `Math.abs(document.querySelector('.support-grid').getBoundingClientRect().width - document.querySelector('[data-activity-id=autonome]').getBoundingClientRect().width) < 1`,
         ),
       );
       await evaluate('document.querySelector("details.support-card--done summary").click()');
@@ -555,7 +587,7 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
         ),
       );
       await evaluate(
-        'document.querySelector("details.support-card--done summary").click();document.querySelector(".lesson-checkpoint").scrollIntoView({block:"start",behavior:"instant"})',
+        'document.querySelector("details.support-card--done summary").click();document.querySelector("[data-activity-id=bilan]").scrollIntoView({block:"start",behavior:"instant"})',
       );
       await evaluate(
         'new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))',
@@ -651,6 +683,49 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
     await call('Page.reload');
     await wait('document.querySelector(".flex-display-demo select")?.value === "block"');
   }
+  if (scope.includes('gdevelop-projet')) {
+    const pathway = '?parcours=gdevelop-debutants';
+    await open('gdevelop-projet', pathway);
+    assert.equal(
+      await evaluate(
+        'document.querySelector("[data-activity-id=gdevelop-pratique] .lesson-tool-link").href',
+      ),
+      'https://gdevelop.io/download',
+    );
+    const kit = await evaluate(`(async () => {
+      const links = document.querySelectorAll('[data-activity-id=kit] a[download]');
+      return Promise.all(Array.from(links, async link => {
+        const response = await fetch(link.href);
+        return [link.download, response.status, (await response.arrayBuffer()).byteLength > 0];
+      }));
+    })()`);
+    assert.deepEqual(kit, [
+      ['kit-codecraft-gdevelop.zip', 200, true],
+      ['NOTICE.txt', 200, true],
+    ]);
+    await evaluate('document.querySelector(".course-footer__action").click()');
+    await wait('document.querySelector("[data-task-id=gd04-reglage]") !== null');
+    assert.equal(await evaluate('location.hash'), '#module/gdevelop-deplacement' + pathway);
+    assert.equal(await evaluate('document.querySelectorAll(".lesson-tool-link").length'), 0);
+    const hint = '[data-task-id=gd04-reglage] details';
+    await evaluate(`document.querySelector('${hint} summary').focus()`);
+    await key('Enter', 13);
+    await wait(`document.querySelector('${hint}').open`);
+    assert.equal(await evaluate(`document.querySelectorAll('${hint} > p').length`), 1);
+    await key('Enter', 13);
+    await wait(`!document.querySelector('${hint}').open`);
+    for (const [id, task] of [
+      ['gdevelop-projet', 'gd01-copie'],
+      ['gdevelop-deplacement', 'gd04-diagonales'],
+    ]) {
+      await open(id, pathway + '&activite=bonus&tache=' + task);
+      await wait(`document.activeElement.dataset.taskId === "${task}"`);
+      assert.ok(await evaluate('document.activeElement.closest("details").open'));
+    }
+  }
+  const scratchCourses = new Set(
+    ['scratch-debutants', 'scratch-avances'].flatMap((key) => data.pathways[key].moduleIds),
+  );
   const sampleIds = scope.modules;
   for (const width of [1280, 390, 320]) {
     await call('Emulation.setDeviceMetricsOverride', {
@@ -661,6 +736,49 @@ withBrowser(async ({ navigate, evaluate, wait, call, screenshot }) => {
     });
     for (const id of sampleIds) {
       await open(id);
+      const gdevelopPilot = ['gdevelop-projet', 'gdevelop-deplacement'].includes(id);
+      if (data.modules[id].domainId === 'python' || scratchCourses.has(id) || gdevelopPilot) {
+        assert.deepEqual(
+          await evaluate(
+            "Array.from(document.querySelectorAll('.lesson-page > .content-card > h2'), h => h.textContent)",
+          ),
+          data.modules[id].blocks.map((b) => b.title),
+          id,
+        );
+        assert.equal(
+          await evaluate('document.querySelectorAll("[data-activity-id=bilan]").length'),
+          1,
+        );
+        if (gdevelopPilot) {
+          assert.equal(
+            await evaluate('document.querySelector("[data-activity-id=option]").open'),
+            false,
+          );
+          if (id === 'gdevelop-deplacement') {
+            await evaluate(
+              'document.querySelector("[data-activity-id=vitesse]").scrollIntoView({block:"center",behavior:"instant"})',
+            );
+            await screenshot(id + '-vitesse-' + width);
+          }
+        }
+        if (scratchCourses.has(id)) {
+          assert.deepEqual(
+            Array.from(data.modules[id].blocks, (b) => b.id),
+            ['scratch-lecture', 'scratch-pratique', 'scratch-autonomie'],
+            id,
+          );
+          assert(
+            await evaluate(
+              '!!document.querySelector("[data-activity-id=scratch-pratique] .lesson-tool-link")',
+            ),
+            id,
+          );
+          if (width === 1280 && ['scratch-pilotage', 'scratch-vies-contacts'].includes(id))
+            await screenshot(id + '-pilote');
+        }
+        if (width === 1280 && ['python-variables', 'python-quiz'].includes(id))
+          await screenshot(id + '-pilote');
+      }
       assert(
         await evaluate('document.documentElement.scrollWidth <= innerWidth'),
         id + ' overflows at ' + width,

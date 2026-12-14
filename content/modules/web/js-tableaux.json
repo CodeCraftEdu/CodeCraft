@@ -18,88 +18,95 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "page",
-      "title": "Prépare une liste pour tes cartes",
-      "filename": "index.html",
-      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma collection de cartes</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma collection de cartes</h1>\n  </body>\n</html>",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Crée un dossier avec les fichiers `index.html` et `script.js`. Enregistre le code de la page, puis passe au script. Tu vas préparer les titres d’une collection et les retrouver dans la console."
-      ],
-      "activityLink": {
-        "moduleId": "web-collection-cartes",
-        "blockId": "projet",
-        "label": "Revoir la collection de cartes"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "exemple",
-      "title": "Retrouve un titre par son indice",
-      "filename": "script.js",
-      "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nconsole.log(titres[0]);\nconsole.log(titres[1]);\nconsole.log(titres.length);",
-      "paragraphs": [
-        "Les crochets de la première ligne regroupent trois textes séparés par des virgules. Cette liste s’appelle un tableau. Chaque titre est un élément du tableau.",
-        "Prévois ce que les trois appels vont afficher. Enregistre le code dans `script.js`, ouvre `index.html` dans ton navigateur et vérifie dans la console.",
-        "Dans `titres[0]`, les crochets servent à lire un élément. Le nombre entre crochets est son indice. Le premier indice est 0, donc `titres[0]` donne « Phare » et `titres[1]` donne « Pont ». `titres.length` donne le nombre de titres, ici 3."
+        "Un tableau regroupe plusieurs valeurs dans un ordre précis. Dans `['Phare', 'Pont', 'Refuge']`, les virgules séparent trois titres.",
+        "Chaque élément a une position appelée indice. Le premier indice est 0. Si le tableau s’appelle `titres`, tu lis le premier titre avec `titres[0]` et le deuxième avec `titres[1]`."
       ]
     },
     {
       "type": "lesson",
-      "id": "dernier",
-      "title": "Trouve le dernier titre",
-      "filename": "script.js",
-      "code": "console.log(titres[2]);\nconsole.log(titres[3]);\nconsole.log(titres[titres.length - 1]);",
-      "paragraphs": [
-        "Ajoute ces lignes à la fin du script. Prévois les deux premiers résultats, puis enregistre et recharge.",
-        "Le dernier titre est « Refuge », à l’indice 2. À l’indice 3, cette liste n’a aucun élément. JavaScript renvoie `undefined`.",
-        "Dans la dernière ligne, JavaScript calcule d’abord `titres.length - 1`. Ici, 3 moins 1 donne 2. Le script lit donc l’élément à l’indice 2. Essaie maintenant de changer la longueur du tableau."
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Modifie la liste",
-      "items": [
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": ["Crée un dossier pour ta collection avec `index.html` et `script.js`."],
+      "blocks": [
         {
-          "id": "remplacer",
-          "text": "Remplace « Pont » par « Cascade » dans la déclaration de `titres`. Prévois ce qui change dans la console, puis enregistre et recharge."
+          "type": "lesson",
+          "id": "page",
+          "title": "Dans index.html",
+          "filename": "index.html",
+          "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Ma collection de cartes</title>\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Ma collection de cartes</h1>\n  </body>\n</html>",
+          "paragraphs": [
+            "Enregistre cette page. Elle affiche le titre de la collection. Pour cette leçon, tu liras les résultats dans la console du navigateur."
+          ],
+          "activityLink": {
+            "moduleId": "web-collection-cartes",
+            "blockId": "projet",
+            "label": "Revoir la collection de cartes"
+          }
         },
         {
-          "id": "ajouter",
-          "text": "Ajoute « Grotte » après « Refuge », entre les crochets et séparé par une virgule. Recharge et vérifie la longueur, le titre à l’indice 3 et le résultat de `titres[titres.length - 1]`."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans script.js",
+          "filename": "script.js",
+          "code": "const titres = ['Phare', 'Pont', 'Refuge'];\n\nconsole.log(titres[0]);\nconsole.log(titres[1]);\nconsole.log(titres.length);",
+          "paragraphs": [
+            "Copie ce script. Prévois les trois résultats, puis enregistre et ouvre `index.html`. Dans la console, tu dois lire « Phare », « Pont » et `3`. La propriété `length` donne le nombre de titres."
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "dernier",
+          "title": "Trouve le dernier titre",
+          "filename": "script.js",
+          "code": "console.log(titres[2]);\nconsole.log(titres[3]);\nconsole.log(titres[titres.length - 1]);",
+          "paragraphs": [
+            "Ajoute ces lignes à la fin du script. Enregistre et recharge. À l’indice 2, tu retrouves « Refuge ». À l’indice 3, tu obtiens `undefined` car il n’y a pas de quatrième titre.",
+            "Dans la dernière ligne, `titres.length - 1` vaut `2`. La même expression retrouvera le dernier élément si la liste s’allonge."
+          ]
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Modifie la liste",
+          "items": [
+            {
+              "id": "remplacer",
+              "text": "Remplace « Pont » par « Cascade » dans le tableau. Prévois le résultat, puis enregistre et recharge. Le deuxième titre change et la longueur reste à 3."
+            },
+            {
+              "id": "ajouter",
+              "text": "Ajoute `'Grotte'` après `'Refuge'` en séparant les deux textes par une virgule. Recharge. La longueur passe à 4. L’indice 3 et l’expression `titres.length - 1` désignent maintenant le même titre."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Prépare ta propre collection",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "collection",
-          "text": "Remplace la liste par au moins trois titres de ton choix. Garde trois affichages dans la console : le deuxième titre, le dernier titre et le nombre de titres.",
-          "hints": [
-            "Le deuxième élément porte l’indice 1.",
-            "La longueur dépasse de un l’indice du dernier titre."
-          ]
+          "text": "Remplace les titres du modèle. Garde seulement trois appels à `console.log()` pour afficher le deuxième titre, le dernier titre et le nombre de titres.",
+          "hint": "Avec `['Lac', 'Col', 'Tour']`, affiche `titres[1]`, puis `titres[titres.length - 1]` et enfin `titres.length`. Tu dois lire « Col », « Tour » et `3`."
         },
         {
           "id": "tester",
-          "text": "Ajoute un titre à la fin du tableau. Vérifie que le dernier titre et la longueur se mettent à jour sans changer les expressions d’affichage. Garde ces fichiers pour la suite."
+          "text": "Ajoute un titre à la fin et recharge sans toucher aux affichages. Le deuxième titre reste le même, le dernier change et la longueur augmente de 1. Garde tes fichiers pour la suite."
         }
-      ]
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Prépare une collection d’au moins trois titres de ton choix.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Pour ['Lac', 'Col', 'Tour'], titres[1] donne Col, titres[titres.length - 1] donne Tour et titres.length vaut 3. Après ajout de Quai, les deux derniers résultats deviennent Quai et 4."
+            "Dans un tableau non vide, le dernier indice vaut toujours la longueur moins un. L’expression `titres[titres.length - 1]` te donne donc le dernier titre."
           ]
         }
       ]
@@ -163,5 +170,6 @@
         "url": "https://www.raspberrypi.org/teach/pedagogy"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

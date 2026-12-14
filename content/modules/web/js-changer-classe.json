@@ -18,81 +18,89 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "page",
-      "title": "Prépare la carte",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Crée un dossier avec `index.html`, `style.css` et `script.js`. Enregistre chaque exemple dans le fichier indiqué. Puis ouvre `index.html` dans ton navigateur.",
-        "La carte porte déjà la classe `carte`. Son identifiant `carte` permet au script de la retrouver."
-      ],
-      "filename": "index.html",
-      "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Carte interactive</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <article id=\"carte\" class=\"carte\">\n      <h1>Le phare</h1>\n      <p>Un repère pour les bateaux.</p>\n    </article>\n    <button id=\"activer\" type=\"button\">Mettre en avant</button>\n  </body>\n</html>"
+        "La classe `carte` donne son apparence de départ à l’élément. Quand le script ajoute la classe `mise-en-avant`, les règles de cette deuxième classe changent le fond et ajoutent un contour.",
+        "`classList` représente la liste des classes de l’élément. `classList.add('mise-en-avant')` ajoute un nom à cette liste. Dans le CSS, le sélecteur s’écrit `.mise-en-avant` avec un point."
+      ]
     },
     {
       "type": "lesson",
-      "id": "style",
-      "title": "Prépare les deux styles",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
       "paragraphs": [
-        "La règle `.carte` s’applique dès l’ouverture. La règle `.mise-en-avant` s’appliquera quand la carte aura cette deuxième classe. Le contour ne change pas la place occupée par la carte."
+        "Crée un dossier dans VS Code, puis crée les trois fichiers du modèle côte à côte. Enregistre-les et ouvre `index.html` dans le navigateur."
       ],
-      "filename": "style.css",
-      "code": ".carte {\n  max-width: 22rem;\n  margin: 1rem 0;\n  padding: 1rem;\n  background-color: #f6efe3;\n}\n\n.mise-en-avant {\n  background-color: #f9dc91;\n  outline: 3px solid #80511b;\n}"
-    },
-    {
-      "type": "lesson",
-      "id": "exemple",
-      "title": "Ajoute une classe au clic",
-      "paragraphs": [
-        "Avant de cliquer, lis la fonction et prévois ce qui changera. Enregistre, recharge la page et vérifie ta prévision.",
-        "`classList` représente les classes de l’élément. `add('mise-en-avant')` ajoute ce nom à la liste. Le point de `.mise-en-avant` fait partie du sélecteur CSS. Dans `add()`, écris seulement le nom de la classe."
-      ],
-      "filename": "script.js",
-      "code": "const carte = document.querySelector('#carte');\nconst activer = document.querySelector('#activer');\n\nfunction mettreEnAvant() {\n  carte.classList.add('mise-en-avant');\n}\n\nactiver.addEventListener('click', mettreEnAvant);"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Observe la carte dans l’inspecteur",
-      "items": [
+      "blocks": [
         {
-          "id": "inspecter",
-          "text": "Recharge la page. Fais un clic droit sur le titre de la carte et choisis « Inspecter ». Repère la balise `<article>` et lis son attribut `class` avant et après le clic sur « Mettre en avant »."
+          "type": "lesson",
+          "id": "page",
+          "title": "Dans index.html",
+          "paragraphs": [
+            "L’identifiant `carte` permet au script de retrouver la carte. La classe du même nom permet au CSS de lui donner son apparence."
+          ],
+          "filename": "index.html",
+          "code": "<!doctype html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Carte interactive</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <article id=\"carte\" class=\"carte\">\n      <h1>Le phare</h1>\n      <p>Un repère pour les bateaux.</p>\n    </article>\n    <button id=\"activer\" type=\"button\">Mettre en avant</button>\n  </body>\n</html>"
         },
         {
-          "id": "personnaliser",
-          "text": "Change la couleur du fond dans `.mise-en-avant`. Recharge puis clique de nouveau. Vérifie que la même fonction applique ton nouveau style."
+          "type": "lesson",
+          "id": "style",
+          "title": "Dans style.css",
+          "paragraphs": [],
+          "filename": "style.css",
+          "code": ".carte {\n  max-width: 22rem;\n  margin: 1rem 0;\n  padding: 1rem;\n  background-color: #f6efe3;\n}\n\n.mise-en-avant {\n  background-color: #f9dc91;\n  outline: 3px solid #80511b;\n}"
+        },
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Dans script.js",
+          "paragraphs": [
+            "Repère la classe ajoutée dans la fonction. Avant le clic, prédis quels styles vont s’appliquer."
+          ],
+          "filename": "script.js",
+          "code": "const carte = document.querySelector('#carte');\nconst activer = document.querySelector('#activer');\n\nfunction mettreEnAvant() {\n  carte.classList.add('mise-en-avant');\n}\n\nactiver.addEventListener('click', mettreEnAvant);"
+        },
+        {
+          "type": "tasks",
+          "id": "guide",
+          "title": "Observe la classe avant et après le clic",
+          "items": [
+            {
+              "id": "inspecter",
+              "text": "Fais un clic droit sur le titre de la carte et choisis « Inspecter ». Repère <article> et lis son attribut `class` avant et après le clic sur « Mettre en avant »."
+            },
+            {
+              "id": "personnaliser",
+              "text": "Change la couleur de fond de `.mise-en-avant` dans la feuille CSS. Enregistre, recharge et clique à nouveau. La même fonction applique ton nouveau style."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "defi",
-      "title": "Rétablis le style de départ",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "retirer",
-          "text": "Ajoute un bouton « Retirer la mise en avant » avec son propre `id`. Associe-le à une fonction qui retire la classe avec `carte.classList.remove('mise-en-avant')`.",
-          "hints": [
-            "Observe les deux classes présentes après activation.",
-            "Utilise classList.remove avec le seul nom de la classe ajoutée."
-          ]
+          "text": "Ajoute un bouton « Retirer la mise en avant » avec un nouvel identifiant. Relie-le à une fonction qui retire seulement la classe ajoutée.",
+          "hint": "Donne au bouton `id=\"retirer\"`. Dans une fonction `retirerMiseEnAvant`, écris `carte.classList.remove('mise-en-avant');`. Associe-la au clic avec `document.querySelector('#retirer').addEventListener('click', retirerMiseEnAvant);`."
         },
         {
           "id": "verifier",
-          "text": "Alterne entre les deux boutons, puis essaie avec Tab et Entrée. Vérifie dans l’inspecteur que la classe `carte` reste présente."
+          "text": "Active les deux boutons avec Tab et Entrée. Vérifie dans l’inspecteur que la classe `carte` reste présente."
         }
-      ]
-    },
-    {
-      "id": "correction-defi",
-      "type": "details",
-      "title": "Comparer avec une solution",
+      ],
+      "intro": "Garde le bouton « Mettre en avant » et ajoute un bouton pour revenir à l’apparence de départ.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "solution",
-          "title": "Résultat du défi",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Avec id=\"retirer\" sur le second bouton, document.querySelector('#retirer').addEventListener('click', () => carte.classList.remove('mise-en-avant')) retire le contour. La classe carte continue d’appliquer le style commun."
+            "`classList.add()` ajoute une classe et `classList.remove()` la retire. Le CSS détermine le style associé à chaque classe."
           ]
         }
       ]
@@ -155,5 +163,6 @@
         "url": "https://www.raspberrypi.org/blog/primm-talk-in-programming-lessons-research-seminar/"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

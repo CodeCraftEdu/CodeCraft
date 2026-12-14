@@ -25,8 +25,11 @@ Ces documents guident les modifications et les vérifications. Les règles édit
 
 Ces documents distinguent les lots réalisés, les propositions et les recettes restant à confirmer. Leur mention d’un module ne signifie pas nécessairement qu’il est publié.
 
+- [cadrage-gdevelop-pilote.md](cadrage-gdevelop-pilote.md)
 - [cadrage-ia-classification.md](cadrage-ia-classification.md)
 - [cadrage-ia-entrainement.md](cadrage-ia-entrainement.md)
+- [cadrage-python-pilote.md](cadrage-python-pilote.md)
+- [cadrage-scratch-pilote.md](cadrage-scratch-pilote.md)
 - [recette-ia-entrainement.md](recette-ia-entrainement.md)
 - [cadrage-recettes-scratch.md](cadrage-recettes-scratch.md)
 - [cadrage-web-cinq-parties.md](cadrage-web-cinq-parties.md)

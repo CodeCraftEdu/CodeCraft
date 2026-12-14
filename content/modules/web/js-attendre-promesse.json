@@ -8,59 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
-        "Une promesse représente un résultat à venir. La fonction passée à then reçoit la valeur lorsque la promesse réussit. Le temporisateur simule ici l’attente."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J29 (.zip)",
-          "path": "resources/web/javascript/j29.zip",
-          "filename": "j29.zip"
-        }
+        "Une promesse représente le résultat à venir d’une opération. Dans cet exercice, un temporisateur simule 400 millisecondes d’attente avant de fournir le nom « Phare ».",
+        "La méthode `then()` reçoit une fonction. Quand la promesse réussit, cette fonction reçoit le résultat. Entre-temps, le script continue à exécuter les lignes suivantes."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Après ton essai, compare ton code avec `correction/script.js` dans l’archive."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J29 (.zip)",
+              "path": "resources/web/javascript/j29.zip",
+              "filename": "j29.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Recharge la page. Quel texte s’affiche au départ ? Prévois où « Phare » apparaîtra quand tu ajouteras son affichage dans `then()`.",
-          "hints": ["Observe le texte immédiatement après le rechargement."]
+          "title": "Suis les écritures sur la page",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Repère la ligne qui écrit « Départ » et celle qui ajoute les points de suspension. Recharge et attends une seconde. Le texte reste « Départ … »."
+            },
+            {
+              "id": "observer1",
+              "text": "Dans la console, essaie `attendreLieu().then(nom => console.log(nom))`. Le nom apparaît après un court délai. Repère dans le fichier la fonction qui reçoit elle aussi `nom` mais ne l’affiche pas encore."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Affiche le lieu à sa réception, puis augmente le délai et prédis l’ordre.",
-          "hints": [
-            "Observe le texte immédiatement après le rechargement.",
-            "Ajoute le nom dans la fonction passée à then."
-          ]
+          "text": "Remplace le commentaire dans `then()`. Tu dois d’abord voir « Départ … », puis « Départ … Phare ».",
+          "hint": "Dans les accolades de la fonction qui reçoit `nom`, écris `sortie.textContent += nom;`. Le signe `+=` ajoute le nom au texte déjà affiché."
+        },
+        {
+          "id": "delai",
+          "text": "Remplace 400 par 2000 dans le temporisateur. Prévois l’ordre des trois morceaux du texte, puis recharge et observe pendant deux secondes.",
+          "hint": "La ligne qui ajoute les points de suspension s’exécute pendant l’attente. Seule l’apparition de « Phare » est retardée."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Affiche le nom au moment où il devient disponible.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Les écritures synchrones terminent d’abord. Le lieu est ajouté plus tard quand la promesse fournit sa valeur.",
-            "Départ … précède Phare avec les deux délais."
+            "La place d’une ligne dans le fichier ne suffit pas pour connaître le moment où elle s’exécute. La fonction donnée à `then()` attend le résultat de la promesse."
           ]
         }
       ]
@@ -69,9 +87,7 @@
   "masteryCriteria": ["Départ … précède Phare avec les deux délais."],
   "teacherGuide": {
     "objective": "Explique quand la valeur d’une promesse devient disponible.",
-    "entryDiagnosis": [
-      "Recharge la page. Quel texte s’affiche au départ ? Prévois où « Phare » apparaîtra quand tu ajouteras son affichage dans `then()`."
-    ],
+    "entryDiagnosis": ["Pourquoi les points de suspension apparaissent-ils avant Phare ?"],
     "accompaniedActivity": {
       "moduleId": "js-attendre-promesse",
       "blockId": "essai"
@@ -82,15 +98,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Départ … précède Phare avec les deux délais.",
-        "answer": "Les écritures synchrones terminent d’abord. Le lieu est ajouté plus tard quand la promesse fournit sa valeur."
+        "question": "Pourquoi les points de suspension apparaissent-ils avant Phare ?",
+        "answer": "La place d’une ligne dans le fichier ne suffit pas pour connaître le moment où elle s’exécute. La fonction donnée à `then()` attend le résultat de la promesse."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+      "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "Une promesse représente un résultat à venir. La fonction passée à then reçoit la valeur lorsque la promesse réussit. Le temporisateur simule ici l’attente."
+      "Une promesse représente le résultat à venir d’une opération. Dans cet exercice, un temporisateur simule 400 millisecondes d’attente avant de fournir le nom « Phare ».",
+      "La méthode `then()` reçoit une fonction. Quand la promesse réussit, cette fonction reçoit le résultat. Entre-temps, le script continue à exécuter les lignes suivantes."
     ],
     "example": {
       "target": {
@@ -109,9 +126,9 @@
       }
     ],
     "quickConductor": [
-      "Recharge la page. Quel texte s’affiche au départ ? Prévois où « Phare » apparaîtra quand tu ajouteras son affichage dans `then()`.",
-      "Affiche le lieu à sa réception, puis augmente le délai et prédis l’ordre.",
-      "Départ … précède Phare avec les deux délais."
+      "Repère la ligne qui écrit « Départ » et celle qui ajoute les points de suspension. Recharge et attends une seconde. Le texte reste « Départ … ».",
+      "Affiche le nom au moment où il devient disponible.",
+      "Remplace 400 par 2000 dans le temporisateur. Prévois l’ordre des trois morceaux du texte, puis recharge et observe pendant deux secondes."
     ],
     "references": [
       {
@@ -125,5 +142,6 @@
       "skillId": "js.functions",
       "expectation": "Suivre l’appel d’une fonction et sa valeur de retour."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

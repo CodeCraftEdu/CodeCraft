@@ -8,59 +8,82 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
-        "Les libellés nomment les contrôles, le statut rapporte l’échec et le champ contient encore le texte de l’utilisateur. L’écriture textContent affiche même les chevrons d’un titre comme texte."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J47 (.zip)",
-          "path": "resources/web/javascript/j47.zip",
-          "filename": "j47.zip"
-        }
+        "Une saisie refusée et une sauvegarde interrompue demandent deux réponses différentes. Si un motif manque, le curseur doit y revenir. Si la sauvegarde échoue, le texte déjà saisi doit rester disponible pour réessayer.",
+        "Le message de la page utilise `role=\"status\"`. Le focus indique quel contrôle recevra la prochaine action du clavier."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Après ton essai, compare ton code avec `correction/script.js` dans l’archive."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J47 (.zip)",
+              "path": "resources/web/javascript/j47.zip",
+              "filename": "j47.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Sur une fermeture refusée puis une panne, où est le focus et que reste-t-il du motif ?",
-          "hints": ["Inspecte le chemin où la case panne est cochée."]
+          "title": "Provoque un refus puis une panne",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Avec Tab, rejoins « Recherche » et saisis `port`. Rejoins « Faire échouer la prochaine sauvegarde » et coche la case avec Espace. Ouvre « Port fermé » avec Entrée. Choisis « Close » avec les flèches."
+            },
+            {
+              "id": "observer1",
+              "text": "Laisse le motif vide et active « Enregistrer ». Repère le message et le retour au champ. Saisis « Accès rétabli » puis valide. La panne s’affiche. Quel texte reste dans « Motif » ?"
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Parcours toute la fiche au clavier, répare la perte de saisie et réussis à la seconde tentative. Observe le titre Port <nord>.",
-          "hints": [
-            "Inspecte le chemin où la case panne est cochée.",
-            "Garde le contenu du formulaire jusqu’au succès."
-          ]
+          "text": "Dans le cas de panne, conserve le motif et le message d’échec. Recharge puis refais le parcours au clavier. Le champ doit encore contenir « Accès rétabli ».",
+          "hint": "Dans le bloc `if (element('panne').checked)`, supprime seulement `element('motif').value = '';`. Garde le `return` pour interrompre la sauvegarde."
+        },
+        {
+          "id": "reprise",
+          "text": "Sans modifier le motif, valide à nouveau. Vérifie le statut « Close », le filtre `port` et le retour du focus dans « Recherche ». Rouvre la fiche pour contrôler le motif.",
+          "hint": "La panne simulée se désactive après le premier échec. Si tu dois saisir à nouveau le motif, cherche une autre instruction qui vide le champ."
+        },
+        {
+          "id": "texte",
+          "text": "Reviens aux résultats et lis le titre « Port <nord> ». Vérifie dans l’inspecteur que les chevrons font partie du texte du bouton.",
+          "hint": "La propriété `textContent` place le titre dans un nœud de texte. Le navigateur affiche les chevrons tels quels."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Après une panne, garde le motif pour pouvoir réessayer sans le retaper.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "L’échec revient avant toute modification des données. La fiche reste ouverte et le motif prêt à être soumis.",
-            "Un motif vide est signalé ; après panne le motif saisi reste intact et le retour conserve port."
+            "En cas d’échec, l’utilisateur doit pouvoir reprendre le formulaire là où il s’est arrêté. Vérifie séparément le message, le focus et la valeur encore visible."
           ]
         }
       ]
@@ -72,7 +95,7 @@
   "teacherGuide": {
     "objective": "Garde le motif saisi après une panne.",
     "entryDiagnosis": [
-      "Sur une fermeture refusée puis une panne, où est le focus et que reste-t-il du motif ?"
+      "Pourquoi le message d’échec ne suffit-il pas à vérifier que la reprise est possible ?"
     ],
     "accompaniedActivity": {
       "moduleId": "js-parcours-clavier",
@@ -84,15 +107,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Un motif vide est signalé ; après panne le motif saisi reste intact et le retour conserve port.",
-        "answer": "L’échec revient avant toute modification des données. La fiche reste ouverte et le motif prêt à être soumis."
+        "question": "Pourquoi le message d’échec ne suffit-il pas à vérifier que la reprise est possible ?",
+        "answer": "En cas d’échec, l’utilisateur doit pouvoir reprendre le formulaire là où il s’est arrêté. Vérifie séparément le message, le focus et la valeur encore visible."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+      "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "Les libellés nomment les contrôles, le statut rapporte l’échec et le champ contient encore le texte de l’utilisateur. L’écriture textContent affiche même les chevrons d’un titre comme texte."
+      "Une saisie refusée et une sauvegarde interrompue demandent deux réponses différentes. Si un motif manque, le curseur doit y revenir. Si la sauvegarde échoue, le texte déjà saisi doit rester disponible pour réessayer.",
+      "Le message de la page utilise `role=\"status\"`. Le focus indique quel contrôle recevra la prochaine action du clavier."
     ],
     "example": {
       "target": {
@@ -113,9 +137,9 @@
       }
     ],
     "quickConductor": [
-      "Sur une fermeture refusée puis une panne, où est le focus et que reste-t-il du motif ?",
-      "Parcours toute la fiche au clavier, répare la perte de saisie et réussis à la seconde tentative. Observe le titre Port <nord>.",
-      "Un motif vide est signalé ; après panne le motif saisi reste intact et le retour conserve port."
+      "Avec Tab, rejoins « Recherche » et saisis `port`. Rejoins « Faire échouer la prochaine sauvegarde » et coche la case avec Espace. Ouvre « Port fermé » avec Entrée. Choisis « Close » avec les flèches.",
+      "Après une panne, garde le motif pour pouvoir réessayer sans le retaper.",
+      "Reviens aux résultats et lis le titre « Port <nord> ». Vérifie dans l’inspecteur que les chevrons font partie du texte du bouton."
     ],
     "references": [
       {
@@ -129,5 +153,6 @@
       "skillId": "js.delivery",
       "expectation": "Filtrer les demandes, ouvrir une fiche et modifier son statut."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

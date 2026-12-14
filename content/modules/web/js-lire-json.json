@@ -8,56 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
-        "JSON représente ici une liste. JSON.parse transforme sa chaîne de caractères en tableau. Les noms des propriétés et les chaînes utilisent des guillemets doubles."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J27 (.zip)",
-          "path": "resources/web/javascript/j27.zip",
-          "filename": "j27.zip"
-        }
+        "Un service peut envoyer des lieux sous forme de texte JSON. Ce texte décrit les données avec des crochets, des accolades et des guillemets doubles autour des noms de propriétés et des textes.",
+        "Pour utiliser les fiches en JavaScript, `JSON.parse()` lit ce texte et construit les valeurs qu’il décrit. Ici, tu obtiendras un tableau qui contient un objet."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Après ton essai, compare ton code avec `correction/script.js` dans l’archive."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J27 (.zip)",
+              "path": "resources/web/javascript/j27.zip",
+              "filename": "j27.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Que vaut texte[0] avant la transformation ?",
-          "hints": ["Observe typeof texte."]
+          "title": "Observe le premier caractère",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans le script, repère les apostrophes qui entourent tout le contenu de `texte`. Dans la console du navigateur, essaie `typeof texte` puis `texte[0]`. Tu obtiens `'string'` puis le caractère `'['`."
+            },
+            {
+              "id": "observer1",
+              "text": "Essaie `JSON.parse(texte)[0]`. Tu peux maintenant déplier un objet qui possède les propriétés `nom` et `zone`. Quelle propriété la dernière ligne du script veut-elle afficher ?"
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Complète la conversion. Modifie le nom dans la chaîne et retrouve-le sur la page.",
-          "hints": ["Observe typeof texte.", "Utilise JSON.parse avant de lire la première fiche."]
+          "text": "Modifie la déclaration de `lieux` pour que la dernière ligne affiche « Phare ».",
+          "hint": "Remplace `const lieux = texte;` par `const lieux = JSON.parse(texte);`. Tu peux maintenant lire `lieux[0].nom`."
+        },
+        {
+          "id": "changer",
+          "text": "Dans la chaîne JSON de `script.js`, remplace Phare par Pont. Recharge. Le nom affiché doit changer sans toucher à la dernière ligne.",
+          "hint": "Garde les guillemets doubles dans `\"nom\":\"Pont\"`. Si la console indique une erreur de syntaxe, vérifie aussi les accolades et les crochets du texte."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Affiche le nom de la première fiche sur la page.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Le premier caractère est un crochet. Après conversion, la première entrée est un objet avec la propriété nom.",
-            "Le nom affiché suit la donnée modifiée."
+            "Avant la conversion, `texte[0]` donne le premier caractère. Après la conversion, `lieux[0]` donne la première fiche et `lieux[0].nom` donne son nom."
           ]
         }
       ]
@@ -66,7 +87,9 @@
   "masteryCriteria": ["Le nom affiché suit la donnée modifiée."],
   "teacherGuide": {
     "objective": "Affiche le nom du premier lieu à partir du texte JSON.",
-    "entryDiagnosis": ["Que vaut texte[0] avant la transformation ?"],
+    "entryDiagnosis": [
+      "Pourquoi les crochets de `texte[0]` et de `lieux[0]` renvoient-ils des valeurs différentes ?"
+    ],
     "accompaniedActivity": {
       "moduleId": "js-lire-json",
       "blockId": "essai"
@@ -77,15 +100,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Le nom affiché suit la donnée modifiée.",
-        "answer": "Le premier caractère est un crochet. Après conversion, la première entrée est un objet avec la propriété nom."
+        "question": "Pourquoi les crochets de `texte[0]` et de `lieux[0]` renvoient-ils des valeurs différentes ?",
+        "answer": "Avant la conversion, `texte[0]` donne le premier caractère. Après la conversion, `lieux[0]` donne la première fiche et `lieux[0].nom` donne son nom."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+      "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "JSON représente ici une liste. JSON.parse transforme sa chaîne de caractères en tableau. Les noms des propriétés et les chaînes utilisent des guillemets doubles."
+      "Un service peut envoyer des lieux sous forme de texte JSON. Ce texte décrit les données avec des crochets, des accolades et des guillemets doubles autour des noms de propriétés et des textes.",
+      "Pour utiliser les fiches en JavaScript, `JSON.parse()` lit ce texte et construit les valeurs qu’il décrit. Ici, tu obtiendras un tableau qui contient un objet."
     ],
     "example": {
       "target": {
@@ -101,9 +125,9 @@
       }
     ],
     "quickConductor": [
-      "Que vaut texte[0] avant la transformation ?",
-      "Complète la conversion. Modifie le nom dans la chaîne et retrouve-le sur la page.",
-      "Le nom affiché suit la donnée modifiée."
+      "Dans le script, repère les apostrophes qui entourent tout le contenu de `texte`. Dans la console du navigateur, essaie `typeof texte` puis `texte[0]`. Tu obtiens `'string'` puis le caractère `'['`.",
+      "Affiche le nom de la première fiche sur la page.",
+      "Dans la chaîne JSON de `script.js`, remplace Phare par Pont. Recharge. Le nom affiché doit changer sans toucher à la dernière ligne."
     ],
     "references": [
       {
@@ -117,5 +141,6 @@
       "skillId": "js.objects",
       "expectation": "Lire les propriétés d’une fiche et parcourir un tableau."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

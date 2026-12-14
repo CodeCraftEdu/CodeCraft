@@ -6,113 +6,119 @@
   "skillIds": ["html.headings", "html.text", "html.lists", "html.links"],
   "blocks": [
     {
+      "type": "lesson",
       "id": "preparer",
-      "type": "callout",
-      "tone": "neutral",
-      "title": "Avant de commencer",
-      "text": "Réutilise titres, paragraphes, listes et liens. Conserve ton essai précédent dans un fichier texte, puis ouvre une nouvelle page HTML dans CodePen. Le socle ne demande ni image ni CSS. Essaie avant les indices ; note ensuite ceux que tu as utilisés."
+      "title": "Ton objectif",
+      "paragraphs": [
+        "Crée une page sur un sujet de ton choix. Elle aura deux parties, une liste et un lien utile au lecteur.",
+        "Conserve ton essai précédent dans un fichier texte, puis ouvre un nouveau Pen et utilise le panneau HTML."
+      ],
+      "externalLink": {
+        "label": "Ouvrir un Pen",
+        "url": "https://codepen.io/pen"
+      }
     },
     {
       "type": "lesson",
       "id": "consigne",
-      "title": "Mission autonome : Révision",
-      "paragraphs": [
-        "Choisis un nouveau sujet et construis une page contenant un h1, deux parties de même importance annoncées par deux h2, deux paragraphes, une liste de trois éléments et un lien utile.",
-        "Les étapes suivantes précisent le résultat attendu. Les exemples de syntaxe restent des aides à ouvrir seulement après ton premier essai ; une page copiée n’est pas un essai autonome."
-      ]
-    },
-    {
-      "id": "revision-html-titres-paragraphes",
-      "type": "tasks",
-      "title": "Titres et paragraphes : Révision",
-      "items": [
+      "title": "Faire seul · Dans CodePen",
+      "paragraphs": [],
+      "blocks": [
         {
-          "id": "titres",
-          "text": "Crée un h1 puis deux h2 pour deux parties de même importance. Le niveau indique leur rôle, pas la taille souhaitée.",
-          "hint": "Les deux parties sont au même niveau : elles ont chacune un h2. h3 servirait à une sous-partie, non demandée ici.",
-          "syntax": "<h1>Mon sujet</h1>\n<h2>Première partie</h2>\n<h2>Deuxième partie</h2>"
+          "type": "tasks",
+          "id": "revision-html-titres-paragraphes",
+          "title": "Organise tes deux parties",
+          "items": [
+            {
+              "id": "titres",
+              "text": "Écris un titre principal et deux titres <h2> pour deux parties de même importance.",
+              "hint": "Utilise un <h1> pour le sujet, puis un <h2> pour chaque partie."
+            },
+            {
+              "id": "deux-p",
+              "text": "Ajoute un paragraphe sous chaque <h2>. Dans le code, vérifie que chacun se termine par </p>."
+            }
+          ]
         },
         {
-          "id": "deux-p",
-          "text": "Crée deux paragraphes distincts, avec chacun ses balises p et /p ; place-les sous les parties correspondantes.",
-          "hint": "Chaque paragraphe utilise la même balise.",
-          "syntax": "<p>Mon paragraphe</p>"
-        }
-      ]
-    },
-    {
-      "id": "revision-html-listes",
-      "type": "tasks",
-      "title": "Liste : Révision",
-      "items": [
-        {
-          "id": "liste",
-          "text": "Créer une liste de trois éléments.",
-          "hint": "La liste utilise ul et chaque élément utilise li.",
-          "syntax": "<ul>\n  <li>Élément 1</li>\n  <li>Élément 2</li>\n  <li>Élément 3</li>\n</ul>"
-        }
-      ]
-    },
-    {
-      "id": "revision-html-liens",
-      "type": "tasks",
-      "title": "Créer un lien",
-      "items": [
-        {
-          "id": "lien",
-          "text": "Crée un lien vers un site public avec une adresse complète https:// et un texte qui annonce sa destination. Prévois puis teste son ouverture.",
-          "hint": "La destination est dans href, le texte visible entre a et /a. Compare l’adresse obtenue à celle prévue. Un blocage de l’aperçu ou du réseau n’est pas automatiquement une erreur HTML.",
-          "syntax": "<a href=\"https://example.com\">Visiter le site</a>"
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "title": "Bonus facultatifs",
-      "intro": "Garde d’abord une copie de ta page. Choisis une extension seulement si le socle est prêt ; aucun bonus n’est nécessaire pour continuer.",
-      "items": [
-        {
-          "id": "bonus-section",
-          "text": "Ajoute une troisième partie de même importance avec un h2 et un paragraphe."
+          "type": "tasks",
+          "id": "revision-html-listes",
+          "title": "Ajoute une liste",
+          "items": [
+            {
+              "id": "liste",
+              "text": "Ajoute une liste de trois éléments dans l’une des parties. Compte les puces dans l’aperçu.",
+              "hint": "Ouvre <ul>, écris trois éléments <li> et termine par </ul>."
+            }
+          ]
         },
         {
-          "id": "bonus-liste",
-          "text": "Ajoute une deuxième liste sur un autre sujet."
+          "type": "tasks",
+          "id": "revision-html-liens",
+          "title": "Ajoute un lien utile",
+          "items": [
+            {
+              "id": "lien",
+              "text": "Choisis une adresse complète et un texte qui annonce la destination, puis teste son ouverture.",
+              "hint": "Utilise `<a href=\"https://example.com\">Visiter le site</a>` avec ton adresse et ton texte."
+            }
+          ]
         },
         {
-          "id": "bonus-lien",
-          "text": "Ajoute un deuxième lien vers un autre site public, avec un texte explicite, puis teste sa destination."
+          "type": "tasks",
+          "id": "pause",
+          "title": "Fais évoluer ta page",
+          "items": [
+            {
+              "id": "modifier-page",
+              "text": "Réécris un paragraphe et ajoute un élément à la liste. Compare l’aperçu au code et retrouve ce qui a changé."
+            }
+          ]
         },
         {
-          "id": "bonus-hierarchie",
-          "text": "Si ton contenu a une vraie sous-partie, ajoute un h3 sous un h2 et explique cette relation. N’ajoute pas des niveaux seulement pour varier les tailles."
+          "type": "details",
+          "id": "aide-lien",
+          "title": "Le lien ne s’ouvre pas",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "tester-lien",
+              "title": "Vérifie la destination",
+              "paragraphs": [
+                "Compare `href` à l’adresse prévue, puis essaie d’ouvrir cette adresse directement dans le navigateur."
+              ]
+            }
+          ]
         },
         {
-          "id": "bonus-verification",
-          "text": "Relis tout ton HTML et corrige les erreurs que tu trouves."
-        }
-      ],
-      "id": "approfondissement"
-    },
-    {
-      "type": "tasks",
-      "title": "Teste et explique ta page",
-      "id": "pause",
-      "intro": "Compare le résultat visible avec le code, puis garde la page et une courte note des tests et aides utilisés.",
-      "items": [
-        {
-          "id": "verifier-page",
-          "text": "Repère les deux h2, les deux p et les trois li dans ul ; vérifie leurs fermetures. Explique l’organisation sans te limiter à leur apparence.",
-          "hint": "Un aperçu satisfaisant ne suffit pas : le navigateur peut réparer des erreurs de balises."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Les titres structurent la page. Les paragraphes, les listes et les liens donnent chacun un rôle au contenu."
+          ]
         },
         {
-          "id": "tester-lien",
-          "text": "Teste le lien et compare sa destination à href. Si le test est bloqué, décris le blocage au lieu d’affirmer que le lien fonctionne.",
-          "hint": "Le texte du lien et l’adresse sont deux choses différentes. Une limite réseau ou d’aperçu demande un autre test, pas une modification au hasard."
-        },
-        {
-          "id": "modifier-page",
-          "text": "Change un paragraphe et ajoute un li sans remplacer les autres. Vérifie le résultat et explique ce que tu as modifié."
+          "type": "details",
+          "id": "bonus-revision",
+          "title": "Développer une partie",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "approfondissement",
+              "title": "Essaie une nouvelle structure",
+              "items": [
+                {
+                  "id": "bonus-section",
+                  "text": "Ajoute une troisième partie avec un <h2> et un paragraphe."
+                },
+                {
+                  "id": "bonus-hierarchie",
+                  "text": "Si une partie contient une vraie sous-partie, ajoute un <h3> sous son <h2>."
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -269,5 +275,6 @@
         "url": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element"
       }
     ]
-  }
+  },
+  "showTool": false
 }

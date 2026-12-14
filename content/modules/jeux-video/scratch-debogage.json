@@ -40,113 +40,48 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "methode",
-      "title": "1 : Une erreur, une enquête",
+      "id": "scratch-lecture",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Un bug est une différence entre ce que tu veux obtenir et ce que fait ton programme. Il ne signifie pas que tout est raté. Sauvegarde ton travail actuel avant de choisir Fichier → Nouveau, puis garde le chat. Nous allons réparer de petits scripts dans ce projet neuf : aucun jeu partagé n’est nécessaire.",
-        "Dis d’abord : Je veux que… Puis décris : Quand je fais…, j’observe… Lance toujours de la même façon pour comparer. Choisis une piste, change une seule chose et reteste. Si elle ne résout pas le problème, remets la version précédente avant d’essayer autre chose.",
-        "Vérifie le sprite sélectionné, l’événement qui lance la pile, les blocs accrochés, leur ordre, puis les conditions et les valeurs. Un bloc détaché ne fait pas partie de la pile. Cliquer directement sur une pile teste ses actions, mais ne prouve pas que le drapeau la lance.",
-        "Après une correction, refais le test qui échouait, puis recommence la partie. La solution doit fonctionner aussi au redémarrage. Garde une copie avant d’enquêter dans un grand jeu."
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "exemple",
-      "title": "2 : Le chat revient au mauvais endroit",
-      "shortSteps": [
-        "Dans un projet neuf, construis exactement la pile volontairement incorrecte ci-dessous, sur le chat.",
-        "Résultat voulu : au drapeau, partir de (0, 0) puis finir en (40, 0). Lance et observe les champs X/Y sous la scène.",
-        "Explique quel bloc efface le déplacement. Change uniquement l’ordre des deux actions, puis lance deux fois pour vérifier."
+        "Le chat bouge, mais il termine au mauvais endroit. Décris la différence entre ce que tu attendais et ce que tu observes avant de toucher aux blocs."
       ],
-      "paragraphs": [
-        "Ajouter 40 à x déplace depuis la position actuelle. Aller à x: 0 y: 0 fixe une position et remplace le déplacement précédent. Les actions sont exécutées de haut en bas.",
-        "Dans ce modèle incorrect, la dernière action remet toujours le chat au centre. La position finale est (0, 0), même s’il a bougé brièvement. Lis X/Y : le mouvement peut être trop rapide pour le voir.",
-        "Essaie avant d’ouvrir l’indice. Il n’est pas nécessaire d’ajouter un nouveau bloc ou une pause."
-      ],
-      "visualScript": {
-        "caption": "À réparer : ordre volontairement incorrect",
-        "note": "C’est un problème à résoudre, pas la solution. Lis X/Y après le lancement.",
-        "blocks": [
-          {
-            "category": "events",
-            "label": "Événements",
-            "parts": [
-              "quand le ",
-              {
-                "flag": true
-              },
-              " est cliqué"
-            ],
-            "explanation": "Le test démarre au drapeau."
-          },
-          {
-            "category": "motion",
-            "label": "Mouvement",
-            "parts": [
-              "ajouter ",
-              {
-                "value": "40"
-              },
-              " à x"
-            ],
-            "explanation": "Déplacement avant le placement dans cette version incorrecte."
-          },
-          {
-            "category": "motion",
-            "label": "Mouvement",
-            "parts": [
-              "aller à x: ",
-              {
-                "value": "0"
-              },
-              " y: ",
-              {
-                "value": "0"
-              }
-            ],
-            "explanation": "Cette action remplace la position obtenue juste avant."
-          }
-        ]
-      },
-      "code": "Version volontairement incorrecte :\nquand le drapeau vert est cliqué\n  ajouter 40 à x\n  aller à x: 0 y: 0"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Réparer et expliquer",
-      "items": [
+      "blocks": [
         {
-          "id": "observation",
-          "text": "Annonce la position voulue et celle observée. Indique le dernier bloc exécuté."
-        },
-        {
-          "id": "ordre",
-          "text": "Répare uniquement l’ordre. Vérifie la position (40, 0) après deux lancements.",
-          "hint": "Il faut d’abord aller à (0, 0), puis ajouter 40 à x. Sinon le placement efface le déplacement."
-        },
-        {
-          "id": "evenement",
-          "text": "Dans une copie de l’essai réparé, remplace le drapeau par quand la touche espace est pressée (Événements). Teste le drapeau puis espace. Est-ce un bug si le drapeau ne lance plus cette pile ?",
-          "hint": "Non : elle attend maintenant espace. Un événement différent explique un lancement différent, sans erreur dans les actions."
+          "type": "lesson",
+          "id": "methode",
+          "title": "Une erreur, une enquête",
+          "paragraphs": [
+            "Un bug est un écart entre le résultat attendu et le résultat observé. Lance toujours le test de la même façon. Commence par vérifier le sprite sélectionné, son événement et les blocs attachés.",
+            "Si une modification ne résout rien, annule-la avant le prochain essai. Après une réparation, relance au drapeau pour tester aussi le départ."
+          ]
         }
       ]
     },
     {
       "type": "lesson",
-      "id": "score",
-      "title": "3 : Un score qui reste à un",
+      "id": "scratch-pratique",
+      "title": "Essayer avec le modèle · Dans Scratch",
       "paragraphs": [
-        "Enregistre le premier essai, puis crée un autre projet neuf avec le chat pour ne pas mélanger les scripts. Crée score pour tous les sprites dans Variables et garde son affichage coché.",
-        "Construis les deux piles ci-dessous. Quand ce sprite est cliqué, dans Événements, lance une pile à chaque clic sur le chat. La pile du clic est volontairement incorrecte : après trois clics, score devrait compter 1, 2, 3, mais reste à 1.",
-        "Mettre score à 0 remplace la valeur ; ajouter 1 à score augmente la valeur actuelle. Compare quand ces actions doivent être exécutées : au départ ou à chaque clic ?",
-        "Répare maintenant ce premier problème, avant de passer au seuil. Lance le drapeau, vérifie score = 0, puis clique trois fois : le score doit afficher 1, 2, 3. Essaie avant d’ouvrir l’indice de l’enquête sur le score plus bas. Garde ce même projet pour l’exercice suivant."
+        "Sauvegarde ton travail actuel avant de choisir Fichier → Nouveau. Garde le chat pour reproduire la panne de position."
       ],
-      "visualScript": {
-        "caption": "À réparer : la remise à zéro est répétée",
-        "note": "Deux piles dans le même chat. Cherche celle qui efface les points à chaque clic.",
-        "stacks": [
-          {
-            "caption": "Le départ",
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Le chat revient au mauvais endroit",
+          "shortSteps": [
+            "Dans un projet neuf, construis exactement la pile volontairement incorrecte ci-dessous, sur le chat.",
+            "Résultat voulu : au drapeau, partir de (0, 0) puis finir en (40, 0). Lance et observe les champs X/Y sous la scène.",
+            "Explique quel bloc efface le déplacement. Change uniquement l’ordre des deux actions, puis lance deux fois pour vérifier."
+          ],
+          "paragraphs": [
+            "Ajouter 40 à x déplace depuis la position actuelle. Aller à x: 0 y: 0 fixe une position et remplace le déplacement précédent. Les actions sont exécutées de haut en bas.",
+            "Dans ce modèle incorrect, la dernière action remet toujours le chat au centre. La position finale est (0, 0), même s’il a bougé brièvement. Lis X/Y : le mouvement peut être trop rapide pour le voir.",
+            "Essaie avant d’ouvrir l’indice. Il n’est pas nécessaire d’ajouter un nouveau bloc ou une pause."
+          ],
+          "visualScript": {
+            "caption": "À réparer : ordre volontairement incorrect",
+            "note": "C’est un problème à résoudre, pas la solution. Lis X/Y après le lancement.",
             "blocks": [
               {
                 "category": "events",
@@ -158,172 +93,282 @@
                   },
                   " est cliqué"
                 ],
-                "explanation": "Le début de la partie."
+                "explanation": "Le test démarre au drapeau."
               },
               {
-                "category": "variables",
-                "label": "Variables",
-                "parts": [
-                  "mettre ",
-                  {
-                    "choice": "score"
-                  },
-                  " à ",
-                  {
-                    "value": "0"
-                  }
-                ],
-                "explanation": "La remise à zéro est utile au départ."
-              }
-            ]
-          },
-          {
-            "caption": "Le clic : version incorrecte",
-            "blocks": [
-              {
-                "category": "events",
-                "label": "Événements",
-                "parts": ["quand ce sprite est cliqué"],
-                "explanation": "Cette pile repart à chaque clic."
-              },
-              {
-                "category": "variables",
-                "label": "Variables",
-                "parts": [
-                  "mettre ",
-                  {
-                    "choice": "score"
-                  },
-                  " à ",
-                  {
-                    "value": "0"
-                  }
-                ],
-                "explanation": "Cette action efface les points précédents."
-              },
-              {
-                "category": "variables",
-                "label": "Variables",
+                "category": "motion",
+                "label": "Mouvement",
                 "parts": [
                   "ajouter ",
                   {
-                    "value": "1"
+                    "value": "40"
                   },
-                  " à ",
-                  {
-                    "choice": "score"
-                  }
+                  " à x"
                 ],
-                "explanation": "Ajouter un point après les avoir effacés."
-              }
-            ]
-          }
-        ]
-      },
-      "code": "Pile de départ :\nquand le drapeau vert est cliqué\n  mettre score à 0\n\nPile volontairement incorrecte :\nquand ce sprite est cliqué\n  mettre score à 0\n  ajouter 1 à score"
-    },
-    {
-      "type": "lesson",
-      "id": "seuil",
-      "title": "4 : Un message qui arrive trop tard",
-      "paragraphs": [
-        "Après avoir réparé le score, ajoute si … alors sous ajouter 1 dans la pile du clic. Place la comparaison verte score > 3 dans la condition et dire Gagné ! pendant 1 seconde à l’intérieur du si.",
-        "Prends > dans Opérateurs. Glisse l’ovale score de Variables dans sa première case et écris 3 dans l’autre. Ne tape pas le mot score comme du texte. > signifie strictement plus grand : 3 > 3 est faux, 4 > 3 est vrai.",
-        "Résultat voulu : afficher Gagné ! dès le troisième clic, pas seulement au quatrième. Avant chaque test, lance le drapeau et vérifie score = 0. Clique ensuite une fois à la fois et observe le score et le message. Ce test vérifie uniquement le seuil du message : il ne termine pas une partie. Corrige le nombre comparé sans changer la valeur d’un point."
-      ],
-      "visualScript": {
-        "caption": "À réparer : le seuil arrive un point trop tard",
-        "note": "Sous ajouter 1 dans le clic réparé. Le nombre comparé est volontairement incorrect.",
-        "blocks": [
-          {
-            "category": "control",
-            "label": "Contrôle",
-            "parts": [
-              "si ",
-              {
-                "condition": [
-                  {
-                    "value": "score"
-                  },
-                  " > ",
-                  {
-                    "value": "3"
-                  }
-                ],
-                "operator": true
+                "explanation": "Déplacement avant le placement dans cette version incorrecte."
               },
-              " alors"
-            ],
-            "explanation": "Est-ce vrai lorsque score vaut exactement trois ?",
-            "children": [
               {
-                "category": "looks",
-                "label": "Apparence",
+                "category": "motion",
+                "label": "Mouvement",
                 "parts": [
-                  "dire ",
+                  "aller à x: ",
                   {
-                    "value": "Gagné !"
+                    "value": "0"
                   },
-                  " pendant ",
+                  " y: ",
                   {
-                    "value": "1"
-                  },
-                  " seconde"
+                    "value": "0"
+                  }
                 ],
-                "explanation": "Le message dépend du test, sans arrêter le jeu."
+                "explanation": "Cette action remplace la position obtenue juste avant."
               }
             ]
-          }
-        ]
-      },
-      "code": "À ajouter sous ajouter 1 à score :\nsi <score > 3> alors\n  dire Gagné ! pendant 1 seconde\n\nSeuil volontairement incorrect pour gagner dès 3 points."
-    },
-    {
-      "type": "tasks",
-      "id": "autonomie",
-      "title": "Sans solution : deux enquêtes",
-      "intro": "Essaie avant les indices : attendu, observé, une piste, une modification, nouveau test.",
-      "items": [
-        {
-          "id": "score-fixe",
-          "text": "Répare le score qui reste à 1 avant de passer au seuil. Lance le drapeau, vérifie score = 0, puis teste trois clics : 1, 2, 3. Relance le drapeau : 0, puis le premier clic doit donner 1.",
-          "hint": "Garde mettre score à 0 uniquement au drapeau. Retire cette remise à zéro du clic, mais garde ajouter 1."
+          },
+          "code": "Version volontairement incorrecte :\nquand le drapeau vert est cliqué\n  ajouter 40 à x\n  aller à x: 0 y: 0"
         },
         {
-          "id": "seuil-trois",
-          "text": "Répare le seuil. Avant chaque test, lance le drapeau et vérifie score = 0. Clique une fois à la fois : aucun Gagné ! aux clics 1 et 2, puis Gagné ! au clic 3. Change seulement le nombre de la comparaison.",
-          "hint": "Score > 2 est vrai à partir de 3. Il reste vrai aux clics suivants : nous n’avons pas demandé un arrêt ou un message unique."
-        },
-        {
-          "id": "preuve",
-          "text": "Explique pourquoi chaque ancienne version échouait. Cite un test qui prouve ta correction, puis sauvegarde."
-        }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "bonus",
-      "title": "Bonus facultatif : enquêter dans ton jeu",
-      "blocks": [
-        {
-          "type": "lesson",
-          "id": "transfert",
-          "title": "Une panne à la fois",
-          "paragraphs": [
-            "Prérequis : avoir un jeu dont tu comprends les événements et les règles. Sinon, les petits essais suffisent.",
-            "Dans une copie, choisis un comportement à vérifier : démarrage, commande, score ou fin. Décris le résultat attendu, puis teste. S’il y a un problème, change une seule chose à la fois.",
-            "Si tout fonctionne, déplace volontairement une remise à zéro dans le mauvais événement ou change un seuil déjà compris. Prédis la panne, constate-la puis restaure la version correcte. N’utilise pas une notion inconnue.",
-            "Explique la cause, pas seulement le jeu réparé. Vérifie un lancement complet et un redémarrage."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Réparer et expliquer",
+          "items": [
+            {
+              "id": "observation",
+              "text": "Annonce la position voulue et celle observée. Indique le dernier bloc exécuté."
+            },
+            {
+              "id": "ordre",
+              "text": "Répare uniquement l’ordre. Vérifie la position (40, 0) après deux lancements.",
+              "hint": "Il faut d’abord aller à (0, 0), puis ajouter 40 à x. Sinon le placement efface le déplacement."
+            },
+            {
+              "id": "evenement",
+              "text": "Dans une copie de l’essai réparé, remplace le drapeau par quand la touche espace est pressée (Événements). Teste le drapeau puis espace. Est-ce un bug si le drapeau ne lance plus cette pile ?",
+              "hint": "Non : elle attend maintenant espace. Un événement différent explique un lancement différent, sans erreur dans les actions."
+            }
           ]
         }
       ]
     },
     {
       "type": "lesson",
-      "id": "suite",
-      "title": "Garder la méthode",
-      "paragraphs": [
-        "Une erreur ne demande pas forcément de recommencer tout le projet. Garde la méthode : attendu, observé, une piste, un test. Mon projet personnel te permet ensuite de choisir un petit jeu avec les notions que tu comprends. Tu peux aussi consolider ton mini-jeu existant avant ce jalon."
+      "id": "scratch-autonomie",
+      "title": "Faire seul · Dans Scratch",
+      "paragraphs": ["Le même compteur va te servir pour les deux enquêtes."],
+      "blocks": [
+        {
+          "type": "lesson",
+          "id": "autonomie",
+          "title": "Deux enquêtes",
+          "paragraphs": ["Teste la première réparation avant d’ajouter la deuxième panne."],
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "score",
+              "title": "Enquête 1 · Pourquoi le score reste-t-il à 1 ?",
+              "paragraphs": [
+                "Sauvegarde le premier essai, puis choisis Fichier → Nouveau. Sur le chat, crée score pour tous les sprites, coche son affichage et reproduis ces deux piles volontairement incorrectes.",
+                "Au drapeau, clique trois fois sur le chat. Observe le compteur avant de passer au seuil. Garde ce même projet pour la deuxième enquête."
+              ],
+              "visualScript": {
+                "caption": "À réparer : la remise à zéro est répétée",
+                "note": "Deux piles dans le même chat. Cherche celle qui efface les points à chaque clic.",
+                "stacks": [
+                  {
+                    "caption": "Le départ",
+                    "blocks": [
+                      {
+                        "category": "events",
+                        "label": "Événements",
+                        "parts": [
+                          "quand le ",
+                          {
+                            "flag": true
+                          },
+                          " est cliqué"
+                        ],
+                        "explanation": "Le début de la partie."
+                      },
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "mettre ",
+                          {
+                            "choice": "score"
+                          },
+                          " à ",
+                          {
+                            "value": "0"
+                          }
+                        ],
+                        "explanation": "La remise à zéro est utile au départ."
+                      }
+                    ]
+                  },
+                  {
+                    "caption": "Le clic : version incorrecte",
+                    "blocks": [
+                      {
+                        "category": "events",
+                        "label": "Événements",
+                        "parts": ["quand ce sprite est cliqué"],
+                        "explanation": "Cette pile repart à chaque clic."
+                      },
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "mettre ",
+                          {
+                            "choice": "score"
+                          },
+                          " à ",
+                          {
+                            "value": "0"
+                          }
+                        ],
+                        "explanation": "Cette action efface les points précédents."
+                      },
+                      {
+                        "category": "variables",
+                        "label": "Variables",
+                        "parts": [
+                          "ajouter ",
+                          {
+                            "value": "1"
+                          },
+                          " à ",
+                          {
+                            "choice": "score"
+                          }
+                        ],
+                        "explanation": "Ajouter un point après les avoir effacés."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "code": "Pile de départ :\nquand le drapeau vert est cliqué\n  mettre score à 0\n\nPile volontairement incorrecte :\nquand ce sprite est cliqué\n  mettre score à 0\n  ajouter 1 à score"
+            },
+            {
+              "type": "tasks",
+              "id": "test-score",
+              "title": "Teste la remise à zéro",
+              "items": [
+                {
+                  "id": "score-fixe",
+                  "text": "Corrige la pile du clic. Au drapeau, le score vaut 0. Après trois clics, lis 1, 2, 3. Relance et vérifie que le premier clic donne encore 1.",
+                  "hint": "Garde mettre score à 0 uniquement au drapeau. Retire cette remise à zéro du clic, mais garde ajouter 1."
+                }
+              ]
+            },
+            {
+              "type": "lesson",
+              "id": "seuil",
+              "title": "Enquête 2 · Pourquoi le message arrive-t-il trop tard ?",
+              "paragraphs": [
+                "Dans la pile du clic réparée, accroche cet extrait sous « ajouter 1 à score ». Dans Opérateurs, prends > et glisse l’ovale score dans la première case. Reproduis d’abord le nombre du modèle.",
+                "Avant chaque test, lance le drapeau et vérifie score = 0. Clique lentement et note à quel clic la première bulle apparaît."
+              ],
+              "visualScript": {
+                "caption": "À réparer : le seuil arrive un point trop tard",
+                "note": "Sous ajouter 1 dans le clic réparé. Le nombre comparé est volontairement incorrect.",
+                "blocks": [
+                  {
+                    "category": "control",
+                    "label": "Contrôle",
+                    "parts": [
+                      "si ",
+                      {
+                        "condition": [
+                          {
+                            "value": "score"
+                          },
+                          " > ",
+                          {
+                            "value": "3"
+                          }
+                        ],
+                        "operator": true
+                      },
+                      " alors"
+                    ],
+                    "explanation": "Est-ce vrai lorsque score vaut exactement trois ?",
+                    "children": [
+                      {
+                        "category": "looks",
+                        "label": "Apparence",
+                        "parts": [
+                          "dire ",
+                          {
+                            "value": "Gagné !"
+                          },
+                          " pendant ",
+                          {
+                            "value": "1"
+                          },
+                          " seconde"
+                        ],
+                        "explanation": "Le message dépend du test, sans arrêter le jeu."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "code": "À ajouter sous ajouter 1 à score :\nsi <score > 3> alors\n  dire Gagné ! pendant 1 seconde\n\nSeuil volontairement incorrect pour gagner dès 3 points."
+            },
+            {
+              "type": "tasks",
+              "id": "test-seuil",
+              "title": "Teste le premier message",
+              "items": [
+                {
+                  "id": "seuil-trois",
+                  "text": "Change seulement le nombre comparé. Avant chaque test, lance le drapeau et vérifie score = 0. La bulle doit apparaître au troisième clic, jamais au premier ni au deuxième.",
+                  "hint": "Écris score > 2. À 2, la condition est encore fausse. À 3, elle devient vraie."
+                },
+                {
+                  "id": "preuve",
+                  "text": "Explique les deux pannes et sauvegarde ton projet réparé."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "suite",
+          "title": "Pour ton prochain jeu",
+          "paragraphs": [
+            "Garde le fichier réparé. Note le test qui permettrait de retrouver la panne si elle revenait."
+          ]
+        },
+        {
+          "type": "details",
+          "id": "bonus",
+          "title": "Bonus facultatif : enquêter dans ton jeu",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "transfert",
+              "title": "Une panne à la fois",
+              "paragraphs": [
+                "Prérequis : avoir un jeu dont tu comprends les événements et les règles. Sinon, les petits essais suffisent.",
+                "Dans une copie, choisis un comportement à vérifier : démarrage, commande, score ou fin. Décris le résultat attendu, puis teste. S’il y a un problème, change une seule chose à la fois.",
+                "Si tout fonctionne, déplace volontairement une remise à zéro dans le mauvais événement ou change un seuil déjà compris. Prédis la panne, constate-la puis restaure la version correcte. N’utilise pas une notion inconnue.",
+                "Explique la cause, pas seulement le jeu réparé. Vérifie un lancement complet et un redémarrage."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Pour savoir ce qui a corrigé la panne, change une seule chose et rejoue le même test. Vérifie ensuite que le drapeau permet toujours de recommencer."
+          ]
+        }
       ]
     }
   ],
@@ -414,7 +459,8 @@
     ],
     "preparation": [
       "Faire sauvegarder le travail actuel avant Fichier → Nouveau : garder le chat pour l’ordre. Sauvegarder cet essai avant un second projet neuf pour le score, puis garder ce second projet pour le seuil. Aucun fichier partagé requis.",
-      "Préparer les versions incorrectes sans les corriger avant l’observation. Afficher X/Y et score."
+      "Préparer les versions incorrectes sans les corriger avant l’observation. Afficher X/Y et score.",
+      "Faire jouer le test de remise à zéro avant de montrer la deuxième panne. Chaque indice est placé sous le modèle qui lui correspond."
     ],
     "why": "Trouver une cause précise et refaire un test rend la correction réutilisable.",
     "discoverySpeech": [
@@ -515,5 +561,6 @@
         "url": "https://scratch.mit.edu/ideas"
       }
     ]
-  }
+  },
+  "prerequisitesInContent": true
 }

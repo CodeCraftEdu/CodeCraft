@@ -8,59 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
-        "Le clic lance une tâche. Après le code synchrone, le navigateur vide les microtâches prêtes, dont cette réaction à une promesse. Le temporisateur attend une tâche ultérieure."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J44 (.zip)",
-          "path": "resources/web/javascript/j44.zip",
-          "filename": "j44.zip"
-        }
+        "Un clic lance une tâche. Le navigateur exécute d’abord les instructions immédiates du gestionnaire. Un appel à `setTimeout()` avec un délai de zéro programme une autre tâche.",
+        "Le rappel de `then()` sur une promesse déjà résolue est une microtâche. Ici, il s’exécute après les instructions immédiates et avant la tâche du temporisateur."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Après ton essai, compare ton code avec `correction/script.js` dans l’archive."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J44 (.zip)",
+              "path": "resources/web/javascript/j44.zip",
+              "filename": "j44.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Prévois les positions de fin et temporisateur.",
-          "hints": ["Les deux écritures directes terminent le gestionnaire."]
+          "title": "Prévois l’ordre des mots",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Lis le gestionnaire du clic sur « Tracer ». Dans quel ordre prévois-tu « début », « fin » et « temporisateur » ? Rejoins le bouton avec Tab puis appuie sur Entrée."
+            },
+            {
+              "id": "observer1",
+              "text": "Tu dois lire « début fin temporisateur ». Repère les deux écritures immédiates et le rappel qui s’exécute plus tard. Le bloc de `then()` contient encore un commentaire."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Complète la trace de la promesse. Inverse l’ordre de programmation du temporisateur et de la promesse, puis prédis le résultat.",
-          "hints": [
-            "Les deux écritures directes terminent le gestionnaire.",
-            "Ajoute le mot dans le corps de then."
-          ]
+          "text": "Remplace le commentaire par une instruction qui ajoute le mot « promesse » suivi d’un espace. Active « Tracer ». Tu dois lire « début fin promesse temporisateur ».",
+          "hint": "Dans la fonction passée à `then()`, écris `trace.textContent += 'promesse ';`. Le signe `+=` garde les mots précédents."
+        },
+        {
+          "id": "ordre",
+          "text": "Déplace l’appel complet à `setTimeout()` juste après le bloc de `then()`. Prévois la nouvelle trace et refais l’essai. Pourquoi reste-t-elle identique ?",
+          "hint": "Les deux rappels sont programmés pendant le clic. La microtâche est prête avant que le navigateur puisse exécuter la tâche du temporisateur."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Ajoute une trace pour la promesse, puis change l’ordre des appels.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Une promesse déjà résolue programme sa réaction comme microtâche. Une longue tâche synchrone retarderait les deux rappels.",
-            "On lit début fin promesse temporisateur dans les deux essais."
+            "Programmer un rappel et l’exécuter sont deux moments distincts. Ici, une longue instruction avant « fin » retarderait à la fois la promesse et le temporisateur."
           ]
         }
       ]
@@ -69,7 +87,9 @@
   "masteryCriteria": ["On lit début fin promesse temporisateur dans les deux essais."],
   "teacherGuide": {
     "objective": "Explique pourquoi la promesse est observée avant le temporisateur.",
-    "entryDiagnosis": ["Prévois les positions de fin et temporisateur."],
+    "entryDiagnosis": [
+      "Pourquoi un délai de zéro ne place-t-il pas le temporisateur avant « fin » ?"
+    ],
     "accompaniedActivity": {
       "moduleId": "js-ordre-execution",
       "blockId": "essai"
@@ -80,15 +100,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? On lit début fin promesse temporisateur dans les deux essais.",
-        "answer": "Une promesse déjà résolue programme sa réaction comme microtâche. Une longue tâche synchrone retarderait les deux rappels."
+        "question": "Pourquoi un délai de zéro ne place-t-il pas le temporisateur avant « fin » ?",
+        "answer": "Programmer un rappel et l’exécuter sont deux moments distincts. Ici, une longue instruction avant « fin » retarderait à la fois la promesse et le temporisateur."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+      "Extrais l’archive. Ouvre le dossier `depart` dans VS Code et son fichier `index.html` dans ton navigateur. Après chaque modification de `script.js`, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "Le clic lance une tâche. Après le code synchrone, le navigateur vide les microtâches prêtes, dont cette réaction à une promesse. Le temporisateur attend une tâche ultérieure."
+      "Un clic lance une tâche. Le navigateur exécute d’abord les instructions immédiates du gestionnaire. Un appel à `setTimeout()` avec un délai de zéro programme une autre tâche.",
+      "Le rappel de `then()` sur une promesse déjà résolue est une microtâche. Ici, il s’exécute après les instructions immédiates et avant la tâche du temporisateur."
     ],
     "example": {
       "target": {
@@ -107,9 +128,9 @@
       }
     ],
     "quickConductor": [
-      "Prévois les positions de fin et temporisateur.",
-      "Complète la trace de la promesse. Inverse l’ordre de programmation du temporisateur et de la promesse, puis prédis le résultat.",
-      "On lit début fin promesse temporisateur dans les deux essais."
+      "Lis le gestionnaire du clic sur « Tracer ». Dans quel ordre prévois-tu « début », « fin » et « temporisateur » ? Rejoins le bouton avec Tab puis appuie sur Entrée.",
+      "Ajoute une trace pour la promesse, puis change l’ordre des appels.",
+      "Déplace l’appel complet à `setTimeout()` juste après le bloc de `then()`. Prévois la nouvelle trace et refais l’essai. Pourquoi reste-t-elle identique ?"
     ],
     "references": [
       {
@@ -123,5 +144,6 @@
       "skillId": "js.remote-data",
       "expectation": "Distinguer le code exécuté immédiatement d’un rappel de promesse."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

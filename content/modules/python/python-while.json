@@ -42,99 +42,140 @@
   ],
   "blocks": [
     {
-      "type": "callout",
+      "type": "lesson",
+      "id": "comprendre",
+      "paragraphs": [
+        "Combien de tours faut-il prévoir si la personne décide à chaque tour de continuer ? Avec `while`, Python teste une condition avant chaque passage.",
+        "Si la première réponse est `non`, le bloc ne démarre même pas. Après un `oui`, une nouvelle réponse doit pouvoir arrêter la répétition."
+      ],
+      "title": "Comprendre · À lire dans CodeCraft"
+    },
+    {
+      "type": "lesson",
       "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir comparer, répondre à `input` et repérer un bloc répété. Pour le modèle numérique, il faut aussi savoir additionner 1. Enregistre tes essais puis crée `encore.py`. Avant de lancer, repère Arrêter / redémarrer : interromps un programme qui ne finit pas avant de le modifier.",
-      "moduleLink": {
-        "moduleId": "python-for",
-        "text": "Revoir une répétition connue"
-      }
-    },
-    {
-      "type": "lesson",
-      "id": "exemple",
-      "title": "1 - Tester avant chaque passage",
+      "title": "Essayer avec le modèle · Dans Thonny",
       "paragraphs": [
-        "`while` signifie tant que. Avant chaque passage, Python teste la condition : si elle est vraie, il exécute le bloc ; sinon, il continue après la boucle. Contrairement à `if`, il revient tester après le bloc.",
-        "La première question donne une valeur à `reponse` avant le premier test. Dans le bloc, une nouvelle question actualise cette valeur : le test suivant peut alors devenir faux.",
-        "Ici, seul oui permet un tour. Tout autre texte arrête, même Oui ou oui suivi d’un espace. Ce n’est pas une correction automatique des réponses ; un premier non donne zéro passage."
+        "Crée `encore.py`. Si une boucle tourne sans fin, clique sur le carré rouge Arrêter / redémarrer avant de corriger et de relancer."
       ],
-      "code": "reponse = input(\"Continuer ? oui pour continuer : \")\nwhile reponse == \"oui\":\n    print(\"Un nouveau tour\")\n    reponse = input(\"Continuer ? oui pour continuer : \")\nprint(\"Fin\")",
-      "filename": "encore.py"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé - suivre les essais",
-      "items": [
+      "blocks": [
         {
-          "id": "arret-immediat",
-          "text": "Prédis puis teste non dès la première question. Explique pourquoi Fin apparaît sans nouveau tour.",
-          "hint": "La condition est fausse dès le premier test ; le bloc ne s’exécute pas."
+          "type": "lesson",
+          "id": "exemple",
+          "title": "Tester avant chaque passage",
+          "paragraphs": [
+            "Recopie le modèle. La première question lance le choix. Celle qui est décalée dans la boucle remplace la réponse avant le prochain test. Réponds dans la console avec `oui` ou `non`."
+          ],
+          "code": "reponse = input(\"Continuer ? oui pour continuer : \")\nwhile reponse == \"oui\":\n    print(\"Un nouveau tour\")\n    reponse = input(\"Continuer ? oui pour continuer : \")\nprint(\"Fin\")",
+          "filename": "encore.py"
         },
         {
-          "id": "plusieurs-tours",
-          "text": "Relance avec oui puis non, puis avec oui, oui, non. Annonce le nombre de tours avant chaque essai et repère la nouvelle saisie.",
-          "hint": "Un puis deux tours. La question du bloc actualise `reponse` avant le prochain test."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Suivre les essais",
+          "items": [
+            {
+              "id": "arret-immediat",
+              "text": "Prédis puis teste non dès la première question. Explique pourquoi Fin apparaît sans nouveau tour.",
+              "hint": "La condition est fausse dès le premier test ; le bloc ne s’exécute pas."
+            },
+            {
+              "id": "plusieurs-tours",
+              "text": "Relance avec oui puis non, puis avec oui, oui, non. Annonce le nombre de tours avant chaque essai et repère la nouvelle saisie.",
+              "hint": "Un puis deux tours. La question du bloc actualise `reponse` avant le prochain test."
+            },
+            {
+              "id": "sans-mise-a-jour",
+              "text": "Sans exécuter une version incorrecte, imagine que la nouvelle saisie du bloc est supprimée. Avec un premier oui, explique pourquoi la condition resterait vraie.",
+              "hint": "`reponse` garderait oui. Arrêter / redémarrer interrompt une répétition involontaire ; l’absence de nouvelle saisie n’est pas à tester en lançant cette panne."
+            }
+          ]
         },
         {
-          "id": "sans-mise-a-jour",
-          "text": "Sans exécuter une version incorrecte, imagine que la nouvelle saisie du bloc est supprimée. Avec un premier oui, explique pourquoi la condition resterait vraie.",
-          "hint": "`reponse` garderait oui. Arrêter / redémarrer interrompt une répétition involontaire ; l’absence de nouvelle saisie n’est pas à tester en lançant cette panne."
+          "type": "lesson",
+          "id": "numerique",
+          "title": "Faire évoluer une valeur",
+          "paragraphs": [
+            "Enregistre `encore.py` puis crée `while_tours.py`. Ici, `tour = tour + 1` utilise la valeur actuelle et la remplace par la suivante.",
+            "À quelle valeur `tour < 4` devient-il faux ? Exécute ce fichier et compare cette valeur au dernier tour affiché."
+          ],
+          "code": "tour = 1\nwhile tour < 4:\n    print(\"Tour\", tour)\n    tour = tour + 1\nprint(\"Fin\")",
+          "filename": "while_tours.py",
+          "consoleOutput": "Tour 1\nTour 2\nTour 3\nFin"
         }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "numerique",
-      "title": "2 - Faire évoluer une valeur",
-      "paragraphs": [
-        "Enregistre `encore.py` puis crée `while_tours.py`. tour commence à 1 ; tant que tour < 4, on l’affiche puis on l’augmente.",
-        "Dans tour = tour + 1, Python lit l’ancienne valeur à droite, ajoute 1, puis conserve le résultat sous le même nom. Ce n’est pas une égalité mathématique. La mise à jour dans le bloc permet d’atteindre l’arrêt.",
-        "Prédis puis teste : 1, 2, 3 puis Fin. Avec tour initialisé à 4 ou 5, il n’y a aucun passage. Restaure ensuite tour = 1."
       ],
-      "code": "tour = 1\nwhile tour < 4:\n    print(\"Tour\", tour)\n    tour = tour + 1\nprint(\"Fin\")",
-      "filename": "while_tours.py",
-      "consoleOutput": "Tour 1\nTour 2\nTour 3\nFin"
+      "activityLink": {
+        "moduleId": "python-for",
+        "label": "Revoir une répétition connue"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "À toi - choisir la continuation",
-      "intro": "Enregistre `encore.py` et `while_tours.py` puis crée `repetition_personnelle.py`. Essaie avant les indices ; garde les modèles.",
+      "title": "Faire seul · Dans Thonny",
+      "intro": "Conserve `encore.py` et `while_tours.py`. Crée `repetition_personnelle.py` pour répéter un message tant que la personne donne le mot que tu as choisi.",
       "items": [
         {
           "id": "mot-personnel",
-          "text": "Choisis ton mot de continuation et un message personnel. Pose une première question, répète le message tant que la réponse correspond au mot, puis redemande à chaque passage.",
-          "hint": "Initialise la réponse avant `while` ; actualise-la dans le bloc. Le `print` final reste hors de la boucle."
+          "text": "Choisis un mot pour continuer. Demande-le avant la boucle. Tant que la réponse correspond, affiche un message puis repose la question.",
+          "hint": "Avec le mot `go`, teste `while reponse == \"go\":`. Dans la boucle, écris le message, puis `reponse = input(\"Encore ? \")` au même niveau."
         },
         {
           "id": "tests-personnels",
-          "text": "Prédis puis teste un arrêt immédiat et deux accords suivis d’un arrêt. Explique la ligne qui permet à la condition de changer.",
+          "text": "Essaie un autre mot dès la première question. Le message doit apparaître zéro fois. Relance avec deux accords suivis d’un refus. Retrouves-tu les deux messages ? Montre où la réponse change.",
           "hint": "Le premier essai ne produit aucun tour ; le second en produit deux. Chaque saisie remplace la réponse précédente."
         },
         {
           "id": "renommer-mot",
-          "text": "Enregistre puis renomme le mot accepté dans les deux questions et dans la comparaison. Teste le nouveau mot puis l’ancien ; l’ancien doit maintenant arrêter.",
-          "hint": "La question initiale et celle répétée doivent annoncer le même mot que celui comparé."
+          "text": "Change le mot dans les deux questions et dans la comparaison. Essaie le nouveau mot puis l’ancien, qui doit arrêter la boucle. Enregistre.",
+          "hint": "Si tu remplaces `go` par `suite`, seule la réponse `suite` doit relancer le message."
+        }
+      ],
+      "blocks": [
+        {
+          "type": "details",
+          "id": "developper-cinq-tours",
+          "title": "Variante · Compter cinq tours",
+          "blocks": [
+            {
+              "type": "tasks",
+              "title": "Modifier la borne",
+              "id": "cinq-tours",
+              "items": [
+                {
+                  "id": "borne-personnelle",
+                  "text": "Enregistre ta version. Dans `while_tours.py`, quelle borne donnera cinq tours à partir de 1 ? Essaie ensuite un départ sur cette borne puis au-dessus. Rétablis le modèle.",
+                  "hint": "Teste `while tour < 6:`. Un départ à 6 ou 7 donne seulement `Fin`. Remets `tour = 1` et `while tour < 4:`."
+                }
+              ]
+            }
+          ]
         },
         {
-          "id": "borne-personnelle",
-          "text": "Enregistre ton fichier. Rouvre `while_tours.py` puis crée `borne_personnelle.py` avec Enregistrer sous. Garde tour = 1, choisis une autre borne pour produire cinq tours et prédis la dernière valeur. Teste aussi un départ exactement à ta borne puis au-dessus.",
-          "hint": "La borne doit être 6 pour afficher 1 à 5. Avec un départ à 6 ou à 7, aucun tour ; Fin s’affiche. Vérifie que l’addition de 1 reste dans le bloc."
-        }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - une autre progression",
-      "items": [
+          "type": "details",
+          "title": "Bonus · Avancer de deux en deux",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Une autre progression",
+              "items": [
+                {
+                  "id": "autre-depart",
+                  "text": "Dans un nouveau fichier, pars de 2 et augmente de 2 tant que la valeur est inférieure à 8. Prédis puis vérifie les valeurs et explique pourquoi la boucle finit.",
+                  "hint": "Les valeurs affichées sont 2, 4, 6 ; la mise à jour atteint 8 et le test devient faux. Aucun compte à rebours nécessaire."
+                }
+              ]
+            }
+          ]
+        },
         {
-          "id": "autre-depart",
-          "text": "Dans un nouveau fichier, pars de 2 et augmente de 2 tant que la valeur est inférieure à 8. Prédis puis vérifie les valeurs et explique pourquoi la boucle finit.",
-          "hint": "Les valeurs affichées sont 2, 4, 6 ; la mise à jour atteint 8 et le test devient faux. Aucun compte à rebours nécessaire."
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "`while` vérifie la condition avant chaque tour. Dans le bloc, une nouvelle saisie ou un calcul peut rendre cette condition fausse."
+          ]
         }
       ]
     }
@@ -142,7 +183,7 @@
   "masteryCriteria": [
     "Expliquer le test préalable et répété, y compris zéro passage.",
     "Construire une répétition textuelle avec saisie actualisée et arrêt vérifié.",
-    "Modifier une borne numérique et tester départ inférieur, égal et supérieur.",
+    "Prévoir la dernière valeur affichée avant l’arrêt. En variante, modifier la borne et comparer trois départs.",
     "Expliquer le rôle de la mise à jour et distinguer attente de `input` et répétition sans fin."
   ],
   "consolidation": [
@@ -193,7 +234,7 @@
       "Faire lire une boucle for et prévoir une addition de 1 avant le modèle numérique."
     ],
     "preparation": [
-      "Préparer encore.py, while_tours.py, repetition_personnelle.py et borne_personnelle.py.",
+      "Préparer encore.py, while_tours.py et repetition_personnelle.py. Tester les bornes dans while_tours.py puis restaurer le modèle.",
       "Repérer l’arrêt dans Thonny. Aucune boucle intentionnellement infinie à lancer."
     ],
     "why": "Le nombre de tours peut dépendre de réponses inconnues avant le lancement.",
@@ -278,5 +319,6 @@
         "url": "https://docs.python.org/fr/3/reference/compound_stmts.html#the-while-statement"
       }
     ]
-  }
+  },
+  "showTool": false
 }

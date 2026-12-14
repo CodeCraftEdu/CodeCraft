@@ -8,59 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai.",
-        "Un prédicat est une fonction qui répond vrai ou faux. Le filtre appelle cette fonction une fois pour chaque lieu et rassemble les fiches acceptées."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J15 (.zip)",
-          "path": "resources/web/javascript/j15.zip",
-          "filename": "j15.zip"
-        }
+        "Pour sélectionner les lieux du littoral, tu peux poser la même question à chaque fiche. Sa catégorie est-elle « Littoral » ? Une fonction qui répond par `true` ou `false` s’appelle un prédicat.",
+        "Avec `lieux.filter(auLittoral)`, JavaScript appelle `auLittoral` pour chaque lieu et rassemble dans un nouveau tableau les fiches qui obtiennent `true`."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Ouvre `index.html` dans ton navigateur et affiche la console. Travaille dans `script.js`. Enregistre et recharge la page après chaque modification."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Le dossier `depart` contient ta version de travail. Après tes essais, tu peux la comparer avec `correction/script.js`."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J15 (.zip)",
+              "path": "resources/web/javascript/j15.zip",
+              "filename": "j15.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Prévois les deux réponses pour Phare et Pont.",
-          "hints": ["Teste la fonction sur une seule fiche."]
+          "title": "Teste le prédicat sur deux fiches",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Dans `script.js`, repère les appels pour Phare et Pont. Quelles réponses attends-tu ? Le script affiche deux fois `false`. La fonction renvoie toujours la même réponse, quelle que soit la fiche."
+            },
+            {
+              "id": "comparer",
+              "text": "Dans `auLittoral()`, remplace la réponse fixe par `return lieu.categorie === 'Littoral';`. Recharge. La console affiche `true` pour Phare, `false` pour Pont, puis un tableau avec Phare seul. Tu retrouves la sélection de la boucle précédente."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Remplace la réponse fixe. Compare avec J14, puis écris un prédicat pour Montagne.",
-          "hints": [
-            "Teste la fonction sur une seule fiche.",
-            "Dans le filtre, passe le nom de la fonction. Le filtre lui fournira le lieu."
-          ]
+          "text": "Écris une fonction `enMontagne(lieu)`. Teste-la avec Pont, puis Refuge. Tu dois obtenir `false`, puis `true`.",
+          "hint": "Reprends la structure de `auLittoral` et écris `return lieu.categorie === 'Montagne';` dans la nouvelle fonction. Essaie `enMontagne(lieux[1])` et `enMontagne(lieux[2])` dans la console."
+        },
+        {
+          "id": "filtrer",
+          "text": "Affiche le tableau des lieux de montagne dans la console. Vérifie que la première sélection contient toujours Phare et que la nouvelle contient seulement Refuge.",
+          "hint": "Ajoute `console.table(lieux.filter(enMontagne));` après la fonction. Passe son nom à `filter()`. C’est le filtre qui appelle la fonction avec chaque lieu."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Ajoute une deuxième sélection pour les lieux de montagne.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "Le prédicat reçoit la fiche entière. La comparaison renvoie un booléen. Le filtre garde la fiche quand la réponse vaut vrai.",
-            "Les deux appels donnent true puis false et le premier filtre affiche Phare. Le filtre Montagne affiche Refuge."
+            "Dans `enMontagne(lieux[2])`, tu choisis la fiche à tester. Dans `lieux.filter(enMontagne)`, le filtre fournit les fiches une à une et conserve celles qui passent le test."
           ]
         }
       ]
@@ -71,7 +89,9 @@
   ],
   "teacherGuide": {
     "objective": "Fais choisir les lieux par une fonction passée à `filter()`.",
-    "entryDiagnosis": ["Prévois les deux réponses pour Phare et Pont."],
+    "entryDiagnosis": [
+      "Dans `script.js`, repère les appels pour Phare et Pont. Quelles réponses attends-tu ? Le script affiche deux fois `false`. La fonction renvoie toujours la même réponse, quelle que soit la fiche."
+    ],
     "accompaniedActivity": {
       "moduleId": "js-predicat",
       "blockId": "essai"
@@ -82,15 +102,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? Les deux appels donnent true puis false et le premier filtre affiche Phare. Le filtre Montagne affiche Refuge.",
-        "answer": "Le prédicat reçoit la fiche entière. La comparaison renvoie un booléen. Le filtre garde la fiche quand la réponse vaut vrai."
+        "question": "Pourquoi écrit-on `filter(enMontagne)` sans appeler la fonction entre les parenthèses ?",
+        "answer": "Le filtre reçoit la fonction elle-même. Il lui fournit une fiche à chaque appel et garde celle-ci si le résultat vaut `true`."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Ouvre index.html dans le dossier depart, puis script.js dans ton éditeur. Enregistre et recharge la page après chaque modification. Le dossier correction contient une version à comparer après ton essai."
+      "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Ouvre `index.html` dans ton navigateur et affiche la console. Travaille dans `script.js`. Enregistre et recharge la page après chaque modification."
     ],
     "discoverySpeech": [
-      "Un prédicat est une fonction qui répond vrai ou faux. Le filtre appelle cette fonction une fois pour chaque lieu et rassemble les fiches acceptées."
+      "Pour sélectionner les lieux du littoral, tu peux poser la même question à chaque fiche. Sa catégorie est-elle « Littoral » ? Une fonction qui répond par `true` ou `false` s’appelle un prédicat.",
+      "Avec `lieux.filter(auLittoral)`, JavaScript appelle `auLittoral` pour chaque lieu et rassemble dans un nouveau tableau les fiches qui obtiennent `true`."
     ],
     "example": {
       "target": {
@@ -109,9 +130,9 @@
       }
     ],
     "quickConductor": [
-      "Prévois les deux réponses pour Phare et Pont.",
-      "Remplace la réponse fixe. Compare avec J14, puis écris un prédicat pour Montagne.",
-      "Les deux appels donnent true puis false et le premier filtre affiche Phare. Le filtre Montagne affiche Refuge."
+      "Teste le prédicat sur deux fiches.",
+      "Ajoute une deuxième sélection pour les lieux de montagne.",
+      "Le filtre reçoit la fonction elle-même. Il lui fournit une fiche à chaque appel et garde celle-ci si le résultat vaut `true`."
     ],
     "references": [
       {
@@ -125,5 +146,6 @@
       "skillId": "js.catalogue",
       "expectation": "Construire une sélection dans une boucle en comparant les catégories."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

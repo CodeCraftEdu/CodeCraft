@@ -30,22 +30,12 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir afficher une variable et suivre un `for`. Crée `inventaire.py` et fais-le évoluer pendant les étapes ; enregistre avant chaque copie. Ni hasard ni `while` n'est nécessaire ici. Le bonus seul utilise `input`.",
-      "moduleLink": {
-        "moduleId": "python-for",
-        "text": "Revoir les répétitions"
-      }
-    },
-    {
       "type": "lesson",
       "id": "exemple",
-      "title": "1 - Plusieurs valeurs, une liste",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "Les crochets entourent la liste ; les virgules séparent ses éléments. Ici, chaque élément est du texte entre guillemets. La variable objets conserve cette liste ordonnée. Deux éléments peuvent avoir la même valeur.",
-        "`print(objets)` affiche la liste complète, avec ses crochets et guillemets. objets[0] consulte un seul élément : l'indice 0 désigne la première position. Son affichage donne carte, sans les crochets de la liste."
+        "Les crochets regroupent trois textes dans une liste. Repère la première valeur de `objets`. Pour la lire seule, Python utilise sa position, appelée indice.",
+        "Le premier indice vaut `0`. La liste contient trois éléments, mais son dernier indice vaut `2`."
       ],
       "code": "objets = [\"carte\", \"corde\", \"lampe\"]\nprint(objets)\nprint(objets[0])",
       "filename": "inventaire.py",
@@ -53,95 +43,124 @@
     },
     {
       "type": "lesson",
-      "id": "indices",
-      "title": "2 - Position et nombre d'éléments",
+      "id": "preparer",
+      "title": "Essayer avec le modèle · Dans Thonny",
       "paragraphs": [
-        "Dans `inventaire.py`, ajoute `print(objets[1])` puis `print(objets[2])`. Prévois corde puis lampe. Pour trois éléments, les indices sont 0, 1 et 2 : on commence à zéro.",
-        "Ajoute `print`(`len(objets)`). `len` donne le nombre d'éléments : 3, pas le dernier indice. Les parenthèses appellent `len` sur la liste ; les crochets consultent une position. Un indice 3 n'existe pas dans cette liste."
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "parcours",
-      "title": "3 - Parcourir les valeurs",
-      "paragraphs": [
-        "Enregistre `inventaire.py` puis crée `parcours_liste.py`. `for` peut parcourir directement une liste : objet reçoit successivement carte, corde et lampe, pas les indices 0, 1 et 2. Le nom de cette variable est libre ; il est ici distinct de objets.",
-        "Le `print` indenté s'exécute pour chaque élément. Fin, sans indentation, s'affiche une fois après la boucle. Prévois l'ordre avant de lancer."
+        "Crée `inventaire.py`. Recopie le modèle, enregistre et lance le fichier. Compare la ligne qui affiche toute la liste à celle qui affiche son premier élément."
       ],
-      "code": "objets = [\"carte\", \"corde\", \"lampe\"]\nfor objet in objets:\n    print(\"Objet :\", objet)\nprint(\"Fin\")",
-      "filename": "parcours_liste.py",
-      "consoleOutput": "Objet : carte\nObjet : corde\nObjet : lampe\nFin"
-    },
-    {
-      "type": "lesson",
-      "id": "ajout",
-      "title": "4 - Ajouter à la fin",
-      "paragraphs": [
-        "Continue dans `parcours_liste.py`. Après Fin, ajoute les lignes ci-dessous, puis un second parcours. `objets.append(\"boussole\")` ajoute une valeur à la fin de la liste existante. Le point appelle une méthode de cette liste ; les parenthèses contiennent la valeur à ajouter.",
-        "Prévois quatre éléments, dans l'ordre carte, corde, lampe, boussole. L'appel `append` occupe sa propre ligne : n'écris ni objets = `objets.append(...)` ni `print`(`objets.append(...)`). C'est la liste modifiée que tu affiches ensuite. Chaque relance recrée la liste initiale avant cet ajout."
-      ],
-      "code": "objets.append(\"boussole\")\nprint(objets)\nprint(len(objets))",
-      "filename": "parcours_liste.py"
-    },
-    {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Vérifier tes essais",
-      "items": [
+      "blocks": [
         {
-          "id": "positions-liste",
-          "text": "Dans `inventaire.py`, montre la liste complète, ses trois positions et sa longueur. Explique pourquoi 3 est la longueur mais pas un indice utilisable ici.",
-          "hint": "Trois positions : 0, 1 et 2. `len` compte les éléments, il ne donne pas la dernière position."
+          "type": "lesson",
+          "id": "indices",
+          "title": "Position et nombre d'éléments",
+          "paragraphs": [
+            "Ajoute `print(objets[1])` puis `print(objets[2])`. Termine par `print(len(objets))`. Compare `corde`, `lampe` et la longueur `3` aux positions que tu as indiquées."
+          ]
         },
         {
-          "id": "parcours-ajout",
-          "text": "Dans `parcours_liste.py`, compare les deux parcours autour de l'ajout. Repère le moment où la liste change et explique la valeur reçue par objet à chaque passage.",
-          "hint": "Le premier parcours a trois passages ; le second en a quatre. `append` est entre eux et ajoute à la fin."
+          "type": "lesson",
+          "id": "parcours",
+          "title": "Parcourir les valeurs",
+          "paragraphs": [
+            "Dans `inventaire.py`, garde la liste et remplace les affichages par cette boucle et son message de fin. `objet` reçoit une valeur à chaque tour. Prédis leur ordre puis exécute le fichier."
+          ],
+          "code": "objets = [\"carte\", \"corde\", \"lampe\"]\nfor objet in objets:\n    print(\"Objet :\", objet)\nprint(\"Fin\")",
+          "filename": "inventaire.py",
+          "consoleOutput": "Objet : carte\nObjet : corde\nObjet : lampe\nFin"
         },
         {
-          "id": "vide-liste",
-          "text": "Enregistre puis crée `collection_vide.py` avec Enregistrer sous. Garde seulement une liste objets = [], son affichage, `len` et un `for` suivi de Fin ; retire les consultations d'indice et l'ajout. Prévois puis vérifie le résultat.",
-          "hint": "[] contient zéro élément : `len` vaut 0, `for` ne fait aucun passage, mais Fin s'affiche. Aucun élément à l'indice 0."
+          "type": "lesson",
+          "id": "ajout",
+          "title": "Ajouter à la fin",
+          "paragraphs": [
+            "Après le message `Fin`, ajoute ces trois lignes. `append` ajoute une valeur à la fin de la liste existante. Appelle cette méthode sur sa propre ligne.",
+            "Recopie ensuite la boucle sous l’ajout, sans redéfinir la liste. Quelle longueur prévois-tu ? Quel objet apparaîtra seulement au deuxième parcours ?"
+          ],
+          "code": "objets.append(\"boussole\")\nprint(objets)\nprint(len(objets))",
+          "filename": "inventaire.py"
         },
         {
-          "id": "diagnostic-indice",
-          "text": "Dans `diagnostic_indice.py`, définis trois éléments puis affiche objets[3]. Lis l'erreur, choisis une position existante et reteste. Garde les autres fichiers.",
-          "hint": "`IndexError` signale ici une position inexistante. Corrige l'indice en 0, 1 ou 2 ; il ne s'agit pas d'un nom de variable inconnu."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Comparer les parcours et les positions",
+          "items": [
+            {
+              "id": "positions-liste",
+              "text": "Pour les trois objets de départ, donne la longueur et les trois indices. Pourquoi le dernier objet porte-t-il l’indice 2 ?",
+              "hint": "Trois positions : 0, 1 et 2. `len` compte les éléments, il ne donne pas la dernière position."
+            },
+            {
+              "id": "parcours-ajout",
+              "text": "Dans `inventaire.py`, compare les deux parcours. Quand la boussole rejoint-elle la liste ?",
+              "hint": "Le premier parcours a trois passages ; le second en a quatre. `append` est entre eux et ajoute à la fin."
+            },
+            {
+              "id": "vide-liste",
+              "text": "Remplace temporairement la liste de départ par `[]`. Quelle boucle ne fait aucun tour ? Quel objet voit-on dans la suivante ? Remets la liste initiale.",
+              "hint": "Le premier parcours ne trouve rien. `append` ajoute la boussole, donc le deuxième parcours affiche un seul objet."
+            },
+            {
+              "id": "diagnostic-indice",
+              "text": "Avec les trois objets de départ, ajoute `print(objets[3])` juste avant le premier parcours. Lis l’erreur. Corrige l’indice pour afficher la lampe, puis retire cette ligne et enregistre.",
+              "hint": "Avant `append`, la liste s’arrête à `objets[2]`. L’indice 3 provoque une `IndexError`."
+            }
+          ]
         }
-      ]
+      ],
+      "activityLink": {
+        "moduleId": "python-for",
+        "label": "Revoir les répétitions"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "À toi - ta collection",
-      "intro": "Crée `ma_collection.py` avec tes propres valeurs et messages. Fais évoluer ce fichier ; essaie avant les indices et conserve les exemples.",
+      "title": "Faire seul · Dans Thonny",
+      "intro": "Crée `ma_collection.py`. Choisis trois éléments d’une collection et un quatrième à ajouter pendant le programme.",
       "items": [
         {
           "id": "collection-personnelle",
-          "text": "Choisis trois éléments textuels. Affiche leur nombre, puis chaque élément avec un `for`. Consulte aussi le premier et le troisième. Prévois longueur, positions et ordre avant d'exécuter.",
-          "hint": "Une liste entre crochets, `len` pour le nombre, indices 0 et 2 pour ces positions ; `for` reçoit directement les valeurs."
+          "text": "Choisis trois éléments. Affiche la longueur, puis parcours la liste avec `for`. Affiche aussi le premier et le troisième élément.",
+          "hint": "Si ta liste s’appelle `objets`, utilise `len(objets)` pour la longueur, `objets[0]` et `objets[2]` pour les deux éléments."
         },
         {
           "id": "collection-complete",
-          "text": "Ajoute un quatrième élément avec `append` après le premier parcours, puis affiche le nouveau nombre et refais le parcours. Explique ce qui change, sans réécrire la liste de départ.",
-          "hint": "Place l'ajout avant le second bilan, hors du premier `for`. La nouvelle valeur arrive à la fin."
+          "text": "Après le premier parcours, ajoute un quatrième élément avec `append`. Affiche la longueur puis parcours à nouveau ta liste. Tu dois lire `4` et retrouver tes trois valeurs suivies de la nouvelle.",
+          "hint": "Après la boucle, ajoute par exemple `objets.append(\"livre\")`. Reprends seulement l’affichage de la longueur et la boucle."
         },
         {
           "id": "collection-modifiee",
-          "text": "Enregistre puis crée `ma_collection_modifiee.py` avec Enregistrer sous. Change une valeur dans la définition initiale. Prévois et vérifie son effet sur les positions, le nombre et les deux parcours. Explique aussi pourquoi `collection_vide.py` fait zéro passage.",
-          "hint": "Remplacer une valeur ne change pas le nombre d'éléments. Garde la première version pour comparer ; une liste vide ne fournit aucune valeur à `for`."
+          "text": "Dans `ma_collection.py`, remplace le deuxième élément de départ. Relance. Que deviennent les deux parcours et les deux longueurs ?",
+          "hint": "Les deux parcours montrent la nouvelle valeur à la deuxième place. Les longueurs restent 3 puis 4."
         }
-      ]
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - compléter par une réponse",
-      "items": [
+      ],
+      "blocks": [
         {
-          "id": "collection-reponse",
-          "text": "Dans `collection_saisie.py`, demande un élément avec `input`, ajoute la réponse à une liste fixe et affiche le bilan. Relance avec une autre réponse : retrouve-t-on la précédente ?",
-          "hint": "Conserve la réponse dans une variable, puis appelle `append` avec cette variable. Chaque lancement recrée la liste fixe ; ce programme ne sauvegarde pas de données sur disque."
+          "type": "details",
+          "title": "Bonus · Demander un élément au clavier",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Compléter par une réponse",
+              "items": [
+                {
+                  "id": "collection-reponse",
+                  "text": "Dans `collection_saisie.py`, demande un élément avec `input`, ajoute la réponse à une liste fixe et affiche le bilan. Relance avec une autre réponse : retrouve-t-on la précédente ?",
+                  "hint": "Conserve la réponse dans une variable, puis appelle `append` avec cette variable. Chaque lancement recrée la liste fixe ; ce programme ne sauvegarde pas de données sur disque."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "`len` compte les éléments. Les indices commencent à zéro. `append` modifie la liste et le prochain parcours inclut le nouvel élément."
+          ]
         }
       ]
     }
@@ -206,8 +225,8 @@
       "Ne pas exiger que le nombre mystère ou ses bonus soient terminés."
     ],
     "preparation": [
-      "Faire évoluer inventaire.py puis parcours_liste.py ; vérifier les essais dans ces fichiers sans les recopier.",
-      "Réserver les copies aux cas vide, au diagnostic et au transfert personnel. Le bonus seul utilise input."
+      "Faire évoluer inventaire.py. Tester la liste vide et l’indice inconnu avant le premier parcours, en restaurant les trois objets entre les essais.",
+      "Garder ma_collection.py pour le transfert personnel. Le bonus seul utilise input."
     ],
     "why": "Une liste rassemble plusieurs valeurs qu'un programme peut consulter et parcourir.",
     "discoverySpeech": [
@@ -277,7 +296,7 @@
         ]
       }
     ],
-    "notes": "Pas de gestion d'exception, alias, copie de liste ou compréhension. Enregistrer sous copie le fichier, pas une liste à l'exécution. Validation manuelle sur explication et transfert.",
+    "notes": "Pas de gestion d'exception, alias, copie de liste ou compréhension. Chaque relance recrée la liste de départ. Validation manuelle sur explication et transfert.",
     "quickConductor": [
       "Diagnostiquer variables et for.",
       "Observer liste et positions.",
@@ -292,5 +311,6 @@
         "url": "https://docs.python.org/fr/3/tutorial/datastructures.html#more-on-lists"
       }
     ]
-  }
+  },
+  "showTool": false
 }

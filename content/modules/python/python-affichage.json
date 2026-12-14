@@ -18,93 +18,117 @@
   ],
   "blocks": [
     {
-      "type": "callout",
-      "id": "preparer",
-      "title": "Avant de commencer",
-      "text": "Il faut savoir créer, enregistrer et exécuter un fichier dans Thonny. Sinon, reprends Premiers pas avec Thonny. Enregistre ton travail précédent, puis crée `messages.py` sans remplacer les autres fichiers.",
-      "moduleLink": {
-        "moduleId": "python-thonny",
-        "text": "Revoir les fichiers dans Thonny"
-      }
-    },
-    {
       "type": "lesson",
       "id": "exemple",
-      "title": "1 - Du texte, une instruction par ligne",
+      "title": "Comprendre · À lire dans CodeCraft",
       "paragraphs": [
-        "`print` affiche ce qui se trouve entre ses parenthèses. Les guillemets droits délimitent le texte : ils ne font pas partie du message affiché. Garde une parenthèse ouvrante et une fermante.",
-        "Python exécute ces instructions de haut en bas. Chaque `print` de cet exemple affiche une nouvelle ligne. Observe : deux instructions produisent deux lignes de résultat.",
-        "Avant d’exécuter, annonce quelle phrase apparaîtra en premier."
+        "Les guillemets délimitent le texte que `print` affiche. Ils disparaissent dans la console.",
+        "Python lit ces instructions de haut en bas. Associe chaque ligne du fichier à sa ligne dans la console."
       ],
       "code": "print(\"Bienvenue !\")\nprint(\"Voici mon premier programme.\")",
       "filename": "messages.py",
       "consoleOutput": "Bienvenue !\nVoici mon premier programme."
     },
     {
-      "type": "tasks",
-      "id": "guide",
-      "title": "Exercice guidé - trois messages",
-      "items": [
+      "type": "lesson",
+      "id": "preparer",
+      "title": "Essayer avec le modèle · Dans Thonny",
+      "paragraphs": ["Crée `messages.py` dans Thonny. Le modèle est juste au-dessus."],
+      "blocks": [
         {
-          "id": "afficher-modele",
-          "text": "Écris et exécute les deux instructions du modèle dans `messages.py`.",
-          "hint": "N’écris pas le résultat ni >>> dans l’éditeur. Utilise les guillemets droits du clavier, pas les guillemets courbes d’un traitement de texte."
+          "type": "tasks",
+          "id": "guide",
+          "title": "Trois messages",
+          "items": [
+            {
+              "id": "afficher-modele",
+              "text": "Recopie les deux instructions dans l’éditeur. Enregistre, exécute et compare les deux lignes de la console au modèle.",
+              "hint": "N’écris pas le résultat ni >>> dans l’éditeur. Utilise les guillemets droits du clavier, pas les guillemets courbes d’un traitement de texte."
+            },
+            {
+              "id": "personnaliser-textes",
+              "text": "Modifie les deux messages sans retirer leurs guillemets.",
+              "hint": "Change seulement le texte à l’`int`érieur des guillemets."
+            },
+            {
+              "id": "troisieme-instruction",
+              "text": "Ajoute une troisième instruction pour afficher une phrase de fin.",
+              "hint": "Une nouvelle ligne avec `print`, des parenthèses et du texte entre guillemets."
+            },
+            {
+              "id": "inverser-ordre",
+              "text": "Inverse les deux premières instructions. Prédis le résultat, puis exécute et explique la différence.",
+              "hint": "Déplace les lignes entières ; changer les phrases n’est pas la même chose que changer l’ordre."
+            }
+          ]
         },
         {
-          "id": "personnaliser-textes",
-          "text": "Modifie les deux messages sans retirer leurs guillemets.",
-          "hint": "Change seulement le texte à l’`int`érieur des guillemets."
-        },
-        {
-          "id": "troisieme-instruction",
-          "text": "Ajoute une troisième instruction pour afficher une phrase de fin.",
-          "hint": "Une nouvelle ligne avec `print`, des parenthèses et du texte entre guillemets."
-        },
-        {
-          "id": "inverser-ordre",
-          "text": "Inverse les deux premières instructions. Prédis le résultat, puis exécute et explique la différence.",
-          "hint": "Déplace les lignes entières ; changer les phrases n’est pas la même chose que changer l’ordre."
+          "type": "details",
+          "title": "Mon message provoque une erreur",
+          "id": "aide-erreur",
+          "blocks": [
+            {
+              "type": "lesson",
+              "id": "erreur",
+              "title": "Une faute à repérer",
+              "paragraphs": [
+                "La ligne ci-dessous est incomplète. Le guillemet qui ferme le texte manque juste avant la parenthèse. La ligne complète est `print(\"Bonjour !\")`."
+              ],
+              "code": "print(\"Bonjour !)",
+              "filename": "messages.py"
+            }
+          ]
         }
-      ]
+      ],
+      "activityLink": {
+        "moduleId": "python-thonny",
+        "label": "Revoir les fichiers dans Thonny"
+      }
     },
     {
       "type": "tasks",
       "id": "autonomie",
-      "title": "À toi - une présentation sans modèle",
-      "intro": "Enregistre `messages.py`. Crée `presentation.py` ; essaie sans ouvrir l’indice.",
+      "title": "Faire seul · Dans Thonny",
+      "intro": "Enregistre `messages.py` et garde-le. Crée `presentation.py` pour présenter un sujet en trois lignes.",
       "items": [
         {
           "id": "presentation-personnelle",
-          "text": "Affiche une présentation de trois lignes sur un personnage ou un sujet de ton choix, avec tes propres phrases.",
-          "hint": "Chaque phrase peut avoir son propre `print`. Tu n’as pas besoin de variable ni de question pour ce module."
+          "text": "Écris trois phrases sur le personnage ou le sujet de ton choix. Chaque phrase doit apparaître sur une ligne.",
+          "hint": "Pour chaque ligne, écris un appel comme `print(\"Mon personnage vit sur Mars.\")` avec ta propre phrase."
         },
         {
           "id": "prediction-personnelle",
-          "text": "Explique l’ordre avant d’exécuter, puis déplace une instruction pour vérifier ta prédiction.",
-          "hint": "Python suit ici les lignes de haut en bas."
+          "text": "Enregistre et exécute ta présentation. Déplace ensuite la dernière instruction au début du fichier. Quelle phrase vas-tu lire en premier ? Relance pour vérifier.",
+          "hint": "La troisième phrase passe en tête. Les deux autres gardent leur ordre."
         }
-      ]
-    },
-    {
-      "type": "lesson",
-      "id": "erreur",
-      "title": "Pour consolider - une faute à repérer",
-      "paragraphs": [
-        "Cette ligne est volontairement incorrecte : il manque un guillemet droit. Une erreur indique que Python ne peut pas exécuter cette instruction telle quelle, pas que ton idée est mauvaise. Compare les paires de guillemets et de parenthèses, corrige puis relance.",
-        "Une phrase différente de celle attendue n’est pas forcément une erreur Python : le programme peut fonctionner mais ne pas réaliser ta consigne."
       ],
-      "code": "print(\"Bonjour !)",
-      "filename": "messages.py"
-    },
-    {
-      "type": "tasks",
-      "id": "bonus",
-      "title": "Bonus - un dessin en texte",
-      "items": [
+      "blocks": [
         {
-          "id": "dessin-texte",
-          "text": "Avec plusieurs `print`, dessine une petite forme en utilisant seulement des espaces, des étoiles et des traits.",
-          "hint": "Chaque ligne du dessin est un texte entre guillemets. Évite les antislashs pour cet essai : aucune nouvelle notation n’est nécessaire."
+          "type": "details",
+          "title": "Bonus · Dessiner avec du texte",
+          "id": "aide-bonus",
+          "blocks": [
+            {
+              "type": "tasks",
+              "id": "bonus",
+              "title": "Un dessin en texte",
+              "items": [
+                {
+                  "id": "dessin-texte",
+                  "text": "Avec plusieurs `print`, dessine une petite forme en utilisant seulement des espaces, des étoiles et des traits.",
+                  "hint": "Chaque ligne du dessin est un texte entre guillemets. Évite les antislashs pour cet essai : aucune nouvelle notation n’est nécessaire."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "lesson",
+          "id": "bilan",
+          "title": "À retenir",
+          "paragraphs": [
+            "Chaque appel à `print` affiche ici une ligne. Déplacer une instruction change l’ordre des messages."
+          ]
         }
       ]
     }
@@ -234,5 +258,6 @@
         "url": "https://docs.python.org/fr/3/library/functions.html#print"
       }
     ]
-  }
+  },
+  "showTool": false
 }

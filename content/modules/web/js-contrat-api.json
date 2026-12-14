@@ -8,59 +8,77 @@
   "blocks": [
     {
       "type": "lesson",
-      "id": "depart",
-      "title": "Point de départ",
+      "id": "comprendre",
+      "title": "Comprendre · À lire",
       "paragraphs": [
-        "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction.",
-        "Le service local reçoit q et filtre les lieux. URLSearchParams encode la saisie ; map appelle preparer sur chaque objet de la réponse. Un champ obligatoire absent rend la fiche inutilisable."
-      ],
-      "downloads": [
-        {
-          "label": "Télécharger les fichiers de J32 (.zip)",
-          "path": "resources/web/javascript/j32.zip",
-          "filename": "j32.zip"
-        }
+        "Une API est ici un service qui répond aux recherches de lieux. La page transmet le texte dans le paramètre `q`. `new URLSearchParams()` prépare ce paramètre pour l’adresse de la requête.",
+        "La page attend un tableau de fiches avec deux textes, `nom` et `zone`. C’est le contrat entre le service et la page. La méthode `map()` appelle `preparer()` pour transformer chaque fiche en une ligne lisible."
       ]
     },
     {
-      "type": "tasks",
-      "id": "essai",
-      "title": "Prévoir et vérifier",
-      "items": [
+      "type": "lesson",
+      "id": "essayer",
+      "title": "Essayer avec le modèle · Dans VS Code",
+      "paragraphs": [
+        "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Dans le terminal de ce dossier, lance `python serveur.py` avec Python 3. Garde le terminal ouvert et va sur `http://127.0.0.1:8028/`. Après chaque modification du code, enregistre et recharge la page."
+      ],
+      "blocks": [
         {
+          "type": "lesson",
+          "id": "depart",
+          "title": "Fichiers de l’exercice",
+          "paragraphs": [
+            "Pour essayer le corrigé, arrête le serveur avec Ctrl+C puis lance `python serveur.py` depuis le dossier `correction`. Recharge la même adresse. Arrête le serveur avec Ctrl+C avant de changer d’exercice."
+          ],
+          "downloads": [
+            {
+              "label": "Télécharger les fichiers de J32 (.zip)",
+              "path": "resources/web/javascript/j32.zip",
+              "filename": "j32.zip"
+            }
+          ]
+        },
+        {
+          "type": "tasks",
           "id": "essai",
-          "text": "Que donne /api/lieux?q=pha dans Réseau ?",
-          "hints": ["Lis le contenu de incomplet.json."]
+          "title": "Compare la fiche reçue à la ligne affichée",
+          "items": [
+            {
+              "id": "essai",
+              "text": "Avec « Service local », saisis `pha` puis lance la recherche. Dans Réseau, ouvre la réponse de `/api/lieux?q=pha`. Retrouve « Phare » et « Littoral » dans l’objet puis sur la même ligne dans la page."
+            },
+            {
+              "id": "observer1",
+              "text": "Choisis « Champ manquant » et relance. Ouvre `incomplet.json` dans VS Code. La zone est présente mais le nom manque. Le script affiche actuellement « Nom inconnu »."
+            }
+          ]
         }
       ]
     },
     {
       "type": "tasks",
       "id": "mission",
-      "title": "À toi de jouer",
+      "title": "Faire seul · Dans le même projet",
       "items": [
         {
           "id": "essai",
-          "text": "Traite explicitement Champ manquant comme une erreur et vérifie qu’aucune ligne incomplète ne s’affiche.",
-          "hints": [
-            "Lis le contenu de incomplet.json.",
-            "Dans preparer, lance une erreur quand nom ou zone manque."
-          ]
+          "text": "Dans `preparer()`, signale une erreur si le nom ou la zone manque. Rejoue « Champ manquant ». Le message doit contenir « Fiche incomplète » et la liste doit rester vide.",
+          "hint": "Dans la condition existante, remplace `return 'Nom inconnu';` par `throw new Error('Fiche incomplète');`. La transformation s’interrompt et `catch` reçoit l’erreur."
+        },
+        {
+          "id": "zone",
+          "text": "Dans `incomplet.json`, essaie une fiche avec un nom mais sans zone. Vérifie le même échec. Reviens ensuite à « Service local » avec `pha` pour retrouver « Phare (Littoral) ».",
+          "hint": "Essaie `[{\"nom\":\"Phare\"}]` comme contenu du fichier. La condition vérifie le type des deux propriétés. Si l’une manque, la fiche est refusée."
         }
-      ]
-    },
-    {
-      "type": "details",
-      "id": "correction",
-      "title": "Comparer avec la correction",
+      ],
+      "intro": "Refuse une fiche incomplète avant de l’ajouter à la page.",
       "blocks": [
         {
           "type": "lesson",
-          "id": "explication",
-          "title": "Pourquoi cela fonctionne",
+          "id": "bilan",
+          "title": "À retenir",
           "paragraphs": [
-            "La transformation se termine avant l’ajout des lignes. Le diagnostic remonte à catch ; textContent insère les noms comme texte.",
-            "pha donne Phare (Littoral). Champ manquant indique Fiche incomplète."
+            "Un document JSON peut être lisible tout en étant incomplet. En vérifiant toutes les fiches avant de créer les lignes, tu évites d’afficher une liste partielle."
           ]
         }
       ]
@@ -69,7 +87,9 @@
   "masteryCriteria": ["pha donne Phare (Littoral). Champ manquant indique Fiche incomplète."],
   "teacherGuide": {
     "objective": "Contrôle la forme d’une fiche avant de la présenter.",
-    "entryDiagnosis": ["Que donne /api/lieux?q=pha dans Réseau ?"],
+    "entryDiagnosis": [
+      "Un statut 200 et un JSON lisible garantissent-ils que la fiche est utilisable ?"
+    ],
     "accompaniedActivity": {
       "moduleId": "js-contrat-api",
       "blockId": "essai"
@@ -80,15 +100,16 @@
     },
     "questions": [
       {
-        "question": "Comment obtiens-tu le résultat suivant ? pha donne Phare (Littoral). Champ manquant indique Fiche incomplète.",
-        "answer": "La transformation se termine avant l’ajout des lignes. Le diagnostic remonte à catch ; textContent insère les noms comme texte."
+        "question": "Un statut 200 et un JSON lisible garantissent-ils que la fiche est utilisable ?",
+        "answer": "Une fiche sans `nom` est du JSON valide. `preparer()` vérifie les types de `nom` et `zone` avant de construire la ligne."
       }
     ],
     "preparation": [
-      "Extrais le ZIP. Dans un terminal ouvert dans depart, lance `python serveur.py` (Python 3). Ouvre `http://127.0.0.1:8028/`. Modifie le fichier indiqué, enregistre et recharge. Pour essayer correction, arrête le premier serveur avec Ctrl+C puis lance la même commande dans correction."
+      "Extrais l’archive et ouvre le dossier `depart` dans VS Code. Dans le terminal de ce dossier, lance `python serveur.py` avec Python 3. Garde le terminal ouvert et va sur `http://127.0.0.1:8028/`. Après chaque modification du code, enregistre et recharge la page."
     ],
     "discoverySpeech": [
-      "Le service local reçoit q et filtre les lieux. URLSearchParams encode la saisie ; map appelle preparer sur chaque objet de la réponse. Un champ obligatoire absent rend la fiche inutilisable."
+      "Une API est ici un service qui répond aux recherches de lieux. La page transmet le texte dans le paramètre `q`. `new URLSearchParams()` prépare ce paramètre pour l’adresse de la requête.",
+      "La page attend un tableau de fiches avec deux textes, `nom` et `zone`. C’est le contrat entre le service et la page. La méthode `map()` appelle `preparer()` pour transformer chaque fiche en une ligne lisible."
     ],
     "example": {
       "target": {
@@ -107,9 +128,9 @@
       }
     ],
     "quickConductor": [
-      "Que donne /api/lieux?q=pha dans Réseau ?",
-      "Traite explicitement Champ manquant comme une erreur et vérifie qu’aucune ligne incomplète ne s’affiche.",
-      "pha donne Phare (Littoral). Champ manquant indique Fiche incomplète."
+      "Avec « Service local », saisis `pha` puis lance la recherche. Dans Réseau, ouvre la réponse de `/api/lieux?q=pha`. Retrouve « Phare » et « Littoral » dans l’objet puis sur la même ligne dans la page.",
+      "Refuse une fiche incomplète avant de l’ajouter à la page.",
+      "Dans `incomplet.json`, essaie une fiche avec un nom mais sans zone. Vérifie le même échec. Reviens ensuite à « Service local » avec `pha` pour retrouver « Phare (Littoral) »."
     ],
     "references": [
       {
@@ -123,5 +144,6 @@
       "skillId": "js.remote-data",
       "expectation": "Distinguer un échec de requête d’une erreur de lecture du JSON."
     }
-  ]
+  ],
+  "prerequisitesInContent": true
 }

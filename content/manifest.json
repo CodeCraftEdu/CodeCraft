@@ -227,6 +227,10 @@
       "file": "modules/web/css-dimensions-images.json"
     },
     {
+      "id": "css-quiz-espacements-dimensions",
+      "file": "modules/web/css-quiz-espacements-dimensions.json"
+    },
+    {
       "id": "web-carte-personnelle",
       "file": "modules/web/web-carte-personnelle.json"
     },
@@ -339,6 +343,10 @@
       "file": "modules/web/web-affiche-numerique.json"
     },
     {
+      "id": "css-quiz-classes",
+      "file": "modules/web/css-quiz-classes.json"
+    },
+    {
       "id": "html-document",
       "file": "modules/web/html-document.json"
     },
@@ -365,6 +373,10 @@
     {
       "id": "css-flexbox",
       "file": "modules/web/css-flexbox.json"
+    },
+    {
+      "id": "css-flexbox-alignement",
+      "file": "modules/web/css-flexbox-alignement.json"
     },
     {
       "id": "css-adaptation-ecrans",
